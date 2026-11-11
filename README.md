@@ -18,7 +18,9 @@ its board ID), pulls every open posting, and updates the files in `data/`:
 | `feed_health.csv` | Status of every feed on the latest run. Failed and warning feeds are listed first |
 
 Supported systems: Greenhouse, Lever, Ashby, SmartRecruiters, Rippling, Recruitee, Breezy,
-Workable, BambooHR. All are public feeds that companies publish for their own career pages.
+Workable, BambooHR, and Workday. The first nine are public feeds that companies publish for
+their own career pages. Workday has no official feed: the fetcher reads the same job list the
+public career page loads, 20 postings at a time, once a day.
 
 ## Rules it follows
 
@@ -26,6 +28,9 @@ Workable, BambooHR. All are public feeds that companies publish for their own ca
   feed errors, its postings are left alone, so an outage never looks like a wave of closings.
 - A posting that disappears and comes back gets `reopened` bumped. Lots of reopens is a
   ghost job signal.
+- Workday shows at most 2,000 postings per site. For sites at that cap, the fetcher still
+  records new postings but does not mark anything closed, because a posting missing from a
+  partial list may still be open. `feed_health.csv` notes which sites these are.
 - The `level` column (intern, new_grad, entry) is a keyword guess from the title. It will be
   replaced by AI tagging that reads the full posting.
 
@@ -46,9 +51,14 @@ Add a row to `data/feeds.csv` with the company name, size, industry, path IDs (f
 Career Path Map), the system name exactly as listed above, and the board ID. The board ID is
 the last part of the company's job board link, like `ramp` in `jobs.ashbyhq.com/ramp`.
 
+For Workday, the board ID is `host/tenant/site`, taken from the career site's address. For
+`https://nvidia.wd5.myworkdayjobs.com/NVIDIAExternalCareerSite` it is
+`nvidia.wd5.myworkdayjobs.com/nvidia/NVIDIAExternalCareerSite`.
+
 ## Not done yet
 
-- Workday and custom career sites (most banks, consulting firms, and big tech)
+- More Workday companies, and custom career sites (Goldman, JPMorgan, McKinsey, Google, and
+  others that run their own systems)
 - USAJOBS for federal roles
 - AI tagging for path, level, term, class year, and sponsorship
 - Moving the data into a real database (Supabase) once the app needs it

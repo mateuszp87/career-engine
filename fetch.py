@@ -17,7 +17,7 @@ Usage:  python fetch.py [--date YYYY-MM-DD] [--only "Company A,Company B"]
 """
 import argparse, csv, gzip, html, json, os, re, sys, time, threading
 import concurrent.futures as cf
-from datetime import datetime, timezone
+from datetime import datetime, timedelta, timezone
 
 import requests
 
@@ -164,9 +164,86 @@ def bamboohr(b):
             for j in d.get("result", [])]
 
 
+class JobList(list):
+    """A list of jobs that can be marked partial (the board showed only some of its postings)."""
+    partial = False
+
+
+WD_CAP = 2000  # Workday never lists more than this many results for one search
+_wd_headers = {"Content-Type": "application/json", "Accept": "application/json"}
+
+
+def _wd_posted(text, today=None):
+    """'Posted 3 Days Ago' -> a date string. Returns '' when the board only says '30+ Days Ago'."""
+    today = today or datetime.now(timezone.utc).date()
+    t = (text or "").lower()
+    if "today" in t:
+        return today.isoformat()
+    if "yesterday" in t:
+        return (today - timedelta(days=1)).isoformat()
+    m = re.search(r"(\d+)(\+?) days? ago", t)
+    if m and not m.group(2):
+        return (today - timedelta(days=int(m.group(1)))).isoformat()
+    return ""
+
+
+def _wd_urls(board):
+    host, tenant, site = board.split("/")
+    api = f"https://{host}/wday/cxs/{tenant}/{site}"
+    if host.endswith("myworkdaysite.com"):
+        page = f"https://{host}/recruiting/{tenant}/{site}"
+    else:
+        page = f"https://{host}/en-US/{site}"
+    return api, page
+
+
+def workday(b):
+    """Workday career sites load postings 20 at a time from the same feed the public page uses."""
+    api, page = _wd_urls(b)
+    out, seen, off, total = JobList(), set(), 0, None
+    while off < WD_CAP:
+        for attempt in range(3):
+            r = S.post(f"{api}/jobs", headers=_wd_headers, timeout=45,
+                       data=json.dumps({"appliedFacets": {}, "limit": 20, "offset": off, "searchText": ""}))
+            if r.status_code in (429, 500, 502, 503, 504) and attempt < 2:
+                time.sleep(3 * (attempt + 1))
+                continue
+            break
+        r.raise_for_status()
+        d = r.json()
+        if total is None:
+            total = d.get("total", 0)
+        posts = d.get("jobPostings", [])
+        if not posts:
+            break
+        for p in posts:
+            path = p.get("externalPath") or ""
+            jid = path.rstrip("/").split("/")[-1]
+            if not jid or jid in seen:
+                continue
+            seen.add(jid)
+            j = job(jid, p.get("title"), p.get("locationsText"), page + path, _wd_posted(p.get("postedOn")))
+            j["detail"] = api + path
+            out.append(j)
+        off += 20
+        if total and off >= total:
+            break
+        time.sleep(0.15)
+    out.partial = bool(total and total >= WD_CAP)
+    return out
+
+
+def workday_description(detail_url):
+    try:
+        info = get(detail_url, headers={"Accept": "application/json"}).json().get("jobPostingInfo", {})
+        return info.get("jobDescription", "")
+    except Exception:
+        return ""
+
+
 FETCHERS = {"Greenhouse": greenhouse, "Lever": lever, "Ashby": ashby, "SmartRecruiters": smartrecruiters,
             "Rippling ATS": rippling, "Recruitee": recruitee, "Breezy": breezy, "Workable": workable,
-            "BambooHR": bamboohr}
+            "BambooHR": bamboohr, "Workday": workday}
 
 
 def pull(feed):
@@ -209,7 +286,8 @@ def main():
     new, closed, reopened, health, new_student = 0, 0, 0, [], []
     for feed, jobs, err in results:
         co = feed["company"]
-        was_open = sum(1 for r in known.values() if r["company"] == co and not r["closed_on"])
+        prefix = f"{feed['ats']}:{feed['board']}:"
+        was_open = sum(1 for k, r in known.items() if k.startswith(prefix) and not r["closed_on"])
         if jobs is None:
             health.append({"company": co, "ats": feed["ats"], "board": feed["board"], "status": "FAILED",
                            "open": was_open, "note": err})
@@ -229,7 +307,8 @@ def main():
                 if lvl:
                     new_student.append({"key": key, "company": co, "title": j["title"], "location": j["location"],
                                         "url": j["url"], "level": lvl, "path_ids": feed["path_ids"],
-                                        "description": text_of(j["desc"])[:12000]})
+                                        "description": text_of(j["desc"])[:12000],
+                                        "detail": j.get("detail", "")})
             else:
                 if row["closed_on"]:  # came back after disappearing
                     row["closed_on"] = ""
@@ -237,15 +316,20 @@ def main():
                     reopened += 1
                 row.update(title=j["title"], location=j["location"], department=j["department"],
                            level=lvl, url=j["url"])
-        for key, row in known.items():
-            if row["company"] == co and row["ats"] == feed["ats"] and not row["closed_on"] and key not in live:
-                row["closed_on"] = today
-                closed += 1
+        partial = getattr(jobs, "partial", False)
+        if not partial:  # a board that only shows some postings can't tell us what closed
+            for key, row in known.items():
+                if key.startswith(prefix) and not row["closed_on"] and key not in live:
+                    row["closed_on"] = today
+                    closed += 1
         note = ""
         if was_open >= 5 and not jobs:
             note = f"dropped from {was_open} open to 0: check the board"
+        elif partial:
+            note = f"shows only the first {WD_CAP} postings, so closings are not tracked here"
         health.append({"company": co, "ats": feed["ats"], "board": feed["board"],
-                       "status": "WARN" if note else "ok", "open": len(live), "note": note})
+                       "status": "WARN" if note.startswith("dropped") else "ok", "open": len(live),
+                       "note": note})
 
     rows = sorted(known.values(), key=lambda r: (r["company"].lower(), r["key"]))
     write_csv(os.path.join(DATA, "jobs.csv"), JOB_FIELDS, rows)
@@ -255,6 +339,15 @@ def main():
               ["company", "title", "level", "location", "department", "first_seen", "posted", "url"], student)
     write_csv(os.path.join(DATA, "feed_health.csv"), ["company", "ats", "board", "status", "open", "note"],
               sorted(health, key=lambda h: (h["status"] == "ok", h["company"].lower())))
+
+    # Workday lists don't include the posting text, so fetch it for new student roles (capped per run).
+    need = [d for d in new_student if d["detail"] and not d["description"]][:600]
+    if need:
+        with cf.ThreadPoolExecutor(8) as ex:
+            for d, raw in zip(need, ex.map(workday_description, [d["detail"] for d in need])):
+                d["description"] = text_of(raw)[:12000]
+    for d in new_student:
+        d.pop("detail", None)
 
     if new_student:
         os.makedirs(os.path.join(DATA, "descriptions"), exist_ok=True)

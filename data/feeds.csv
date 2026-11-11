@@ -1,8 +1,10 @@
 company,size,industry,path_ids,ats,board
 AQR,Large,Investment Management,"quant, asset_mgmt",Greenhouse,aqr
 Abridge,Growth,AI,"bizops, healthcare_admin, sales_dev",Ashby,abridge
+Accenture,Large,Professional Services (Big 4 & Advisory),"tech_consulting, mgmt_consulting",Workday,accenture.wd103.myworkdayjobs.com/accenture/AccentureCareers
 Acorns,Growth,Fintech & Payments,"growth_marketing, product_mgmt",Ashby,acorns
 Ad Hoc,Growth,Government Contractors,gov_tech_cyber,Ashby,ad-hoc
+Adobe,Large,Big Tech,"fpa, account_exec, product_marketing",Workday,adobe.wd5.myworkdayjobs.com/adobe/external_experienced
 Adyen,Large,Fintech & Payments,"sales_dev, account_exec, bizops",Greenhouse,adyen
 Affirm,Growth,Fintech & Payments,"strat_fin, risk_compliance, data_analytics",Greenhouse,affirm
 Airbnb,Large,Big Tech,"bizops, strat_fin",Greenhouse,airbnb
@@ -20,9 +22,11 @@ Andreessen Horowitz,Large,Investment Management,"vc, crypto",Greenhouse,a16z
 Anduril,Growth,Defense & Intelligence,"bizops, gov_contracting, ops_supply_chain",Greenhouse,andurilindustries
 Anthropic,Growth,AI,"bizops, strat_fin, account_exec, product_mgmt",Greenhouse,anthropic
 Anysphere (Cursor),Growth,AI,"bizops, sales_dev",Ashby,cursor
+Apollo Global,Large,Investment Management,"pe, private_credit",Workday,athene.wd5.myworkdayjobs.com/athene/Apollo_Careers
 Apollo.io,Growth,Startups & Venture-Backed Tech,"sales_dev, growth_marketing",Greenhouse,apolloio
 Aptos Labs,Startup,Crypto & Web3,"crypto, bd_partnerships",Greenhouse,aptoslabs
 Arcadia (health data),Growth,Healthcare & Life Sciences,"sales_dev, customer_success, data_analytics",Lever,arcadia
+Ares Management,Large,Investment Management,"private_credit, pe",Workday,aresmgmt.wd1.myworkdayjobs.com/aresmgmt/External
 Artisan,Startup,AI,sales_dev,Ashby,artisan
 Asana,Large,Startups & Venture-Backed Tech,"sales_dev, account_exec, bizops",Greenhouse,asana
 Ashby,Startup,Startups & Venture-Backed Tech,"sales_dev, bizops",Ashby,ashby
@@ -32,8 +36,12 @@ Ava Labs,Growth,Crypto & Web3,"crypto, bd_partnerships",Ashby,ava-labs
 Away,Growth,Consumer Goods (CPG),"brand_marketing, merchandising",Ashby,away
 Axios,Growth,Media & Entertainment,"account_exec, social_content",Greenhouse,axios
 B2C2,Growth,Crypto & Web3,"crypto, sales_trading, quant",Greenhouse,b2c2
+BMO Capital Markets,Large,Investment Banking & Capital Markets,ib,Workday,bmo.wd3.myworkdayjobs.com/bmo/External
 BVNK,Startup,Crypto & Web3,"crypto, sales_dev",Greenhouse,bvnk
 Bain Capital,Large,Investment Management,"pe, private_credit",Ashby,bain-capital
+Bain Capital,Large,Investment Management,"pe, private_credit",Workday,baincapital.wd1.myworkdayjobs.com/baincapital/External_Public
+Bank of America,Large,Investment Banking & Capital Markets,"ib, sales_trading, commercial_banking",Workday,ghr.wd1.myworkdayjobs.com/ghr/Lateral-US
+Barclays,Large,Investment Banking & Capital Markets,"ib, sales_trading",Workday,barclays.wd3.myworkdayjobs.com/barclays/External_Career_Site_Barclays
 Barstool Sports,Growth,Sports,"social_content, bd_partnerships",Greenhouse,barstoolsports
 Baseten,Startup,AI,"sales_dev, bizops",Ashby,baseten
 Basis Technologies,Startup,Advertising & Marketing Services,"advertising, sales_dev",Lever,basis
@@ -43,32 +51,44 @@ Bessemer Venture Partners,Large,Investment Management,vc,Greenhouse,bessemervent
 Betterment,Growth,Fintech & Payments,"wealth_mgmt, customer_ops, data_analytics",Greenhouse,betterment
 BitGo,Growth,Crypto & Web3,"crypto, risk_compliance, sales_dev",Greenhouse,bitgo
 Black Forest Labs,Startup,AI,bizops,Ashby,black-forest-labs
+BlackRock,Large,Investment Management,"asset_mgmt, risk_compliance",Workday,blackrock.wd1.myworkdayjobs.com/blackrock/BlackRock_Professional
+Blackstone,Large,Investment Management,"pe, re_finance, private_credit",Workday,blackstone.wd1.myworkdayjobs.com/blackstone/Blackstone_Campus_Careers
+Blackstone,Large,Investment Management,"pe, re_finance, private_credit",Workday,blackstone.wd1.myworkdayjobs.com/blackstone/Blackstone_Careers
 Bland AI,Startup,AI,sales_dev,Ashby,bland
 Block,Large,Fintech & Payments,"strat_fin, risk_compliance, product_mgmt",Greenhouse,block
 Blockchain.com,Growth,Crypto & Web3,"crypto, risk_compliance",Greenhouse,blockchain
 Blockdaemon,Growth,Crypto & Web3,"crypto, sales_dev",Ashby,blockdaemon
+Boeing,Large,Industrials & Manufacturing,"fpa, ops_supply_chain",Workday,boeing.wd1.myworkdayjobs.com/boeing/EXTERNAL_CAREERS
 Bolt,Growth,Fintech & Payments,"sales_dev, bizops",Ashby,bolt
+Booz Allen Hamilton,Large,Government Contractors,"gov_consulting, intelligence",Workday,bah.wd1.myworkdayjobs.com/bah/BAH_Jobs
 Bosch,Large,Industrials & Manufacturing,"ops_supply_chain, fpa",SmartRecruiters,boschgroup
 Box,Large,Startups & Venture-Backed Tech,"sales_dev, account_exec",Greenhouse,boxinc
 Braze,Large,Startups & Venture-Backed Tech,"sales_dev, account_exec",Greenhouse,braze
 Brex,Growth,Fintech & Payments,"sales_dev, bizops, strat_fin",Greenhouse,brex
 Bumble,Growth,Big Tech,"growth_marketing, bizops",Ashby,bumble
 CACI,Large,Government Contractors,"intelligence, gov_tech_cyber",SmartRecruiters,caci
+CACI,Large,Government Contractors,"intelligence, gov_tech_cyber",Workday,caci.wd1.myworkdayjobs.com/caci/External
+CME Group,Large,Investment Banking & Capital Markets,"bizops, risk_compliance",Workday,cmegroup.wd1.myworkdayjobs.com/cmegroup/cme_careers
 Calendly,Growth,Startups & Venture-Backed Tech,"sales_dev, growth_marketing",Greenhouse,calendly
 Campfire,Startup,AI,"sales_dev, corp_accounting",Ashby,campfire
 Canva,Large,Startups & Venture-Backed Tech,"bizops, growth_marketing",SmartRecruiters,canva
+Capital Group,Large,Investment Management,"asset_mgmt, equity_research",Workday,capgroup.wd1.myworkdayjobs.com/capgroup/capitalgroupcareers
+Capital One,Large,Commercial & Retail Banking,"data_analytics, product_mgmt, risk_compliance",Workday,capitalone.wd12.myworkdayjobs.com/capitalone/Capital_One
 Carta,Growth,Fintech & Payments,"sales_dev, valuation_advisory, bizops",Greenhouse,carta
 Cartesia,Startup,AI,sales_dev,Ashby,cartesia
+Cboe,Large,Investment Banking & Capital Markets,"bizops, quant",Workday,cboe.wd1.myworkdayjobs.com/cboe/External_Career_CBOE
 Celestia Labs,Startup,Crypto & Web3,"crypto, bd_partnerships",Lever,celestia
 Cerebras,Growth,AI,"sales_dev, fpa",Ashby,cerebras
 Character.AI,Growth,AI,"product_mgmt, bizops",Ashby,character
 Charles River Associates,Large,Professional Services (Big 4 & Advisory),econ_consulting,Greenhouse,charlesriverassociates
 Chicago Trading Company,Growth,Investment Management,"quant, sales_trading",Greenhouse,chicagotrading
 Chime,Growth,Fintech & Payments,"strat_fin, risk_compliance, product_mgmt",Greenhouse,chime
+Citi,Large,Investment Banking & Capital Markets,"ib, sales_trading, commercial_banking",Workday,citi.wd5.myworkdayjobs.com/citi/2
 Clay,Growth,AI,"gtm_strategy, sales_dev, bizops",Ashby,claylabs
 ClickHouse,Growth,Startups & Venture-Backed Tech,sales_dev,Ashby,clickhouse
 Cloudflare,Large,Startups & Venture-Backed Tech,"sales_dev, account_exec, strat_fin",Greenhouse,cloudflare
 Coatue,Large,Investment Management,"hedge_fund, growth_eq",BambooHR,coatue
+Coca-Cola,Large,Consumer Goods (CPG),"brand_marketing, fpa",Workday,coke.wd1.myworkdayjobs.com/coke/coca-cola-careers
 Code for America,Growth,Nonprofit & Education,"gov_tech_cyber, nonprofit",Greenhouse,codeforamerica
 Cognition,Startup,AI,"bizops, sales_dev",Ashby,cognition
 Cohere,Growth,AI,"sales_dev, bizops",Ashby,cohere
@@ -91,7 +111,9 @@ Decagon,Startup,AI,"sales_dev, bizops",Ashby,decagon
 Deel,Growth,Fintech & Payments,"sales_dev, bizops, people_hr",Ashby,deel
 Deepgram,Growth,AI,sales_dev,Ashby,deepgram
 Descript,Growth,AI,"growth_marketing, product_marketing",Greenhouse,descript
+Deutsche Bank,Large,Investment Banking & Capital Markets,"ib, sales_trading",Workday,db.wd3.myworkdayjobs.com/db/DBWebsite
 Discord,Growth,Big Tech,"bizops, product_mgmt",Greenhouse,discord
+Disney,Large,Media & Entertainment,"fpa, brand_marketing, media_business",Workday,disney.wd5.myworkdayjobs.com/disney/disneycareer
 DocuSign,Large,Startups & Venture-Backed Tech,"sales_dev, account_exec",Lever,docusign
 DoorDash,Large,Big Tech,"bizops, ops_supply_chain, sales_dev",Greenhouse,doordashusa
 Doximity,Large,Healthcare & Life Sciences,"sales_dev, account_exec",Greenhouse,doximity
@@ -110,13 +132,16 @@ Epic Games,Large,Media & Entertainment,"bizops, media_business",Greenhouse,epicg
 Epirus,Growth,Defense & Intelligence,"gov_contracting, bizops",Greenhouse,epirus
 Etched,Startup,AI,bizops,Ashby,etched
 Ethena Labs,Startup,Crypto & Web3,"crypto, strat_fin",Lever,ethena
+Etsy,Large,Retail & E-commerce,"bizops, strat_fin",Workday,etsy.wd5.myworkdayjobs.com/etsy/Etsy_Careers
 Exa,Startup,AI,bizops,Ashby,exa
+FactSet,Large,Investment Banking & Capital Markets,"sales_dev, data_analytics",Workday,factset.wd108.myworkdayjobs.com/factset/FactSetCareers
 Factory,Startup,AI,"sales_dev, bizops",Ashby,factory
 Faire,Growth,Retail & E-commerce,"bizops, sales_dev",Greenhouse,faire
 FalconX,Growth,Crypto & Web3,"crypto, sales_trading",Greenhouse,falconx
 FanDuel,Large,Sports,"growth_marketing, bizops",Greenhouse,fanduel
 Fanatics,Large,Sports,"bd_partnerships, sports_business, merchandising",Greenhouse,fanaticsinc
 Fathom,Startup,AI,growth_marketing,Ashby,fathom
+Fidelity,Large,Investment Management,"asset_mgmt, wealth_mgmt",Workday,fmr.wd1.myworkdayjobs.com/fmr/FidelityCareers
 Figma,Large,Startups & Venture-Backed Tech,"bizops, sales_dev, product_marketing",Greenhouse,figma
 Figment,Growth,Crypto & Web3,"crypto, sales_dev",Greenhouse,figment
 Figure,Growth,Fintech & Payments,"strat_fin, crypto, risk_compliance",Greenhouse,figure
@@ -130,6 +155,7 @@ Function Health,Startup,Healthcare & Life Sciences,"bizops, growth_marketing",As
 Galaxy Digital,Growth,Crypto & Web3,"crypto, sales_trading, ib",Greenhouse,galaxydigitalservices
 Gamma,Startup,AI,"growth_marketing, bizops",Ashby,gamma
 Gemini,Growth,Crypto & Web3,"crypto, risk_compliance, bizops",Greenhouse,gemini
+Genentech,Large,Healthcare & Life Sciences,"fpa, ops_supply_chain",Workday,roche.wd3.myworkdayjobs.com/roche/roche-ext
 General Atlantic,Large,Investment Management,growth_eq,Greenhouse,generalatlantic
 GitLab,Large,Startups & Venture-Backed Tech,"sales_dev, fpa",Greenhouse,gitlab
 Glean,Growth,AI,"sales_dev, account_exec, bizops",Greenhouse,gleanwork
@@ -139,6 +165,7 @@ Govini,Startup,Government Contractors,"gov_contracting, data_analytics",SmartRec
 Grafana Labs,Growth,Startups & Venture-Backed Tech,sales_dev,Greenhouse,grafanalabs
 Granola,Startup,AI,"growth_marketing, bizops",Ashby,granola
 Grayscale,Growth,Crypto & Web3,"crypto, asset_mgmt",Greenhouse,grayscaleinvestments
+Guidehouse,Large,Government Contractors,"gov_consulting, mgmt_consulting",Workday,guidehouse.wd1.myworkdayjobs.com/guidehouse/External
 Guidepoint,Growth,Investment Banking & Capital Markets,sales_dev,Greenhouse,guidepoint
 Gusto,Growth,Fintech & Payments,"sales_dev, customer_success, bizops",Greenhouse,gusto
 Gymshark,Growth,Consumer Goods (CPG),"brand_marketing, social_content",Greenhouse,gymshark
@@ -152,18 +179,22 @@ Hex,Growth,Startups & Venture-Backed Tech,"sales_dev, data_analytics",Ashby,hex
 HeyGen,Growth,AI,"sales_dev, growth_marketing",Greenhouse,heygen
 Hightouch,Growth,AI,"sales_dev, gtm_strategy",Ashby,hightouch
 Hims & Hers,Large,Healthcare & Life Sciences,"growth_marketing, bizops",Ashby,hims-and-hers
+Houlihan Lokey,Large,Investment Banking & Capital Markets,"ib, valuation_advisory, restructuring",Workday,hl.wd1.myworkdayjobs.com/hl/Campus
 Hudson River Trading,Large,Investment Management,quant,Greenhouse,wehrtyou
 Hugging Face,Growth,AI,"bizops, sales_dev",Workable,huggingface
+Huron Consulting,Large,Professional Services (Big 4 & Advisory),"mgmt_consulting, healthcare_admin",Workday,huron.wd1.myworkdayjobs.com/huron/huroncareers
 ICONIQ,Large,Investment Management,"growth_eq, wealth_mgmt",Greenhouse,iconiq
 IMC Trading,Large,Investment Management,"quant, sales_trading",Greenhouse,imc
 Ideogram,Startup,AI,growth_marketing,Ashby,ideogram
 Index Ventures,Large,Investment Management,vc,Lever,indexventures
 Insight Partners,Large,Investment Management,"growth_eq, vc",Ashby,insightpartners
 Instacart,Large,Big Tech,"bizops, strat_fin",Greenhouse,instacart
+Intel,Large,Industrials & Manufacturing,"fpa, ops_supply_chain",Workday,intel.wd1.myworkdayjobs.com/intel/External
 Invisible Technologies,Growth,AI,"bizops, ops_supply_chain",Greenhouse,invisibletech
 Ironclad,Growth,Startups & Venture-Backed Tech,"sales_dev, legal",Ashby,ironcladhq
 Jane Street,Large,Investment Management,"quant, sales_trading",Greenhouse,janestreet
 Jito Labs,Startup,Crypto & Web3,crypto,Ashby,jito-labs
+Johnson & Johnson,Large,Healthcare & Life Sciences,"fpa, brand_marketing",Workday,jj.wd5.myworkdayjobs.com/jj/JJ
 Juicebox,Startup,AI,"people_hr, sales_dev",Ashby,juicebox
 Jump Trading,Large,Crypto & Web3,"quant, crypto, sales_trading",Greenhouse,jumptrading
 Juniper Square,Growth,Real Estate,"sales_dev, fund_ops",Ashby,junipersquare
@@ -179,6 +210,7 @@ Lambda,Growth,AI,"sales_dev, account_exec",Ashby,lambda
 Lattice,Growth,Startups & Venture-Backed Tech,"sales_dev, people_hr",Greenhouse,lattice
 LaunchDarkly,Growth,Startups & Venture-Backed Tech,sales_dev,Greenhouse,launchdarkly
 Ledger,Growth,Crypto & Web3,"crypto, bizops",Ashby,ledger
+Leidos,Large,Government Contractors,"gov_contracting, gov_tech_cyber",Workday,leidos.wd5.myworkdayjobs.com/leidos/External
 Lightmatter,Growth,AI,bizops,Greenhouse,lightmatter
 Lightspeed,Large,Investment Management,vc,Ashby,lightspeed
 Lincoln International,Large,Investment Banking & Capital Markets,"ib, valuation_advisory",Greenhouse,lincolninternational
@@ -191,8 +223,10 @@ Lucid Motors,Large,Automotive & Mobility,"fpa, ops_supply_chain",Greenhouse,luci
 Luma AI,Startup,AI,"bizops, growth_marketing",Ashby,lumaai
 Lyft,Large,Big Tech,"bizops, ops_supply_chain",Greenhouse,lyft
 Magic Eden,Growth,Crypto & Web3,"crypto, growth_marketing",Ashby,magiceden
+Mastercard,Large,Fintech & Payments,"fpa, bizops, product_mgmt",Workday,mastercard.wd1.myworkdayjobs.com/mastercard/CorporateCareers
 Matter Labs (zkSync),Growth,Crypto & Web3,"crypto, bizops",Ashby,matter-labs
 Melio,Growth,Fintech & Payments,"sales_dev, bizops",Greenhouse,melio
+Mercer,Large,Professional Services (Big 4 & Advisory),hr_consulting,Workday,mmc.wd1.myworkdayjobs.com/mmc/MMC
 Mercor,Startup,AI,"bizops, sales_dev",Ashby,mercor
 Mercury,Growth,Fintech & Payments,"bizops, risk_compliance, sales_dev",Greenhouse,mercury
 Mesh,Startup,Crypto & Web3,"crypto, sales_dev",Greenhouse,mesh
@@ -206,10 +240,12 @@ MongoDB,Large,Startups & Venture-Backed Tech,"sales_dev, account_exec",Greenhous
 Monzo,Growth,Fintech & Payments,"bizops, risk_compliance",Greenhouse,monzo
 MoonPay,Growth,Crypto & Web3,"crypto, bd_partnerships",Lever,moonpay
 Moov,Startup,Fintech & Payments,sales_dev,Rippling ATS,moov
+Morgan Stanley,Large,Investment Banking & Capital Markets,"ib, sales_trading, wealth_mgmt",Workday,ms.wd5.myworkdayjobs.com/ms/External
 Morning Brew,Growth,Media & Entertainment,"social_content, account_exec",Lever,morningbrew
 Morpho,Startup,Crypto & Web3,"crypto, bizops",Ashby,morpho
 Mysten Labs,Startup,Crypto & Web3,"crypto, bd_partnerships",Ashby,mystenlabs
 NEAR Foundation,Startup,Crypto & Web3,"crypto, bd_partnerships",Greenhouse,nearfoundation
+NVIDIA,Large,Big Tech,"fpa, ops_supply_chain, product_mgmt",Workday,nvidia.wd5.myworkdayjobs.com/nvidia/NVIDIAExternalCareerSite
 Nansen,Startup,Crypto & Web3,"crypto, data_analytics",Ashby,nansen
 Nasdaq,Large,Investment Banking & Capital Markets,"bizops, sales_dev",Greenhouse,nasdaq
 Nava PBC,Growth,Government Contractors,"gov_tech_cyber, fed_program_analysis",Greenhouse,navapbc
@@ -217,6 +253,7 @@ Navan,Growth,Fintech & Payments,"sales_dev, account_exec, bizops",Greenhouse,tri
 Navattic,Startup,Startups & Venture-Backed Tech,sales_dev,SmartRecruiters,navattic
 Netlify,Growth,Startups & Venture-Backed Tech,sales_dev,Greenhouse,netlify
 Nextdoor,Growth,Big Tech,"account_exec, growth_marketing",Greenhouse,nextdoor
+Nike,Large,Consumer Goods (CPG),"brand_marketing, fpa, merchandising",Workday,nike.wd1.myworkdayjobs.com/nike/nke
 Nintendo of America,Large,Media & Entertainment,brand_marketing,Greenhouse,nintendo
 Northwestern Mutual,Large,Insurance,"wealth_mgmt, insurance_actuarial",SmartRecruiters,northwesternmutual
 Notable,Growth,AI,"healthcare_admin, sales_dev",Ashby,notable
@@ -238,16 +275,20 @@ Oscar Health,Large,Healthcare & Life Sciences,"bizops, insurance_actuarial",Gree
 Oura,Growth,Retail & E-commerce,"growth_marketing, ops_supply_chain",Greenhouse,oura
 Outreach,Growth,Startups & Venture-Backed Tech,sales_dev,Lever,outreach
 Owner.com,Startup,Startups & Venture-Backed Tech,"sales_dev, account_exec",Ashby,owner
+PIMCO,Large,Investment Management,"asset_mgmt, credit_ratings",Workday,pimco.wd1.myworkdayjobs.com/pimco/pimco-careers
 Pacaso,Startup,Real Estate,"real_estate, sales_dev",Greenhouse,pacaso
 PagerDuty,Growth,Startups & Venture-Backed Tech,sales_dev,Greenhouse,pagerduty
 Palantir,Large,Defense & Intelligence,"bizops, gov_consulting, product_mgmt",Lever,palantir
 Paradigm,Startup,Crypto & Web3,"vc, crypto",Ashby,paradigm
 Paraform,Startup,AI,"people_hr, sales_dev",Ashby,paraform
+Patagonia,Large,Consumer Goods (CPG),"brand_marketing, esg",Workday,patagonia.wd503.myworkdayjobs.com/patagonia/PWCareers
 Patreon,Growth,Media & Entertainment,"bizops, bd_partnerships",Ashby,patreon
 Paxos,Growth,Crypto & Web3,"crypto, risk_compliance",Ashby,paxos
+PayPal,Large,Fintech & Payments,"fpa, product_mgmt",Workday,paypal.wd1.myworkdayjobs.com/paypal/jobs
 Peloton,Large,Consumer Goods (CPG),"growth_marketing, fpa",Greenhouse,peloton
 Perplexity,Growth,AI,"bizops, growth_marketing, bd_partnerships",Ashby,perplexity
 Persona,Growth,Fintech & Payments,"sales_dev, account_exec, bizops",Ashby,persona
+Pfizer,Large,Healthcare & Life Sciences,"fpa, brand_marketing",Workday,pfizer.wd1.myworkdayjobs.com/pfizer/PfizerCareers
 Phantom,Startup,Crypto & Web3,"crypto, product_mgmt",Ashby,phantom
 Physical Intelligence,Startup,AI,"bizops, ops_supply_chain",Ashby,physicalintelligence
 Pigment,Growth,AI,"sales_dev, fpa",Lever,pigment
@@ -263,9 +304,16 @@ Poolside,Startup,AI,bizops,Ashby,poolside
 Poshmark,Growth,Retail & E-commerce,growth_marketing,Ashby,poshmark
 PostHog,Growth,Startups & Venture-Backed Tech,"growth_marketing, sales_dev",Ashby,posthog
 PrizePicks,Growth,Sports,"growth_marketing, bizops",Greenhouse,prizepicks
+Procter & Gamble,Large,Consumer Goods (CPG),"brand_marketing, fpa, ops_supply_chain",Workday,pg.wd5.myworkdayjobs.com/pg/1000
 Public.com,Growth,Fintech & Payments,"product_mgmt, bizops, growth_marketing",Greenhouse,public
+PwC,Large,Professional Services (Big 4 & Advisory),"big4_advisory, audit, tax",Workday,pwc.wd3.myworkdayjobs.com/pwc/Global_Campus_Careers
+PwC,Large,Professional Services (Big 4 & Advisory),"big4_advisory, audit, tax",Workday,pwc.wd3.myworkdayjobs.com/pwc/Global_Experienced_Careers
+PwC,Large,Professional Services (Big 4 & Advisory),"big4_advisory, audit, tax",Workday,pwc.wd3.myworkdayjobs.com/pwc/US_Entry_Level_Careers
 Pyth Network,Startup,Crypto & Web3,"crypto, bd_partnerships",Ashby,pythnetwork
 QuickNode,Startup,Crypto & Web3,"crypto, sales_dev",Ashby,quicknode
+RAND Corporation,Large,Government Contractors,"natsec_policy, econ_research",Workday,rand.wd5.myworkdayjobs.com/rand/External_Career_Site
+RBC Capital Markets,Large,Investment Banking & Capital Markets,"ib, sales_trading",Workday,rbc.wd3.myworkdayjobs.com/rbc/RBCGLOBAL1
+RSM,Large,Professional Services (Big 4 & Advisory),"audit, tax, big4_advisory",Workday,rsm.wd1.myworkdayjobs.com/rsm/RSMCareers
 Railway,Startup,Startups & Venture-Backed Tech,growth_marketing,Ashby,railway
 Raine Group,Growth,Investment Banking & Capital Markets,"ib, pe",Lever,raine
 Ramp,Growth,Fintech & Payments,"sales_dev, bizops, strat_fin, product_mgmt",Ashby,ramp
@@ -291,7 +339,9 @@ Robinhood,Large,Fintech & Payments,"product_mgmt, bizops, risk_compliance, crypt
 Roblox,Large,Media & Entertainment,"bizops, strat_fin",Greenhouse,roblox
 Rogo,Startup,AI,"ib, sales_dev, bizops",Ashby,rogo
 Runway (business planning),Growth,Startups & Venture-Backed Tech,"fpa, strat_fin, sales_dev",Ashby,runway
+S&P Global,Large,Investment Banking & Capital Markets,"credit_ratings, data_analytics",Workday,spgi.wd5.myworkdayjobs.com/spgi/SPGI_Careers
 Safe Superintelligence,Startup,AI,bizops,Ashby,ssi
+Salesforce,Large,Big Tech,"sales_dev, account_exec, fpa",Workday,salesforce.wd12.myworkdayjobs.com/salesforce/External_Career_Site
 SambaNova,Growth,AI,sales_dev,Greenhouse,sambanovasystems
 Samsara,Large,Startups & Venture-Backed Tech,"sales_dev, account_exec",Greenhouse,samsara
 Sardine,Startup,Fintech & Payments,"sales_dev, fraud_trust_safety",Ashby,sardine
@@ -306,11 +356,13 @@ Shield AI,Growth,Defense & Intelligence,"bizops, gov_contracting",Lever,shieldai
 Sierra,Startup,AI,"bizops, solutions_eng",Ashby,sierra
 Sigma Computing,Growth,Startups & Venture-Backed Tech,sales_dev,Greenhouse,sigmacomputing
 Sleeper,Startup,Sports,"growth_marketing, product_mgmt",Ashby,sleeper
+Snap,Large,Big Tech,"account_exec, bizops",Workday,wd1.myworkdaysite.com/snapchat/snap
 Snorkel AI,Growth,AI,sales_dev,Greenhouse,snorkelai
 Snowflake,Large,AI,"sales_dev, account_exec",Ashby,snowflake
 SoFi,Large,Fintech & Payments,"fpa, risk_compliance, data_analytics",Greenhouse,sofi
 Socure,Growth,Fintech & Payments,"sales_dev, fraud_trust_safety",Ashby,socure
 Solomon Partners,Growth,Investment Banking & Capital Markets,ib,BambooHR,solomonpartners
+Sony,Large,Media & Entertainment,"fpa, brand_marketing",Workday,sonyglobal.wd1.myworkdayjobs.com/sonyglobal/SonyGlobalCareers
 SpaceX,Large,Industrials & Manufacturing,"ops_supply_chain, fpa",Greenhouse,spacex
 Spotify,Large,Media & Entertainment,"bizops, media_business, strat_fin",Lever,spotify
 Squarespace,Large,Startups & Venture-Backed Tech,"growth_marketing, fpa",Greenhouse,squarespace
@@ -327,7 +379,9 @@ Supabase,Growth,Startups & Venture-Backed Tech,"sales_dev, growth_marketing",Ash
 Surge AI,Growth,AI,bizops,Ashby,surge-ai
 Sweetgreen,Growth,Retail & E-commerce,"bizops, ops_supply_chain",Greenhouse,sweetgreen
 Synthesia,Growth,AI,"sales_dev, account_exec",Ashby,synthesia
+T-Mobile,Large,Telecom,"sales_dev, fpa",Workday,tmobile.wd1.myworkdayjobs.com/tmobile/External
 TRM Labs,Growth,Crypto & Web3,"fin_crimes, crypto, sales_dev",Ashby,trm-labs
+Target,Large,Retail & E-commerce,"merchandising, fpa",Workday,target.wd5.myworkdayjobs.com/target/targetcareers
 Tavily,Startup,AI,sales_dev,Ashby,tavily
 Tebra,Growth,Healthcare & Life Sciences,sales_dev,Greenhouse,tebra
 Temporal,Growth,Startups & Venture-Backed Tech,sales_dev,Ashby,temporal
@@ -349,9 +403,11 @@ Ubisoft,Large,Media & Entertainment,brand_marketing,SmartRecruiters,ubisoft2
 Underdog,Growth,Sports,"growth_marketing, bizops",Greenhouse,underdog
 Unify,Startup,AI,"sales_dev, gtm_strategy",Ashby,unify
 Unilever,Large,Consumer Goods (CPG),"brand_marketing, ops_supply_chain",Greenhouse,unilever
+Unilever,Large,Consumer Goods (CPG),"brand_marketing, ops_supply_chain",Workday,unilever.wd3.myworkdayjobs.com/unilever/Unilever_Experienced_Professionals
 Uniswap Labs,Startup,Crypto & Web3,"crypto, bizops, product_mgmt",Ashby,uniswap
 Unit,Startup,Fintech & Payments,"sales_dev, risk_compliance",Ashby,unit
 Upstart,Growth,Fintech & Payments,"risk_compliance, data_analytics, strat_fin",Greenhouse,upstart
+Vanguard,Large,Investment Management,"asset_mgmt, wealth_mgmt",Workday,vanguard.wd5.myworkdayjobs.com/vanguard/vanguard_external
 Vannevar Labs,Startup,Defense & Intelligence,"gov_contracting, intelligence",Greenhouse,vannevarlabs
 Vanta,Growth,Startups & Venture-Backed Tech,"sales_dev, account_exec",Ashby,vanta
 Vapi,Startup,AI,sales_dev,Ashby,vapi
@@ -360,10 +416,13 @@ Vatic Labs,Startup,Investment Management,quant,Greenhouse,vaticlabs
 Vercel,Growth,Startups & Venture-Backed Tech,"sales_dev, account_exec",Greenhouse,vercel
 Verkada,Growth,Startups & Venture-Backed Tech,"sales_dev, account_exec",Greenhouse,verkada
 Virtu Financial,Large,Investment Management,"quant, sales_trading",Greenhouse,virtu
+Warner Bros. Discovery,Large,Media & Entertainment,"fpa, media_business",Workday,warnerbros.wd5.myworkdayjobs.com/warnerbros/global
 Watershed,Growth,Energy & Climate,"esg, sales_dev",Ashby,watershed
 Waymo,Large,Automotive & Mobility,"bizops, ops_supply_chain",Greenhouse,waymo
 Wealthfront,Growth,Fintech & Payments,"wealth_mgmt, product_mgmt, data_analytics",Lever,wealthfront
 Webflow,Growth,Startups & Venture-Backed Tech,"sales_dev, growth_marketing",Ashby,webflow
+Wellington Management,Large,Investment Management,"asset_mgmt, equity_research",Workday,wellington.wd5.myworkdayjobs.com/wellington/External
+Wells Fargo,Large,Commercial & Retail Banking,"commercial_banking, ib",Workday,wd1.myworkdaysite.com/wf/WellsFargoJobs
 Whoop,Growth,Retail & E-commerce,"growth_marketing, bizops",Ashby,whoop
 William Blair,Large,Investment Banking & Capital Markets,"ib, asset_mgmt, equity_research",Greenhouse,williamblair
 Wise,Large,Fintech & Payments,"bizops, risk_compliance",SmartRecruiters,wise
@@ -371,6 +430,7 @@ Wiz,Growth,Startups & Venture-Backed Tech,"sales_dev, account_exec",Greenhouse,w
 Writer,Growth,AI,"sales_dev, product_marketing",Ashby,writer
 Zapier,Growth,Startups & Venture-Backed Tech,"bizops, growth_marketing",Ashby,zapier
 Zero Hash,Startup,Crypto & Web3,"crypto, sales_dev",Breezy,zero-hash
+Zillow,Large,Real Estate,"bizops, data_analytics",Workday,zillow.wd5.myworkdayjobs.com/zillow/Zillow_Group_External
 Zipline,Growth,Industrials & Manufacturing,"ops_supply_chain, bizops",Greenhouse,flyzipline
 Zocdoc,Growth,Healthcare & Life Sciences,"sales_dev, bizops",Greenhouse,zocdoc
 ZoomInfo,Large,Startups & Venture-Backed Tech,"sales_dev, account_exec",Greenhouse,zoominfo
