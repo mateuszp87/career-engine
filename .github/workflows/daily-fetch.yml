@@ -23,6 +23,7 @@ jobs:
           python-version: "3.12"
       - run: pip install -r requirements.txt
       - run: python fetch.py
+      - run: python tag.py
       - name: Save today's data
         run: |
           git config user.name "career-engine bot"

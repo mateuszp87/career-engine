@@ -12,7 +12,8 @@ its board ID), pulls every open posting, and updates the files in `data/`:
 | File | What's in it |
 |---|---|
 | `jobs.csv` | Every posting ever seen, with `first_seen`, `closed_on`, and how many times it came back |
-| `student_jobs.csv` | Open intern, new grad, and entry-level roles, newest first |
+| `tags.csv` | Every open posting tagged with career paths, region (US or not), level, degree, term, class year |
+| `student_jobs.csv` | Open intern, new grad, and entry-level roles with those tags, US first, newest first |
 | `descriptions/DATE.jsonl.gz` | Full text of each day's new student postings, for AI tagging later |
 | `runs.csv` | One line per run: open roles, new, closed, failed feeds |
 | `feed_health.csv` | Status of every feed on the latest run. Failed and warning feeds are listed first |
@@ -34,12 +35,28 @@ public career page loads, 20 postings at a time, once a day.
 - The `level` column (intern, new_grad, entry) is a keyword guess from the title. It will be
   replaced by AI tagging that reads the full posting.
 
+## Tagging
+
+`tag.py` runs after the fetch. It reads each open posting's title (and department when the
+title says nothing) and assigns up to three path IDs from the Career Path Map, plus:
+
+- `region`: US, Non-US, US + Non-US, or Remote. Workday postings listed as "3 Locations" are
+  placed using the main location in the posting's link.
+- `level`: intern, new_grad, or entry. Senior titles are excluded.
+- `degree`: MBA, PhD, Masters, or High school when the title says so, so undergrad roles can
+  be shown on their own.
+- `term` and `class_year`: from phrases like "Summer 2027" or "Class of 2028".
+
+`eng_other` marks engineering, lab, and technician roles that sit outside the business paths.
+It's all rule-based and free. Titles the rules miss are left blank for AI tagging.
+
 ## Running it
 
 ```
 pip install -r requirements.txt
 python fetch.py                         # all feeds, today's date
 python fetch.py --only "Ramp,Plaid"     # just a few companies
+python tag.py                           # tag what's open
 ```
 
 It runs on its own every morning through GitHub Actions (`.github/workflows/daily-fetch.yml`)

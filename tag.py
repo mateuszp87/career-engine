@@ -1,0 +1,302 @@
+"""Tag open postings with career paths, location, level, term, and class year.
+
+Free and rule-based: no AI calls. Runs after fetch.py and rewrites:
+  data/tags.csv          one row per open posting: paths, region, level, term, class_year
+  data/student_jobs.csv  open intern / new grad / entry roles with those tags, US first, newest first
+
+Path IDs match the Career Path Map (data/paths.csv). Rules read the title first, then the
+department, and keep up to three paths per posting. Anything the rules miss is left blank
+for AI tagging to fill in later.
+"""
+import csv, os, re
+
+ROOT = os.path.dirname(os.path.abspath(__file__))
+DATA = os.path.join(ROOT, "data")
+
+# (path_id, pattern). Order matters only for ties: earlier rules win the first slot.
+RULES = [
+    ("ib", r"investment bank|banking (associate|analyst) (summer|graduate|program|internship)|\bbanking (summer|internship|ignite|graduate)|u\.s\. banking|global banking (analyst|summer)|summer (financial )?analyst.*(advisory|corporate finance|m&a|coverage|industry group)|\bibd\b|mergers|\bm&a\b|\becm\b|\bdcm\b|equity capital markets|debt capital markets|financial sponsors|(summer|financial|banking) analyst.*(bank|advisory|m&a|coverage)|corporate finance.*(analyst|associate|intern)(?=.*(advisory|bank|class of))"),
+    ("restructuring", r"restructuring|turnaround|distressed"),
+    ("lev_fin", r"leveraged finance|high yield|\blevfin\b"),
+    ("corp_banking", r"corporate banking|global banking|corporate and investment bank"),
+    ("pe", r"private equity|buyout|\bpe (analyst|associate)"),
+    ("growth_eq", r"growth equity"),
+    ("vc", r"venture capital|\bventures? (analyst|associate|fellow|scout|intern)|\bvc (analyst|associate|fellow|scout|intern)"),
+    ("private_credit", r"private credit|direct lending|private debt|credit (investing|investments)"),
+    ("re_finance", r"real estate (investment|acquisitions|finance|private equity|debt|credit)|\breit\b|real estate.*(summer analyst|analyst program)"),
+    ("sales_trading", r"sales (&|and) trading|\btrader\b|\btrading (analyst|associate|intern|desk)|markets (analyst|associate|summer)|global markets|\bs&t\b|execution trader"),
+    ("quant", r"\bquant|quantitative (research|trad|analyst|develop|strateg)|algorithmic trading|systematic"),
+    ("equity_research", r"equity research|research associate.*equit|investment research"),
+    ("hedge_fund", r"hedge fund|long/short|fundamental (analyst|research)"),
+    ("asset_mgmt", r"asset management|investment management|portfolio (analyst|associate|manag)|investment (analyst|associate|strategist)|fund analyst|multi-asset|fixed income (analyst|associate)(?!.*research)"),
+    ("wealth_mgmt", r"wealth|advisor development|financial solutions advisor|financial (advisor|adviser|planner|planning consultant)|private (client|banker|banking)|client service associate"),
+    ("credit_ratings", r"ratings? analyst|credit research|rating agency"),
+    ("commercial_banking", r"commercial bank|credit (analyst|underwrit|officer)|relationship (banker|analyst|manager.*bank)|lending|loan (officer|analyst)|treasury management"),
+    ("fund_ops", r"fund (account|operations|admin|control)|investment operations|middle office|\bnav\b|fund controller"),
+    ("capital_raising", r"capital (formation|raising)|\blp relations|fundraising.*fund|placement agent"),
+    ("corp_dev", r"corporate development|\bcorp ?dev\b|\bm&a (analyst|associate)"),
+    ("strat_fin", r"strategic finance|business finance|finance business partner|\bstrat ?fin\b"),
+    ("fpa", r"\bfp&a\b|financial planning (&|and) analysis|financial analyst|finance (analyst|associate|intern|rotation|development|leadership)|\bfldp\b|\bfdp\b|financial planning and controls|budget analyst|cost analyst"),
+    ("treasury", r"treasury(?! management)|cash management|capital markets (analyst|associate)(?!.*bank)"),
+    ("investor_relations", r"investor relations"),
+    ("valuation_advisory", r"valuation|transaction (advisory|services)|due diligence|\bdeals\b|financial advisory(?! services)"),
+    ("crypto", r"crypto|blockchain|web3|digital asset|\bdefi\b|on-?chain|\btoken|stablecoin|bitcoin|ethereum|solana"),
+    ("tech_consulting", r"digital transformation|(technology|\bit\b|implementation|salesforce|workday|\bsap\b|servicenow|oracle|cloud|digital|d365|erp) (consult|advisor)|technical consultant|solution consultant(?=.*implement)"),
+    ("econ_consulting", r"economic (consult|analyst|associate)|litigation consult|economics (analyst|associate)"),
+    ("hr_consulting", r"benefits (consult|analyst)|health (&|and) benefits|\bh&b\b|total rewards|retirement consult"),
+    ("mgmt_consulting", r"management consult|change management|strategy consult|associate consultant|\bconsultant\b|\bconsulting (analyst|associate|intern)|business analyst.*consult|value creation|\bstrategy&|engagement manager"),
+    ("big4_advisory", r"advisory (associate|intern|analyst|staff)|risk advisory|risk assurance|forensic"),
+    ("corp_strategy", r"corporate strategy|strategy (analyst|associate|intern|manager)(?!.*operations)|strategic planning|strategic initiatives"),
+    ("bizops", r"biz ?ops|\bcoo (summer|intern|program|office)|chief operating office|business operations|strategy (&|and) operations|\bs&o\b|strategy & ops|business strategy (&|and) operations|operations strategy"),
+    ("chief_of_staff", r"chief of staff|founder'?s associate|business associate"),
+    ("gtm_strategy", r"go-?to-?market|\bgtm\b"),
+    ("pricing", r"pricing|monetization"),
+    ("revops", r"revenue operations|\brevops\b|sales operations|\bsales ops\b|deal desk|sales strategy (&|and) operations|gtm operations"),
+    ("program_mgmt", r"program (manager|coordinator|analyst|associate)|project (manager|coordinator|analyst|associate)|\bpmo\b|technical program"),
+    ("ops_supply_chain", r"supply chain|procurement|logistics|sourcing|purchasing|demand planning|inventory|fulfillment|operations (analyst|associate|intern|specialist|coordinator|rotational)|business operations analyst"),
+    ("sales_dev", r"\bsdr\b|\bbdr\b|(sales|business|account|market) development rep|sales development|inside sales|lead development"),
+    ("account_exec", r"account executive|sales trainee|\bae\b|sales (representative|associate|intern|executive|specialist)|\bseller\b|territory (manager|rep)|sales consultant"),
+    ("bd_partnerships", r"business development(?! rep)|partnerships?|alliances|\bbd (associate|analyst|manager)|channel (manager|sales)"),
+    ("customer_success", r"customer success|account manag|client (success|associate|partner)|relationship manager(?!.*bank)|onboarding (specialist|manager)|implementation (manager|specialist)"),
+    ("solutions_eng", r"solutions? (engineer|consultant|architect)|sales engineer|pre-?sales|forward deployed"),
+    ("sales_enablement", r"enablement"),
+    ("product_marketing", r"product marketing|\bpmm\b"),
+    ("growth_marketing", r"growth (market|manager|associate|analyst)|performance market|lifecycle|paid (media|social|search)|acquisition market|\bseo\b|\bsem\b|demand gen|user acquisition|crm market|email market"),
+    ("marketing_ops", r"marketing operations|marketing automation|\bmops\b"),
+    ("marketing_analytics", r"consumer insights|market research|marketing analyt|insights (analyst|manager)|customer insights"),
+    ("brand_marketing", r"brand (manag|market|associate|strateg)|marketing (coordinator|associate|intern|specialist|manager|rotational|analyst)|associate marketing manager"),
+    ("social_content", r"social media|content (creator|strateg|market|writer|producer|manager)|communications|\bpr\b|public relations|copywriter|editor|journalis|creative (associate|strategist)"),
+    ("advertising", r"media (planner|buyer|planning)|advertising|ad sales|agency"),
+    ("event_marketing", r"\bevents?\b|experiential"),
+    ("product_mgmt", r"product manag|\bapm\b|product owner|associate product|product lead|product (analyst|operations)"),
+    ("product_design", r"(product|ux|ui|visual|interaction) design|ux research|user research|design research"),
+    ("data_science", r"data scien|machine learning|\bml\b|applied scientist|research scientist|\bai (engineer|scientist|researcher)"),
+    ("data_analytics", r"data analy|data visuali|business intelligence|\bbi (analyst|developer)|analytics (analyst|associate|engineer|intern|manager)|insights analyst|reporting analyst|business analyst(?!.*consult)"),
+    ("internal_audit", r"internal audit|\bsox\b|internal controls|it audit"),
+    ("audit", r"\baudit(?!.*internal)|assurance(?!.*risk)"),
+    ("tax", r"\btax\b"),
+    ("corp_accounting", r"accountant|accounting|controller|general ledger|accounts (payable|receivable)|revenue (accounting|recognition)|financial reporting|technical accounting"),
+    ("fraud_trust_safety", r"fraud|trust (&|and) safety|\bt&s\b|content moderat|risk operations|integrity|disputes"),
+    ("risk_compliance", r"compliance|\baml\b|\bkyc\b|\bbsa\b|risk (analyst|manag|associate|intern|officer|specialist)|regulatory|sanctions|model risk|credit risk|market risk|operational risk"),
+    ("insurance_actuarial", r"actuar|underwrit(?!.*credit)|claims (adjuster|analyst|specialist)|insurance (analyst|associate)"),
+    ("real_estate", r"leasing|property manag|real estate|asset manager.*(property|real estate)|development (analyst|associate)(?!.*business)|brokerage"),
+    ("software_eng", r"software (engineer|developer|development)|\bswe\b|(front|back)[- ]?end|full[- ]?stack|\bdeveloper\b|mobile engineer|(ios|android) engineer|platform engineer|infrastructure engineer|site reliability|\bsre\b|devops"),
+    ("it_cyber", r"\bit (analyst|specialist|support|technician|intern)|security (analyst|engineer|operations)|cyber|help ?desk|systems? (administrator|analyst)|network (engineer|administrator)|desktop support"),
+    ("people_analytics", r"people analytics|compensation (analyst|specialist)|\bhris\b|workforce planning|hr data"),
+    ("people_hr", r"recruit(er|ing)|sourcer|talent acquisition|\bhr\b|human resources|people (operations|partner|team|business partner)|employee experience|learning (&|and) development"),
+    ("legal", r"paralegal|\blegal\b|counsel|attorney|contracts (manager|associate|specialist)|law clerk"),
+    ("public_policy", r"policy (analyst|associate|advisor|manager|intern)|government (affairs|relations)|public policy"),
+    ("public_affairs", r"public affairs|press (assistant|secretary)"),
+    ("nonprofit", r"nonprofit|non-profit|fundrais|philanthrop|development (associate|coordinator|officer)(?=.*(donor|giving|nonprofit))"),
+    ("esg", r"sustainab|\besg\b|climate|decarboni|carbon"),
+    ("healthcare_admin", r"revenue cycle|healthcare (analyst|operations|admin)|clinic(al)? operations|practice manager|patient (access|services)"),
+    ("merchandising", r"merchandis|\bbuyer\b|assortment|allocation analyst|planner(?=.*(merch|retail|product))"),
+    ("media_business", r"business affairs|content strategy|production (coordinator|assistant)|programming|development (executive|coordinator)(?=.*(film|tv|content))"),
+    ("sports_business", r"ticket(ing)? sales|sports|athlete|team operations|stadium"),
+    ("startup_generalist", r"generalist|founding (team|member|operator|gtm|account)"),
+    ("econ_research", r"\beconomist\b|economic research|macro (research|strateg)"),
+    ("fin_regulation", r"bank examiner|financial examiner|examiner|regulat(or|ory) (analyst|specialist)"),
+    ("intelligence", r"intelligence (analyst|specialist|professional)|all-source|targeting analyst|\bosint\b"),
+    ("gov_contracting", r"contract specialist|contracting officer|acquisition (analyst|specialist)"),
+    ("gov_consulting", r"federal (consult|civilian|practice)|public sector (consult|advisory)|\bgovcon\b|mission (engagement|analyst)"),
+    ("gov_statistics", r"statistician|survey (methodolog|statistic)"),
+]
+RULES.append(("eng_other", r"engineer|technician|mechanic|machinist|drafter|\bcad\b|fabricat|assembl|welder|"
+                          r"electrician|scientist|lab |laborator|\bphd\b|chemist|biolog|physic|manufactur|"
+                          r"maintenance|repair|apprentice(ship)?$|production (worker|operator|associate)"))
+COMPILED = [(pid, re.compile(rx, re.I)) for pid, rx in RULES]
+
+# Titles that say nothing about the path on their own ("Analyst", "Associate") borrow from the
+# company's own path list in feeds.csv. Kept off for engineering-only titles.
+GENERIC = re.compile(r"^\W*(20\d\d\s+)?(summer\s+)?(analyst|associate|intern(ship)?|analyst program|associate program|"
+                     r"campus|university|new grad|graduate program)\W*", re.I)
+
+INTERN = re.compile(r"\b(intern(ship)?s?|co-?op|summer (analyst|associate|financial analyst|intern|program)|apprentice(ship)?|"
+                    r"off-?cycle|placement|working student|werkstudent|stagiaire|praktikum|estudiante en pr[aá]ctica)\b", re.I)
+NEWGRAD = re.compile(r"\b(new ?grad(uate)?s?|university grad(uate)?|campus(?! (recruit|sourc|relations|program manager))|early[- ]career|entry[- ]level|graduate (program|scheme|trainee)|"
+                     r"rotational|leadership development|development program|analyst program|associate program|class of 20\d\d|"
+                     r"recent grad(uate)?s?|20(2[6-9]) (full[- ]time|analyst|associate|graduate)|trainee|fellowship)\b", re.I)
+ENTRY = re.compile(r"\b(sdr|bdr|(sales|business|account|market) development rep(resentative)?|associate account executive|"
+                   r"junior|jr\.?|analyst,? (i|1)|associate,? (i|1)|level (i|1)|entry)\b", re.I)
+SENIOR = re.compile(r"\b(senior|sr\.?|staff|principal|lead|manager|director|head of|vp|vice president|chief|executive director|"
+                    r"managing director|partner|counsel|architect|expert|specialist ii|ii|iii|iv)\b", re.I)
+SENIOR_OK = re.compile(r"assistant manager|associate manager|account manager|chief of staff|associate product manager|"
+                       r"leadership development|intern", re.I)
+
+TERM = re.compile(r"\b(summer|fall|autumn|winter|spring)\s*(?:'|20)?(\d{2})\b|\b(20\d\d)\s+(summer|fall|winter|spring)\b|"
+                  r"\b(q[1-4])\s*20(\d\d)\b|\boff-?cycle\b", re.I)
+CLASS = re.compile(r"class of (20\d\d)|(20\d\d) (graduates?|grads?)|graduating (?:in )?(20\d\d)|\((20\d\d) start\)|"
+                   r"(20\d\d) (start|full[- ]time|analyst|associate)", re.I)
+
+US_STATES = ("AL AK AZ AR CA CO CT DE FL GA HI ID IL IN IA KS KY LA ME MD MA MI MN MS MO MT NE NV NH NJ NM NY NC ND OH OK "
+             "OR PA RI SC SD TN TX UT VT VA WA WV WI WY DC").split()
+US_NAMES = ("alabama alaska arizona arkansas california colorado connecticut delaware florida georgia hawaii idaho illinois "
+            "indiana iowa kansas kentucky louisiana maine maryland massachusetts michigan minnesota mississippi missouri "
+            "montana nebraska nevada new hampshire|new jersey|new mexico|new york|north carolina|north dakota ohio oklahoma "
+            "oregon pennsylvania rhode island|south carolina|south dakota|tennessee texas utah vermont virginia washington "
+            "west virginia|wisconsin wyoming")
+US_CITIES = ("san francisco|new york|nyc|seattle|los angeles|chicago|boston|austin|denver|atlanta|miami|dallas|houston|"
+             "palo alto|menlo park|mountain view|san jose|sunnyvale|redwood city|san mateo|oakland|berkeley|santa clara|"
+             "cupertino|south san francisco|bay area|silicon valley|portland|san diego|washington,? d\\.?c|arlington|mclean|"
+             "reston|charlotte|philadelphia|pittsburgh|minneapolis|detroit|phoenix|salt lake|nashville|raleigh|columbus|"
+             "st\\.? louis|kansas city|greenwich|stamford|jersey city|hoboken|irvine|santa monica|culver city|boulder|"
+             "baltimore|tampa|orlando|las vegas|sacramento|beaverton|eugene|bellevue|redmond|kirkland")
+US_RX = re.compile(r"united states|\busa\b|\bu\.s\.?\b|\bus\b(?!-)|north america|remote[ ,-]*(us|usa|united states)|\b("
+                   + US_NAMES.replace(" ", "|").replace("||", "|") + r")\b|" + US_CITIES, re.I)
+US_STATE_RX = re.compile(r"(?:,|-)\s*(" + "|".join(US_STATES) + r")\b(?![a-z])")  # case-sensitive: CA yes, ca no
+COUNTRY_CODE_RX = re.compile(r",\s*([a-z]{2})\s*$")  # SmartRecruiters ends with a lowercase country code
+NON_US_RX = re.compile(r"london|united kingdom|\buk\b|england|ireland|dublin|paris|france|berlin|munich|frankfurt|germany|"
+                       r"amsterdam|netherlands|zurich|geneva|switzerland|madrid|spain|milan|italy|stockholm|sweden|"
+                       r"copenhagen|denmark|oslo|norway|warsaw|poland|krak[oó]w|prague|vienna|lisbon|portugal|brussels|"
+                       r"luxembourg|tel aviv|israel|dubai|abu dhabi|uae|riyadh|saudi|singapore|hong kong|tokyo|japan|"
+                       r"seoul|korea|shanghai|beijing|china|taipei|taiwan|sydney|melbourne|australia|auckland|new zealand|"
+                       r"bangalore|bengaluru|mumbai|hyderabad|pune|chennai|gurgaon|gurugram|delhi|noida|india|manila|"
+                       r"philippines|jakarta|indonesia|kuala lumpur|malaysia|bangkok|vietnam|toronto|vancouver|montreal|"
+                       r"canada|ontario|mexico|cdmx|guadalajara|s[aã]o paulo|brazil|buenos aires|argentina|bogot[aá]|"
+                       r"colombia|santiago|chile|lima|peru|johannesburg|cape town|south africa|lagos|nigeria|nairobi|kenya|"
+                       r"emea|apac|latam|europe|budapest|bucharest|romania|athens|greece|thessaloniki|istanbul|turkey|"
+                       r"cairo|egypt|belgrade|serbia|sofia|bulgaria|tallinn|riga|vilnius|kyiv|ukraine|zagreb|belfast|"
+                       r"edinburgh|glasgow|manchester|birmingham|basildon|yateley|neuilly|qu[eé]bec|casablanca|morocco|makati|taguig|"
+                       r"ho chi minh|hanoi|rome|basel|rotterdam|canary wharf|knutsford|northampton|penzberg|"
+                       r"petaling jaya|putrajaya|yogyakarta|rayong|thailand|sant cugat|schwalbach|aveiro|braga|"
+                       r"cluj|timi[sș]oara|salzburg|austria|bratislava|slovakia|hungary|czech|finland|helsinki|"
+                       r"\bthe hague|eindhoven|utrecht|hamburg|cologne|k[oö]ln|d[uü]sseldorf|stuttgart|lyon|"
+                       r"barcelona|valencia|porto|krakow|wroc[lł]aw|gda[nń]sk|pozna[nń]|shenzhen|guangzhou|"
+                       r"suzhou|chengdu|hyderabad|kolkata|ahmedabad|coimbatore|cebu|davao|hcmc|da nang|"
+                       r"karachi|lahore|pakistan|dhaka|bangladesh|colombo|sri lanka|doha|qatar|kuwait|bahrain|"
+                       r"\bmanama|amman|jordan|beirut|lebanon|tunis|algiers|accra|ghana|kampala|kigali|"
+                       r"montevideo|uruguay|san jos[eé],? costa rica|costa rica|panama|guatemala|puerto rico", re.I)
+
+
+def region_of(loc, url=""):
+    loc = loc or ""
+    if re.match(r"^\d+ locations?$", loc.strip(), re.I) or not loc.strip():
+        m = re.search(r"/job/([^/]+)/", url or "")  # Workday puts the main location in the link
+        if m:
+            loc = m.group(1).replace("-", " ")
+            if re.search(r"\bUSA$", loc):
+                return "US"
+    cc = COUNTRY_CODE_RX.search(loc)
+    if cc:
+        return "US" if cc.group(1) == "us" else "Non-US"
+    us = bool(US_RX.search(loc) or US_STATE_RX.search(loc))
+    non = bool(NON_US_RX.search(loc))
+    if us and not non:
+        return "US"
+    if non and not us:
+        return "Non-US"
+    if us and non:
+        return "US + Non-US"
+    if re.search(r"remote|anywhere|distributed", loc, re.I):
+        return "Remote"
+    return ""
+
+
+DEGREE = [("MBA", re.compile(r"\bmba\b", re.I)),
+          ("PhD", re.compile(r"\bph\.?d\b|doctoral|postdoc", re.I)),
+          ("Masters", re.compile(r"\bmaster'?s\b|\bms (student|intern)|graduate student", re.I)),
+          ("High school", re.compile(r"high school", re.I))]
+
+
+def degree_of(title):
+    for name, rx in DEGREE:
+        if rx.search(title or ""):
+            return name
+    return ""
+
+
+def level_of(title):
+    t = title or ""
+    if INTERN.search(t):
+        return "intern"
+    if SENIOR.search(t) and not SENIOR_OK.search(t):
+        return ""
+    if NEWGRAD.search(t):
+        return "new_grad"
+    if ENTRY.search(t):
+        return "entry"
+    return ""
+
+
+def term_of(title):
+    m = TERM.search(title or "")
+    if not m:
+        return ""
+    if m.group(1):
+        return f"{m.group(1).title()} 20{m.group(2)}"
+    if m.group(3):
+        return f"{m.group(4).title()} {m.group(3)}"
+    if m.group(5):
+        return f"{m.group(5).upper()} 20{m.group(6)}"
+    return "Off-cycle"
+
+
+def class_of(title):
+    m = CLASS.search(title or "")
+    if not m:
+        return ""
+    year = next(g for g in m.groups() if g and g.isdigit())
+    return year
+
+
+def paths_of(title, dept, company_paths):
+    found = []
+    for text in (title or "", dept or ""):
+        for pid, rx in COMPILED:
+            if pid not in found and rx.search(text):
+                found.append(pid)
+        if found:
+            break  # the title is the better signal; use the department only when the title says nothing
+    if "fpa" in found and set(found) & {"ib", "restructuring", "valuation_advisory", "corp_dev", "strat_fin"}:
+        found.remove("fpa")  # "Financial Analyst" at a bank is a banking title, not FP&A
+    if "eng_other" in found and len(found) > 1:
+        found = [f for f in found if f != "eng_other"] + ["eng_other"]
+    if not found and GENERIC.match(title or "") and company_paths:
+        found = [p.strip() for p in company_paths.split(",")][:2]
+    return found[:3]
+
+
+def main():
+    with open(os.path.join(DATA, "feeds.csv"), newline="", encoding="utf-8") as f:
+        company_paths = {r["company"]: r["path_ids"] for r in csv.DictReader(f)}
+    with open(os.path.join(DATA, "jobs.csv"), newline="", encoding="utf-8") as f:
+        rows = [r for r in csv.DictReader(f) if not r["closed_on"]]
+
+    tags, student = [], []
+    for r in rows:
+        t = {"key": r["key"],
+             "paths": ", ".join(paths_of(r["title"], r["department"], company_paths.get(r["company"], ""))),
+             "region": region_of(r["location"], r["url"]),
+             "degree": degree_of(r["title"]),
+             "level": level_of(r["title"]),
+             "term": term_of(r["title"]),
+             "class_year": class_of(r["title"])}
+        tags.append(t)
+        if t["level"]:
+            student.append({**{k: r[k] for k in ("company", "title", "location", "first_seen", "posted", "url")}, **t})
+
+    with open(os.path.join(DATA, "tags.csv"), "w", newline="", encoding="utf-8") as f:
+        w = csv.DictWriter(f, fieldnames=["key", "paths", "region", "level", "degree", "term", "class_year"])
+        w.writeheader()
+        w.writerows(sorted(tags, key=lambda t: t["key"]))
+
+    order = {"US": 0, "US + Non-US": 1, "Remote": 2, "": 3, "Non-US": 4}
+    student.sort(key=lambda s: (order.get(s["region"], 3), s["first_seen"] or ""), reverse=False)
+    student.sort(key=lambda s: s["first_seen"] or "", reverse=True)
+    student.sort(key=lambda s: order.get(s["region"], 3))
+    cols = ["company", "title", "level", "degree", "paths", "region", "term", "class_year", "location", "first_seen", "posted", "url"]
+    with open(os.path.join(DATA, "student_jobs.csv"), "w", newline="", encoding="utf-8") as f:
+        w = csv.DictWriter(f, fieldnames=cols, extrasaction="ignore")
+        w.writeheader()
+        w.writerows(student)
+
+    tagged = sum(1 for t in tags if t["paths"])
+    us = sum(1 for s in student if s["region"] in ("US", "US + Non-US", "Remote"))
+    ug = sum(1 for s in student if s["region"] in ("US", "US + Non-US", "Remote") and not s["degree"]
+             and "eng_other" not in s["paths"] and "software_eng" not in s["paths"])
+    print(f"open postings {len(tags)}, with a path {tagged} ({tagged * 100 // max(len(tags), 1)}%), "
+          f"student roles {len(student)}, US or remote {us}, US undergrad business-side {ug}")
+
+
+if __name__ == "__main__":
+    main()
