@@ -1,0 +1,379 @@
+company,size,industry,path_ids,ats,board
+AQR,Large,Investment Management,"quant, asset_mgmt",Greenhouse,aqr
+Abridge,Growth,AI,"bizops, healthcare_admin, sales_dev",Ashby,abridge
+Acorns,Growth,Fintech & Payments,"growth_marketing, product_mgmt",Ashby,acorns
+Ad Hoc,Growth,Government Contractors,gov_tech_cyber,Ashby,ad-hoc
+Adyen,Large,Fintech & Payments,"sales_dev, account_exec, bizops",Greenhouse,adyen
+Affirm,Growth,Fintech & Payments,"strat_fin, risk_compliance, data_analytics",Greenhouse,affirm
+Airbnb,Large,Big Tech,"bizops, strat_fin",Greenhouse,airbnb
+Airtable,Growth,Startups & Venture-Backed Tech,"sales_dev, account_exec",Greenhouse,airtable
+Airwallex,Growth,Fintech & Payments,"sales_dev, bizops",Ashby,airwallex
+Akuna Capital,Growth,Investment Management,quant,Greenhouse,akunacapital
+Alchemy,Growth,Crypto & Web3,"sales_dev, crypto",Ashby,alchemy
+Alloy,Startup,Fintech & Payments,"sales_dev, risk_compliance",Greenhouse,alloy
+AlphaSense,Growth,Investment Banking & Capital Markets,"sales_dev, account_exec",Greenhouse,alphasense
+AlphaSights,Growth,Investment Banking & Capital Markets,"sales_dev, bd_partnerships",Greenhouse,alphasights
+Ambience Healthcare,Startup,AI,"bizops, healthcare_admin",Ashby,ambiencehealthcare
+Amplitude,Growth,Startups & Venture-Backed Tech,sales_dev,Ashby,amplitude
+Anchorage Digital,Growth,Crypto & Web3,"crypto, risk_compliance, sales_dev",Lever,anchorage
+Andreessen Horowitz,Large,Investment Management,"vc, crypto",Greenhouse,a16z
+Anduril,Growth,Defense & Intelligence,"bizops, gov_contracting, ops_supply_chain",Greenhouse,andurilindustries
+Anthropic,Growth,AI,"bizops, strat_fin, account_exec, product_mgmt",Greenhouse,anthropic
+Anysphere (Cursor),Growth,AI,"bizops, sales_dev",Ashby,cursor
+Apollo.io,Growth,Startups & Venture-Backed Tech,"sales_dev, growth_marketing",Greenhouse,apolloio
+Aptos Labs,Startup,Crypto & Web3,"crypto, bd_partnerships",Greenhouse,aptoslabs
+Arcadia (health data),Growth,Healthcare & Life Sciences,"sales_dev, customer_success, data_analytics",Lever,arcadia
+Artisan,Startup,AI,sales_dev,Ashby,artisan
+Asana,Large,Startups & Venture-Backed Tech,"sales_dev, account_exec, bizops",Greenhouse,asana
+Ashby,Startup,Startups & Venture-Backed Tech,"sales_dev, bizops",Ashby,ashby
+AssemblyAI,Growth,AI,sales_dev,Greenhouse,assemblyai
+Attentive,Growth,Startups & Venture-Backed Tech,"sales_dev, account_exec",Greenhouse,attentive
+Ava Labs,Growth,Crypto & Web3,"crypto, bd_partnerships",Ashby,ava-labs
+Away,Growth,Consumer Goods (CPG),"brand_marketing, merchandising",Ashby,away
+Axios,Growth,Media & Entertainment,"account_exec, social_content",Greenhouse,axios
+B2C2,Growth,Crypto & Web3,"crypto, sales_trading, quant",Greenhouse,b2c2
+BVNK,Startup,Crypto & Web3,"crypto, sales_dev",Greenhouse,bvnk
+Bain Capital,Large,Investment Management,"pe, private_credit",Ashby,bain-capital
+Barstool Sports,Growth,Sports,"social_content, bd_partnerships",Greenhouse,barstoolsports
+Baseten,Startup,AI,"sales_dev, bizops",Ashby,baseten
+Basis Technologies,Startup,Advertising & Marketing Services,"advertising, sales_dev",Lever,basis
+Belvedere Trading,Growth,Investment Management,"quant, sales_trading",Lever,belvederetrading
+Benchling,Growth,Startups & Venture-Backed Tech,"sales_dev, customer_success",Ashby,benchling
+Bessemer Venture Partners,Large,Investment Management,vc,Greenhouse,bessemerventurepartners
+Betterment,Growth,Fintech & Payments,"wealth_mgmt, customer_ops, data_analytics",Greenhouse,betterment
+BitGo,Growth,Crypto & Web3,"crypto, risk_compliance, sales_dev",Greenhouse,bitgo
+Black Forest Labs,Startup,AI,bizops,Ashby,black-forest-labs
+Bland AI,Startup,AI,sales_dev,Ashby,bland
+Block,Large,Fintech & Payments,"strat_fin, risk_compliance, product_mgmt",Greenhouse,block
+Blockchain.com,Growth,Crypto & Web3,"crypto, risk_compliance",Greenhouse,blockchain
+Blockdaemon,Growth,Crypto & Web3,"crypto, sales_dev",Ashby,blockdaemon
+Bolt,Growth,Fintech & Payments,"sales_dev, bizops",Ashby,bolt
+Bosch,Large,Industrials & Manufacturing,"ops_supply_chain, fpa",SmartRecruiters,boschgroup
+Box,Large,Startups & Venture-Backed Tech,"sales_dev, account_exec",Greenhouse,boxinc
+Braze,Large,Startups & Venture-Backed Tech,"sales_dev, account_exec",Greenhouse,braze
+Brex,Growth,Fintech & Payments,"sales_dev, bizops, strat_fin",Greenhouse,brex
+Bumble,Growth,Big Tech,"growth_marketing, bizops",Ashby,bumble
+CACI,Large,Government Contractors,"intelligence, gov_tech_cyber",SmartRecruiters,caci
+Calendly,Growth,Startups & Venture-Backed Tech,"sales_dev, growth_marketing",Greenhouse,calendly
+Campfire,Startup,AI,"sales_dev, corp_accounting",Ashby,campfire
+Canva,Large,Startups & Venture-Backed Tech,"bizops, growth_marketing",SmartRecruiters,canva
+Carta,Growth,Fintech & Payments,"sales_dev, valuation_advisory, bizops",Greenhouse,carta
+Cartesia,Startup,AI,sales_dev,Ashby,cartesia
+Celestia Labs,Startup,Crypto & Web3,"crypto, bd_partnerships",Lever,celestia
+Cerebras,Growth,AI,"sales_dev, fpa",Ashby,cerebras
+Character.AI,Growth,AI,"product_mgmt, bizops",Ashby,character
+Charles River Associates,Large,Professional Services (Big 4 & Advisory),econ_consulting,Greenhouse,charlesriverassociates
+Chicago Trading Company,Growth,Investment Management,"quant, sales_trading",Greenhouse,chicagotrading
+Chime,Growth,Fintech & Payments,"strat_fin, risk_compliance, product_mgmt",Greenhouse,chime
+Clay,Growth,AI,"gtm_strategy, sales_dev, bizops",Ashby,claylabs
+ClickHouse,Growth,Startups & Venture-Backed Tech,sales_dev,Ashby,clickhouse
+Cloudflare,Large,Startups & Venture-Backed Tech,"sales_dev, account_exec, strat_fin",Greenhouse,cloudflare
+Coatue,Large,Investment Management,"hedge_fund, growth_eq",BambooHR,coatue
+Code for America,Growth,Nonprofit & Education,"gov_tech_cyber, nonprofit",Greenhouse,codeforamerica
+Cognition,Startup,AI,"bizops, sales_dev",Ashby,cognition
+Cohere,Growth,AI,"sales_dev, bizops",Ashby,cohere
+Coinbase,Large,Crypto & Web3,"crypto, bizops, risk_compliance, product_mgmt",Greenhouse,coinbase
+Commonwealth Fusion,Growth,Energy & Climate,"ops_supply_chain, esg",Lever,cfsenergy
+Commure,Growth,AI,"healthcare_admin, sales_dev",Ashby,commure
+Compass,Large,Real Estate,"real_estate, bizops",Greenhouse,urbancompass
+Confluent,Large,Startups & Venture-Backed Tech,"sales_dev, account_exec",Ashby,confluent
+Consensys,Growth,Crypto & Web3,"crypto, bizops, product_marketing",Greenhouse,consensys
+Copper,Growth,Crypto & Web3,"crypto, sales_dev",Greenhouse,copperco
+Coram AI,Startup,AI,"sales_dev, account_exec",Ashby,coram-ai
+CoreWeave,Large,AI,"strat_fin, bizops, treasury",Greenhouse,coreweave
+Coursera,Large,Nonprofit & Education,"bizops, sales_dev",Greenhouse,coursera
+Crusoe,Growth,AI,"bizops, strat_fin, treasury",Ashby,crusoe
+Crypto.com,Large,Crypto & Web3,"crypto, risk_compliance, growth_marketing",Lever,crypto
+Daloopa,Startup,AI,"sales_dev, equity_research",Rippling ATS,daloopa
+Databricks,Large,AI,"sales_dev, account_exec, bizops, strat_fin",Greenhouse,databricks
+Datadog,Large,Startups & Venture-Backed Tech,"sales_dev, account_exec, fpa",Greenhouse,datadog
+Decagon,Startup,AI,"sales_dev, bizops",Ashby,decagon
+Deel,Growth,Fintech & Payments,"sales_dev, bizops, people_hr",Ashby,deel
+Deepgram,Growth,AI,sales_dev,Ashby,deepgram
+Descript,Growth,AI,"growth_marketing, product_marketing",Greenhouse,descript
+Discord,Growth,Big Tech,"bizops, product_mgmt",Greenhouse,discord
+DocuSign,Large,Startups & Venture-Backed Tech,"sales_dev, account_exec",Lever,docusign
+DoorDash,Large,Big Tech,"bizops, ops_supply_chain, sales_dev",Greenhouse,doordashusa
+Doximity,Large,Healthcare & Life Sciences,"sales_dev, account_exec",Greenhouse,doximity
+Drata,Growth,Startups & Venture-Backed Tech,sales_dev,Ashby,drata
+Dropbox,Large,Startups & Venture-Backed Tech,"fpa, bizops",Greenhouse,dropbox
+Ducera Partners,Growth,Investment Banking & Capital Markets,"restructuring, ib",Greenhouse,ducerapartners
+Dune,Startup,Crypto & Web3,"crypto, data_analytics",Ashby,dune
+Duolingo,Large,Big Tech,"bizops, growth_marketing, product_mgmt",Greenhouse,duolingo
+Eigen Labs,Startup,Crypto & Web3,"crypto, bizops",Ashby,eigen-labs
+Elastic,Large,Startups & Venture-Backed Tech,sales_dev,Greenhouse,elastic
+Electric Capital,Startup,Crypto & Web3,"vc, crypto",Rippling ATS,electriccapital
+ElevenLabs,Growth,AI,"sales_dev, bizops, growth_marketing",Ashby,elevenlabs
+EliseAI,Startup,Real Estate,"sales_dev, real_estate",Ashby,eliseai
+Elliptic,Growth,Crypto & Web3,"fin_crimes, crypto",Ashby,elliptic
+Epic Games,Large,Media & Entertainment,"bizops, media_business",Greenhouse,epicgames
+Epirus,Growth,Defense & Intelligence,"gov_contracting, bizops",Greenhouse,epirus
+Etched,Startup,AI,bizops,Ashby,etched
+Ethena Labs,Startup,Crypto & Web3,"crypto, strat_fin",Lever,ethena
+Exa,Startup,AI,bizops,Ashby,exa
+Factory,Startup,AI,"sales_dev, bizops",Ashby,factory
+Faire,Growth,Retail & E-commerce,"bizops, sales_dev",Greenhouse,faire
+FalconX,Growth,Crypto & Web3,"crypto, sales_trading",Greenhouse,falconx
+FanDuel,Large,Sports,"growth_marketing, bizops",Greenhouse,fanduel
+Fanatics,Large,Sports,"bd_partnerships, sports_business, merchandising",Greenhouse,fanaticsinc
+Fathom,Startup,AI,growth_marketing,Ashby,fathom
+Figma,Large,Startups & Venture-Backed Tech,"bizops, sales_dev, product_marketing",Greenhouse,figma
+Figment,Growth,Crypto & Web3,"crypto, sales_dev",Greenhouse,figment
+Figure,Growth,Fintech & Payments,"strat_fin, crypto, risk_compliance",Greenhouse,figure
+Figure AI,Growth,AI,"bizops, ops_supply_chain",Greenhouse,figureai
+Fireblocks,Growth,Crypto & Web3,"sales_dev, crypto",Greenhouse,fireblocks
+Fivetran,Growth,Startups & Venture-Backed Tech,"sales_dev, account_exec",Greenhouse,fivetran
+Flexport,Growth,Industrials & Manufacturing,"ops_supply_chain, sales_dev",Greenhouse,flexport
+Flowdesk,Startup,Crypto & Web3,"crypto, quant",Greenhouse,flowdesk
+Form Energy,Growth,Energy & Climate,"ops_supply_chain, esg",Ashby,formenergy
+Function Health,Startup,Healthcare & Life Sciences,"bizops, growth_marketing",Ashby,function-health
+Galaxy Digital,Growth,Crypto & Web3,"crypto, sales_trading, ib",Greenhouse,galaxydigitalservices
+Gamma,Startup,AI,"growth_marketing, bizops",Ashby,gamma
+Gemini,Growth,Crypto & Web3,"crypto, risk_compliance, bizops",Greenhouse,gemini
+General Atlantic,Large,Investment Management,growth_eq,Greenhouse,generalatlantic
+GitLab,Large,Startups & Venture-Backed Tech,"sales_dev, fpa",Greenhouse,gitlab
+Glean,Growth,AI,"sales_dev, account_exec, bizops",Greenhouse,gleanwork
+Glossier,Growth,Consumer Goods (CPG),"brand_marketing, social_content",Greenhouse,glossier
+Gong,Growth,Startups & Venture-Backed Tech,"sales_dev, account_exec",Greenhouse,gongio
+Govini,Startup,Government Contractors,"gov_contracting, data_analytics",SmartRecruiters,govini
+Grafana Labs,Growth,Startups & Venture-Backed Tech,sales_dev,Greenhouse,grafanalabs
+Granola,Startup,AI,"growth_marketing, bizops",Ashby,granola
+Grayscale,Growth,Crypto & Web3,"crypto, asset_mgmt",Greenhouse,grayscaleinvestments
+Guidepoint,Growth,Investment Banking & Capital Markets,sales_dev,Greenhouse,guidepoint
+Gusto,Growth,Fintech & Payments,"sales_dev, customer_success, bizops",Greenhouse,gusto
+Gymshark,Growth,Consumer Goods (CPG),"brand_marketing, social_content",Greenhouse,gymshark
+HPS Investment Partners,Large,Investment Management,private_credit,Greenhouse,hpsinvestmentpartners
+Handshake,Growth,Nonprofit & Education,"sales_dev, account_exec, bizops",Ashby,handshake
+Harmonic,Startup,AI,bizops,Ashby,harmonic
+Harvey,Growth,AI,"sales_dev, legal, bizops",Ashby,harvey
+Headway,Growth,Healthcare & Life Sciences,"bizops, ops_supply_chain",Ashby,headway
+Helius,Startup,Crypto & Web3,"crypto, sales_dev",Ashby,helius
+Hex,Growth,Startups & Venture-Backed Tech,"sales_dev, data_analytics",Ashby,hex
+HeyGen,Growth,AI,"sales_dev, growth_marketing",Greenhouse,heygen
+Hightouch,Growth,AI,"sales_dev, gtm_strategy",Ashby,hightouch
+Hims & Hers,Large,Healthcare & Life Sciences,"growth_marketing, bizops",Ashby,hims-and-hers
+Hudson River Trading,Large,Investment Management,quant,Greenhouse,wehrtyou
+Hugging Face,Growth,AI,"bizops, sales_dev",Workable,huggingface
+ICONIQ,Large,Investment Management,"growth_eq, wealth_mgmt",Greenhouse,iconiq
+IMC Trading,Large,Investment Management,"quant, sales_trading",Greenhouse,imc
+Ideogram,Startup,AI,growth_marketing,Ashby,ideogram
+Index Ventures,Large,Investment Management,vc,Lever,indexventures
+Insight Partners,Large,Investment Management,"growth_eq, vc",Ashby,insightpartners
+Instacart,Large,Big Tech,"bizops, strat_fin",Greenhouse,instacart
+Invisible Technologies,Growth,AI,"bizops, ops_supply_chain",Greenhouse,invisibletech
+Ironclad,Growth,Startups & Venture-Backed Tech,"sales_dev, legal",Ashby,ironcladhq
+Jane Street,Large,Investment Management,"quant, sales_trading",Greenhouse,janestreet
+Jito Labs,Startup,Crypto & Web3,crypto,Ashby,jito-labs
+Juicebox,Startup,AI,"people_hr, sales_dev",Ashby,juicebox
+Jump Trading,Large,Crypto & Web3,"quant, crypto, sales_trading",Greenhouse,jumptrading
+Juniper Square,Growth,Real Estate,"sales_dev, fund_ops",Ashby,junipersquare
+Justworks,Growth,Startups & Venture-Backed Tech,"sales_dev, customer_success",Greenhouse,justworks
+KPMG,Large,Professional Services (Big 4 & Advisory),"big4_advisory, audit, tax",Lever,kpmg
+Kalshi,Startup,Crypto & Web3,"crypto, bizops, risk_compliance, growth_marketing",Ashby,kalshi
+Keyrock,Growth,Crypto & Web3,"crypto, quant",Ashby,keyrock
+Klaviyo,Large,Startups & Venture-Backed Tech,"sales_dev, account_exec",Ashby,klaviyo
+Kraken,Growth,Crypto & Web3,"crypto, bizops, risk_compliance",Lever,kraken
+LVMH,Large,Consumer Goods (CPG),"brand_marketing, merchandising",SmartRecruiters,lvmh
+Labelbox,Growth,AI,sales_dev,Greenhouse,labelbox
+Lambda,Growth,AI,"sales_dev, account_exec",Ashby,lambda
+Lattice,Growth,Startups & Venture-Backed Tech,"sales_dev, people_hr",Greenhouse,lattice
+LaunchDarkly,Growth,Startups & Venture-Backed Tech,sales_dev,Greenhouse,launchdarkly
+Ledger,Growth,Crypto & Web3,"crypto, bizops",Ashby,ledger
+Lightmatter,Growth,AI,bizops,Greenhouse,lightmatter
+Lightspeed,Large,Investment Management,vc,Ashby,lightspeed
+Lincoln International,Large,Investment Banking & Capital Markets,"ib, valuation_advisory",Greenhouse,lincolninternational
+Linear,Startup,Startups & Venture-Backed Tech,"bizops, sales_dev",Ashby,linear
+LionTree,Growth,Investment Banking & Capital Markets,"ib, media_business",Greenhouse,liontree
+Liquid Death,Growth,Consumer Goods (CPG),"brand_marketing, social_content",Greenhouse,liquiddeath
+Lithic,Startup,Fintech & Payments,"sales_dev, bizops",Greenhouse,lithic
+Lovable,Startup,AI,"growth_marketing, bizops",Ashby,lovable
+Lucid Motors,Large,Automotive & Mobility,"fpa, ops_supply_chain",Greenhouse,lucidmotors
+Luma AI,Startup,AI,"bizops, growth_marketing",Ashby,lumaai
+Lyft,Large,Big Tech,"bizops, ops_supply_chain",Greenhouse,lyft
+Magic Eden,Growth,Crypto & Web3,"crypto, growth_marketing",Ashby,magiceden
+Matter Labs (zkSync),Growth,Crypto & Web3,"crypto, bizops",Ashby,matter-labs
+Melio,Growth,Fintech & Payments,"sales_dev, bizops",Greenhouse,melio
+Mercor,Startup,AI,"bizops, sales_dev",Ashby,mercor
+Mercury,Growth,Fintech & Payments,"bizops, risk_compliance, sales_dev",Greenhouse,mercury
+Mesh,Startup,Crypto & Web3,"crypto, sales_dev",Greenhouse,mesh
+Messari,Startup,Crypto & Web3,"crypto, equity_research",Greenhouse,messari
+Midjourney,Startup,AI,bizops,Ashby,midjourney
+Miro,Growth,Startups & Venture-Backed Tech,"sales_dev, bizops",Ashby,miro
+Mixpanel,Growth,Startups & Venture-Backed Tech,sales_dev,Greenhouse,mixpanel
+Modal,Startup,AI,"sales_dev, bizops",Ashby,modal
+Modern Treasury,Startup,Fintech & Payments,"sales_dev, bizops",Ashby,moderntreasury
+MongoDB,Large,Startups & Venture-Backed Tech,"sales_dev, account_exec",Greenhouse,mongodb
+Monzo,Growth,Fintech & Payments,"bizops, risk_compliance",Greenhouse,monzo
+MoonPay,Growth,Crypto & Web3,"crypto, bd_partnerships",Lever,moonpay
+Moov,Startup,Fintech & Payments,sales_dev,Rippling ATS,moov
+Morning Brew,Growth,Media & Entertainment,"social_content, account_exec",Lever,morningbrew
+Morpho,Startup,Crypto & Web3,"crypto, bizops",Ashby,morpho
+Mysten Labs,Startup,Crypto & Web3,"crypto, bd_partnerships",Ashby,mystenlabs
+NEAR Foundation,Startup,Crypto & Web3,"crypto, bd_partnerships",Greenhouse,nearfoundation
+Nansen,Startup,Crypto & Web3,"crypto, data_analytics",Ashby,nansen
+Nasdaq,Large,Investment Banking & Capital Markets,"bizops, sales_dev",Greenhouse,nasdaq
+Nava PBC,Growth,Government Contractors,"gov_tech_cyber, fed_program_analysis",Greenhouse,navapbc
+Navan,Growth,Fintech & Payments,"sales_dev, account_exec, bizops",Greenhouse,tripactions
+Navattic,Startup,Startups & Venture-Backed Tech,sales_dev,SmartRecruiters,navattic
+Netlify,Growth,Startups & Venture-Backed Tech,sales_dev,Greenhouse,netlify
+Nextdoor,Growth,Big Tech,"account_exec, growth_marketing",Greenhouse,nextdoor
+Nintendo of America,Large,Media & Entertainment,brand_marketing,Greenhouse,nintendo
+Northwestern Mutual,Large,Insurance,"wealth_mgmt, insurance_actuarial",SmartRecruiters,northwesternmutual
+Notable,Growth,AI,"healthcare_admin, sales_dev",Ashby,notable
+Notion,Growth,Startups & Venture-Backed Tech,"bizops, sales_dev, growth_marketing",Ashby,notion
+Novig,Startup,Crypto & Web3,"crypto, growth_marketing",Ashby,novig
+Nubank,Large,Fintech & Payments,"bizops, risk_compliance, product_mgmt",Ashby,nubank
+Numeric,Startup,AI,"sales_dev, corp_accounting",Ashby,numeric
+OKX,Large,Crypto & Web3,"crypto, risk_compliance",Greenhouse,okx
+OP Labs,Startup,Crypto & Web3,"crypto, bizops",Ashby,oplabs
+Offchain Labs,Startup,Crypto & Web3,"crypto, bizops",Lever,offchainlabs
+Okta,Large,Startups & Venture-Backed Tech,"sales_dev, account_exec",Greenhouse,okta
+Olipop,Startup,Consumer Goods (CPG),"brand_marketing, sales_dev",Greenhouse,olipop
+On Running,Large,Consumer Goods (CPG),"brand_marketing, merchandising",Greenhouse,onrunning
+OpenAI,Growth,AI,"bizops, strat_fin, account_exec, product_mgmt",Ashby,openai
+OpenSea,Growth,Crypto & Web3,"crypto, product_mgmt",Ashby,opensea
+Opendoor,Growth,Real Estate,"bizops, ops_supply_chain",Rippling ATS,opendoor
+Optiver,Large,Investment Management,"quant, sales_trading",Greenhouse,optiverus
+Oscar Health,Large,Healthcare & Life Sciences,"bizops, insurance_actuarial",Greenhouse,oscar
+Oura,Growth,Retail & E-commerce,"growth_marketing, ops_supply_chain",Greenhouse,oura
+Outreach,Growth,Startups & Venture-Backed Tech,sales_dev,Lever,outreach
+Owner.com,Startup,Startups & Venture-Backed Tech,"sales_dev, account_exec",Ashby,owner
+Pacaso,Startup,Real Estate,"real_estate, sales_dev",Greenhouse,pacaso
+PagerDuty,Growth,Startups & Venture-Backed Tech,sales_dev,Greenhouse,pagerduty
+Palantir,Large,Defense & Intelligence,"bizops, gov_consulting, product_mgmt",Lever,palantir
+Paradigm,Startup,Crypto & Web3,"vc, crypto",Ashby,paradigm
+Paraform,Startup,AI,"people_hr, sales_dev",Ashby,paraform
+Patreon,Growth,Media & Entertainment,"bizops, bd_partnerships",Ashby,patreon
+Paxos,Growth,Crypto & Web3,"crypto, risk_compliance",Ashby,paxos
+Peloton,Large,Consumer Goods (CPG),"growth_marketing, fpa",Greenhouse,peloton
+Perplexity,Growth,AI,"bizops, growth_marketing, bd_partnerships",Ashby,perplexity
+Persona,Growth,Fintech & Payments,"sales_dev, account_exec, bizops",Ashby,persona
+Phantom,Startup,Crypto & Web3,"crypto, product_mgmt",Ashby,phantom
+Physical Intelligence,Startup,AI,"bizops, ops_supply_chain",Ashby,physicalintelligence
+Pigment,Growth,AI,"sales_dev, fpa",Lever,pigment
+Pika,Startup,AI,growth_marketing,Ashby,pika
+Pinecone,Growth,AI,sales_dev,Ashby,pinecone
+Pinterest,Large,Big Tech,"account_exec, bizops",Greenhouse,pinterest
+Plaid,Growth,Fintech & Payments,"bd_partnerships, sales_dev, bizops, strat_fin",Ashby,plaid
+Point72,Large,Investment Management,"hedge_fund, equity_research",Greenhouse,point72
+Polychain Capital,Startup,Crypto & Web3,"vc, crypto",Greenhouse,polychaincapital
+Polygon Labs,Growth,Crypto & Web3,"crypto, bd_partnerships",SmartRecruiters,polygontechnology
+Polymarket,Startup,Crypto & Web3,"crypto, bizops, growth_marketing",Ashby,polymarket
+Poolside,Startup,AI,bizops,Ashby,poolside
+Poshmark,Growth,Retail & E-commerce,growth_marketing,Ashby,poshmark
+PostHog,Growth,Startups & Venture-Backed Tech,"growth_marketing, sales_dev",Ashby,posthog
+PrizePicks,Growth,Sports,"growth_marketing, bizops",Greenhouse,prizepicks
+Public.com,Growth,Fintech & Payments,"product_mgmt, bizops, growth_marketing",Greenhouse,public
+Pyth Network,Startup,Crypto & Web3,"crypto, bd_partnerships",Ashby,pythnetwork
+QuickNode,Startup,Crypto & Web3,"crypto, sales_dev",Ashby,quicknode
+Railway,Startup,Startups & Venture-Backed Tech,growth_marketing,Ashby,railway
+Raine Group,Growth,Investment Banking & Capital Markets,"ib, pe",Lever,raine
+Ramp,Growth,Fintech & Payments,"sales_dev, bizops, strat_fin, product_mgmt",Ashby,ramp
+Read AI,Startup,AI,sales_dev,Ashby,read-ai
+Rebellion Defense,Startup,Defense & Intelligence,gov_contracting,Greenhouse,rebelliondefense
+Red Bull,Large,Consumer Goods (CPG),"brand_marketing, event_marketing, sales_dev",SmartRecruiters,redbull
+Reddit,Large,Big Tech,"account_exec, bizops",Greenhouse,reddit
+Redwood Materials,Growth,Energy & Climate,"ops_supply_chain, esg",Greenhouse,redwoodmaterials
+Relativity Space,Growth,Industrials & Manufacturing,ops_supply_chain,Greenhouse,relativity
+Render,Startup,Startups & Venture-Backed Tech,growth_marketing,Ashby,render
+Rent the Runway,Growth,Retail & E-commerce,"merchandising, ops_supply_chain",Greenhouse,renttherunway
+Replit,Growth,AI,"growth_marketing, bizops",Ashby,replit
+Retell AI,Startup,AI,sales_dev,Ashby,retell-ai
+Rho,Startup,Fintech & Payments,"sales_dev, bizops",Ashby,rho
+Ridgeline,Startup,Fintech & Payments,"sales_dev, fund_ops",Greenhouse,ridgeline
+Rilla,Startup,AI,"sales_dev, bizops",Ashby,rilla
+Rillet,Startup,AI,"corp_accounting, sales_dev",Ashby,rillet
+Riot Games,Large,Media & Entertainment,"bizops, media_business",Greenhouse,riotgames
+Ripple,Growth,Crypto & Web3,"crypto, bd_partnerships, strat_fin",Greenhouse,ripple
+Rippling,Growth,Fintech & Payments,"sales_dev, account_exec, bizops",Rippling ATS,rippling
+Ro,Growth,Healthcare & Life Sciences,"growth_marketing, bizops",Lever,ro
+Robinhood,Large,Fintech & Payments,"product_mgmt, bizops, risk_compliance, crypto",Greenhouse,robinhood
+Roblox,Large,Media & Entertainment,"bizops, strat_fin",Greenhouse,roblox
+Rogo,Startup,AI,"ib, sales_dev, bizops",Ashby,rogo
+Runway (business planning),Growth,Startups & Venture-Backed Tech,"fpa, strat_fin, sales_dev",Ashby,runway
+Safe Superintelligence,Startup,AI,bizops,Ashby,ssi
+SambaNova,Growth,AI,sales_dev,Greenhouse,sambanovasystems
+Samsara,Large,Startups & Venture-Backed Tech,"sales_dev, account_exec",Greenhouse,samsara
+Sardine,Startup,Fintech & Payments,"sales_dev, fraud_trust_safety",Ashby,sardine
+Saronic,Growth,Defense & Intelligence,"bizops, ops_supply_chain",Ashby,saronic
+Scale AI,Growth,AI,"bizops, sales_dev, strat_fin",Greenhouse,scaleai
+Second Front Systems,Startup,Government Contractors,gov_contracting,Ashby,second-front-systems
+Sentry,Growth,Startups & Venture-Backed Tech,sales_dev,Ashby,sentry
+Sequoia Capital,Large,Investment Management,vc,Ashby,sequoia
+ServiceNow,Large,Big Tech,"sales_dev, fpa",SmartRecruiters,servicenow
+ServiceTitan,Large,Startups & Venture-Backed Tech,"sales_dev, account_exec",SmartRecruiters,servicetitan
+Shield AI,Growth,Defense & Intelligence,"bizops, gov_contracting",Lever,shieldai
+Sierra,Startup,AI,"bizops, solutions_eng",Ashby,sierra
+Sigma Computing,Growth,Startups & Venture-Backed Tech,sales_dev,Greenhouse,sigmacomputing
+Sleeper,Startup,Sports,"growth_marketing, product_mgmt",Ashby,sleeper
+Snorkel AI,Growth,AI,sales_dev,Greenhouse,snorkelai
+Snowflake,Large,AI,"sales_dev, account_exec",Ashby,snowflake
+SoFi,Large,Fintech & Payments,"fpa, risk_compliance, data_analytics",Greenhouse,sofi
+Socure,Growth,Fintech & Payments,"sales_dev, fraud_trust_safety",Ashby,socure
+Solomon Partners,Growth,Investment Banking & Capital Markets,ib,BambooHR,solomonpartners
+SpaceX,Large,Industrials & Manufacturing,"ops_supply_chain, fpa",Greenhouse,spacex
+Spotify,Large,Media & Entertainment,"bizops, media_business, strat_fin",Lever,spotify
+Squarespace,Large,Startups & Venture-Backed Tech,"growth_marketing, fpa",Greenhouse,squarespace
+StackBlitz (Bolt),Startup,AI,"growth_marketing, bizops",Greenhouse,stackblitz
+Stitch Fix,Growth,Retail & E-commerce,"merchandising, data_analytics",Greenhouse,stitchfix
+StockX,Growth,Retail & E-commerce,"bizops, merchandising",Greenhouse,stockx
+Stout,Growth,Professional Services (Big 4 & Advisory),valuation_advisory,Ashby,stout
+Strava,Growth,Big Tech,"growth_marketing, bd_partnerships",Ashby,strava
+Stripe,Growth,Fintech & Payments,"bizops, strat_fin, sales_dev, account_exec, product_mgmt",Greenhouse,stripe
+Substack,Startup,Media & Entertainment,"bizops, bd_partnerships",Ashby,substack
+Succinct,Startup,Crypto & Web3,"crypto, bizops",Ashby,succinct
+Suno,Startup,AI,"bizops, growth_marketing, media_business",Ashby,suno
+Supabase,Growth,Startups & Venture-Backed Tech,"sales_dev, growth_marketing",Ashby,supabase
+Surge AI,Growth,AI,bizops,Ashby,surge-ai
+Sweetgreen,Growth,Retail & E-commerce,"bizops, ops_supply_chain",Greenhouse,sweetgreen
+Synthesia,Growth,AI,"sales_dev, account_exec",Ashby,synthesia
+TRM Labs,Growth,Crypto & Web3,"fin_crimes, crypto, sales_dev",Ashby,trm-labs
+Tavily,Startup,AI,sales_dev,Ashby,tavily
+Tebra,Growth,Healthcare & Life Sciences,sales_dev,Greenhouse,tebra
+Temporal,Growth,Startups & Venture-Backed Tech,sales_dev,Ashby,temporal
+Tennr,Startup,AI,"healthcare_admin, sales_dev",Ashby,tennr
+Tenstorrent,Growth,AI,"bizops, sales_dev",Greenhouse,tenstorrent
+Tether,Growth,Crypto & Web3,"crypto, risk_compliance",Recruitee,tether
+The Athletic,Growth,Sports,social_content,Lever,theathletic
+Thinking Machines Lab,Startup,AI,bizops,Ashby,thinkingmachines
+Third Bridge,Growth,Investment Banking & Capital Markets,"sales_dev, equity_research",Greenhouse,thirdbridge
+Thoma Bravo,Large,Investment Management,pe,Lever,thomabravo
+Thrive Capital,Growth,Investment Management,"vc, growth_eq",Ashby,thrivecapital
+Toast,Large,Fintech & Payments,"sales_dev, account_exec, customer_success",Greenhouse,toast
+Together AI,Startup,AI,"sales_dev, bizops",Greenhouse,togetherai
+Tower Research,Large,Investment Management,quant,Greenhouse,towerresearchcapital
+Turing,Growth,AI,"sales_dev, bizops",Greenhouse,turing
+Twilio,Large,Startups & Venture-Backed Tech,"sales_dev, account_exec",Greenhouse,twilio
+Twitch,Large,Media & Entertainment,"bd_partnerships, media_business",Greenhouse,twitch
+Ubisoft,Large,Media & Entertainment,brand_marketing,SmartRecruiters,ubisoft2
+Underdog,Growth,Sports,"growth_marketing, bizops",Greenhouse,underdog
+Unify,Startup,AI,"sales_dev, gtm_strategy",Ashby,unify
+Unilever,Large,Consumer Goods (CPG),"brand_marketing, ops_supply_chain",Greenhouse,unilever
+Uniswap Labs,Startup,Crypto & Web3,"crypto, bizops, product_mgmt",Ashby,uniswap
+Unit,Startup,Fintech & Payments,"sales_dev, risk_compliance",Ashby,unit
+Upstart,Growth,Fintech & Payments,"risk_compliance, data_analytics, strat_fin",Greenhouse,upstart
+Vannevar Labs,Startup,Defense & Intelligence,"gov_contracting, intelligence",Greenhouse,vannevarlabs
+Vanta,Growth,Startups & Venture-Backed Tech,"sales_dev, account_exec",Ashby,vanta
+Vapi,Startup,AI,sales_dev,Ashby,vapi
+Varda Space,Startup,Industrials & Manufacturing,"bizops, ops_supply_chain",Greenhouse,vardaspace
+Vatic Labs,Startup,Investment Management,quant,Greenhouse,vaticlabs
+Vercel,Growth,Startups & Venture-Backed Tech,"sales_dev, account_exec",Greenhouse,vercel
+Verkada,Growth,Startups & Venture-Backed Tech,"sales_dev, account_exec",Greenhouse,verkada
+Virtu Financial,Large,Investment Management,"quant, sales_trading",Greenhouse,virtu
+Watershed,Growth,Energy & Climate,"esg, sales_dev",Ashby,watershed
+Waymo,Large,Automotive & Mobility,"bizops, ops_supply_chain",Greenhouse,waymo
+Wealthfront,Growth,Fintech & Payments,"wealth_mgmt, product_mgmt, data_analytics",Lever,wealthfront
+Webflow,Growth,Startups & Venture-Backed Tech,"sales_dev, growth_marketing",Ashby,webflow
+Whoop,Growth,Retail & E-commerce,"growth_marketing, bizops",Ashby,whoop
+William Blair,Large,Investment Banking & Capital Markets,"ib, asset_mgmt, equity_research",Greenhouse,williamblair
+Wise,Large,Fintech & Payments,"bizops, risk_compliance",SmartRecruiters,wise
+Wiz,Growth,Startups & Venture-Backed Tech,"sales_dev, account_exec",Greenhouse,wizinc
+Writer,Growth,AI,"sales_dev, product_marketing",Ashby,writer
+Zapier,Growth,Startups & Venture-Backed Tech,"bizops, growth_marketing",Ashby,zapier
+Zero Hash,Startup,Crypto & Web3,"crypto, sales_dev",Breezy,zero-hash
+Zipline,Growth,Industrials & Manufacturing,"ops_supply_chain, bizops",Greenhouse,flyzipline
+Zocdoc,Growth,Healthcare & Life Sciences,"sales_dev, bizops",Greenhouse,zocdoc
+ZoomInfo,Large,Startups & Venture-Backed Tech,"sales_dev, account_exec",Greenhouse,zoominfo
+Zoox,Growth,Automotive & Mobility,"ops_supply_chain, bizops",Lever,zoox
+iCapital,Growth,Fintech & Payments,"capital_raising, wealth_mgmt, sales_dev",Greenhouse,icapitalnetwork
+xAI (hiring under SpaceX),Growth,AI,"bizops, strat_fin, account_exec",Greenhouse,xai

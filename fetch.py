@@ -1,0 +1,284 @@
+"""Daily job fetcher.
+
+Reads data/feeds.csv, pulls every open posting from each company's public job board,
+and keeps a running history in data/:
+
+  jobs.csv          every posting ever seen: first_seen, closed_on, reopened count
+  student_jobs.csv  the open intern / new grad / entry-level subset, for quick reading
+  descriptions/     full text of new student postings, one gzipped file per day
+  runs.csv          one line per run: totals, new, closed, failed feeds
+  feed_health.csv   per-feed status from the latest run
+
+A posting is only marked closed when its feed was fetched successfully and the posting
+is gone. A feed that errors leaves its postings untouched, so an outage never looks
+like a wave of closings.
+
+Usage:  python fetch.py [--date YYYY-MM-DD] [--only "Company A,Company B"]
+"""
+import argparse, csv, gzip, html, json, os, re, sys, time, threading
+import concurrent.futures as cf
+from datetime import datetime, timezone
+
+import requests
+
+ROOT = os.path.dirname(os.path.abspath(__file__))
+DATA = os.path.join(ROOT, "data")
+JOB_FIELDS = ["key", "company", "ats", "job_id", "title", "location", "department", "level",
+              "url", "posted", "first_seen", "closed_on", "reopened"]
+
+S = requests.Session()
+S.headers["User-Agent"] = "career-engine/0.1 (student project; reads public job boards once a day)"
+_workable_lock = threading.Lock()
+
+INTERN = re.compile(r"\b(intern(ship)?s?|co-?op|summer (analyst|associate)|apprentice(ship)?|fellow(ship)?)\b", re.I)
+NEWGRAD = re.compile(r"\b(new ?grad(uate)?s?|university grad(uate)?|campus|early[- ]career|entry[- ]level|"
+                     r"graduate program|rotational|analyst program|class of 20\d\d|recent grad(uate)?s?)\b", re.I)
+ENTRY = re.compile(r"\b(sdr|bdr|(sales|business|account) development rep(resentative)?|"
+                   r"associate account executive|junior|analyst,? (i|1)|associate,? (i|1))\b", re.I)
+SENIOR = re.compile(r"\b(senior|sr\.?|staff|principal|lead|manager|director|head of|vp|vice president|chief)\b", re.I)
+
+
+def level_of(title):
+    if SENIOR.search(title):
+        return ""
+    if INTERN.search(title):
+        return "intern"
+    if NEWGRAD.search(title):
+        return "new_grad"
+    if ENTRY.search(title):
+        return "entry"
+    return ""
+
+
+def text_of(raw):
+    """HTML (possibly escaped) to plain text."""
+    if not raw:
+        return ""
+    t = html.unescape(raw)
+    t = re.sub(r"<(br|/p|/li|/h\d|/div)[^>]*>", "\n", t, flags=re.I)
+    t = re.sub(r"<[^>]+>", " ", t)
+    t = html.unescape(t)
+    return re.sub(r"[ \t]+", " ", re.sub(r"\n\s*\n+", "\n", t)).strip()
+
+
+def get(url, **kw):
+    for attempt in range(3):
+        r = S.get(url, timeout=45, **kw)
+        if r.status_code in (429, 500, 502, 503, 504) and attempt < 2:
+            time.sleep(3 * (attempt + 1))
+            continue
+        r.raise_for_status()
+        return r
+    return r
+
+
+def job(jid, title, loc="", url="", posted="", dept="", desc=""):
+    return {"job_id": str(jid), "title": (title or "").strip(), "location": (loc or "").strip(),
+            "url": url or "", "posted": (posted or "")[:10], "department": (dept or "").strip(), "desc": desc or ""}
+
+
+# ---- one function per job board system; each returns a list of job() dicts ----
+
+def greenhouse(b):
+    out = []
+    for j in get(f"https://boards-api.greenhouse.io/v1/boards/{b}/jobs?content=true").json().get("jobs", []):
+        dept = ", ".join(d.get("name", "") for d in j.get("departments") or [])
+        out.append(job(j["id"], j.get("title"), (j.get("location") or {}).get("name"), j.get("absolute_url"),
+                       j.get("first_published") or j.get("updated_at"), dept, j.get("content")))
+    return out
+
+
+def lever(b):
+    out = []
+    for j in get(f"https://api.lever.co/v0/postings/{b}?mode=json").json():
+        c = j.get("categories") or {}
+        posted = ""
+        if j.get("createdAt"):
+            posted = datetime.fromtimestamp(j["createdAt"] / 1000, timezone.utc).strftime("%Y-%m-%d")
+        out.append(job(j["id"], j.get("text"), c.get("location"), j.get("hostedUrl"), posted, c.get("team"),
+                       j.get("descriptionPlain")))
+    return out
+
+
+def ashby(b):
+    out = []
+    for j in get(f"https://api.ashbyhq.com/posting-api/job-board/{b}?includeCompensation=true").json().get("jobs", []):
+        desc = j.get("descriptionPlain") or ""
+        comp = (j.get("compensation") or {}).get("compensationTierSummary")
+        if comp:
+            desc = f"Compensation: {comp}\n{desc}"
+        out.append(job(j["id"], j.get("title"), j.get("location"), j.get("jobUrl"), j.get("publishedAt"),
+                       j.get("department"), desc))
+    return out
+
+
+def smartrecruiters(b):
+    out, off = [], 0
+    while True:
+        d = get(f"https://api.smartrecruiters.com/v1/companies/{b}/postings?limit=100&offset={off}").json()
+        for j in d.get("content", []):
+            loc = j.get("location") or {}
+            where = ", ".join(x for x in [loc.get("city"), loc.get("region"), loc.get("country")] if x)
+            out.append(job(j["id"], j.get("name"), where, f"https://jobs.smartrecruiters.com/{b}/{j['id']}",
+                           j.get("releasedDate"), (j.get("department") or {}).get("label")))
+        off += 100
+        if off >= d.get("totalFound", 0) or off >= 5000:
+            return out
+
+
+def rippling(b):
+    seen, out = set(), []
+    for j in get(f"https://ats.rippling.com/api/v2/board/{b}/jobs").json().get("items", []):
+        if j["id"] in seen:  # one row per location in this feed
+            continue
+        seen.add(j["id"])
+        loc = "; ".join(l.get("name", "") for l in j.get("locations") or [])
+        out.append(job(j["id"], j.get("name"), loc, j.get("url"), "", (j.get("department") or {}).get("name")))
+    return out
+
+
+def recruitee(b):
+    return [job(j["id"], j.get("title"), j.get("location"), j.get("careers_url"), j.get("published_at"),
+                j.get("department"), j.get("description"))
+            for j in get(f"https://{b}.recruitee.com/api/offers/").json().get("offers", [])]
+
+
+def breezy(b):
+    return [job(j["id"], j.get("name"), (j.get("location") or {}).get("name"), j.get("url"),
+                j.get("published_date"), j.get("department"))
+            for j in get(f"https://{b}.breezy.hr/json").json()]
+
+
+def workable(b):
+    with _workable_lock:
+        time.sleep(1.5)
+        d = get(f"https://apply.workable.com/api/v1/widget/accounts/{b}").json()
+    return [job(j.get("shortcode"), j.get("title"), ", ".join(x for x in [j.get("city"), j.get("country")] if x),
+                j.get("url"), j.get("published_on"), j.get("department")) for j in d.get("jobs", [])]
+
+
+def bamboohr(b):
+    d = get(f"https://{b}.bamboohr.com/careers/list", allow_redirects=False).json()
+    return [job(j["id"], j.get("jobOpeningName"), (j.get("location") or {}).get("city"),
+                f"https://{b}.bamboohr.com/careers/{j['id']}", "", j.get("departmentLabel"))
+            for j in d.get("result", [])]
+
+
+FETCHERS = {"Greenhouse": greenhouse, "Lever": lever, "Ashby": ashby, "SmartRecruiters": smartrecruiters,
+            "Rippling ATS": rippling, "Recruitee": recruitee, "Breezy": breezy, "Workable": workable,
+            "BambooHR": bamboohr}
+
+
+def pull(feed):
+    try:
+        return feed, FETCHERS[feed["ats"]](feed["board"]), ""
+    except Exception as e:  # network, bad JSON, board removed
+        return feed, None, f"{type(e).__name__}: {str(e)[:120]}"
+
+
+def read_csv(path):
+    if not os.path.exists(path):
+        return []
+    with open(path, newline="", encoding="utf-8") as f:
+        return list(csv.DictReader(f))
+
+
+def write_csv(path, fields, rows):
+    with open(path, "w", newline="", encoding="utf-8") as f:
+        w = csv.DictWriter(f, fieldnames=fields, extrasaction="ignore")
+        w.writeheader()
+        w.writerows(rows)
+
+
+def main():
+    ap = argparse.ArgumentParser()
+    ap.add_argument("--date", default=datetime.now(timezone.utc).strftime("%Y-%m-%d"))
+    ap.add_argument("--only", default="")
+    a = ap.parse_args()
+    today = a.date
+
+    feeds = read_csv(os.path.join(DATA, "feeds.csv"))
+    if a.only:
+        want = {x.strip().lower() for x in a.only.split(",")}
+        feeds = [f for f in feeds if f["company"].lower() in want]
+
+    known = {r["key"]: r for r in read_csv(os.path.join(DATA, "jobs.csv"))}
+    with cf.ThreadPoolExecutor(12) as ex:
+        results = list(ex.map(pull, feeds))
+
+    new, closed, reopened, health, new_student = 0, 0, 0, [], []
+    for feed, jobs, err in results:
+        co = feed["company"]
+        was_open = sum(1 for r in known.values() if r["company"] == co and not r["closed_on"])
+        if jobs is None:
+            health.append({"company": co, "ats": feed["ats"], "board": feed["board"], "status": "FAILED",
+                           "open": was_open, "note": err})
+            continue
+        live = set()
+        for j in jobs:
+            key = f"{feed['ats']}:{feed['board']}:{j['job_id']}"
+            live.add(key)
+            lvl = level_of(j["title"])
+            row = known.get(key)
+            if row is None:
+                known[key] = {"key": key, "company": co, "ats": feed["ats"], "job_id": j["job_id"],
+                              "title": j["title"], "location": j["location"], "department": j["department"],
+                              "level": lvl, "url": j["url"], "posted": j["posted"], "first_seen": today,
+                              "closed_on": "", "reopened": "0"}
+                new += 1
+                if lvl:
+                    new_student.append({"key": key, "company": co, "title": j["title"], "location": j["location"],
+                                        "url": j["url"], "level": lvl, "path_ids": feed["path_ids"],
+                                        "description": text_of(j["desc"])[:12000]})
+            else:
+                if row["closed_on"]:  # came back after disappearing
+                    row["closed_on"] = ""
+                    row["reopened"] = str(int(row["reopened"] or 0) + 1)
+                    reopened += 1
+                row.update(title=j["title"], location=j["location"], department=j["department"],
+                           level=lvl, url=j["url"])
+        for key, row in known.items():
+            if row["company"] == co and row["ats"] == feed["ats"] and not row["closed_on"] and key not in live:
+                row["closed_on"] = today
+                closed += 1
+        note = ""
+        if was_open >= 5 and not jobs:
+            note = f"dropped from {was_open} open to 0: check the board"
+        health.append({"company": co, "ats": feed["ats"], "board": feed["board"],
+                       "status": "WARN" if note else "ok", "open": len(live), "note": note})
+
+    rows = sorted(known.values(), key=lambda r: (r["company"].lower(), r["key"]))
+    write_csv(os.path.join(DATA, "jobs.csv"), JOB_FIELDS, rows)
+    open_rows = [r for r in rows if not r["closed_on"]]
+    student = sorted((r for r in open_rows if r["level"]), key=lambda r: (r["first_seen"], r["company"]), reverse=True)
+    write_csv(os.path.join(DATA, "student_jobs.csv"),
+              ["company", "title", "level", "location", "department", "first_seen", "posted", "url"], student)
+    write_csv(os.path.join(DATA, "feed_health.csv"), ["company", "ats", "board", "status", "open", "note"],
+              sorted(health, key=lambda h: (h["status"] == "ok", h["company"].lower())))
+
+    if new_student:
+        os.makedirs(os.path.join(DATA, "descriptions"), exist_ok=True)
+        with gzip.open(os.path.join(DATA, "descriptions", f"{today}.jsonl.gz"), "at", encoding="utf-8") as f:
+            for d in new_student:
+                f.write(json.dumps(d, ensure_ascii=False) + "\n")
+
+    failed = [h for h in health if h["status"] == "FAILED"]
+    run = {"date": today, "feeds": len(feeds), "feeds_failed": len(failed), "open": len(open_rows),
+           "open_student": len(student), "new": new, "closed": closed, "reopened": reopened}
+    runs_path = os.path.join(DATA, "runs.csv")
+    runs = read_csv(runs_path) + [run]
+    write_csv(runs_path, list(run.keys()), runs)
+
+    print(json.dumps(run))
+    for h in failed:
+        print(f"  FAILED {h['company']} ({h['ats']}:{h['board']}): {h['note']}")
+    for h in health:
+        if h["status"] == "WARN":
+            print(f"  WARN {h['company']}: {h['note']}")
+    # Fail the run only if most feeds broke, so one dead board doesn't block the daily save.
+    if feeds and len(failed) > len(feeds) * 0.5:
+        sys.exit(1)
+
+
+if __name__ == "__main__":
+    main()
