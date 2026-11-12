@@ -112,7 +112,8 @@ export default function Search({ paths, info, industries, companyNames }: { path
       {!q && <div className="flex flex-wrap gap-1.5">{EXAMPLES.map((e) => <button key={e} className="chip" onClick={() => go(e)}>{e}</button>)}</div>}
       {u && (u.paths.length + u.cities.length + u.levels.length + u.industries.length + u.companies.length + u.states.length + u.workModes.length + u.exclude.length + (u.near ? 1 : 0) + (u.minPay ? 1 : 0) + (u.sponsorship ? 1 : 0) + (u.classYear ? 1 : 0) > 0) && (
         <div className="flex flex-wrap items-center gap-1.5 text-sm"><span className="text-muted">Searching for</span>
-          {u.paths.map((p) => <span key={p} className="chip chip-on">{name[p] ?? p}</span>)}
+          {u.paths.slice(0, u.paths.length > 6 ? 4 : 6).map((p) => <span key={p} className="chip chip-on">{name[p] ?? p}</span>)}
+          {u.paths.length > 6 && <span className="chip chip-on" title={u.paths.slice(4).map((p) => name[p] ?? p).join(", ")}>+{u.paths.length - 4} more paths</span>}
           {u.levels.map((l) => <span key={l} className="chip chip-on">{LEVEL_NAMES[l]}</span>)}
           {u.cities.map((c) => <span key={c} className="chip chip-on">{c}</span>)}
           {u.industries.map((c) => <span key={c} className="chip chip-on">{c}</span>)}
