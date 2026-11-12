@@ -40,7 +40,7 @@ export default function Home({ seasons, info, adjacent, open, stats, logos, samp
               </span>
               <h1 className="max-w-xl text-[clamp(2.3rem,1.5rem+3vw,3.8rem)] font-bold leading-[1.02] tracking-[-0.025em]">Land the internship or new grad role you actually want.</h1>
               <p className="max-w-lg text-[17.5px] leading-relaxed text-muted">
-                Pick your career paths once. We pull every internship, new grad, and early-career role from {stats.companies.toLocaleString()} company job boards three times a day, show you how gettable each one really is, and plan your deadlines and networking for you.
+                Any major, any field: engineering, business, nursing, design, research and more. Pick your major and paths once. We pull every internship, new grad, and early-career role from {stats.companies.toLocaleString()} company job boards three times a day, show you how gettable each one really is, and plan your deadlines and networking for you.
               </p>
               <div className="flex flex-wrap items-center gap-3">
                 <Link href="/onboarding" className="btn btn-primary !rounded-xl !px-7 !py-3.5 !text-[15.5px] shadow-[0_10px_30px_-12px_var(--accent)]">Get my matches, free</Link>

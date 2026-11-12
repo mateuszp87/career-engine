@@ -63,7 +63,6 @@ def main():
         for f in load("job_facts.csv"):
             facts.setdefault(f["key"], {})[f["field"]] = [f["value"], f["source_sentence"]]
     US = ("US", "US + Non-US", "Remote")
-    ENG = {"software_eng", "eng_other"}
 
     out_jobs, descs = [], {}
     for k, t in tags.items():
@@ -72,9 +71,8 @@ def main():
         if not j or not reach:
             continue
         if not t["level"]:
-            # Roles without a student label only come in when they're business-side, in the US, and gettable
-            p = set(split(t["paths"]))
-            if not p or p & ENG or t["region"] not in US or re.search(r"\bengineer", j["title"], re.I):
+            # Roles without a student label come in when we know the field, they're in the US, and they're gettable
+            if not split(t["paths"]) or t["region"] not in US:
                 continue
         jid = re.sub(r"[^A-Za-z0-9]+", "-", k).strip("-")[-80:]
         out_jobs.append({
@@ -146,8 +144,11 @@ def main():
         j["geo"] = [[p[2], p[3]] for p in pl[:8]]
         j["places"] = [f"{p[0]}, {p[1]}" for p in pl[:8]]
         j["states"] = sorted({p[1] for p in pl} | set(geo.states_in(j["location"])))
+        j["countries"] = geo.countries(j["location"], pl) or (["United States"] if j["region"] in ("US", "Remote") else [])
         for p in pl:
             city_count[(p[0], p[1])] += 1
+    with open(os.path.join(ROOT, "web", "src", "lib", "countries.json"), "w", encoding="utf-8") as fh:
+        json.dump({c: w for c, w in geo.WORLD.items()}, fh, ensure_ascii=False)
     cities = []
     with open(os.path.join(DATA, "us_cities.csv"), newline="", encoding="utf-8") as fh:
         for r in csv.DictReader(fh):

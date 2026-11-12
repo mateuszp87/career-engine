@@ -1,6 +1,6 @@
 import { NextResponse } from "next/server";
 import { cityList, companies, jobs, paths } from "@/lib/data";
-import { ENG_ONLY, INDUSTRY_PATHS, makeCtx, parseQuery, passes, score } from "@/lib/score";
+import { INDUSTRY_PATHS, makeCtx, parseQuery, passes, score } from "@/lib/score";
 import { EMPTY_FILTERS, type Filters, type Profile, type Scored } from "@/lib/types";
 
 // POST { profile, q, filters, sort, page, mode }
@@ -47,6 +47,7 @@ export async function POST(req: Request) {
     if (parsed.minPay && !f.minPay) f.minPay = parsed.minPay;
     if (parsed.exclude.length) f.exclude = [...new Set([...(f.exclude ?? []), ...parsed.exclude])];
     if (parsed.sponsorship) f.hideNoSponsor = true;
+    if (parsed.countries.length && !f.countries.length) f.countries = parsed.countries;
     // "remote" in a search means remote roles, not "this city plus remote"
     if (parsed.workModes.length && !parsed.workModes.includes("remote")) f.includeRemote = false;
   }
@@ -58,7 +59,6 @@ export async function POST(req: Request) {
     if (body.company && j.companySlug !== body.company) continue;
     if (body.path && !j.paths.includes(body.path)) continue;
     if (!passes(j, f, ctx, today)) continue;
-    if (j.paths.length && j.paths.every((p) => ENG_ONLY.has(p)) && !f.paths.some((p) => ENG_ONLY.has(p))) continue;
     if (parsed?.companies.length && !parsed.companies.includes(j.company)) continue;
     if (parsed?.industries.length && !parsed.industries.includes(j.industry)) continue;
     if (parsed?.classYear && j.classYear && j.classYear !== parsed.classYear) continue;
@@ -78,12 +78,16 @@ export async function POST(req: Request) {
   // One card per company + title, so the same SDR role in 12 cities shows once
   const seen = new Set<string>();
   const sort = body.sort ?? "fit";
+  // Government roles still show, but sit below equal-fit private roles unless you asked for government
+  const wantsGov = [...f.paths, ...(parsed?.paths ?? [])].some((p) => GOV_FAMILIES.has(allPaths.find((x) => x.id === p)?.family ?? ""))
+    || (profile?.paths ?? []).some((p) => GOV_FAMILIES.has(allPaths.find((x) => x.id === p)?.family ?? ""));
+  const govPenalty = (r: Scored) => (!wantsGov && r.industry === "Federal Government" ? 8 : 0);
   rows.sort((a, b) =>
     sort === "newest"
       ? (b.isNew ? b.firstSeen : "").localeCompare(a.isNew ? a.firstSeen : "") || b.fit - a.fit
       : sort === "closing"
         ? (a.closes || "9999").localeCompare(b.closes || "9999") || b.fit - a.fit
-        : b.fit - a.fit || RANK[a.reach] - RANK[b.reach] || (b.isNew ? 1 : 0) - (a.isNew ? 1 : 0),
+        : b.fit - govPenalty(b) - (a.fit - govPenalty(a)) || RANK[a.reach] - RANK[b.reach] || (b.isNew ? 1 : 0) - (a.isNew ? 1 : 0),
   );
   rows = rows.filter((r) => {
     const k = `${r.company}|${r.title.replace(/[\s\-–—|,(].*$/, "").toLowerCase().slice(0, 60)}|${r.level}`;
@@ -119,6 +123,7 @@ export async function POST(req: Request) {
   });
 }
 
+const GOV_FAMILIES = new Set(["Government", "Public Sector"]);
 const RANK = { student: 0, open: 1, stretch: 2, reach: 3 } as const;
 
 // Round-robin across first paths so one path (usually SDR) can't fill a group
@@ -156,6 +161,7 @@ function countFacets(rows: Scored[]) {
     size: c((r) => r.size || undefined),
     industry: c((r) => r.industry || undefined, 14),
     state: c((r) => r.states, 12),
+    country: c((r) => r.countries, 20),
     company: c((r) => r.company, 12),
     paths: c((r) => r.paths, 12),
     pay: rows.filter((r) => r.facts?.pay_min).length,

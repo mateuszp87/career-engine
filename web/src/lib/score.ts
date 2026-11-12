@@ -42,9 +42,12 @@ export interface ParsedQuery {
   exclude: string[];
   sponsorship: boolean;
   classYear: string;
+  countries: string[];
 }
 
 // ---------- places ----------
+import COUNTRY_WORDS_RAW from "./countries.json";
+const COUNTRY_WORDS = COUNTRY_WORDS_RAW as Record<string, string>;
 export type City = [string, string, number, number, number]; // name, state, lat, lng, open roles
 export const STATE_NAMES: Record<string, string> = {
   alabama: "AL", alaska: "AK", arizona: "AZ", arkansas: "AR", california: "CA", colorado: "CO", connecticut: "CT", delaware: "DE",
@@ -65,7 +68,7 @@ export function miles(a: [number, number], b: [number, number]) {
 const PLACE_STOP = new Set(["sales", "commerce", "industry", "mobile", "energy", "union", "liberty", "progress", "opportunity", "media", "security", "marketing", "finance", "venture", "strategy", "success", "trading", "intern", "remote", "hybrid", "data", "ops", "growth", "product", "people", "legal", "health", "capital", "gold", "silver", "lead", "bank", "university", "college", "pride", "victory", "ai", "la", "sf"]);
 
 const LEVEL_WORDS: [RegExp, Level][] = [
-  [/\b(intern|internship|internships|summer)\b/i, "intern"],
+  [/\b(intern|internship|internships|summer|co-?ops?|werkstudent|working student|placement)\b/i, "intern"],
   [/\b(new ?grad|full[- ]?time|graduate|grad program)\b/i, "new_grad"],
   [/\b(entry[- ]level|junior|sdr|bdr)\b/i, "entry"],
 ];
@@ -103,7 +106,7 @@ export const INDUSTRY_PATHS: Record<string, string> = { crypto: "Crypto & Web3" 
 
 export function parseQuery(q: string, paths: Path[], companyNames: string[], cityList: City[] = []): ParsedQuery {
   let rest = ` ${q.toLowerCase()} `;
-  const out: ParsedQuery = { paths: [], cities: [], levels: [], industries: [], companies: [], words: [], near: null, states: [], workModes: [], minPay: 0, exclude: [], sponsorship: false, classYear: "" };
+  const out: ParsedQuery = { paths: [], cities: [], levels: [], industries: [], companies: [], words: [], near: null, states: [], workModes: [], minPay: 0, exclude: [], sponsorship: false, classYear: "", countries: [] };
   const take = (rx: RegExp) => {
     rest = rest.replace(rx, " ");
   };
@@ -111,6 +114,11 @@ export function parseQuery(q: string, paths: Path[], companyNames: string[], cit
   rest = rest.replace(/(?:^|\s)(?:not|no|without|except|excluding|-)\s*([a-z][a-z&+.-]{1,30})/g, (_m, w) => { out.exclude.push(w); return " "; });
   // Pay: "over 80k", "$90k+", "100k plus", "at least 70,000"
   rest = rest.replace(/(?:over|above|at least|min(?:imum)?|>|\$)\s*\$?(\d{2,3})(?:,?000|k)\+?|\$?(\d{2,3})k\s*(?:\+|plus|or more)/g, (_m, a, b) => { out.minPay = Number(a || b) * 1000; return " "; });
+  // Countries: "in london", "uk", "germany", "singapore"
+  for (const [country, words] of Object.entries(COUNTRY_WORDS)) {
+    const rx = new RegExp(`(?<![a-z])(?:in |near )?(?:${words})(?![a-z])`, "i");
+    if (rx.test(rest)) { out.countries.push(country); take(new RegExp(rx.source, "gi")); }
+  }
   // Work mode, sponsorship, class year
   if (/\bfully remote\b|\bremote\b|\bwfh\b|work from home/.test(rest)) { out.workModes.push("remote"); take(/\bfully remote\b|\bremote\b|\bwfh\b|work from home/g); }
   if (/\bhybrid\b/.test(rest)) { out.workModes.push("hybrid"); take(/\bhybrid\b/g); }
@@ -158,6 +166,9 @@ export function parseQuery(q: string, paths: Path[], companyNames: string[], cit
     [/\bgovernment\b|\bfederal\b|\bpublic sector\b/, ["Government", "Public Sector"]], [/\blegal\b|\blaw\b/, ["Legal"]],
     [/\bhr\b|\bpeople\b|\bhuman resources\b/, ["People"]], [/\breal estate\b/, ["Real Estate"]], [/\bhealthcare\b|\bhealth care\b/, ["Healthcare"]],
     [/\bmedia\b|\bentertainment\b|\bsports\b/, ["Media"]], [/\bretail\b|\bconsumer\b/, ["Retail & Consumer"]],
+    [/\bengineering\b/, ["Engineering"]], [/\bscience\b|\bresearch\b|\bstem\b/, ["Science & Research"]], [/\bdesign\b|\bcreative\b|\bart\b/, ["Design & Creative"]],
+    [/\beducation\b|\bteaching\b/, ["Education"]], [/\bhospitality\b|\btravel\b/, ["Hospitality & Travel"]], [/\bsocial impact\b/, ["Social Impact"]],
+    [/\btech\b|\bsoftware\b/, ["Engineering & Tech"]],
   ];
   const longer = paths.flatMap((p) => [p.name, ...p.searchTerms]).map((t) => t.toLowerCase()).filter((t) => t.includes(" "));
   const fromFamily = new Set<string>();
@@ -165,7 +176,8 @@ export function parseQuery(q: string, paths: Path[], companyNames: string[], cit
     const m = rest.match(rx);
     if (!m) continue;
     const word = m[0];
-    if (longer.some((t) => t.includes(word) && new RegExp(`(^|[^a-z])${t.replace(/[.*+?^${}()|[\]\\]/g, "\\$&")}([^a-z]|$)`).test(rest))) continue;
+    const stem = word.replace(/(ing|s)$/, "");
+    if (longer.some((t) => t.includes(stem) && new RegExp(`(^|[^a-z])${t.replace(/[.*+?^${}()|[\]\\]/g, "\\$&")}`).test(rest))) continue;
     for (const p of paths) if (fams.includes(p.family) && !out.paths.includes(p.id)) { out.paths.push(p.id); fromFamily.add(p.id); }
     take(rx);
   }
@@ -179,12 +191,14 @@ export function parseQuery(q: string, paths: Path[], companyNames: string[], cit
   phrases.sort((a, b) => b[0].length - a[0].length);
   for (const [phrase, id] of phrases) {
     if (phrase.length < 2) continue;
-    const rx = new RegExp(`(^|[^a-z0-9])${phrase.replace(/[.*+?^${}()|[\]\\&]/g, "\\$&")}(?=$|[^a-z0-9])`, "i");
+    const rx = new RegExp(`(^|[^a-z0-9])${phrase.replace(/[.*+?^${}()|[\]\\&]/g, "\\$&")}(?:s|es|ing|ers?)?(?=$|[^a-z0-9])`, "i");
     if (rx.test(rest)) {
       if (!out.paths.includes(id)) out.paths.push(id);
       take(rx);
     }
   }
+  // A specific field beats the broad word: "civil engineering" means civil, not every engineering path
+  if (out.paths.some((p) => !fromFamily.has(p))) out.paths = out.paths.filter((p) => !fromFamily.has(p));
   // "crypto bd" means BD at crypto companies: an industry-named path plus another path becomes an industry filter
   if (out.paths.length > 1) {
     for (const [pid, ind] of Object.entries(INDUSTRY_PATHS)) {
@@ -267,6 +281,9 @@ export function score(job: Job, ctx: Ctx): Scored {
     parts.location = 15;
     if (nearHit) reasons.push(`near ${qNear!.label}`);
     else if (city) reasons.push("in a city you picked");
+  } else if (query?.countries.length && (job.countries ?? []).some((c) => query.countries.includes(c))) {
+    parts.location = 15;
+    reasons.push(`in ${query.countries.join(" or ")}`);
   } else if (US.has(job.region)) parts.location = cities.length ? 6 : 15;
 
   const levels = profile?.levels?.length ? profile.levels : (["intern", "new_grad", "entry"] as Level[]);
@@ -346,7 +363,9 @@ export const levelOf = (job: Job): Level => (job.level || "entry") as Level;
 
 // ---------- filters ----------
 export function passes(job: Job, f: Filters, ctx: Ctx, today = new Date()): boolean {
-  if (f.usOnly && !US.has(job.region) && job.region !== "") return false;
+  if (f.countries?.length) {
+    if (!(job.countries ?? []).some((c) => f.countries.includes(c)) && !(f.includeRemote && job.region === "Remote" && f.countries.includes("United States"))) return false;
+  } else if (f.usOnly && !US.has(job.region) && job.region !== "") return false;
   if (f.undergradOnly && job.degree) return false;
   if (f.levels.length && !f.levels.includes(levelOf(job))) return false;
   if (f.reach?.length && !f.reach.includes(job.reach)) return false;

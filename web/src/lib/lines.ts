@@ -19,6 +19,12 @@ export const FAMILY_COLOR: Record<string, string> = {
   Legal: "#5f7a2f",
   Healthcare: "#1f9e9e",
   "Retail & Consumer": "#c97b12",
+  Engineering: "#3d6fb4",
+  "Science & Research": "#2a8c6a",
+  "Design & Creative": "#c0508e",
+  Education: "#d08a1e",
+  "Social Impact": "#9a5ab8",
+  "Hospitality & Travel": "#d4693a",
 };
 export const colorOf = (family?: string) => (family && FAMILY_COLOR[family]) || "#8b95aa";
 

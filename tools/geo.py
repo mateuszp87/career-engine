@@ -129,3 +129,80 @@ def states_in(loc):
         if code in CODES:
             found.add(code)
     return sorted(found)
+
+
+# ---------- outside the US: country from a location string ----------
+# country: words that name it (the country, its code-ish forms, and the cities postings use)
+WORLD = {
+    "United Kingdom": "united kingdom|\\buk\\b|england|scotland|wales|northern ireland|london|manchester|edinburgh|glasgow|birmingham|bristol|leeds|cambridge, uk|oxford|belfast|canary wharf|reading, uk",
+    "Canada": "canada|toronto|vancouver|montreal|montréal|ottawa|calgary|edmonton|waterloo|ontario|quebec|québec|british columbia|alberta",
+    "Ireland": "ireland|dublin|cork|galway|limerick",
+    "Germany": "germany|deutschland|berlin|munich|münchen|frankfurt|hamburg|cologne|köln|düsseldorf|dusseldorf|stuttgart",
+    "France": "france|paris|lyon|marseille|toulouse|nice, fr",
+    "Netherlands": "netherlands|amsterdam|rotterdam|the hague|utrecht|eindhoven",
+    "Switzerland": "switzerland|zurich|zürich|geneva|basel|lausanne|zug",
+    "Spain": "spain|madrid|barcelona|valencia|málaga|malaga",
+    "Italy": "italy|milan|milano|rome|roma|turin",
+    "Portugal": "portugal|lisbon|lisboa|porto|braga",
+    "Poland": "poland|warsaw|krakow|kraków|wroclaw|wrocław|gdansk|gdańsk|poznan|poznań",
+    "Sweden": "sweden|stockholm|gothenburg|malmö",
+    "Denmark": "denmark|copenhagen",
+    "Norway": "norway|oslo",
+    "Finland": "finland|helsinki",
+    "Belgium": "belgium|brussels|antwerp",
+    "Austria": "austria|vienna|wien|salzburg",
+    "Czechia": "czech|prague|brno",
+    "Romania": "romania|bucharest|cluj",
+    "Greece": "greece|athens|thessaloniki",
+    "Israel": "israel|tel aviv|jerusalem|haifa|herzliya",
+    "United Arab Emirates": "united arab emirates|\\buae\\b|dubai|abu dhabi",
+    "Saudi Arabia": "saudi|riyadh|jeddah",
+    "India": "india|bangalore|bengaluru|mumbai|hyderabad|pune|chennai|gurgaon|gurugram|delhi|noida|kolkata|ahmedabad",
+    "Singapore": "singapore",
+    "Hong Kong": "hong kong",
+    "Japan": "japan|tokyo|osaka|kyoto",
+    "South Korea": "korea|seoul",
+    "China": "china|shanghai|beijing|shenzhen|guangzhou|hangzhou|suzhou|chengdu",
+    "Taiwan": "taiwan|taipei|hsinchu",
+    "Australia": "australia|sydney|melbourne|brisbane|perth|canberra|adelaide",
+    "New Zealand": "new zealand|auckland|wellington",
+    "Philippines": "philippines|manila|makati|taguig|cebu",
+    "Malaysia": "malaysia|kuala lumpur|penang|petaling jaya",
+    "Indonesia": "indonesia|jakarta",
+    "Thailand": "thailand|bangkok",
+    "Vietnam": "vietnam|ho chi minh|hanoi",
+    "Mexico": "mexico|méxico|cdmx|guadalajara|monterrey",
+    "Brazil": "brazil|brasil|são paulo|sao paulo|rio de janeiro",
+    "Argentina": "argentina|buenos aires",
+    "Colombia": "colombia|bogotá|bogota|medellín|medellin",
+    "Chile": "chile|santiago",
+    "Peru": "peru|lima",
+    "Costa Rica": "costa rica",
+    "South Africa": "south africa|johannesburg|cape town",
+    "Nigeria": "nigeria|lagos",
+    "Kenya": "kenya|nairobi",
+    "Egypt": "egypt|cairo",
+    "Turkey": "turkey|türkiye|istanbul",
+    "Ukraine": "ukraine|kyiv",
+    "Hungary": "hungary|budapest",
+    "Estonia": "estonia|tallinn",
+    "Lithuania": "lithuania|vilnius",
+    "Serbia": "serbia|belgrade",
+    "Bulgaria": "bulgaria|sofia",
+    "Pakistan": "pakistan|karachi|lahore",
+    "Puerto Rico": "puerto rico|san juan, pr",
+}
+_WORLD_RX = [(c, re.compile(rf"(?<![a-z])(?:{w})(?![a-z])", re.I)) for c, w in WORLD.items()]
+
+
+def countries(loc, us_places=None):
+    """Every country a location names. US places count as United States."""
+    found = []
+    if us_places:
+        found.append("United States")
+    for c, rx in _WORLD_RX:
+        if rx.search(loc or "") and c not in found:
+            found.append(c)
+    if not found and re.search(r"united states|\busa?\b|\bu\.s\.", loc or "", re.I):
+        found.append("United States")
+    return found

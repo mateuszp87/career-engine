@@ -1,5 +1,6 @@
 "use client";
 import { useMemo, useState } from "react";
+import { MAJORS, MAJOR_NAMES } from "@/lib/majors";
 import { useRouter } from "next/navigation";
 import { CITIES } from "@/lib/score";
 import { useProfile } from "@/lib/store";
@@ -21,6 +22,7 @@ function Toggle({ on, onClick, children }: { on: boolean; onClick: () => void; c
   );
 }
 
+const GOV = new Set(["Government", "Public Sector"]);
 type Props = { paths: Path[]; companyNames: string[]; industries: string[] };
 
 // Wait for the saved profile to load, then start the form from it
@@ -34,6 +36,7 @@ function Form({ paths, companyNames, industries, saved, setSaved }: Props & { sa
   const [p, setP] = useState<Profile>(() => ({ ...BLANK, ...(saved ?? {}) }));
   const [pathQ, setPathQ] = useState("");
   const [coQ, setCoQ] = useState("");
+  const [majorQ, setMajorQ] = useState("");
   const router = useRouter();
 
   const families = useMemo(() => {
@@ -44,8 +47,15 @@ function Form({ paths, companyNames, industries, saved, setSaved }: Props & { sa
       if (!m.has(x.family)) m.set(x.family, []);
       m.get(x.family)!.push(x);
     }
-    return [...m.entries()];
+    // Government paths go last: they're there if you want them, not the default
+    return [...m.entries()].sort((a, b) => Number(GOV.has(a[0])) - Number(GOV.has(b[0])));
   }, [paths, pathQ]);
+  const majors = p.majors ?? [];
+  const majorHits = majorQ.length >= 2 ? MAJOR_NAMES.filter((m) => m.toLowerCase().includes(majorQ.toLowerCase()) && !majors.includes(m)).slice(0, 6) : [];
+  const addMajor = (m: string) => {
+    setP({ ...p, majors: [...majors, m], paths: [...new Set([...p.paths, ...MAJORS[m]])].slice(0, 12) });
+    setMajorQ("");
+  };
 
   const flip = <K extends keyof Profile>(k: K, v: string) => {
     const arr = p[k] as unknown as string[];
@@ -62,7 +72,7 @@ function Form({ paths, companyNames, industries, saved, setSaved }: Props & { sa
     <div className="mx-auto max-w-3xl space-y-6">
       <div>
         <h1 className="text-2xl font-bold">{saved ? "Your setup" : "Set up your search"}</h1>
-        <p className="text-muted">Two minutes. This drives your feed, your fit scores, and when the calendar tells you to network. Saved on this device only.</p>
+        <p className="text-muted">Two minutes. This drives your feed, your fit scores, and when the calendar tells you to network. Saved on this device, and to your account when you sign in.</p>
       </div>
 
       <section className="card space-y-4 p-5">
@@ -82,11 +92,26 @@ function Form({ paths, companyNames, industries, saved, setSaved }: Props & { sa
       </section>
 
       <section className="card space-y-3 p-5">
+        <div><span className="label">Your major</span><p className="text-sm text-muted">Any major works: engineering, nursing, design, history, all of it. We pre-pick the paths people with your major usually start in. Change them below.</p></div>
+        <div className="relative">
+          <input className="input" placeholder="Type your major: mechanical engineering, psychology, finance…" value={majorQ} onChange={(e) => setMajorQ(e.target.value)}
+            onKeyDown={(e) => { if (e.key === "Enter" && majorHits[0]) { e.preventDefault(); addMajor(majorHits[0]); } }} aria-label="Major" />
+          {majorHits.length > 0 && (
+            <ul className="panel absolute z-20 mt-1 w-full p-1 text-sm shadow-lg">
+              {majorHits.map((m) => <li key={m}><button type="button" className="w-full rounded-md px-2.5 py-1.5 text-left hover:bg-accent-soft" onClick={() => addMajor(m)}>{m}</button></li>)}
+            </ul>
+          )}
+        </div>
+        {majors.length > 0 && <div className="flex flex-wrap gap-2">{majors.map((m) => <Toggle key={m} on onClick={() => setP({ ...p, majors: majors.filter((x) => x !== m) })}>{m} ✕</Toggle>)}</div>}
+        {majorQ.length >= 2 && !majorHits.length && <p className="text-xs text-muted">Not on our list yet. Pick paths below that match what you want to do.</p>}
+      </section>
+
+      <section className="card space-y-3 p-5">
         <div className="flex items-end justify-between gap-3">
           <div><span className="label">Career paths</span><p className="text-sm text-muted">Pick 2 to 8. We also show the paths next to them unless you turn that off.</p></div>
           <span className="text-sm font-semibold text-accent">{p.paths.length} picked</span>
         </div>
-        <input className="input" placeholder="Search paths: strategy, banking, sales, policy…" value={pathQ} onChange={(e) => setPathQ(e.target.value)} />
+        <input className="input" placeholder="Search paths: mechanical, nursing, UX, banking, sales…" value={pathQ} onChange={(e) => setPathQ(e.target.value)} />
         <div className="max-h-96 space-y-3 overflow-y-auto pr-1">
           {families.map(([fam, list]) => (
             <div key={fam}>

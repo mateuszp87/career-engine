@@ -31,6 +31,7 @@ export interface Job {
   geo?: [number, number][]; // coordinates of each US place in the posting
   places?: string[]; // "Seattle, WA"
   states?: string[];
+  countries?: string[]; // "United States", "United Kingdom"...
 }
 
 // How gettable a role is straight out of school
@@ -86,6 +87,7 @@ export interface Profile {
   companies: string[];
   needsSponsorship: boolean;
   usOnly: boolean;
+  majors?: string[];
 }
 
 export interface Filters {
@@ -111,6 +113,7 @@ export interface Filters {
   exclude: string[]; // words that knock a role out ("sales", "sdr")
   excludeCompanies: string[];
   companies: string[];
+  countries: string[]; // empty = use usOnly
 }
 export interface Near { label: string; lat: number; lng: number; miles: number }
 
@@ -154,4 +157,5 @@ export const EMPTY_FILTERS: Filters = {
   exclude: [],
   excludeCompanies: [],
   companies: [],
+  countries: [],
 };

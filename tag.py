@@ -129,12 +129,40 @@ RULES += [
     ("energy_commodities", r"\benergy (trading|trader|analyst|markets|origination)|commodit(y|ies)|power (markets|trading)|\bgas (trading|marketing)|\borigination (analyst|associate)"),
     ("education_programs", r"teaching fellow|corps member|teach for america|\bteacher\b|education (program|fellow)|\btutor\b"),
 ]
+RULES += [
+    ("ml_eng", r"machine learning (engineer|intern)|\bml (engineer|intern)|\bai (engineer|intern)|applied (ai|ml)|deep learning|\bllm\b|computer vision|\bnlp\b"),
+    ("data_eng", r"data engineer|analytics engineer|\betl\b|data platform|data infrastructure"),
+    ("hardware_eng", r"electrical engineer|hardware (engineer|design)|embedded|firmware|\bfpga\b|\basic\b|circuit|\bpcb\b|\brf (engineer|design)|signal processing|power electronics|silicon (design|validation|engineer)|chip design|design verification|semiconductor|\bee intern"),
+    ("mech_eng", r"mechanical (engineer|design)|thermal engineer|\bhvac\b|mechatronic|design engineer(?!.*(software|electrical))"),
+    ("aero_eng", r"aerospace|aeronautic|avionics|propulsion|flight (test|sciences)|spacecraft|satellite|launch vehicle|\bgnc\b|guidance,? navigation"),
+    ("civil_eng", r"civil engineer|structural engineer|geotechnical|transportation engineer|water resources|construction (engineer|management|project|manager|intern)|site engineer|\bsurveyor|\bestimator|field engineer(?=.*construct)"),
+    ("chem_eng", r"chemical engineer|process engineer|materials (engineer|scientist)|polymer|metallurg|refinery"),
+    ("biomed_eng", r"biomedical|bioengineer|medical device|clinical engineer"),
+    ("manufacturing_eng", r"manufacturing engineer|industrial engineer|quality (engineer|assurance engineer)|production engineer|supplier quality|reliability engineer|test engineer|\blean\b|continuous improvement"),
+    ("robotics", r"robotic|autonomy|perception (engineer|intern)|controls engineer|automation engineer|\bplc\b"),
+    ("env_eng", r"environmental (engineer|scientist|specialist|analyst|health|intern)|\behs\b|water quality|ecolog|conservation|wildlife|forestry|geolog|hydrolog|geoscien|\bgis (analyst|technician|intern|specialist)"),
+    ("life_sci_research", r"lab(oratory)? (technician|associate|assistant|intern)|research (associate|assistant|technician)(?=.*(bio|lab|cell|molec|chem|immun|genom|scien))|biolog|biochem|molecular|cell (biology|culture|therapy)|genomic|immunolog|microbiolog|neurosci|bioinformatic|\bchemist\b|biotech|protein|assay"),
+    ("physical_sci", r"physicist|\bphysics\b|optics|photonic|quantum (research|engineer|hardware|scientist)|astronom|mathematician|applied math"),
+    ("clinical_research", r"clinical (research|trial|data|study)|\bcra\b|regulatory affairs|pharmacovigilance|medical (affairs|science liaison|writer)"),
+    ("healthcare_clinical", r"\bnurs(e|ing)\b|\brn\b|physician assistant|pharmac(ist|y (intern|technician|resident))|physical therap|occupational therap|medical assistant|patient care|\bdental|radiolog|respiratory therap|\bemt\b|paramedic|dietitian|sonograph|phlebotom|medical scribe|caregiver|\bcna\b"),
+    ("psych_social", r"psycholog|social work|case manager|behavior(al)? (therap|tech|analyst|health)|\baba\b|\bmental health|counselor|youth (program|worker|development)|community health worker"),
+    ("graphic_design", r"graphic design|visual designer|brand design|motion (design|graphics)|illustrat|art director|creative (designer|intern|production)|animator|\b3d artist|game (artist|designer)"),
+    ("writing_editorial", r"copywrit|content writer|(?<!video )\beditor\b|editorial|journalis|reporter|technical writer|proofread|\bwriter\b"),
+    ("film_video", r"video (producer|editor|production|intern)|videograph|\bfilm\b|cinematograph|post[- ]production|camera|broadcast|podcast|audio (engineer|producer)|sound (design|engineer)"),
+    ("architecture", r"architect(ural)? (designer|intern|assistant)|\barchitect\b(?!.*(software|solution|cloud|data|enterprise|security|system|salesforce|network|infrastructure))|interior design|landscape architect|urban design"),
+    ("fashion", r"fashion|apparel (design|develop)|textile|\bstylist\b|footwear (design|develop)"),
+    ("arts_culture", r"\bmusic\b|museum|curator|curatorial|gallery|arts administration|theat(er|re)|performing arts|orchestra"),
+    ("hospitality", r"\bhotel|hospitality|front desk|guest (services|experience)|concierge|restaurant (manager|operations)|culinary|\bchef\b|food (and|&) beverage|event (coordinator|planner|planning)|travel (agent|coordinator|consultant)"),
+    ("aviation_ops", r"\bpilot\b(?!.*program)|aviation|airline|flight attendant|air traffic|cadet pilot"),
+    ("agriculture_food", r"agricultur|agronom|food scien|\bcrop|\bfarm\b|horticult|animal (science|health|care)|veterinar"),
+]
 RULES.append(("customer_ops", r"customer experience|customer support|customer operations|support (specialist|associate|"
                              r"agent|representative)|community (associate|manager)|member services"))
 RULES.append(("eng_other", r"engineer|technician|mechanic|machinist|drafter|\bcad\b|fabricat|assembl|welder|"
                           r"electrician|scientist|lab |laborator|\bphd\b|chemist|biolog|physic|manufactur|"
                           r"maintenance|repair|apprentice(ship)?$|production (worker|operator|associate)"))
 COMPILED = [(pid, re.compile(rx, re.I)) for pid, rx in RULES]
+TECH_ARCH = re.compile(r"software|solution|cloud|data|enterprise|security|system|salesforce|network|infrastructure|technical|platform|\bit\b|ai\b", re.I)
 
 # Titles that say nothing about the path on their own ("Analyst", "Associate") borrow from the
 # company's own path list in feeds.csv. Kept off for engineering-only titles.
@@ -284,8 +312,10 @@ def paths_of(title, dept, company_paths):
             break  # the title is the better signal; use the department only when the title says nothing
     if "fpa" in found and set(found) & {"ib", "restructuring", "valuation_advisory", "corp_dev", "strat_fin"}:
         found.remove("fpa")  # "Financial Analyst" at a bank is a banking title, not FP&A
+    if "architecture" in found and TECH_ARCH.search(title or ""):
+        found.remove("architecture")  # "Solutions Architect" is a tech job, not a building
     if "eng_other" in found and len(found) > 1:
-        found = [f for f in found if f != "eng_other"] + ["eng_other"]
+        found = [f for f in found if f != "eng_other"]  # a specific field beats the catch-all
     if not found and GENERIC.match(title or "") and company_paths:
         found = [p.strip() for p in company_paths.split(",")][:2]
     return found[:3]

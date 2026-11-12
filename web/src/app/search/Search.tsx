@@ -2,6 +2,7 @@
 import { useRouter, useSearchParams } from "next/navigation";
 import { useEffect, useMemo, useState } from "react";
 import LocationPicker from "@/components/LocationPicker";
+import COUNTRY_WORDS from "@/lib/countries.json";
 import SplitList from "@/components/SplitList";
 import { useSearch } from "@/components/useSearch";
 import { CITIES, LEVEL_NAMES } from "@/lib/score";
@@ -11,10 +12,11 @@ import { EMPTY_FILTERS, REACH, type Filters, type Level, type Profile, type Reac
 
 type P = { id: string; name: string; family: string };
 const SIZES = ["Startup", "Growth", "Mid", "Large"];
-const EXAMPLES = ["bizops new grad sf", "finance roles in texas", "strategy near austin within 50 miles", "new grad seattle that sponsor visas", "sales in miami not sdr", "government jobs in virginia"];
+const EXAMPLES = ["mechanical engineering internship", "bizops new grad sf", "nursing new grad", "ux design new grad", "software engineer in london", "finance roles in texas", "biology research assistant", "marketing internship near chicago"];
 const MODES = [["remote", "Remote"], ["hybrid", "Hybrid"], ["onsite", "In office"]] as const;
 const PAY = [0, 50000, 70000, 90000, 120000];
-type Facets = Record<"reach" | "level" | "mode" | "size" | "industry" | "state" | "company" | "paths", Record<string, number>> & { pay: number; sponsorNo: number };
+const COUNTRIES = ["United States", ...Object.keys(COUNTRY_WORDS).sort()];
+type Facets = Record<"reach" | "level" | "mode" | "size" | "industry" | "state" | "country" | "company" | "paths", Record<string, number>> & { pay: number; sponsorNo: number };
 
 // Only what differs from the defaults goes in the link
 function packFilters(f: Filters) {
@@ -85,7 +87,7 @@ export default function Search({ paths, info, industries, companyNames }: { path
     set({ [k]: a.includes(v) ? a.filter((x) => x !== v) : [...a, v] } as Partial<Filters>);
   };
   const activeCount = f.levels.length + f.paths.length + f.cities.length + f.industries.length + f.sizes.length + (f.postedWithin ? 1 : 0) + (f.closingSoon ? 1 : 0) + (f.hideNoSponsor ? 1 : 0)
-    + (f.near ? 1 : 0) + f.states.length + f.workModes.length + (f.minPay ? 1 : 0) + f.exclude.length + f.companies.length + f.excludeCompanies.length;
+    + (f.near ? 1 : 0) + f.states.length + f.countries.length + f.workModes.length + (f.minPay ? 1 : 0) + f.exclude.length + f.companies.length + f.excludeCompanies.length;
   const go = (text: string) => { setInput(text); setQ(text); setPage(0); };
   const u = res?.understood;
   const coHits = coQ.length >= 2 ? companyNames.filter((c) => c.toLowerCase().includes(coQ.toLowerCase()) && !f.companies.includes(c) && !f.excludeCompanies.includes(c)).slice(0, 6) : [];
@@ -108,6 +110,13 @@ export default function Search({ paths, info, industries, companyNames }: { path
         {pathHits.map((p) => <button key={p.id} className="block text-left text-accent" onClick={() => { flip("paths", p.id); setPathQ(""); }}>+ {p.name}</button>)}
         <label className="flex gap-2"><input type="checkbox" checked={f.includeAdjacent} onChange={(e) => set({ includeAdjacent: e.target.checked })} />Include paths next to these</label></div>
       <div className="space-y-2"><div className="label">Where</div>
+        <select className="input" aria-label="Country" value={f.countries.length ? "pick" : f.usOnly ? "us" : "any"}
+          onChange={(e) => { const v = e.target.value; if (v === "us") set({ countries: [], usOnly: true }); else if (v === "any") set({ countries: [], usOnly: false }); else if (v !== "pick") set({ countries: [...new Set([...f.countries, v])], usOnly: false }); }}>
+          <option value="us">United States and remote</option><option value="any">Anywhere in the world</option>
+          {f.countries.length > 0 && <option value="pick">{f.countries.join(", ")}</option>}
+          {COUNTRIES.filter((c) => !f.countries.includes(c)).map((c) => <option key={c} value={c}>{c}{fc?.country?.[c] ? ` (${fc.country[c]})` : ""}</option>)}
+        </select>
+        {f.countries.length > 0 && <div className="flex flex-wrap gap-1.5">{f.countries.map((c) => <button key={c} className="chip chip-on" onClick={() => set({ countries: f.countries.filter((x) => x !== c), usOnly: f.countries.length === 1 })}>{c} ✕</button>)}</div>}
         <LocationPicker f={f} set={set} />
         <div className="flex flex-wrap gap-1.5">{Object.keys(CITIES).map((c) => <button key={c} className={`chip ${f.cities.includes(c) ? "chip-on" : ""}`} onClick={() => flip("cities", c)}>{c}</button>)}</div></div>
       <div className="space-y-2"><div className="label">Work setup and pay</div>
@@ -146,7 +155,6 @@ export default function Search({ paths, info, industries, companyNames }: { path
       <div className="space-y-2"><div className="label">Trust and eligibility</div>
         <label className="flex gap-2"><input type="checkbox" checked={f.hideGhost} onChange={(e) => set({ hideGhost: e.target.checked })} />Hide roles reposted 3+ times</label>
         <label className="flex gap-2"><input type="checkbox" checked={f.hideNoSponsor} onChange={(e) => set({ hideNoSponsor: e.target.checked })} />Hide roles that say they don&apos;t sponsor visas{!f.hideNoSponsor && fc?.sponsorNo ? <span className="text-faint"> ({fc.sponsorNo})</span> : null}</label>
-        <label className="flex gap-2"><input type="checkbox" checked={f.usOnly} onChange={(e) => set({ usOnly: e.target.checked })} />US and remote only</label>
         <label className="flex gap-2"><input type="checkbox" checked={f.undergradOnly} onChange={(e) => set({ undergradOnly: e.target.checked })} />Hide MBA and PhD roles</label></div>
       <button className="text-accent" onClick={() => { setF(EMPTY_FILTERS); setPage(0); }}>Reset filters</button>
     </div>
@@ -165,7 +173,7 @@ export default function Search({ paths, info, industries, companyNames }: { path
           {saved.map((s) => <SavedChip key={s.id} s={s} profile={profile} onOpen={() => openSaved(s)} onDelete={() => setSaved(saved.filter((x) => x.id !== s.id))} />)}
         </div>
       )}
-      {u && (u.paths.length + u.cities.length + u.levels.length + u.industries.length + u.companies.length + u.states.length + u.workModes.length + u.exclude.length + (u.near ? 1 : 0) + (u.minPay ? 1 : 0) + (u.sponsorship ? 1 : 0) + (u.classYear ? 1 : 0) > 0) && (
+      {u && (u.paths.length + u.cities.length + u.levels.length + u.industries.length + u.companies.length + u.states.length + u.countries.length + u.workModes.length + u.exclude.length + (u.near ? 1 : 0) + (u.minPay ? 1 : 0) + (u.sponsorship ? 1 : 0) + (u.classYear ? 1 : 0) > 0) && (
         <div className="flex flex-wrap items-center gap-1.5 text-sm"><span className="text-muted">Searching for</span>
           {u.paths.slice(0, u.paths.length > 6 ? 4 : 6).map((p) => <span key={p} className="chip chip-on">{name[p] ?? p}</span>)}
           {u.paths.length > 6 && <span className="chip chip-on" title={u.paths.slice(4).map((p) => name[p] ?? p).join(", ")}>+{u.paths.length - 4} more paths</span>}
@@ -175,6 +183,7 @@ export default function Search({ paths, info, industries, companyNames }: { path
           {u.companies.map((c) => <span key={c} className="chip chip-on">{c}</span>)}
           {u.near && <span className="chip chip-on">within {u.near.miles} mi of {u.near.label}</span>}
           {u.states.map((s) => <span key={s} className="chip chip-on">in {s}</span>)}
+          {u.countries.map((c) => <span key={c} className="chip chip-on">in {c}</span>)}
           {u.workModes.map((m) => <span key={m} className="chip chip-on">{MODES.find((x) => x[0] === m)?.[1]}</span>)}
           {u.minPay > 0 && <span className="chip chip-on">${Math.round(u.minPay / 1000)}k+</span>}
           {u.sponsorship && <span className="chip chip-on">Sponsors visas</span>}
@@ -209,7 +218,7 @@ export default function Search({ paths, info, industries, companyNames }: { path
           {open && <div className="panel p-5 [&>div]:grid [&>div]:gap-5 sm:[&>div]:grid-cols-2 xl:[&>div]:grid-cols-3">{filters}</div>}
           {fc && res && res.total > 8 && (
             <div className="space-y-1.5 text-sm">
-              {([["company", "Companies", "companies"], ["state", "States", "states"], ["industry", "Industries", "industries"]] as const).map(([k, label, fk]) => {
+              {([["company", "Companies", "companies"], ["state", "States", "states"], ["country", "Countries", "countries"], ["industry", "Industries", "industries"]] as const).map(([k, label, fk]) => {
                 const list = Object.entries(fc[k]).filter(([v]) => !(f[fk] as string[]).includes(v)).slice(0, 8);
                 if (list.length < 2) return null;
                 return (
