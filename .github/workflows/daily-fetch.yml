@@ -2,7 +2,7 @@ name: Daily job fetch
 
 on:
   schedule:
-    - cron: "17 13 * * *"   # every day, about 5:17am Pacific
+    - cron: "41 10 * * *"   # every day, about 2:41am Pacific (an off-peak slot so GitHub runs it on time)
   workflow_dispatch:          # lets you run it by hand from the Actions tab
 
 permissions:

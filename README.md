@@ -85,7 +85,7 @@ python fetch.py --only "Ramp,Plaid"     # just a few companies
 python tag.py                           # tag what's open
 ```
 
-It runs on its own every morning through GitHub Actions (`.github/workflows/daily-fetch.yml`)
+It runs on its own every night (about 2:41am Pacific) through GitHub Actions (`.github/workflows/daily-fetch.yml`)
 and commits the updated data. You can also run it by hand from the Actions tab.
 
 ## Adding a company
