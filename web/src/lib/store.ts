@@ -47,13 +47,29 @@ function read<T>(key: string, fallback: T): T {
   cache.set(key, { raw, val });
   return val;
 }
-function write(key: string, v: unknown) {
+export const SYNC_KEYS = ["ce.profile", "ce.apps", "ce.cal", "ce.contacts", "ce.conn", "ce.seen"] as const;
+
+export function readRaw(key: string): unknown {
+  try {
+    const raw = localStorage.getItem(key);
+    return raw ? JSON.parse(raw) : null;
+  } catch {
+    return null;
+  }
+}
+// Writes coming from the cloud mark themselves so the sync layer doesn't push them straight back
+export function writeFromCloud(key: string, v: unknown) {
+  write(key, v, true);
+}
+
+function write(key: string, v: unknown, fromCloud = false) {
   try {
     localStorage.setItem(key, JSON.stringify(v));
   } catch {
     cache.set(key, { raw: JSON.stringify(v), val: v }); // private mode: keep it in memory
   }
   window.dispatchEvent(new Event(`store:${key}`));
+  if (!fromCloud) window.dispatchEvent(new CustomEvent("store:changed", { detail: key }));
 }
 
 const subscribe = (key: string) => (cb: () => void) => {

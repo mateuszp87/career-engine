@@ -1,6 +1,7 @@
 "use client";
 import Link from "next/link";
 import { usePathname } from "next/navigation";
+import { useUser } from "@/lib/auth";
 
 const LINKS = [
   { href: "/", label: "Home", icon: "M3.5 11 12 4l8.5 7v8.5a1 1 0 0 1-1 1H15v-6H9v6H4.5a1 1 0 0 1-1-1z" },
@@ -26,6 +27,7 @@ export function Mark({ className = "h-7 w-7" }: { className?: string }) {
 export default function Nav() {
   const p = usePathname();
   const on = (h: string) => (h === "/" ? p === "/" : p.startsWith(h));
+  const { user, ready, enabled } = useUser();
   return (
     <>
       <header className="sticky top-0 z-20 border-b border-line bg-bg/85 backdrop-blur-md">
@@ -42,7 +44,12 @@ export default function Nav() {
               </Link>
             ))}
           </nav>
-          <Link href="/onboarding" className="ml-auto text-sm font-semibold text-muted hover:text-ink">Your setup</Link>
+          <div className="ml-auto flex items-center gap-4 text-sm font-semibold">
+            <Link href="/onboarding" className="text-muted hover:text-ink">Your setup</Link>
+            {enabled && ready && (user
+              ? <Link href="/account" className="grid h-8 w-8 place-items-center rounded-full bg-accent-soft text-accent" title={user.email ?? "Account"}>{(user.email ?? "?")[0].toUpperCase()}</Link>
+              : <Link href="/account" className="btn !py-1.5">Sign in</Link>)}
+          </div>
         </div>
       </header>
       <nav className="fixed inset-x-0 bottom-0 z-20 grid grid-cols-6 border-t border-line bg-card/95 pb-[env(safe-area-inset-bottom)] backdrop-blur sm:hidden" aria-label="Main">
