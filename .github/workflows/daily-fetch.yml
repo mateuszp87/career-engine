@@ -29,6 +29,10 @@ jobs:
           USAJOBS_EMAIL: ${{ secrets.USAJOBS_EMAIL }}
       - run: python tag.py
       - run: python tools/export_web.py
+      - name: Pull job facts (rules + overnight batch)
+        run: python tools/extract_facts.py
+        env:
+          ANTHROPIC_API_KEY: ${{ secrets.ANTHROPIC_API_KEY }}
       - name: Load into Supabase
         run: python tools/load_supabase.py
         env:

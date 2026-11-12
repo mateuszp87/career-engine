@@ -31,6 +31,14 @@ def num(v):
         return None
 
 
+def load_facts(keys):
+    p = os.path.join(ROOT, "data", "job_facts.csv")
+    if not os.path.exists(p):
+        return []
+    import csv
+    return [r for r in csv.DictReader(open(p, encoding="utf-8")) if r["key"] in keys]
+
+
 def build():
     paths = [
         {"id": p["id"], "name": p["name"], "family": p.get("family", ""), "adjacent": p.get("adjacent", []),
@@ -112,6 +120,9 @@ def main():
     db.upsert("companies", companies, "slug")
     db.upsert("jobs", jobs, "key")
     db.upsert("job_tags", tags, "key")
+    facts = load_facts({j["key"] for j in jobs})
+    db.upsert("job_facts", facts, "key,field")
+    print(f"facts {len(facts)}")
     # Close what disappeared, but never on a bad night (tiny export = broken fetch, not a hiring freeze)
     gone = sorted(set(db.open_keys()) - {j["key"] for j in jobs})
     if len(jobs) > 1000:
