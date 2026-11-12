@@ -1,0 +1,20 @@
+name: Probe big-company job feeds
+
+on:
+  workflow_dispatch:
+    inputs:
+      only:
+        description: "Optional: company names separated by spaces (quote multi-word names)"
+        default: ""
+
+jobs:
+  probe:
+    runs-on: ubuntu-latest
+    timeout-minutes: 60
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+      - run: pip install requests
+      - run: python tools/probe_ats.py ${{ github.event.inputs.only }}
