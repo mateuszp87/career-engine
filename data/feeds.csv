@@ -802,3 +802,419 @@ ClassDojo,Growth,Education,"software_eng, product_design, education_programs",As
 Multiverse,Growth,Education,"education_programs, sales_dev, customer_success",Ashby,multiverse
 Springboard,Growth,Education,"education_programs, sales_dev",Greenhouse,springboard
 Khan Academy,Growth,Nonprofit & Education,"education_programs, software_eng, product_design",Greenhouse,khanacademy
+Ginkgo Bioworks,,Healthcare & Life Sciences,"life_sci_research, chem_eng",Greenhouse,ginkgobioworks
+Insitro,,Healthcare & Life Sciences,"life_sci_research, ml_eng",Ashby,insitro
+Butterfly Network,,Healthcare & Life Sciences,"biomed_eng, hardware_eng",Greenhouse,butterflynetwork
+Outset Medical,,Healthcare & Life Sciences,"biomed_eng, healthcare_clinical",Greenhouse,outsetmedical
+One Medical,,Healthcare & Life Sciences,"healthcare_clinical, healthcare_admin",Greenhouse,onemedical
+Forward,,Healthcare & Life Sciences,"healthcare_clinical, software_eng",Greenhouse,forward
+Included Health,,Healthcare & Life Sciences,"healthcare_clinical, healthcare_admin",Lever,includedhealth
+Talkspace,,Healthcare & Life Sciences,"psych_social, growth_marketing",Greenhouse,talkspace
+Color Health,,Healthcare & Life Sciences,"healthcare_clinical, clinical_research",Ashby,color-health
+Twist Bioscience,,Healthcare & Life Sciences,"life_sci_research, chem_eng",Greenhouse,twistbioscience
+Motional,,Automotive & Mobility,"robotics, ml_eng",Greenhouse,motional
+Bird,,Automotive & Mobility,"ops_supply_chain, bizops",Greenhouse,bird
+Astranis,,Industrials & Manufacturing,"aero_eng, hardware_eng",Greenhouse,astranis
+Hermeus,,Industrials & Manufacturing,"aero_eng, mech_eng",Lever,hermeus
+Divergent,,Industrials & Manufacturing,"manufacturing_eng, mech_eng",Greenhouse,divergent
+Machina Labs,,Industrials & Manufacturing,"manufacturing_eng, robotics",Ashby,machina-labs
+Markforged,,Industrials & Manufacturing,"mech_eng, hardware_eng",Greenhouse,markforged
+Agility Robotics,,Industrials & Manufacturing,"robotics, mech_eng",Greenhouse,agilityrobotics
+Skydio,,Industrials & Manufacturing,"robotics, hardware_eng, aero_eng",Ashby,skydio
+Apptronik,,Industrials & Manufacturing,"robotics, mech_eng",Greenhouse,apptronik
+Bright Machines,,Industrials & Manufacturing,"robotics, manufacturing_eng",Lever,brightmachines
+Sila Nanotechnologies,,Energy & Climate,"chem_eng, manufacturing_eng",Greenhouse,silananotechnologies
+Fervo Energy,,Energy & Climate,"env_eng, mech_eng, energy_commodities",Greenhouse,fervoenergy
+Palmetto,,Energy & Climate,"sales_dev, energy_commodities",Greenhouse,palmetto
+Rondo Energy,,Energy & Climate,"mech_eng, chem_eng",Greenhouse,rondoenergy
+Twelve,,Energy & Climate,chem_eng,Ashby,twelve
+Everlane,,Retail & E-commerce,"fashion, merchandising",Greenhouse,everlane
+Gopuff,,Retail & E-commerce,"ops_supply_chain, bizops",Lever,gopuff
+Blue Bottle Coffee,,Hospitality & Food Service,"hospitality, brand_marketing",Lever,bluebottlecoffee
+Sonder,,Hospitality & Food Service,"hospitality, ops_supply_chain",Ashby,sonder
+Hopper,,Hospitality & Food Service,"hospitality, data_science, growth_marketing",Ashby,hopper
+OpenTable,,Hospitality & Food Service,"hospitality, sales_dev",Greenhouse,opentable
+Bungie,,Gaming,"graphic_design, software_eng",Greenhouse,bungie
+Supercell,,Gaming,"graphic_design, software_eng",Ashby,supercell
+Second Dinner,,Gaming,"graphic_design, software_eng",Ashby,seconddinner
+A24,,Media & Entertainment,"film_video, media_business, brand_marketing",Greenhouse,a24
+Vox Media,,Media & Entertainment,"writing_editorial, film_video, advertising",Greenhouse,voxmedia
+Semafor,,Media & Entertainment,writing_editorial,Greenhouse,semafor
+The New York Times,,Media & Entertainment,"writing_editorial, data_science, product_mgmt",Greenhouse,thenewyorktimes
+Cameo,,Media & Entertainment,"bd_partnerships, social_content",Greenhouse,cameo
+Achievement First,,Education,education_programs,Greenhouse,achievementfirst
+GiveDirectly,,Nonprofit & Education,"nonprofit, intl_development, data_analytics",Greenhouse,givedirectly
+charity: water,,Nonprofit & Education,"nonprofit, brand_marketing",Lever,charitywater
+DonorsChoose,,Nonprofit & Education,"nonprofit, education_programs",Greenhouse,donorschoose
+Mozilla,,Nonprofit & Education,"software_eng, public_policy",Greenhouse,mozilla
+Acumen,,Nonprofit & Education,"intl_development, vc",Greenhouse,acumen
+Lemonade,,Insurance,"insurance_actuarial, data_science, customer_ops",Ashby,lemonade
+Ethos,,Insurance,"insurance_actuarial, growth_marketing",Greenhouse,ethos
+Rocket Lawyer,,Legal,"legal, customer_ops",Greenhouse,rocketlawyer
+Fundrise,,Construction & Real Estate,"real_estate, re_finance, fund_ops",Lever,fundrise
+project44,,Transportation & Logistics,"ops_supply_chain, sales_dev",Greenhouse,project44
+ShipBob,,Transportation & Logistics,"ops_supply_chain, sales_dev",Greenhouse,shipbobinc
+Locus Robotics,,Transportation & Logistics,"robotics, ops_supply_chain",Greenhouse,locusrobotics
+Pivot Bio,,Agriculture & Food,"agriculture_food, life_sci_research",Greenhouse,pivotbio
+Carbon Robotics,,Agriculture & Food,"robotics, agriculture_food",Ashby,carbon-robotics
+True Anomaly,,Defense & Intelligence,"aero_eng, software_eng",Greenhouse,trueanomalyinc
+Hawkeye 360,,Defense & Intelligence,"aero_eng, hardware_eng",Greenhouse,hawkeye360
+Hudl,,Sports,"sports_business, sales_dev, software_eng",Greenhouse,hudl
+Teamworks,,Sports,"sports_business, sales_dev, customer_success",Ashby,teamworks
+AST SpaceMobile,,Telecom,"aero_eng, hardware_eng",Greenhouse,astspacemobile
+Benesch,,Startups & Venture-Backed Tech,"civil_eng, program_mgmt, aviation_ops, mech_eng",Greenhouse,alfredbeneschco
+FeverUp,,Startups & Venture-Backed Tech,"sales_dev, real_estate, account_exec, corp_accounting",Greenhouse,feverup
+ConvenientMD,,Healthcare & Life Sciences,"healthcare_clinical, eng_other, fpa",Greenhouse,convenientmd
+Freeform,,Industrials & Manufacturing,"eng_other, hardware_eng, software_eng",Greenhouse,freeformfuturecorp
+CannonDesign,,Startups & Venture-Backed Tech,"architecture, civil_eng, robotics, program_mgmt",Greenhouse,cannondesign
+DV Trading,,Startups & Venture-Backed Tech,"sales_trading, software_eng, eng_other, quant",Greenhouse,dvtrading
+Celonis,,Startups & Venture-Backed Tech,"account_exec, mgmt_consulting, eng_other, product_mgmt",Greenhouse,celonis
+Canonical,,Enterprise Software,"eng_other, bd_partnerships, corp_accounting, account_exec",Greenhouse,canonical
+General Matter,,Startups & Venture-Backed Tech,"eng_other, software_eng, hardware_eng, robotics",Greenhouse,generalmatter
+EquipmentShare,,Startups & Venture-Backed Tech,"corp_accounting, eng_other, mech_eng, data_analytics",Greenhouse,equipmentsharecom
+HubSpot,,Enterprise Software,account_exec,Greenhouse,hubspotjobs
+AnthroMed Education (School Services),,Startups & Venture-Backed Tech,"psych_social, healthcare_clinical",Greenhouse,anthromededucation
+Cottingham & Butler,,Insurance,"account_exec, customer_success, insurance_actuarial, software_eng",Greenhouse,cottinghambutlerinsuranceservicesinc
+DRW ,,Startups & Venture-Backed Tech,"eng_other, data_analytics, crypto, sales_enablement",Greenhouse,drweng
+Bybit,,Startups & Venture-Backed Tech,"risk_compliance, eng_other, bd_partnerships, crypto",Greenhouse,bybit
+Graphcore,,Startups & Venture-Backed Tech,"eng_other, hardware_eng, ops_supply_chain, hospitality",Greenhouse,graphcore
+DEPT®,,Advertising & Marketing Services,"customer_success, growth_marketing, graphic_design, eng_other",Greenhouse,dept
+Addepar,,Startups & Venture-Backed Tech,"data_science, corp_accounting, revops, sales_dev",Greenhouse,addepar1
+Connecteam,,Startups & Venture-Backed Tech,"account_exec, software_eng, data_analytics, sales_dev",Greenhouse,connecteam
+Defense Unicorns,,Startups & Venture-Backed Tech,"sales_dev, software_eng, data_eng, account_exec",Greenhouse,defenseunicorns
+Arc Boat Company,,Startups & Venture-Backed Tech,"eng_other, mech_eng, hardware_eng, manufacturing_eng",Greenhouse,arcboatcompany
+Crystal Dynamics,,Startups & Venture-Backed Tech,"eng_other, graphic_design",Greenhouse,crystaldynamics
+Chainguard,,Startups & Venture-Backed Tech,"account_exec, sales_dev, solutions_eng, customer_success",Greenhouse,chainguard
+Cresta,,Startups & Venture-Backed Tech,"eng_other, account_exec, solutions_eng, brand_marketing",Greenhouse,cresta
+ALKU,,Startups & Venture-Backed Tech,"account_exec, ops_supply_chain",Greenhouse,alku
+Dark Wolf Solutions,,Startups & Venture-Backed Tech,"eng_other, software_eng, it_cyber, data_eng",Greenhouse,darkwolfsolutions
+ClassPass,,Startups & Venture-Backed Tech,"account_exec, growth_marketing, customer_success, sales_dev",Greenhouse,classpass
+Awin ,,Startups & Venture-Backed Tech,"corp_accounting, customer_success, software_eng, mgmt_consulting",Greenhouse,awin
+Golden Hippo,,Startups & Venture-Backed Tech,"social_content, legal, bd_partnerships, growth_marketing",Greenhouse,goldenhippo
+Brandwatch,,Startups & Venture-Backed Tech,"sales_dev, account_exec",Greenhouse,brandwatch
+Wellhub,,Startups & Venture-Backed Tech,"customer_success, sales_dev, account_exec, data_analytics",Greenhouse,gympass
+G-P,,Startups & Venture-Backed Tech,"people_hr, sales_dev, data_science, customer_success",Greenhouse,globalizationpartners
+Hillel International,,Startups & Venture-Backed Tech,"media_business, nonprofit, psych_social, real_estate",Greenhouse,hillel
+Enova International,,Startups & Venture-Backed Tech,"risk_compliance, data_analytics, data_science, legal",Greenhouse,enova
+Clinton Foundation,,Startups & Venture-Backed Tech,"social_content, arts_culture, education_programs, event_marketing",Greenhouse,clintonfoundation
+Griffis Residential,,Startups & Venture-Backed Tech,"real_estate, eng_other, customer_ops, rotational_program",Greenhouse,griffisresidential
+Eulerity,,Startups & Venture-Backed Tech,"software_eng, solutions_eng, account_exec, ml_eng",Greenhouse,eulerity
+Holder Construction,,Construction & Real Estate,"eng_other, corp_accounting, program_mgmt",Greenhouse,holderconstruction
+Appian Corporation ,,Startups & Venture-Backed Tech,"mgmt_consulting, account_exec, it_cyber, customer_success",Greenhouse,appian
+Core One,,Startups & Venture-Backed Tech,"eng_other, data_science, data_eng, program_mgmt",Greenhouse,coreone
+Axle,,Healthcare & Life Sciences,"data_science, life_sci_research, clinical_research, customer_success",Greenhouse,axle
+"ePlus Technology, inc.",,Startups & Venture-Backed Tech,"account_exec, customer_success, solutions_eng, bd_partnerships",Greenhouse,eplusinc
+Crexi,,Startups & Venture-Backed Tech,"account_exec, sales_dev, product_design, software_eng",Greenhouse,crexi
+Hootsuite,,Startups & Venture-Backed Tech,"software_eng, account_exec, sales_dev, corp_accounting",Greenhouse,hootsuite
+Aquatic Capital Management,,Startups & Venture-Backed Tech,"quant, software_eng, fpa, investor_relations",Greenhouse,aquaticcapitalmanagement
+Capco,,Startups & Venture-Backed Tech,"data_science, data_analytics, asset_mgmt, software_eng",Greenhouse,capco
+Helsing,,Startups & Venture-Backed Tech,"eng_other, corp_accounting, data_science, hardware_eng",Greenhouse,helsing
+"Flagship Pioneering, Inc.",,Startups & Venture-Backed Tech,"eng_other, life_sci_research, risk_compliance, corp_accounting",Greenhouse,flagshippioneeringinc
+Engine,,Startups & Venture-Backed Tech,"account_exec, customer_success, bd_partnerships, advertising",Greenhouse,engine
+GuidePoint Security,,Cybersecurity,"account_exec, it_cyber, brand_marketing, eng_other",Greenhouse,guidepointsecurity
+Harness ,,Startups & Venture-Backed Tech,"software_eng, solutions_eng, sales_dev, customer_ops",Greenhouse,harnessinc
+Enviva,,Startups & Venture-Backed Tech,"eng_other, ops_supply_chain, hr_consulting, corp_accounting",Greenhouse,enviva
+Housecall Pro,,Startups & Venture-Backed Tech,"sales_dev, account_exec, customer_success, product_mgmt",Greenhouse,housecall
+DoiT,,Startups & Venture-Backed Tech,"it_cyber, valuation_advisory, customer_success, account_exec",Greenhouse,doitintl
+Flow Traders,,Startups & Venture-Backed Tech,"quant, sales_trading, data_eng, people_hr",Greenhouse,flowtraders
+Genius Sports,,Startups & Venture-Backed Tech,"bd_partnerships, corp_accounting, product_mgmt, growth_marketing",Greenhouse,geniussports
+Hawthorne Machinery Co.,,Startups & Venture-Backed Tech,"eng_other, account_exec, program_mgmt",Greenhouse,hawthornemachineryco
+Dexory,,Startups & Venture-Backed Tech,"eng_other, customer_success, account_exec, merchandising",Greenhouse,dexory
+HackerRank Careers,,Startups & Venture-Backed Tech,"customer_success, customer_ops, software_eng, solutions_eng",Greenhouse,hackerrank
+Fresh Prints,,Startups & Venture-Backed Tech,"people_hr, customer_success, corp_accounting, ops_supply_chain",Greenhouse,freshprints
+Armada,,Startups & Venture-Backed Tech,"eng_other, legal, corp_accounting, mech_eng",Greenhouse,armada
+AccuWeather Careers,,Startups & Venture-Backed Tech,"social_content, account_exec, advertising, bd_partnerships",Greenhouse,accuweather
+Domino,,Startups & Venture-Backed Tech,"solutions_eng, software_eng, customer_success, mgmt_consulting",Greenhouse,dominodatalab
+Blue Rose Research,,Startups & Venture-Backed Tech,"data_science, software_eng, bd_partnerships, social_content",Greenhouse,blueroseresearch
+ACLU of Northern California,,Startups & Venture-Backed Tech,legal,Greenhouse,aclunc
+DYOPATH,,Startups & Venture-Backed Tech,"it_cyber, eng_other, media_business",Greenhouse,dyopath
+CASE Agency,,Startups & Venture-Backed Tech,customer_success,Greenhouse,caseagency
+Accenture Federal Services,,Startups & Venture-Backed Tech,"data_science, eng_other, corp_strategy, gov_contracting",Greenhouse,accenturefederalservices
+Exiger,,Startups & Venture-Backed Tech,"customer_success, eng_other, account_exec, customer_ops",Greenhouse,exiger
+Human Interest,,Startups & Venture-Backed Tech,"customer_success, account_exec, customer_ops, risk_compliance",Greenhouse,humaninterest
+CLEAR - Corporate,,Startups & Venture-Backed Tech,"people_hr, sales_dev, customer_success, eng_other",Greenhouse,clear
+Garner Health,,Startups & Venture-Backed Tech,"eng_other, data_science, data_eng, product_mgmt",Greenhouse,garnerhealth
+Cognite - AI for Industry,,Startups & Venture-Backed Tech,"ops_supply_chain, eng_other, data_science, data_eng",Greenhouse,cognite
+Formic,,Startups & Venture-Backed Tech,"customer_success, robotics, gtm_strategy, eng_other",Greenhouse,formic
+DigiCert,,Cybersecurity,"account_exec, software_eng, sales_dev, customer_success",Greenhouse,digicert
+Financial Times,,Startups & Venture-Backed Tech,"social_content, eng_other, bd_partnerships, data_analytics",Greenhouse,financialtimes33
+‎ConnectWise,,Startups & Venture-Backed Tech,"account_exec, customer_success, sales_dev, software_eng",Greenhouse,connectwise
+BeyondTrust,,Cybersecurity,"customer_success, account_exec, it_cyber, fpa",Greenhouse,beyondtrust
+DataCamp,,Startups & Venture-Backed Tech,"data_science, solutions_eng, eng_other, brand_marketing",Greenhouse,datacamp
+CloudKitchens,,Startups & Venture-Backed Tech,"account_exec, mech_eng, eng_other, corp_accounting",Greenhouse,css
+Algolia,,Startups & Venture-Backed Tech,"account_exec, software_eng, customer_success, eng_other",Greenhouse,algolia
+Goodfire,,Startups & Venture-Backed Tech,"solutions_eng, data_science, account_exec, bizops",Greenhouse,goodfire
+8am,,Startups & Venture-Backed Tech,"software_eng, sales_dev, account_exec, bizops",Greenhouse,affinipay1
+GWI,,Startups & Venture-Backed Tech,"account_exec, product_mgmt, social_content, sales_dev",Greenhouse,globalwebindex
+AlayaCare,,Startups & Venture-Backed Tech,"software_eng, corp_accounting, people_hr, mgmt_consulting",Greenhouse,alayacare
+"AssetWatch, Inc.",,Startups & Venture-Backed Tech,"corp_accounting, sales_dev, customer_ops, account_exec",Greenhouse,assetwatch
+Eudia,,Startups & Venture-Backed Tech,"eng_other, solutions_eng, product_mgmt, gov_consulting",Greenhouse,eudia
+Graviton Research Capital LLP,,Startups & Venture-Backed Tech,"quant, sales_trading, software_eng, manufacturing_eng",Greenhouse,gravitonresearchcapital
+Horace Mann ,,Insurance,"it_cyber, mgmt_consulting, risk_compliance, data_eng",Greenhouse,horacemannservicecorporation
+"AiDASH, Inc.",,Startups & Venture-Backed Tech,"software_eng, customer_success, eng_other, bd_partnerships",Greenhouse,aidashinc
+Bridgewater Associates,,Investment Management,"equity_research, asset_mgmt, hospitality, graphic_design",Greenhouse,bridgewater89
+Businessolver,,Startups & Venture-Backed Tech,"mgmt_consulting, program_mgmt, data_analytics, strat_fin",Greenhouse,businessolver
+Atari ,,Gaming,"startup_generalist, bizops, corp_accounting, robotics",Greenhouse,atariinc
+BerlinRosen,,Startups & Venture-Backed Tech,"account_exec, social_content, real_estate, sports_business",Greenhouse,berlinrosen
+Broadsign Careers,,Startups & Venture-Backed Tech,"software_eng, customer_success, brand_marketing, solutions_eng",Greenhouse,broadsign
+Planful,,Enterprise Software,"solutions_eng, architecture, sales_dev, tech_consulting",Greenhouse,hostanalytics
+ALX Africa,,Startups & Venture-Backed Tech,"hospitality, brand_marketing",Greenhouse,alxafrica
+Bitmovin,,Startups & Venture-Backed Tech,"software_eng, ml_eng, eng_other, customer_success",Greenhouse,bitmovin
+Branch Metrics,,Startups & Venture-Backed Tech,"sales_dev, fpa, growth_marketing, software_eng",Greenhouse,branchmetrics
+Engineers Gate,,Startups & Venture-Backed Tech,"quant, data_eng, corp_accounting, it_cyber",Greenhouse,engineersgate
+Haize Labs,,Startups & Venture-Backed Tech,software_eng,Greenhouse,haizelabs
+HERE,,Startups & Venture-Backed Tech,"sales_enablement, sales_dev, people_hr",Greenhouse,hereio
+Businessolver - Invitation Only Job Board,,Startups & Venture-Backed Tech,"product_mgmt, software_eng",Greenhouse,businessolverinvitationonly
+ ALO,,Startups & Venture-Backed Tech,"merchandising, corp_accounting, people_hr",Greenhouse,aloyoga
+Esri,,Startups & Venture-Backed Tech,"customer_success, corp_accounting, software_eng, bd_partnerships",Greenhouse,esri
+Charlie Health,,Healthcare & Life Sciences,customer_success,Greenhouse,charliehealth
+Fanatics Collectibles,,Startups & Venture-Backed Tech,"product_mgmt, customer_success, bizops, ops_supply_chain",Greenhouse,fanaticscollectibles
+Datavant,,Startups & Venture-Backed Tech,"customer_success, ops_supply_chain, gov_audit",Greenhouse,datavant2
+Eating Recovery Center,,Healthcare & Life Sciences,healthcare_clinical,Greenhouse,erc8585757pathlight53t353
+Cortica,,Startups & Venture-Backed Tech,psych_social,Greenhouse,cortica
+AppsFlyer,,Startups & Venture-Backed Tech,"software_eng, customer_success, account_exec, it_cyber",Greenhouse,appsflyer
+NewRocket,,Startups & Venture-Backed Tech,"data_science, solutions_eng, account_exec, tech_consulting",Greenhouse,highmetric
+eMAG,,Retail & E-commerce,"data_science, strat_fin, merchandising, fpa",Greenhouse,emag
+Edmentum,,Startups & Venture-Backed Tech,"education_programs, bd_partnerships, robotics, gtm_strategy",Greenhouse,edmentum
+Endor Labs,,Startups & Venture-Backed Tech,"account_exec, software_eng, solutions_eng, manufacturing_eng",Greenhouse,endorlabs
+Everlaw,,Startups & Venture-Backed Tech,"account_exec, customer_success, revops, program_mgmt",Greenhouse,everlaw
+Glance,,Startups & Venture-Backed Tech,"data_science, bd_partnerships, bizops, program_mgmt",Greenhouse,glance
+Harbor,,Startups & Venture-Backed Tech,"legal, mgmt_consulting, ops_supply_chain, people_hr",Greenhouse,harborglobal
+Eon,,Startups & Venture-Backed Tech,"account_exec, bd_partnerships, brand_marketing, solutions_eng",Greenhouse,eonio
+Culture Amp,,Startups & Venture-Backed Tech,"customer_success, account_exec, it_cyber, solutions_eng",Greenhouse,cultureamp
+commercetools,,Startups & Venture-Backed Tech,"eng_other, software_eng, customer_success, growth_marketing",Greenhouse,commercetools
+At-Bay,,Startups & Venture-Backed Tech,"insurance_actuarial, pricing, software_eng, sales_dev",Greenhouse,atbayjobs
+Censys,,Startups & Venture-Backed Tech,"customer_success, account_exec, bd_partnerships, product_mgmt",Greenhouse,censys
+Freenome,,Healthcare & Life Sciences,"life_sci_research, software_eng, eng_other, clinical_research",Greenhouse,freenome
+CoLab Software,,Startups & Venture-Backed Tech,"solutions_eng, bd_partnerships, mech_eng, account_exec",Greenhouse,colabsoftware
+GoCardless,,Fintech & Payments,"eng_other, solutions_eng, data_analytics, data_science",Greenhouse,gocardless
+BambooHR,,Enterprise Software,"product_mgmt, eng_other, account_exec, it_cyber",Greenhouse,bamboohr17
+Customer.io,,Startups & Venture-Backed Tech,"software_eng, account_exec, customer_success, gtm_strategy",Greenhouse,customerio
+Billtrust US Careers,,Startups & Venture-Backed Tech,"customer_success, account_exec, software_eng, program_mgmt",Greenhouse,billtrust
+Easygo,,Startups & Venture-Backed Tech,"customer_success, risk_compliance, software_eng, bd_partnerships",Greenhouse,easygo
+Eve,,Startups & Venture-Backed Tech,"customer_success, solutions_eng, revops, sales_dev",Greenhouse,eve
+Fleetio,,Startups & Venture-Backed Tech,"software_eng, account_exec, sales_dev, brand_marketing",Greenhouse,fleetio
+Forbes,,Media & Entertainment,"social_content, film_video, it_cyber, people_hr",Greenhouse,forbes
+Blueprint Technologies,,Startups & Venture-Backed Tech,"customer_ops, ops_supply_chain, data_eng, corp_accounting",Greenhouse,bpcs
+Forma.ai,,Startups & Venture-Backed Tech,"software_eng, ops_supply_chain, data_analytics, account_exec",Greenhouse,formaaiinc
+Coast,,Startups & Venture-Backed Tech,"account_exec, eng_other, bizops, risk_compliance",Greenhouse,coast
+CommerceIQ,,Startups & Venture-Backed Tech,"customer_success, software_eng, data_science, sales_dev",Greenhouse,commerceiq
+ComplyAdvantage,,Startups & Venture-Backed Tech,"customer_success, account_exec, product_marketing, tech_consulting",Greenhouse,complyadvantage
+Eleos Health,,Startups & Venture-Backed Tech,"eng_other, account_exec, customer_success, software_eng",Greenhouse,eleoshealth
+"Gravitics, Inc",,Startups & Venture-Backed Tech,"eng_other, mech_eng, aero_eng, merchandising",Greenhouse,graviticsinc
+ANINE BING,,Startups & Venture-Backed Tech,"corp_accounting, graphic_design, fpa",Greenhouse,aninebing
+Hover,,Startups & Venture-Backed Tech,"eng_other, customer_ops, customer_success, product_mgmt",Greenhouse,hover
+Britive,,Startups & Venture-Backed Tech,"software_eng, eng_other, customer_success, bd_partnerships",Greenhouse,britive
+Dataiku,,Startups & Venture-Backed Tech,"account_exec, software_eng, solutions_eng, hr_consulting",Greenhouse,dataiku
+Dialpad,,Startups & Venture-Backed Tech,"account_exec, social_content, sales_dev, solutions_eng",Greenhouse,dialpad
+Diligent Corporation,,Enterprise Software,"software_eng, customer_success, product_mgmt, product_marketing",Greenhouse,diligentcorporation
+FourKites,,Startups & Venture-Backed Tech,"customer_success, product_mgmt, ops_supply_chain, growth_marketing",Greenhouse,fourkites
+Cleo (India) ,,Startups & Venture-Backed Tech,"eng_other, software_eng, customer_success, program_mgmt",Greenhouse,cleoindia
+"ASSYST, Inc.",,Startups & Venture-Backed Tech,"software_eng, bd_partnerships, eng_other, solutions_eng",Greenhouse,assystinc
+Buzz Solutions,,Startups & Venture-Backed Tech,"data_science, solutions_eng, sales_dev, corp_accounting",Greenhouse,buzzsolutions
+Cedar,,Startups & Venture-Backed Tech,"eng_other, software_eng, solutions_eng, legal",Greenhouse,careportalinc
+Extend,,Startups & Venture-Backed Tech,"fraud_trust_safety, data_analytics, customer_success, sales_dev",Greenhouse,extend
+Augury,,Startups & Venture-Backed Tech,"account_exec, customer_success, growth_marketing, marketing_ops",Greenhouse,augury
+Corelight,,Startups & Venture-Backed Tech,"customer_success, account_exec, eng_other, sales_dev",Greenhouse,corelight
+Everway,,Startups & Venture-Backed Tech,"customer_success, sales_dev, data_analytics, revops",Greenhouse,everway
+CodePath,,Startups & Venture-Backed Tech,"bd_partnerships, product_mgmt, data_science, writing_editorial",Greenhouse,codepath
+Evolve,,Startups & Venture-Backed Tech,"product_mgmt, product_design, sales_dev, data_eng",Greenhouse,evolvevacationrental
+Arena Club,,Startups & Venture-Backed Tech,"software_eng, customer_success, treasury, graphic_design",Greenhouse,arenaclub
+Fleetworthy ,,Startups & Venture-Backed Tech,"software_eng, product_mgmt, ops_supply_chain",Greenhouse,bestpass
+Clariti Cloud Inc.,,Startups & Venture-Backed Tech,"tech_consulting, eng_other, sales_dev, data_science",Greenhouse,clariticloudinc
+East Harlem Tutorial Program,,Startups & Venture-Backed Tech,education_programs,Greenhouse,eastharlemtutorialprogram
+Finite State,,Startups & Venture-Backed Tech,"eng_other, sales_dev, mgmt_consulting, data_science",Greenhouse,finitestate
+Health-eCommerce.com,,Startups & Venture-Backed Tech,"software_eng, sales_dev, customer_ops, bizops",Greenhouse,fsastorecom
+Automattic Careers,,Startups & Venture-Backed Tech,"legal, sales_dev, software_eng, product_mgmt",Greenhouse,automatticcareers
+Candid,,Startups & Venture-Backed Tech,"account_exec, bizops",Greenhouse,candid
+Airship,,Startups & Venture-Backed Tech,"bd_partnerships, software_eng, account_exec, sales_dev",Greenhouse,airship
+Appspace,,Startups & Venture-Backed Tech,"account_exec, sales_dev, it_cyber",Greenhouse,appspace
+ClearGov,,Startups & Venture-Backed Tech,"account_exec, customer_ops, revops, sales_dev",Greenhouse,cleargov
+HopSkipDrive,,Startups & Venture-Backed Tech,"software_eng, customer_success, sales_dev, product_design",Greenhouse,hopskipdrive
+ArmorCode Inc.,,Startups & Venture-Backed Tech,"customer_success, sales_dev, product_mgmt",Greenhouse,armorcode
+Cellanome,,Startups & Venture-Backed Tech,"eng_other, people_hr, chem_eng",Greenhouse,cellanome
+"Citrus Health Group, Inc",,Healthcare & Life Sciences,social_content,Greenhouse,citrushealthgroup
+Debut Biotech,,Startups & Venture-Backed Tech,"eng_other, chem_eng",Greenhouse,debutbiotech25
+Arkestro,,Startups & Venture-Backed Tech,"mgmt_consulting, sales_dev, data_science, software_eng",Greenhouse,arkestroinc
+Cardata,,Startups & Venture-Backed Tech,"sales_dev, data_analytics, customer_ops, product_mgmt",Greenhouse,cardata
+Found Industries,,Startups & Venture-Backed Tech,"life_sci_research, data_eng, robotics, program_mgmt",Greenhouse,foundenergy
+GoFasti,,Startups & Venture-Backed Tech,"sales_dev, eng_other",Greenhouse,gofasti
+12twenty,,Startups & Venture-Backed Tech,"account_exec, gtm_strategy, sales_dev, product_marketing",Greenhouse,12twenty
+Compliancy Group LLC.,,Startups & Venture-Backed Tech,"account_exec, sales_dev, customer_success, solutions_eng",Greenhouse,compliancygroupllc
+Hologram,,Startups & Venture-Backed Tech,"account_exec, sales_dev, revops",Greenhouse,hologram
+ACI Learning,,Startups & Venture-Backed Tech,revops,Greenhouse,acilearning
+Aligned,,Startups & Venture-Backed Tech,"sales_dev, software_eng, product_design, product_mgmt",Greenhouse,aligned
+Deeplocal,,Startups & Venture-Backed Tech,eng_other,Greenhouse,deeplocal
+DIG INN Support,,Startups & Venture-Backed Tech,startup_generalist,Greenhouse,diginn
+Guidewheel,,Startups & Venture-Backed Tech,"account_exec, sales_dev, eng_other",Greenhouse,guidewheel
+Hughes Hubbard & Reed LLP,,Startups & Venture-Backed Tech,"bd_partnerships, eng_other",Greenhouse,hugheshubbardreedllp
+Cortex,,Startups & Venture-Backed Tech,"sales_dev, software_eng, data_eng",Greenhouse,cortex
+ Higher Logic,,Startups & Venture-Backed Tech,"account_exec, sales_dev, mgmt_consulting",Greenhouse,higherlogic
+Holwell Shuster & Goldberg LLP,,Startups & Venture-Backed Tech,,Greenhouse,hsgllp
+Champion,,Startups & Venture-Backed Tech,sales_dev,Greenhouse,championhq
+Meridial,,AI,"startup_generalist, corp_accounting, insurance_actuarial, gov_audit",Greenhouse,agency
+BlueSky Telepsych,,Healthcare & Life Sciences,healthcare_clinical,Greenhouse,blueskytelepsych
+Comprehensive Mobile Care,,Healthcare & Life Sciences,"healthcare_clinical, account_exec, chief_of_staff, people_hr",Greenhouse,comprehensivemobilecare
+Green Thumb,,Startups & Venture-Backed Tech,account_exec,Greenhouse,greenthumbindustries
+Curaleaf ,,Startups & Venture-Backed Tech,"corp_accounting, risk_compliance",Greenhouse,curaleaf
+Axiom Talent Platform,,Legal,"legal, commercial_banking, mgmt_consulting, real_estate",Greenhouse,axiomtalentplatform
+Guidepost Montessori,,Education,education_programs,Greenhouse,guidepostmontessori
+gorjana,,Retail & E-commerce,"fashion, account_exec, ops_supply_chain, graphic_design",Greenhouse,gorjana
+CHAOS Industries,,Startups & Venture-Backed Tech,"data_science, eng_other, hardware_eng, bizops",Greenhouse,chaosindustries
+Ennoble Care,,Healthcare & Life Sciences,"healthcare_clinical, hardware_eng",Greenhouse,ennoblecare
+CookUnity,,Startups & Venture-Backed Tech,"hospitality, eng_other, ops_supply_chain, bizops",Greenhouse,cookunity
+Blackbird Health,,Healthcare & Life Sciences,corp_accounting,Greenhouse,blackbirdhealth
+Human Agency,,Startups & Venture-Backed Tech,chief_of_staff,Greenhouse,humanagency
+Blank Street,,Hospitality & Food Service,,Greenhouse,blankstreet
+Cortland,,Startups & Venture-Backed Tech,"mgmt_consulting, customer_ops, eng_other, corp_accounting",Greenhouse,cortland
+Fictiv,,Startups & Venture-Backed Tech,"account_exec, program_mgmt, corp_accounting, legal",Greenhouse,fictiv
+2K,,Startups & Venture-Backed Tech,"graphic_design, software_eng, eng_other, audit",Greenhouse,2k
+Archer,,Startups & Venture-Backed Tech,"eng_other, aero_eng, robotics, corp_dev",Greenhouse,archer56
+Ensono,,Startups & Venture-Backed Tech,"eng_other, it_cyber, solutions_eng, tech_consulting",Greenhouse,ensono
+Heartflow,,Startups & Venture-Backed Tech,"risk_compliance, clinical_research, customer_success, customer_ops",Greenhouse,heartflowinc
+Diana Health,,Healthcare & Life Sciences,"healthcare_clinical, people_hr",Greenhouse,dianahealth94
+Ethos Life,,Insurance,"insurance_actuarial, ops_supply_chain, software_eng, account_exec",Greenhouse,ethoslife
+Firmus Technologies ,,Startups & Venture-Backed Tech,"eng_other, it_cyber, hardware_eng, manufacturing_eng",Greenhouse,firmus
+Crisp Recruit,,Startups & Venture-Backed Tech,"legal, corp_accounting, bd_partnerships, psych_social",Greenhouse,crisprecruit
+Altruist,,Startups & Venture-Backed Tech,"bd_partnerships, account_exec, customer_success, customer_ops",Greenhouse,altruist
+Gatik AI,,Startups & Venture-Backed Tech,"eng_other, program_mgmt, merchandising, mgmt_consulting",Greenhouse,gatikaiinc
+Echodyne Corp,,Startups & Venture-Backed Tech,"software_eng, hardware_eng, eng_other, program_mgmt",Greenhouse,echodynecorp
+Fastly,,Startups & Venture-Backed Tech,"legal, ops_supply_chain, account_exec, customer_success",Greenhouse,fastly
+Headlands Research,,Healthcare & Life Sciences,"clinical_research, life_sci_research, healthcare_clinical",Greenhouse,headlandsresearch
+Fetch,,Startups & Venture-Backed Tech,"account_exec, customer_success, data_analytics, bd_partnerships",Greenhouse,fetch
+Greenpoint Technologies,,Startups & Venture-Backed Tech,"eng_other, aero_eng, corp_accounting, merchandising",Greenhouse,greenpointtechnologies
+Clover Health,,Startups & Venture-Backed Tech,"healthcare_clinical, eng_other, insurance_actuarial, sales_enablement",Greenhouse,cloverhealth
+Dragos,,Cybersecurity,"eng_other, software_eng, data_eng, customer_success",Greenhouse,dragos
+Forgen,,Construction & Real Estate,"env_eng, civil_eng, program_mgmt, bd_partnerships",Greenhouse,forgen
+ABACUS,,Startups & Venture-Backed Tech,"eng_other, it_cyber, data_eng",Greenhouse,abacus
+AppDirect,,Startups & Venture-Backed Tech,"customer_success, account_exec, ops_supply_chain, marketing_ops",Greenhouse,appdirect
+GeoStabilization International,,Construction & Real Estate,"eng_other, program_mgmt, corp_accounting, people_hr",Greenhouse,geostabilizationinternational
+Focal Systems,,Startups & Venture-Backed Tech,"eng_other, data_science",Greenhouse,focalsystems
+Antora Energy,,Startups & Venture-Backed Tech,"eng_other, mech_eng, legal, people_hr",Greenhouse,antora
+Amae Health,,Healthcare & Life Sciences,"psych_social, bd_partnerships, healthcare_clinical",Greenhouse,amaehealth
+Convene Hospitality Group,,Startups & Venture-Backed Tech,"event_marketing, hospitality, bd_partnerships, data_analytics",Greenhouse,convene
+Farther,,Startups & Venture-Backed Tech,"bd_partnerships, wealth_mgmt, ops_supply_chain, corp_accounting",Greenhouse,fartherfinance
+Cloudbeds,,Startups & Venture-Backed Tech,"customer_success, customer_ops, growth_marketing, marketing_analytics",Greenhouse,cloudbeds
+Contentful,,Startups & Venture-Backed Tech,"account_exec, solutions_eng, software_eng",Greenhouse,contentful
+Aidoc,,Startups & Venture-Backed Tech,"customer_success, eng_other, data_science, solutions_eng",Greenhouse,aidocmedical
+Daybreak Health,,Healthcare & Life Sciences,psych_social,Greenhouse,daybreakhealth
+BILL,,Fintech & Payments,"account_exec, product_mgmt, bd_partnerships, software_eng",Greenhouse,billcom
+BlackSky,,Startups & Venture-Backed Tech,"eng_other, corp_accounting, mech_eng, social_content",Greenhouse,blacksky
+3Cloud,,Startups & Venture-Backed Tech,"data_eng, software_eng, solutions_eng, people_hr",Greenhouse,3cloud
+Altana ,,Startups & Venture-Backed Tech,"eng_other, product_mgmt, software_eng, ops_supply_chain",Greenhouse,altanaai
+Babylist,,Startups & Venture-Backed Tech,"product_design, software_eng, healthcare_admin, event_marketing",Greenhouse,babylist
+Hopscotch Primary Care,,Healthcare & Life Sciences,"healthcare_clinical, account_exec, people_hr",Greenhouse,hopscotchprimarycare
+Air,,Startups & Venture-Backed Tech,"solutions_eng, eng_other, data_science, account_exec",Greenhouse,air
+EBANX,,Fintech & Payments,"bd_partnerships, product_mgmt, data_science, legal",Greenhouse,ebanx
+Fender,,Startups & Venture-Backed Tech,"brand_marketing, growth_marketing, merchandising, hardware_eng",Greenhouse,fender
+Form Health,,Healthcare & Life Sciences,eng_other,Greenhouse,formhealth
+Akido,,Healthcare & Life Sciences,"psych_social, healthcare_clinical, ib, healthcare_admin",Greenhouse,akidolabs
+Authentic Brands Group ,,Startups & Venture-Backed Tech,"bd_partnerships, social_content, brand_marketing, fpa",Greenhouse,authenticbrandsgroup
+Gigs,,Startups & Venture-Backed Tech,"gtm_strategy, bd_partnerships, brand_marketing, chief_of_staff",Greenhouse,gigs
+Delfina,,Startups & Venture-Backed Tech,"psych_social, healthcare_clinical, software_eng, product_mgmt",Greenhouse,delfina
+Daymark Health,,Healthcare & Life Sciences,"healthcare_clinical, legal, healthcare_admin, psych_social",Greenhouse,daymarkhealth
+BarkleyOKRP,,Advertising & Marketing Services,"growth_marketing, advertising, software_eng, corp_accounting",Greenhouse,barkleyokrp
+Blue Water Thinking,,Healthcare & Life Sciences,biomed_eng,Greenhouse,bluewaterthinking
+Flex,,Startups & Venture-Backed Tech,"software_eng, risk_compliance, customer_success, product_design",Greenhouse,flex
+Arize AI,,Startups & Venture-Backed Tech,"account_exec, software_eng, solutions_eng, eng_other",Greenhouse,arizeai
+EarnIn,,Fintech & Payments,"software_eng, product_design, product_mgmt, eng_other",Greenhouse,earnin
+eClinical Solutions,,Startups & Venture-Backed Tech,"data_eng, software_eng, clinical_research, bd_partnerships",Greenhouse,eclinicalsolutions
+EnCharge AI,,Startups & Venture-Backed Tech,"eng_other, mech_eng, software_eng, hardware_eng",Greenhouse,enchargeai36
+Eqvilent,,Startups & Venture-Backed Tech,"software_eng, risk_compliance, eng_other, legal",Greenhouse,eqvilentjobs
+Hello Heart,,Startups & Venture-Backed Tech,"insurance_actuarial, eng_other, data_analytics, legal",Greenhouse,helloheart
+firsthand Health,,Healthcare & Life Sciences,"psych_social, legal, customer_ops, healthcare_clinical",Greenhouse,firsthand
+Guidelight Health,,Healthcare & Life Sciences,"healthcare_clinical, psych_social",Greenhouse,guidelighthealth
+Bevi,,Startups & Venture-Backed Tech,"account_exec, hardware_eng, manufacturing_eng, software_eng",Greenhouse,bevicareers
+Brooke Charter Schools,,Startups & Venture-Backed Tech,"education_programs, psych_social",Greenhouse,brookecharterschools
+Diverge Health,,Healthcare & Life Sciences,"mgmt_consulting, healthcare_admin, program_mgmt",Greenhouse,divergehealth
+Dream Live Prosper Communities,,Startups & Venture-Backed Tech,"eng_other, customer_ops, real_estate",Greenhouse,dreamliveprospermgmt
+Formation Bio,,Healthcare & Life Sciences,"data_science, software_eng, valuation_advisory, data_eng",Greenhouse,formationbio
+Arbor Energy,,Startups & Venture-Backed Tech,"eng_other, manufacturing_eng, mech_eng, corp_accounting",Greenhouse,arborenergy
+Blake Willson Group,,Startups & Venture-Backed Tech,"corp_accounting, fed_program_analysis, customer_ops, it_cyber",Greenhouse,blakewillsongroup
+Democracy Prep Public Schools,,Education,"education_programs, people_hr",Greenhouse,democracypreppublicschools
+Dyne Therapeutics,,Healthcare & Life Sciences,"eng_other, clinical_research, healthcare_admin, marketing_analytics",Greenhouse,dynetherapeutics
+dmg events,,Startups & Venture-Backed Tech,"account_exec, corp_accounting, brand_marketing, event_marketing",Greenhouse,dmgevents
+Ever,,Startups & Venture-Backed Tech,"mgmt_consulting, hospitality, eng_other, env_eng",Greenhouse,ever
+ExtraHop,,Startups & Venture-Backed Tech,"software_eng, customer_success, eng_other, solutions_eng",Greenhouse,extrahopnetworks
+Fidelity & Guaranty Life Insurance Company,,Insurance,"insurance_actuarial, ops_supply_chain, corp_accounting, asset_mgmt",Greenhouse,fidelityguarantylife
+GoStudent,,Startups & Venture-Backed Tech,"ops_supply_chain, customer_success, tax, people_hr",Greenhouse,gostudent
+Tend,,Healthcare & Life Sciences,healthcare_clinical,Greenhouse,hellotend
+Beacon Biosignals,,Startups & Venture-Backed Tech,"eng_other, ops_supply_chain, customer_success, software_eng",Greenhouse,beaconbiosignals
+Current,,Startups & Venture-Backed Tech,"data_analytics, software_eng, product_mgmt, ops_supply_chain",Greenhouse,current81
+FamilyWell,,Healthcare & Life Sciences,"psych_social, healthcare_clinical, ops_supply_chain",Greenhouse,familywell
+HugeInc,,Startups & Venture-Backed Tech,"product_design, bd_partnerships, software_eng, audit",Greenhouse,hugeinc
+Axonius,,Startups & Venture-Backed Tech,"account_exec, product_mgmt, customer_success, product_marketing",Greenhouse,axonius
+Behavox,,Startups & Venture-Backed Tech,"account_exec, event_marketing, fpa, people_hr",Greenhouse,behavox
+Blue State,,Startups & Venture-Backed Tech,"program_mgmt, advertising, product_mgmt, growth_marketing",Greenhouse,bluestatedigital
+Cadence Health,,Healthcare & Life Sciences,healthcare_clinical,Greenhouse,cadencehealth
+Airspace ,,Startups & Venture-Backed Tech,"ops_supply_chain, audit, people_hr",Greenhouse,airspace
+AlertMedia,,Startups & Venture-Backed Tech,"customer_success, product_mgmt, corp_accounting, account_exec",Greenhouse,alertmedia
+Celigo,,Enterprise Software,"brand_marketing, software_eng, data_eng, mech_eng",Greenhouse,celigo
+Bezos Academy,,Startups & Venture-Backed Tech,"education_programs, corp_accounting, graphic_design",Greenhouse,day1academies
+Hazel Health,,Healthcare & Life Sciences,psych_social,Greenhouse,hazel
+Hippo Insurance,,Insurance,"insurance_actuarial, people_hr, product_mgmt, data_science",Greenhouse,hippo70
+AttoTude,,Startups & Venture-Backed Tech,"mech_eng, hardware_eng, eng_other, chem_eng",Greenhouse,attotude
+Aviatrix,,Startups & Venture-Backed Tech,"eng_other, software_eng, it_cyber, solutions_eng",Greenhouse,aviatrix
+Connected Careers Page,,Startups & Venture-Backed Tech,"ops_supply_chain, eng_other, risk_compliance",Greenhouse,connectedcannabis
+"Definitive Healthcare, US",,Startups & Venture-Backed Tech,"account_exec, data_science, customer_success, sales_enablement",Greenhouse,definitivehc
+Elation Health,,Startups & Venture-Backed Tech,"solutions_eng, customer_success, customer_ops, account_exec",Greenhouse,elationhealth
+GOAT Group,,Startups & Venture-Backed Tech,"ops_supply_chain, account_exec, eng_other, growth_marketing",Greenhouse,goatgroup
+Hubble Network,,Startups & Venture-Backed Tech,"eng_other, software_eng, legal, energy_commodities",Greenhouse,hubblenetwork
+Array,,Startups & Venture-Backed Tech,"account_exec, software_eng, brand_marketing, customer_success",Greenhouse,array
+"Couchbase, Inc.",,Enterprise Software,"solutions_eng, product_mgmt, corp_accounting, data_science",Greenhouse,couchbaseinc
+Dashlane,,Startups & Venture-Backed Tech,"it_cyber, account_exec, software_eng, product_mgmt",Greenhouse,dashlane
+Databento,,Startups & Venture-Backed Tech,"software_eng, eng_other, account_exec, customer_ops",Greenhouse,databento
+Builders at Gigs,,Startups & Venture-Backed Tech,"eng_other, product_mgmt, software_eng, product_design",Greenhouse,engineeringatgigs
+Built Technologies,,Startups & Venture-Backed Tech,"product_mgmt, tech_consulting, software_eng, eng_other",Greenhouse,getbuilt
+66degrees,,Startups & Venture-Backed Tech,"account_exec, data_science, eng_other, software_eng",Greenhouse,66degrees
+American Institutes for Research,,Startups & Venture-Backed Tech,"quant, valuation_advisory, architecture, ops_supply_chain",Greenhouse,americaninstitutesforresearch
+Amperity,,Startups & Venture-Backed Tech,"software_eng, bd_partnerships, legal, eng_other",Greenhouse,amperity
+Ardent,,Startups & Venture-Backed Tech,"it_cyber, software_eng, data_science, program_mgmt",Greenhouse,ardentmc
+B-Stock,,Startups & Venture-Backed Tech,"customer_success, ops_supply_chain, marketing_ops, product_marketing",Greenhouse,bstocksolutions
+Credible,,Startups & Venture-Backed Tech,"product_mgmt, bd_partnerships, data_analytics, data_science",Greenhouse,credible
+Diligent Robotics,,Startups & Venture-Backed Tech,"eng_other, customer_success, manufacturing_eng, data_science",Greenhouse,diligentrobotics
+Electric Hydrogen,,Startups & Venture-Backed Tech,"eng_other, hardware_eng, mech_eng, software_eng",Greenhouse,eh2
+ElevateBio,,Healthcare & Life Sciences,"eng_other, life_sci_research, it_cyber, chem_eng",Greenhouse,elevatebio
+Honor,,Startups & Venture-Backed Tech,"software_eng, bd_partnerships, people_hr, mgmt_consulting",Greenhouse,honor
+Ackermann Group,,Startups & Venture-Backed Tech,"eng_other, real_estate, corp_accounting, fpa",Greenhouse,ackermanngroup
+Adaptive Biotechnologies,,Healthcare & Life Sciences,"risk_compliance, customer_success, software_eng, data_science",Greenhouse,adaptivebiotechnologies
+Calyxo,,Startups & Venture-Backed Tech,"eng_other, data_science, hardware_eng, merchandising",Greenhouse,calyxo
+Carta Healthcare,,Healthcare & Life Sciences,"clinical_research, eng_other",Greenhouse,cartahealthcare
+Cloud Chamber,,Startups & Venture-Backed Tech,"eng_other, graphic_design, writing_editorial",Greenhouse,cloudchamberen
+GiveWell,,Nonprofit & Education,"social_content, nonprofit, people_hr",Greenhouse,givewell
+House Rx,,Healthcare & Life Sciences,"healthcare_clinical, people_hr, product_mgmt, program_mgmt",Greenhouse,houserx
+Attain,,Startups & Venture-Backed Tech,"software_eng, data_science, legal, corp_accounting",Greenhouse,attain
+Capital Technology Group,,Startups & Venture-Backed Tech,"software_eng, people_hr, program_mgmt, bizops",Greenhouse,capitaltg
+Cockroach Labs,,Startups & Venture-Backed Tech,"account_exec, revops, fpa, eng_other",Greenhouse,cockroachlabs
+idea.ai,,Startups & Venture-Backed Tech,"social_content, customer_ops, corp_accounting, brand_marketing",Greenhouse,creativefabrica
+31st Union,,Startups & Venture-Backed Tech,"eng_other, product_design",Greenhouse,31stunion
+ApartmentIQ,,Startups & Venture-Backed Tech,"software_eng, product_mgmt, account_exec, data_science",Greenhouse,apartmentiq
+Bishop Fox,,Cybersecurity,"account_exec, mgmt_consulting, software_eng, brand_marketing",Greenhouse,bishopfox
+Bobbie,,Startups & Venture-Backed Tech,"ops_supply_chain, product_design",Greenhouse,bobbie
+Bugcrowd,,Cybersecurity,"it_cyber, customer_ops, software_eng, hardware_eng",Greenhouse,bugcrowd
+Datarails,,Startups & Venture-Backed Tech,"account_exec, customer_success, fpa, data_analytics",Greenhouse,datarails
+GiveCampus,,Startups & Venture-Backed Tech,"software_eng, account_exec, customer_success, bizops",Greenhouse,givecampus
+GoGuardian,,Startups & Venture-Backed Tech,"software_eng, customer_success, sales_enablement, mgmt_consulting",Greenhouse,goguardian
+Honeycomb Insurance,,Insurance,"insurance_actuarial, account_exec, brand_marketing, bizops",Greenhouse,honeycombinsurance
+Lume Deodorant,,Consumer Goods (CPG),"social_content, brand_marketing, risk_compliance, eng_other",Greenhouse,103644278
+Afresh,,Startups & Venture-Backed Tech,"solutions_eng, eng_other, account_exec, customer_success",Greenhouse,afresh
+Bondora,,Startups & Venture-Backed Tech,"bd_partnerships, brand_marketing, risk_compliance, software_eng",Greenhouse,bondora
+Capital Bank,,Commercial & Retail Banking,"customer_success, data_analytics",Greenhouse,capitalbank
+Carrot,,Healthcare & Life Sciences,"mgmt_consulting, data_analytics, product_mgmt, product_design",Greenhouse,carrotfertility
+Chronograph,,Startups & Venture-Backed Tech,"private_credit, pe, product_mgmt, customer_success",Greenhouse,chronograph
+eMoney Advisor,,Startups & Venture-Backed Tech,"customer_ops, brand_marketing, sales_enablement, ops_supply_chain",Greenhouse,emoneyadvisor
+Epic Kids Inc.,,Startups & Venture-Backed Tech,"software_eng, event_marketing, account_exec, mgmt_consulting",Greenhouse,epickids
+Galileo,,Healthcare & Life Sciences,"eng_other, healthcare_clinical",Greenhouse,galileo
+GITAI,,Startups & Venture-Backed Tech,"hardware_eng, corp_accounting, mech_eng, aero_eng",Greenhouse,gitai
+Hi Marley,,Startups & Venture-Backed Tech,"customer_success, data_analytics, mgmt_consulting, corp_accounting",Greenhouse,himarley
+5CA,,Startups & Venture-Backed Tech,customer_ops,Greenhouse,5ca
+Avantus,,Energy & Climate,"eng_other, program_mgmt, treasury, valuation_advisory",Greenhouse,avantus
+BaubleBar,,Retail & E-commerce,"social_content, merchandising, data_analytics, corp_accounting",Greenhouse,baublebar
+BigID,,Startups & Venture-Backed Tech,"eng_other, product_mgmt, software_eng, customer_success",Greenhouse,bigid
+Boulevard,,Startups & Venture-Backed Tech,"eng_other, product_mgmt, customer_ops, legal",Greenhouse,boulevard
+BuildOps,,Startups & Venture-Backed Tech,"software_eng, account_exec, eng_other, it_cyber",Greenhouse,buildops
+Cala Health,,Startups & Venture-Backed Tech,"corp_accounting, customer_success, risk_compliance, product_mgmt",Greenhouse,calahealth
+CopilotIQ,,Startups & Venture-Backed Tech,"software_eng, healthcare_clinical, bizops, eng_other",Greenhouse,copilotiq
+Copperstate Farms,,Startups & Venture-Backed Tech,eng_other,Greenhouse,copperstatefarms
+Cymulate,,Startups & Venture-Backed Tech,"solutions_eng, customer_success, account_exec, gov_contracting",Greenhouse,cymulate
+Dropzone AI,,Startups & Venture-Backed Tech,"account_exec, solutions_eng, software_eng, eng_other",Greenhouse,dropzoneai
