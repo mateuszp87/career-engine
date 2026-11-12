@@ -36,3 +36,7 @@ export const openByPath = () => {
   }
   return m;
 };
+
+// Every US city with coordinates and how many open roles it has (also served to the browser for autocomplete)
+let _cities: import("./score").City[] | null = null;
+export const cityList = () => (_cities ??= JSON.parse(fs.readFileSync(path.join(process.cwd(), "public", "us-cities.json"), "utf8")));

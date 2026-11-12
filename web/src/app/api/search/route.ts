@@ -1,5 +1,5 @@
 import { NextResponse } from "next/server";
-import { companies, jobs, paths } from "@/lib/data";
+import { cityList, companies, jobs, paths } from "@/lib/data";
 import { ENG_ONLY, INDUSTRY_PATHS, makeCtx, parseQuery, passes, score } from "@/lib/score";
 import { EMPTY_FILTERS, type Filters, type Profile, type Scored } from "@/lib/types";
 
@@ -21,7 +21,7 @@ export async function POST(req: Request) {
   const f: Filters = { ...EMPTY_FILTERS, ...(body.filters ?? {}) };
   const allPaths = paths();
   const names = Object.values(companies()).map((c) => c.name);
-  const parsed = body.q?.trim() ? parseQuery(body.q, allPaths, names) : null;
+  const parsed = body.q?.trim() ? parseQuery(body.q, allPaths, names, cityList()) : null;
 
   // What the search understood becomes filters, shown back to the student as removable chips
   if (parsed) {
@@ -30,6 +30,14 @@ export async function POST(req: Request) {
     if (lv.has("new_grad")) lv.add("entry");
     if (lv.size && !f.levels.length) f.levels = [...lv];
     if (parsed.cities.length && !f.cities.length) f.cities = parsed.cities;
+    if (parsed.near && !f.near) f.near = parsed.near;
+    if (parsed.states.length && !f.states.length) f.states = parsed.states;
+    if (parsed.workModes.length && !f.workModes.length) f.workModes = parsed.workModes;
+    if (parsed.minPay && !f.minPay) f.minPay = parsed.minPay;
+    if (parsed.exclude.length) f.exclude = [...new Set([...(f.exclude ?? []), ...parsed.exclude])];
+    if (parsed.sponsorship) f.hideNoSponsor = true;
+    // "remote" in a search means remote roles, not "this city plus remote"
+    if (parsed.workModes.length && !parsed.workModes.includes("remote")) f.includeRemote = false;
   }
   const ctx = makeCtx(profile, allPaths, parsed);
   const today = new Date();
@@ -42,6 +50,7 @@ export async function POST(req: Request) {
     if (j.paths.length && j.paths.every((p) => ENG_ONLY.has(p)) && !f.paths.some((p) => ENG_ONLY.has(p))) continue;
     if (parsed?.companies.length && !parsed.companies.includes(j.company)) continue;
     if (parsed?.industries.length && !parsed.industries.includes(j.industry)) continue;
+    if (parsed?.classYear && j.classYear && j.classYear !== parsed.classYear) continue;
     const s = score(j, ctx);
     // A path typed into search wins over the profile's paths
     if (parsed?.paths.length && !j.paths.some((p) => parsed.paths.includes(p)) && !parsed.paths.some((p) => INDUSTRY_PATHS[p] === j.industry)) continue;

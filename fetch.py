@@ -275,9 +275,105 @@ def workday_description(detail_url):
             sec = (d.get("jobAd") or {}).get("sections") or {}
             return "\n\n".join((sec.get(k) or {}).get("text", "") for k in
                                  ("jobDescription", "qualifications", "additionalInformation", "companyDescription"))
+        if "recruitingCEJobRequisitionDetails" in detail_url:
+            it = (d.get("items") or [{}])[0]
+            return "\n\n".join(it.get(k) or "" for k in ("ExternalDescriptionStr", "ExternalResponsibilitiesStr", "ExternalQualificationsStr"))
         return d.get("jobPostingInfo", {}).get("jobDescription", "")
     except Exception:
         return ""
+
+
+# Big boards are searched by student words instead of pulled whole (JPMorgan alone lists 7,000+ roles)
+STUDENT_WORDS = ["intern", "internship", "analyst", "graduate", "university", "campus", "early career", "entry level", "rotational", "associate program"]
+
+
+def oracle(b):
+    """Oracle Recruiting Cloud, the public feed behind '/hcmUI/CandidateExperience' career sites. Board: host/site."""
+    host, site = b.split("/")
+    api = f"https://{host}/hcmRestApi/resources/latest/recruitingCEJobRequisitions"
+    out, seen = JobList(), set()
+    for word in STUDENT_WORDS:
+        off = 0
+        while off < 500:
+            r = S.get(api, timeout=45, headers={"Accept": "application/json"}, params={
+                "onlyData": "true", "expand": "requisitionList",
+                "finder": f'findReqs;siteNumber={site},keyword="{word}",limit=25,offset={off},sortBy=POSTING_DATES_DESC'})
+            r.raise_for_status()
+            items = r.json().get("items") or [{}]
+            reqs = items[0].get("requisitionList") or []
+            for q in reqs:
+                jid = str(q.get("Id") or "")
+                if not jid or jid in seen:
+                    continue
+                seen.add(jid)
+                j = job(jid, q.get("Title"), q.get("PrimaryLocation"),
+                        f"https://{host}/hcmUI/CandidateExperience/en/sites/{site}/job/{jid}", q.get("PostedDate") or "")
+                j["detail"] = (f"https://{host}/hcmRestApi/resources/latest/recruitingCEJobRequisitionDetails"
+                               f'?expand=all&onlyData=true&finder=ById;Id="{jid}",siteNumber={site}')
+                out.append(j)
+            if len(reqs) < 25:
+                break
+            off += 25
+            time.sleep(0.3)
+    return out
+
+
+def eightfold(b):
+    """Eightfold career sites (Netflix and others). Board: host/domain."""
+    host, domain = b.split("/")
+    out, seen, start = JobList(), set(), 0
+    while start < 3000:
+        r = S.get(f"https://{host}/api/apply/v2/jobs", timeout=45, headers={"Accept": "application/json"},
+                  params={"domain": domain, "start": start, "num": 10})
+        r.raise_for_status()
+        d = r.json()
+        pos = d.get("positions") or []
+        for p in pos:
+            jid = str(p.get("id") or "")
+            if not jid or jid in seen:
+                continue
+            seen.add(jid)
+            t = p.get("t_create")
+            posted = datetime.fromtimestamp(t, timezone.utc).strftime("%Y-%m-%d") if isinstance(t, (int, float)) else ""
+            out.append(job(jid, p.get("name"), p.get("location"),
+                           p.get("canonicalPositionUrl") or f"https://{host}/careers?pid={jid}&domain={domain}",
+                           posted, p.get("department"), text_of(p.get("job_description") or "")))
+        start += 10
+        if not pos or start >= (d.get("count") or 0):
+            break
+        time.sleep(0.25)
+    return out
+
+
+def amazon(b):
+    """amazon.jobs public search, US only, by student words. Board: words separated by |."""
+    out, seen = JobList(), set()
+    for word in b.split("|"):
+        off = 0
+        while off < 1000:
+            r = S.get("https://www.amazon.jobs/en/search.json", timeout=45, params={
+                "base_query": word, "result_limit": 100, "offset": off, "sort": "recent",
+                "normalized_country_code[]": "USA"})
+            r.raise_for_status()
+            rows = r.json().get("jobs") or []
+            for p in rows:
+                jid = str(p.get("id_icims") or p.get("id") or "")
+                if not jid or jid in seen:
+                    continue
+                seen.add(jid)
+                try:
+                    posted = datetime.strptime(p.get("posted_date", ""), "%B %d, %Y").strftime("%Y-%m-%d")
+                except ValueError:
+                    posted = ""
+                desc = "\n\n".join(text_of(p.get(k) or "") for k in ("description", "basic_qualifications", "preferred_qualifications"))
+                out.append(job(jid, p.get("title"), p.get("normalized_location") or p.get("location"),
+                               "https://www.amazon.jobs" + (p.get("job_path") or f"/en/jobs/{jid}"), posted,
+                               p.get("job_category"), desc))
+            if len(rows) < 100:
+                break
+            off += 100
+            time.sleep(0.4)
+    return out
 
 
 BACKFILL = int(os.environ.get("DESC_BACKFILL", "1500"))  # older student roles to fetch missing text for, per run
@@ -334,7 +430,8 @@ def usajobs(b):
 
 FETCHERS = {"Greenhouse": greenhouse, "Lever": lever, "Ashby": ashby, "SmartRecruiters": smartrecruiters,
             "Rippling ATS": rippling, "Recruitee": recruitee, "Breezy": breezy, "Workable": workable,
-            "BambooHR": bamboohr, "Workday": workday, "USAJOBS": usajobs}
+            "BambooHR": bamboohr, "Workday": workday, "USAJOBS": usajobs,
+            "Oracle": oracle, "Eightfold": eightfold, "Amazon": amazon}
 
 
 def pull(feed):

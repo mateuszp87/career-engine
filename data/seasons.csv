@@ -28,3 +28,9 @@ sales_dev,any,year-round,year-round,Hiring runs all year; spring and late summer
 account_exec,any,year-round,year-round,Hiring runs all year
 crypto,any,year-round,year-round,Most crypto firms hire when funded rather than on a cycle
 fed_program_analysis,any,year-round,year-round,Federal Pathways roles post all year on USAJOBS
+rotational_program,new_grad,aug,nov,"Big-company leadership and rotational programs (finance, ops, marketing LDPs) recruit early in senior fall; many close before Thanksgiving"
+rotational_program,intern,sep,jan,"Program internships that feed full-time offers often recruit the fall before"
+business_analyst,new_grad,sep,mar,"Spread out; bigger companies post in fall, others year-round"
+energy_commodities,new_grad,aug,oct,"Trading houses and utilities recruit like banks: early fall"
+energy_commodities,intern,aug,nov,"Summer trading internships fill in the fall"
+education_programs,new_grad,aug,feb,"Teaching fellowships run application deadlines through fall and winter"

@@ -98,7 +98,7 @@ RULES = [
     ("startup_generalist", r"generalist|founding (team|member|operator|gtm|account)"),
     ("econ_research", r"\beconomist\b|economic research|macro (research|strateg)"),
     ("fin_regulation", r"bank examiner|financial examiner|examiner|regulat(or|ory) (analyst|specialist)"),
-    ("intelligence", r"intelligence (analyst|specialist|professional)|all-source|targeting analyst|\bosint\b"),
+    ("intelligence", r"(?<!business )(?<!market )(?<!competitive )(?<!threat )intelligence (analyst|specialist|professional)|all-source|targeting analyst|\bosint\b"),
     ("gov_contracting", r"contract specialist|contracting officer|acquisition (analyst|specialist)"),
     ("gov_consulting", r"federal (consult|civilian|practice)|public sector (consult|advisory)|\bgovcon\b|mission (engagement|analyst)"),
     ("gov_statistics", r"statistician|survey (methodolog|statistic)"),
@@ -120,6 +120,15 @@ FEDERAL = [
     ("gov_statistics", r"\bstatistician\b|mathematical statistician"),
 ]
 RULES[:0] = FEDERAL
+RULES += [
+    ("rotational_program", r"rotational|rotation program|leadership development program|\bldp\b|\bfldp\b|\b(analyst|associate|leadership|finance|management) development program"),
+    ("business_analyst", r"\bbusiness (systems |intelligence |process )?analyst"),
+    ("product_ops", r"product operations|product ops|launch operations"),
+    ("corp_comms", r"\bcommunications (associate|coordinator|specialist|manager|intern|analyst|lead)|public relations|\bpr (associate|coordinator|intern|specialist)|media relations|corporate communications"),
+    ("procurement", r"procurement|strategic sourcing|\bsourcing (analyst|specialist|associate|manager)|\bbuyer\b|purchasing|category (manager|analyst|management)"),
+    ("energy_commodities", r"\benergy (trading|trader|analyst|markets|origination)|commodit(y|ies)|power (markets|trading)|\bgas (trading|marketing)|\borigination (analyst|associate)"),
+    ("education_programs", r"teaching fellow|corps member|teach for america|\bteacher\b|education (program|fellow)|\btutor\b"),
+]
 RULES.append(("customer_ops", r"customer experience|customer support|customer operations|support (specialist|associate|"
                              r"agent|representative)|community (associate|manager)|member services"))
 RULES.append(("eng_other", r"engineer|technician|mechanic|machinist|drafter|\bcad\b|fabricat|assembl|welder|"

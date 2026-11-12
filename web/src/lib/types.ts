@@ -28,6 +28,9 @@ export interface Job {
   facts: Record<string, [string, string]>; // field -> [value, exact sentence from the posting]
   domain?: string; // company website, for the logo
   skills?: string[]; // skills the posting asks for (shared list with the resume reader)
+  geo?: [number, number][]; // coordinates of each US place in the posting
+  places?: string[]; // "Seattle, WA"
+  states?: string[];
 }
 
 // How gettable a role is straight out of school
@@ -100,7 +103,16 @@ export interface Filters {
   undergradOnly: boolean;
   reach: Reach[];
   hideNoSponsor: boolean;
+  near: Near | null; // any US city, with a radius
+  states: string[]; // two-letter codes
+  includeRemote: boolean; // with a place filter, also keep remote roles
+  workModes: ("remote" | "hybrid" | "onsite")[];
+  minPay: number; // yearly dollars; hourly pay counts as x2080
+  exclude: string[]; // words that knock a role out ("sales", "sdr")
+  excludeCompanies: string[];
+  companies: string[];
 }
+export interface Near { label: string; lat: number; lng: number; miles: number }
 
 export interface FitParts {
   path: number;
@@ -134,4 +146,12 @@ export const EMPTY_FILTERS: Filters = {
   undergradOnly: true,
   reach: ["student", "open", "stretch"],
   hideNoSponsor: false,
+  near: null,
+  states: [],
+  includeRemote: true,
+  workModes: [],
+  minPay: 0,
+  exclude: [],
+  excludeCompanies: [],
+  companies: [],
 };

@@ -20,7 +20,7 @@ if (supaKey && isSecret(supaKey)) {
 const nextConfig: NextConfig = {
   env: { NEXT_PUBLIC_SUPABASE_URL: supaUrl, NEXT_PUBLIC_SUPABASE_PUBLISHABLE_KEY: supaKey },
   // Job data is read from web/data at request time; make sure it ships with the server functions
-  outputFileTracingIncludes: { "/**": ["./data/**/*"] },
+  outputFileTracingIncludes: { "/**": ["./data/**/*", "./public/us-cities.json"] },
   turbopack: {
     rules: {
       "*.css": {

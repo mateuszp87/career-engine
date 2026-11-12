@@ -7,7 +7,7 @@ request time. Only student roles are exported (intern, new grad, entry), with th
 plus the path map, company facts, and DOL salary and sponsorship data.
 """
 import csv
-import csv, glob, gzip, json, os, re
+import csv, glob, gzip, json, os, re, sys
 from collections import Counter
 
 ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
@@ -137,6 +137,26 @@ def main():
         c["domain"] = dom
     for j in out_jobs:
         j["domain"] = companies.get(j["companySlug"], {}).get("domain", "")
+    # Real places with coordinates, so students can search any US city or state with a radius
+    sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
+    import geo
+    city_count = Counter()
+    for j in out_jobs:
+        pl = geo.places(j["location"]) or geo.places_from_url(j["url"])
+        j["geo"] = [[p[2], p[3]] for p in pl[:8]]
+        j["places"] = [f"{p[0]}, {p[1]}" for p in pl[:8]]
+        j["states"] = sorted({p[1] for p in pl} | set(geo.states_in(j["location"])))
+        for p in pl:
+            city_count[(p[0], p[1])] += 1
+    cities = []
+    with open(os.path.join(DATA, "us_cities.csv"), newline="", encoding="utf-8") as fh:
+        for r in csv.DictReader(fh):
+            cities.append([r["city"], r["state"], float(r["lat"]), float(r["lng"]), city_count.get((r["city"], r["state"]), 0)])
+    cities.sort(key=lambda c: (-c[4], c[0]))
+    pub = os.path.join(ROOT, "web", "public")
+    with open(os.path.join(pub, "us-cities.json"), "w", encoding="utf-8") as fh:
+        json.dump(cities, fh, separators=(",", ":"))
+
     # Skills the posting asks for, from the shared list the resume reader uses too
     with open(os.path.join(DATA, "skills.json"), encoding="utf-8") as fh:
         skills = {k: re.compile(v, re.I) for k, v in json.load(fh).items()}

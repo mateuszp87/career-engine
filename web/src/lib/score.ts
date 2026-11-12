@@ -35,7 +35,34 @@ export interface ParsedQuery {
   industries: string[];
   companies: string[];
   words: string[];
+  near: import("./types").Near | null;
+  states: string[];
+  workModes: ("remote" | "hybrid" | "onsite")[];
+  minPay: number;
+  exclude: string[];
+  sponsorship: boolean;
+  classYear: string;
 }
+
+// ---------- places ----------
+export type City = [string, string, number, number, number]; // name, state, lat, lng, open roles
+export const STATE_NAMES: Record<string, string> = {
+  alabama: "AL", alaska: "AK", arizona: "AZ", arkansas: "AR", california: "CA", colorado: "CO", connecticut: "CT", delaware: "DE",
+  florida: "FL", georgia: "GA", hawaii: "HI", idaho: "ID", illinois: "IL", indiana: "IN", iowa: "IA", kansas: "KS", kentucky: "KY",
+  louisiana: "LA", maine: "ME", maryland: "MD", massachusetts: "MA", michigan: "MI", minnesota: "MN", mississippi: "MS", missouri: "MO",
+  montana: "MT", nebraska: "NE", nevada: "NV", "new hampshire": "NH", "new jersey": "NJ", "new mexico": "NM", "north carolina": "NC",
+  "north dakota": "ND", ohio: "OH", oklahoma: "OK", oregon: "OR", pennsylvania: "PA", "rhode island": "RI", "south carolina": "SC",
+  "south dakota": "SD", tennessee: "TN", texas: "TX", utah: "UT", vermont: "VT", virginia: "VA", "west virginia": "WV",
+  wisconsin: "WI", wyoming: "WY", "district of columbia": "DC",
+};
+export function miles(a: [number, number], b: [number, number]) {
+  const r = (x: number) => (x * Math.PI) / 180;
+  const dLat = r(b[0] - a[0]), dLng = r(b[1] - a[1]);
+  const h = Math.sin(dLat / 2) ** 2 + Math.cos(r(a[0])) * Math.cos(r(b[0])) * Math.sin(dLng / 2) ** 2;
+  return 3958.8 * 2 * Math.asin(Math.sqrt(h));
+}
+// Words that are also city names, only treated as places after "in" / "near"
+const PLACE_STOP = new Set(["sales", "commerce", "industry", "mobile", "energy", "union", "liberty", "progress", "opportunity", "media", "security", "marketing", "finance", "venture", "strategy", "success", "trading", "intern", "remote", "hybrid", "data", "ops", "growth", "product", "people", "legal", "health", "capital", "gold", "silver", "lead", "bank", "university", "college", "pride", "victory", "ai", "la", "sf"]);
 
 const LEVEL_WORDS: [RegExp, Level][] = [
   [/\b(intern|internship|internships|summer)\b/i, "intern"],
@@ -69,17 +96,79 @@ const CITY_WORDS: [RegExp, string][] = [
   [/\bdallas\b/i, "Dallas"],
   [/\batlanta\b/i, "Atlanta"],
 ];
-const STOP = new Set(["at", "in", "for", "and", "or", "the", "a", "an", "roles", "role", "jobs", "job", "with", "of", "near"]);
+const STOP = new Set(["at", "in", "for", "and", "or", "the", "a", "an", "roles", "role", "jobs", "job", "with", "of", "near", "positions", "position", "openings", "opportunities", "looking", "find", "me", "show", "any", "all", "some", "pays", "paying", "pay", "salary", "miles", "within", "around", "company", "companies"]);
 
 // Paths that are really an industry: searching them also matches any role at a company in that industry
 export const INDUSTRY_PATHS: Record<string, string> = { crypto: "Crypto & Web3" };
 
-export function parseQuery(q: string, paths: Path[], companyNames: string[]): ParsedQuery {
+export function parseQuery(q: string, paths: Path[], companyNames: string[], cityList: City[] = []): ParsedQuery {
   let rest = ` ${q.toLowerCase()} `;
-  const out: ParsedQuery = { paths: [], cities: [], levels: [], industries: [], companies: [], words: [] };
+  const out: ParsedQuery = { paths: [], cities: [], levels: [], industries: [], companies: [], words: [], near: null, states: [], workModes: [], minPay: 0, exclude: [], sponsorship: false, classYear: "" };
   const take = (rx: RegExp) => {
     rest = rest.replace(rx, " ");
   };
+  // Exclusions first: "not sales", "no sdr", "-retail", "without travel", "except banking"
+  rest = rest.replace(/(?:^|\s)(?:not|no|without|except|excluding|-)\s*([a-z][a-z&+.-]{1,30})/g, (_m, w) => { out.exclude.push(w); return " "; });
+  // Pay: "over 80k", "$90k+", "100k plus", "at least 70,000"
+  rest = rest.replace(/(?:over|above|at least|min(?:imum)?|>|\$)\s*\$?(\d{2,3})(?:,?000|k)\+?|\$?(\d{2,3})k\s*(?:\+|plus|or more)/g, (_m, a, b) => { out.minPay = Number(a || b) * 1000; return " "; });
+  // Work mode, sponsorship, class year
+  if (/\bfully remote\b|\bremote\b|\bwfh\b|work from home/.test(rest)) { out.workModes.push("remote"); take(/\bfully remote\b|\bremote\b|\bwfh\b|work from home/g); }
+  if (/\bhybrid\b/.test(rest)) { out.workModes.push("hybrid"); take(/\bhybrid\b/g); }
+  if (/\b(on-?site|in[- ]office|in person)\b/.test(rest)) { out.workModes.push("onsite"); take(/\b(on-?site|in[- ]office|in person)\b/g); }
+  if (/\b(visas?|sponsor(s|ship|ing)?|h-?1b|opt|cpt|international students?)\b/.test(rest)) { out.sponsorship = true; take(/\b(visas?|sponsor(s|ship|ing)?|h-?1b|opt|cpt|international students?|that|who|which|will|can|offers?)\b/g); }
+  const cy = rest.match(/\b(?:class of\s*)?(202[6-9])\b/);
+  if (cy) { out.classYear = cy[1]; take(/\b(?:class of\s*)?202[6-9]\b/); }
+  // Places: "in denver", "near austin", "texas", "in tx", or a job city on its own ("seattle")
+  const st = Object.entries(STATE_NAMES).sort((a, b) => b[0].length - a[0].length);
+  if (cityList.length) {
+    const m = rest.match(/\b(?:in|near|around|close to|within \d+ miles of)\s+([a-z .'-]{3,40}?)(?=\s+(?:\d|for|and|with|or|at|as|that|$)|\s*$|,)/);
+    const named = (name: string) => {
+      const n = name.trim().replace(/\.$/, "");
+      const [c, s2] = n.split(/,\s*/);
+      return cityList.find((x) => x[0].toLowerCase() === c && (!s2 || x[1].toLowerCase() === s2 || STATE_NAMES[s2] === x[1]));
+    };
+    const radius = Number(rest.match(/within (\d+) miles/)?.[1] ?? 25);
+    if (m) {
+      const hit = named(m[1]) ?? named(m[1].split(" ").slice(0, 2).join(" ")) ?? named(m[1].split(" ")[0]);
+      const state = STATE_NAMES[m[1].trim()] ?? (m[1].trim().length === 2 && Object.values(STATE_NAMES).includes(m[1].trim().toUpperCase()) ? m[1].trim().toUpperCase() : "");
+      if (state && !/,/.test(m[1])) { out.states.push(state); take(new RegExp(`\\b(in|near|around)\\s+${m[1].trim()}\\b`)); }
+      else if (hit) { out.near = { label: `${hit[0]}, ${hit[1]}`, lat: hit[2], lng: hit[3], miles: radius }; take(new RegExp(`\\b(in|near|around|close to|within \\d+ miles of)\\s+${hit[0].toLowerCase().replace(/[.*+?^${}()|[\]\\]/g, "\\$&")}(,\\s*[a-z ]+)?`)); take(/within \d+ miles( of)?/); }
+    }
+    if (!out.near && !out.states.length) {
+      for (const [name, code] of st) {
+        const rx = new RegExp(`(^|\\s)${name}(?=\\s|$)`);
+        if (rx.test(rest) && !(name === "washington" && /washington\s+d\.?c/.test(rest))) { out.states.push(code); take(rx); break; }
+      }
+    }
+    if (!out.near && !out.states.length) {
+      // Bare city names: only real job cities (with open roles), not common words, longest first
+      const cands = cityList.filter((c) => c[4] >= 3 && c[0].length >= 4 && !PLACE_STOP.has(c[0].toLowerCase())).slice(0, 400).sort((a, b) => b[0].length - a[0].length);
+      for (const c of cands) {
+        const rx = new RegExp(`(^|\\s)${c[0].toLowerCase().replace(/[.*+?^${}()|[\]\\]/g, "\\$&")}(?=\\s|$|,)`);
+        if (rx.test(rest)) { out.near = { label: `${c[0]}, ${c[1]}`, lat: c[2], lng: c[3], miles: radius }; take(rx); break; }
+      }
+    }
+  }
+  // Broad words cover a whole family of paths ("marketing" = every marketing path), unless a more specific
+  // path phrase containing that word is in the search ("strategic finance" stays Strategic Finance)
+  const FAMILY_WORDS: [RegExp, string[]][] = [
+    [/\bfinance\b/, ["Finance"]], [/\bconsulting\b/, ["Consulting"]], [/\bstrategy\b/, ["Strategy & Ops"]],
+    [/\boperations\b|\bops\b/, ["Operations", "Strategy & Ops"]], [/\bsales\b/, ["Sales & BD"]], [/\bmarketing\b/, ["Marketing"]],
+    [/\bproduct\b/, ["Product"]], [/\bdata\b|\banalytics\b/, ["Data"]], [/\baccounting\b/, ["Accounting & Tax"]],
+    [/\bgovernment\b|\bfederal\b|\bpublic sector\b/, ["Government", "Public Sector"]], [/\blegal\b|\blaw\b/, ["Legal"]],
+    [/\bhr\b|\bpeople\b|\bhuman resources\b/, ["People"]], [/\breal estate\b/, ["Real Estate"]], [/\bhealthcare\b|\bhealth care\b/, ["Healthcare"]],
+    [/\bmedia\b|\bentertainment\b|\bsports\b/, ["Media"]], [/\bretail\b|\bconsumer\b/, ["Retail & Consumer"]],
+  ];
+  const longer = paths.flatMap((p) => [p.name, ...p.searchTerms]).map((t) => t.toLowerCase()).filter((t) => t.includes(" "));
+  const fromFamily = new Set<string>();
+  for (const [rx, fams] of FAMILY_WORDS) {
+    const m = rest.match(rx);
+    if (!m) continue;
+    const word = m[0];
+    if (longer.some((t) => t.includes(word) && new RegExp(`(^|[^a-z])${t.replace(/[.*+?^${}()|[\]\\]/g, "\\$&")}([^a-z]|$)`).test(rest))) continue;
+    for (const p of paths) if (fams.includes(p.family) && !out.paths.includes(p.id)) { out.paths.push(p.id); fromFamily.add(p.id); }
+    take(rx);
+  }
   // Path names and search terms, longest first so "strategy and operations" beats "strategy"
   const phrases: [string, string][] = [];
   for (const p of paths) {
@@ -99,7 +188,7 @@ export function parseQuery(q: string, paths: Path[], companyNames: string[]): Pa
   // "crypto bd" means BD at crypto companies: an industry-named path plus another path becomes an industry filter
   if (out.paths.length > 1) {
     for (const [pid, ind] of Object.entries(INDUSTRY_PATHS)) {
-      if (out.paths.includes(pid)) {
+      if (out.paths.includes(pid) && !fromFamily.has(pid)) {
         out.paths = out.paths.filter((x) => x !== pid);
         out.industries.push(ind);
       }
@@ -113,7 +202,7 @@ export function parseQuery(q: string, paths: Path[], companyNames: string[]): Pa
       take(rx);
     }
   }
-  for (const [rx, city] of CITY_WORDS) if (rx.test(rest)) { out.cities.push(city); take(rx); }
+  if (!out.near) for (const [rx, city] of CITY_WORDS) if (rx.test(rest)) { out.cities.push(city); take(rx); }
   for (const [rx, lvl] of LEVEL_WORDS) if (rx.test(rest)) { out.levels.push(lvl); take(rx); }
   for (const [rx, ind] of INDUSTRY_WORDS) if (rx.test(rest)) { out.industries.push(ind); take(rx); }
   out.words = rest.split(/\W+/).filter((w) => w.length > 1 && !STOP.has(w));
@@ -146,7 +235,10 @@ export function score(job: Job, ctx: Ctx): Scored {
   const followed = !!profile?.companies.includes(job.company);
   const likedIndustry = !!job.industry && !!profile?.industries.includes(job.industry);
   const cities = [...(profile?.cities ?? []), ...(query?.cities ?? [])];
-  const city = cities.length > 0 && inCity(job, cities);
+  const qNear = query?.near ?? null;
+  const nearHit = !!qNear && (job.geo ?? []).some((g) => miles([qNear.lat, qNear.lng], g) <= qNear.miles);
+  const stateHit = !!query?.states.length && (job.states ?? []).some((s) => query.states.includes(s));
+  const city = (cities.length > 0 && inCity(job, cities)) || nearHit || stateHit;
   const reasons: string[] = [];
   const name = (id: string) => pathMap.get(id)?.name ?? id;
 
@@ -173,7 +265,8 @@ export function score(job: Job, ctx: Ctx): Scored {
 
   if (city || (job.region === "Remote" && profile?.remoteOk !== false)) {
     parts.location = 15;
-    if (city) reasons.push("in a city you picked");
+    if (nearHit) reasons.push(`near ${qNear!.label}`);
+    else if (city) reasons.push("in a city you picked");
   } else if (US.has(job.region)) parts.location = cities.length ? 6 : 15;
 
   const levels = profile?.levels?.length ? profile.levels : (["intern", "new_grad", "entry"] as Level[]);
@@ -262,7 +355,27 @@ export function passes(job: Job, f: Filters, ctx: Ctx, today = new Date()): bool
     const ok = job.paths.some((p) => f.paths.includes(p) || (f.includeAdjacent && f.paths.some((fp) => ctx.pathMap.get(fp)?.adjacent.includes(p))));
     if (!ok) return false;
   }
-  if (f.cities.length && !inCity(job, f.cities)) return false;
+  if (f.cities.length && !inCity(job, f.cities) && !(f.includeRemote && job.region === "Remote")) return false;
+  if (f.near) {
+    const close = (job.geo ?? []).some((g) => miles([f.near!.lat, f.near!.lng], g) <= f.near!.miles);
+    if (!close && !(f.includeRemote && job.region === "Remote")) return false;
+  }
+  if (f.states?.length && !(job.states ?? []).some((s) => f.states.includes(s)) && !(f.includeRemote && job.region === "Remote")) return false;
+  if (f.workModes?.length) {
+    const mode = job.facts?.work_mode?.[0] ?? (job.region === "Remote" ? "remote" : "");
+    if (!f.workModes.includes(mode as never)) return false;
+  }
+  if (f.minPay) {
+    const hi = Number(job.facts?.pay_max?.[0] || 0), per = job.facts?.pay_period?.[0];
+    const yearly = per === "hour" ? hi * 2080 : per === "month" ? hi * 12 : hi;
+    if (!yearly || yearly < f.minPay) return false;
+  }
+  if (f.exclude?.length) {
+    const hay = `${job.title} ${job.paths.map((p) => ctx.pathMap.get(p)?.name ?? p).join(" ")}`.toLowerCase();
+    if (f.exclude.some((w) => hay.includes(w.toLowerCase()))) return false;
+  }
+  if (f.excludeCompanies?.length && f.excludeCompanies.includes(job.company)) return false;
+  if (f.companies?.length && !f.companies.includes(job.company)) return false;
   if (f.industries.length && !f.industries.includes(job.industry)) return false;
   if (f.sizes.length && !f.sizes.includes(job.size)) return false;
   if (f.newOnly && !job.isNew) return false;

@@ -118,7 +118,7 @@ def workday(tenant, name):
             time.sleep(0.3)
         except requests.RequestException:
             continue
-        if r.status_code >= 400 and r.status_code != 406:
+        if r.status_code >= 400:
             continue
         sites = []
         m = re.search(r"myworkdayjobs\.com/(?:[a-z]{2}-[A-Z]{2}/)?([A-Za-z0-9_-]+)", r.url)
@@ -134,7 +134,7 @@ def workday(tenant, name):
                     continue
                 if total:
                     return f"Workday {host}/{tenant}/{site} total={total}"
-        return f"Workday host {host} answered ({r.status_code}) but no site matched"
+        continue  # wd1 answers 406 for any name, so keep trying the other hosts
     return None
 
 
