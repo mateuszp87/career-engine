@@ -2,6 +2,7 @@ import type { Metadata, Viewport } from "next";
 import "./globals.css";
 import Nav from "@/components/Nav";
 import Sync from "@/components/Sync";
+import Link from "next/link";
 
 export const metadata: Metadata = {
   metadataBase: new URL("https://gradrise.app"),
@@ -20,7 +21,15 @@ export default function RootLayout({ children }: LayoutProps<"/">) {
         <Sync />
         <div className="lg:grid lg:grid-cols-[236px_minmax(0,1fr)]">
           <Nav />
-          <main className="mx-auto w-full min-w-0 max-w-[1240px] px-4 pb-24 pt-5 sm:px-6 lg:px-8 lg:pb-12 lg:pt-7">{children}</main>
+          <main className="mx-auto w-full min-w-0 max-w-[1240px] px-4 pb-24 pt-5 sm:px-6 lg:px-8 lg:pb-12 lg:pt-7">
+            {children}
+            <footer className="mt-16 flex flex-wrap gap-x-5 gap-y-1 border-t border-line pt-5 text-[13px] text-muted">
+              <span>GradRise</span>
+              <Link href="/privacy" className="hover:text-ink">Privacy</Link>
+              <Link href="/terms" className="hover:text-ink">Terms</Link>
+              <a href="mailto:hello@gradrise.app" className="hover:text-ink">hello@gradrise.app</a>
+            </footer>
+          </main>
         </div>
       </body>
     </html>

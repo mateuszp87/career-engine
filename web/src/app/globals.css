@@ -104,3 +104,10 @@ h2 { font-size: 1.15rem; font-weight: 620; }
 @media (prefers-reduced-motion: reduce) { .route-line { animation: none; stroke-dasharray: none; } }
 
 @keyframes marquee { from { transform: translateX(0); } to { transform: translateX(-50%); } }
+
+/* Privacy and terms pages */
+.legal h1 { margin-bottom: 4px; }
+.legal h2 { font-size: 1.15rem; margin: 28px 0 8px; }
+.legal p, .legal li { line-height: 1.65; margin: 0 0 12px; }
+.legal ul { list-style: disc; padding-left: 22px; }
+.legal a { color: var(--accent); text-decoration: underline; text-underline-offset: 2px; }

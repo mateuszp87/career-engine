@@ -45,10 +45,20 @@ def main():
     # Size by how many roles a company has open across its whole board. Hand labels were mostly blank or
     # "Growth", so almost nothing showed as mid-size. Open roles is a fair, always-current stand-in.
     health = {h["company"]: int(h["open"] or 0) for h in load("feed_health.csv")} if os.path.exists(os.path.join(DATA, "feed_health.csv")) else {}
+    # Big employers often post fewer roles than their size suggests, so a hand "Large" label or a big
+    # visa-filing history (public Labor Dept data) wins over the open-role count.
+    filings = {}
+    if os.path.exists(os.path.join(DATA, "dol_employers.csv")):
+        for r in load("dol_employers.csv"):
+            k = clean_name(r["employer"])
+            filings[k] = max(filings.get(k, 0), int(r["business_filings"] or 0))
     def size_of(company):
+        hand = meta.get(company, {}).get("size", "")
+        if hand == "Large" or filings.get(clean_name(company), 0) >= 300:
+            return "Large"
         n = health.get(company)
         if n is None:
-            return meta.get(company, {}).get("size", "")
+            return hand
         return "Startup" if n < 15 else "Growth" if n < 80 else "Mid" if n < 500 else "Large"
     for f in feeds:
         f["size"] = size_of(f["company"]) or f["size"]

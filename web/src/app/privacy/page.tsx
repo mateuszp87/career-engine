@@ -1,0 +1,56 @@
+import type { Metadata } from "next";
+
+export const metadata: Metadata = { title: "Privacy | GradRise", alternates: { canonical: "/privacy" } };
+
+const UPDATED = "November 12, 2026";
+
+export default function Privacy() {
+  return (
+    <article className="legal mx-auto max-w-[680px] py-6">
+      <h1>Privacy</h1>
+      <p className="text-muted">Last updated {UPDATED}</p>
+
+      <p>GradRise helps students find internships and entry-level jobs. This page says what we keep about you, why, and how to get it deleted. The short version: we keep as little as we can, we never sell it, and most of it never leaves your browser.</p>
+
+      <h2>What stays in your browser</h2>
+      <p>Your resume is read inside your browser. The file and its text are not uploaded to our servers. Your profile, saved searches, and tracker are stored in your browser too, so GradRise works without an account.</p>
+
+      <h2>What we store if you sign in</h2>
+      <ul>
+        <li>Your email address, so you can sign in and so we can send alerts you turn on.</li>
+        <li>Your profile, saved searches, saved roles, and tracker, so they sync across your devices.</li>
+        <li>A private calendar link token, if you subscribe to your deadlines in a calendar app.</li>
+      </ul>
+      <p>This is stored with Supabase, our database host. We do not store your resume file or its text.</p>
+
+      <h2>Google account access</h2>
+      <p>If you choose to connect Google, GradRise asks only for the access the feature needs:</p>
+      <ul>
+        <li><strong>Gmail (read only):</strong> to find emails about your applications, like interview invites and decisions, and update your tracker. We read only messages that match job-application patterns, keep only the fact we found (company, role, status, date), and do not store message bodies.</li>
+        <li><strong>Google Calendar:</strong> to add application deadlines and interviews you choose to your calendar.</li>
+      </ul>
+      <p>GradRise&apos;s use and transfer of information received from Google APIs adheres to the <a href="https://developers.google.com/terms/api-services-user-data-policy">Google API Services User Data Policy</a>, including the Limited Use requirements. We do not use Google data for ads, do not sell it, do not let people read it except to fix a problem you ask us to fix, and do not use it to train AI models. You can disconnect at any time in your Google account settings or on your GradRise account page.</p>
+
+      <h2>Job data</h2>
+      <p>Job listings come from employers&apos; own public career pages and public job board feeds. We do not collect data from LinkedIn or Indeed.</p>
+
+      <h2>Analytics</h2>
+      <p>We may count page views in aggregate to see which parts of the site get used. We do not use ad trackers and do not sell or share personal data with advertisers.</p>
+
+      <h2>Who we share with</h2>
+      <p>Only the services that run GradRise: Vercel (hosting), Supabase (accounts and sync), and an email provider (sign-in and alert emails). Each one handles data only to provide that service. We share data with anyone else only if the law requires it.</p>
+
+      <h2>Deleting your data</h2>
+      <p>Sign out and clear your browser data to remove everything stored locally. To delete your account and everything synced to it, email <a href="mailto:hello@gradrise.app">hello@gradrise.app</a> from the address you signed in with, and we will delete it within 30 days.</p>
+
+      <h2>Students under 16</h2>
+      <p>GradRise is built for college students and recent graduates and is not meant for children under 16.</p>
+
+      <h2>Changes</h2>
+      <p>If this policy changes in a way that matters, we will update the date above and tell signed-in users by email.</p>
+
+      <h2>Contact</h2>
+      <p><a href="mailto:hello@gradrise.app">hello@gradrise.app</a></p>
+    </article>
+  );
+}
