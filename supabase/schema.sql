@@ -164,3 +164,15 @@ begin
     execute format('create policy "own rows" on %I for all using (auth.uid() = user_id) with check (auth.uid() = user_id)', t);
   end loop;
 end $$;
+
+-- ---------- synced app state (added for accounts) ----------
+create table if not exists user_state (
+  user_id uuid not null references auth.users(id) on delete cascade,
+  key text not null,
+  value jsonb not null,
+  updated_at timestamptz not null default now(),
+  primary key (user_id, key)
+);
+alter table user_state enable row level security;
+drop policy if exists "own state" on user_state;
+create policy "own state" on user_state for all using (auth.uid() = user_id) with check (auth.uid() = user_id);
