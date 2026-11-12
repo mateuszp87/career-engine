@@ -1,0 +1,30 @@
+path,level,opens_month,closes_month,note
+ib,intern,jan,may,"Summer analyst roles for the following summer often open more than a year ahead; elite boutiques and bulge brackets move earliest"
+ib,new_grad,aug,oct,"Most full-time analyst hiring comes from return offers; open full-time roles and off-cycle hiring show up in the fall"
+sales_trading,intern,jan,may,Usually runs on the same early cycle as banking internships
+restructuring,intern,jan,may,Runs on the banking internship cycle
+lev_fin,intern,jan,may,Runs on the banking internship cycle
+corp_banking,intern,feb,jun,Slightly later than investment banking
+equity_research,intern,feb,jun,Often bundled with bank summer programs
+asset_mgmt,intern,feb,jun,Large asset managers post summer programs in winter and spring
+pe,new_grad,sep,dec,Few undergrad roles; most come from banking analysts later
+mgmt_consulting,intern,sep,jan,"Strategy firms recruit interns in the fall and early winter, often through school events"
+mgmt_consulting,new_grad,jul,sep,"Full-time recruiting starts late summer, with interviews into the fall"
+big4_advisory,intern,aug,oct,Big 4 summer and winter programs fill in early fall
+big4_advisory,new_grad,aug,oct,Full-time offers mostly convert from internships in early fall
+audit,intern,aug,oct,Big 4 cycle
+tax,intern,aug,oct,Big 4 cycle
+econ_consulting,new_grad,aug,oct,Analyst classes recruit in early fall
+quant,intern,jul,oct,"Trading firms open summer roles in mid to late summer, fill fast"
+quant,new_grad,jul,oct,Same cycle as internships
+bizops,new_grad,aug,nov,"Tech companies post new grad roles from late summer through fall; startups hire year-round"
+product_mgmt,new_grad,aug,oct,APM programs open late summer and close in a few weeks
+product_mgmt,intern,aug,oct,APM intern roles open late summer
+strat_fin,new_grad,aug,nov,Tech finance rotational programs open late summer to fall
+fpa,new_grad,aug,nov,Finance leadership programs recruit in the fall
+fpa,intern,sep,dec,Corporate finance internships open in the fall
+corp_dev,new_grad,sep,dec,Few dedicated new grad roles; watch banking and consulting cycles
+sales_dev,any,year-round,year-round,Hiring runs all year; spring and late summer are busiest
+account_exec,any,year-round,year-round,Hiring runs all year
+crypto,any,year-round,year-round,Most crypto firms hire when funded rather than on a cycle
+fed_program_analysis,any,year-round,year-round,Federal Pathways roles post all year on USAJOBS

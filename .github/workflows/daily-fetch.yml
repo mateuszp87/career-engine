@@ -22,6 +22,7 @@ jobs:
         with:
           python-version: "3.12"
       - run: pip install -r requirements.txt
+      - run: python tests/test_planner.py
       - run: python fetch.py
         env:
           USAJOBS_API_KEY: ${{ secrets.USAJOBS_API_KEY }}

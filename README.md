@@ -89,6 +89,22 @@ this week" only counts roles that appeared after we started tracking that compan
 `data/paths.csv` is the Career Path Map in the form the code reads: path IDs, names,
 adjacent paths, and the resume signals for each.
 
+## Planner
+
+The pieces that turn the data into a weekly plan. They run on their own today and plug into
+the website once students can connect accounts.
+
+| File | What it does |
+|---|---|
+| `planner/inbox.py` | Sorts job emails into applied, assessment (HireVue, CodeSignal, and others), interview, rejection, or offer, and pulls out the company, deadline, the sentence the deadline came from, and the link. `gmail_query()` and `graph_search()` build the narrow searches so only job emails are ever fetched. |
+| `planner/slots.py` | Finds open time before a deadline from someone's busy times, inside their working hours, with buffers around classes, preferring evenings, never stacking two blocks. |
+| `planner/networking.py` | Says when to start networking for each path and company. Uses posting history when there is a past cycle, and `data/seasons.csv` (approximate usual recruiting seasons) until then. It knows the student's class year, so it reports each cycle as upcoming, network now, open now, or passed. |
+
+```
+python -m planner.networking profiles/mateusz.json
+python tests/test_planner.py
+```
+
 ## Running it
 
 ```
