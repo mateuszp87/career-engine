@@ -111,14 +111,14 @@ def post(url, body):
 
 def workday(tenant, name):
     """Find the Workday host first (its career-site root redirects to the site name), then confirm with the jobs API."""
-    for n in range(1, 13):
+    for n in list(range(1, 13)) + [101, 102, 103, 108]:
         host = f"{tenant}.wd{n}.myworkdayjobs.com"
         try:
             r = requests.get(f"https://{host}/", headers={**H, "Accept": "text/html"}, timeout=15, allow_redirects=True)
             time.sleep(0.3)
         except requests.RequestException:
             continue
-        if r.status_code >= 400:
+        if r.status_code >= 400 and r.status_code != 406:  # wd hosts answer 406 to a bare GET, so still try sites
             continue
         sites = []
         m = re.search(r"myworkdayjobs\.com/(?:[a-z]{2}-[A-Z]{2}/)?([A-Za-z0-9_-]+)", r.url)

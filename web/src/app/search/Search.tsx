@@ -1,34 +1,83 @@
 "use client";
-import { useSearchParams } from "next/navigation";
-import { useMemo, useState } from "react";
+import { useRouter, useSearchParams } from "next/navigation";
+import { useEffect, useMemo, useState } from "react";
 import LocationPicker from "@/components/LocationPicker";
 import SplitList from "@/components/SplitList";
 import { useSearch } from "@/components/useSearch";
 import { CITIES, LEVEL_NAMES } from "@/lib/score";
-import { useProfile } from "@/lib/store";
+import { today, useProfile, useSearches, type SavedSearch } from "@/lib/store";
 import type { PathInfo } from "@/lib/lines";
-import { EMPTY_FILTERS, REACH, type Filters, type Level, type Reach } from "@/lib/types";
+import { EMPTY_FILTERS, REACH, type Filters, type Level, type Profile, type Reach } from "@/lib/types";
 
 type P = { id: string; name: string; family: string };
 const SIZES = ["Startup", "Growth", "Mid", "Large"];
 const EXAMPLES = ["bizops new grad sf", "finance roles in texas", "strategy near austin within 50 miles", "new grad seattle that sponsor visas", "sales in miami not sdr", "government jobs in virginia"];
 const MODES = [["remote", "Remote"], ["hybrid", "Hybrid"], ["onsite", "In office"]] as const;
 const PAY = [0, 50000, 70000, 90000, 120000];
+type Facets = Record<"reach" | "level" | "mode" | "size" | "industry" | "state" | "company" | "paths", Record<string, number>> & { pay: number; sponsorNo: number };
+
+// Only what differs from the defaults goes in the link
+function packFilters(f: Filters) {
+  const d: Record<string, unknown> = {};
+  for (const [k, v] of Object.entries(f)) if (JSON.stringify(v) !== JSON.stringify(EMPTY_FILTERS[k as keyof Filters])) d[k] = v;
+  return Object.keys(d).length ? JSON.stringify(d) : "";
+}
+function unpackFilters(s: string | null): Partial<Filters> {
+  try { return s ? JSON.parse(s) : {}; } catch { return {}; }
+}
+const n = (x?: number) => (x ? <span className="ml-auto pl-2 text-xs tabular-nums text-faint">{x.toLocaleString()}</span> : null);
+
+function SavedChip({ s, profile, onOpen, onDelete }: { s: SavedSearch; profile: Profile | null; onOpen: () => void; onDelete: () => void }) {
+  const { res } = useSearch({ profile, q: s.q, filters: s.filters, sort: "fit", page: 0, mode: "search", since: s.lastOpened });
+  const fresh = res?.fresh ?? 0;
+  return (
+    <span className="chip !gap-1.5 !py-1">
+      <button onClick={onOpen} className="font-semibold">{s.name}</button>
+      {fresh > 0 && <span className="rounded-full bg-accent px-1.5 text-[11px] text-white" title="New since you last opened it">{fresh} new</span>}
+      <button onClick={onDelete} aria-label={`Delete saved search ${s.name}`} className="text-faint hover:text-ink">✕</button>
+    </span>
+  );
+}
 
 export default function Search({ paths, info, industries, companyNames }: { paths: P[]; info: PathInfo; industries: string[]; companyNames: string[] }) {
   const sp = useSearchParams();
+  const router = useRouter();
+  const [saved, setSaved] = useSearches();
+  const name = useMemo(() => Object.fromEntries(paths.map((p) => [p.id, p.name])), [paths]);
   const [profile, , ready] = useProfile();
   const [input, setInput] = useState(sp.get("q") ?? "");
   const [q, setQ] = useState(sp.get("q") ?? "");
-  const [f, setF] = useState<Filters>({ ...EMPTY_FILTERS, paths: sp.get("path") ? [sp.get("path")!] : [] });
-  const [sort, setSort] = useState<"fit" | "newest" | "closing">("fit");
+  const [f, setF] = useState<Filters>({ ...EMPTY_FILTERS, ...unpackFilters(sp.get("f")), ...(sp.get("path") ? { paths: [sp.get("path")!] } : {}) });
+  const [sort, setSort] = useState<"fit" | "newest" | "closing">((sp.get("sort") as "fit") ?? "fit");
   const [page, setPage] = useState(0);
   const [open, setOpen] = useState(false);
   const [pathQ, setPathQ] = useState("");
   const [coQ, setCoQ] = useState("");
   const [word, setWord] = useState("");
-  const { res, loading, error } = useSearch({ profile, q, filters: f, sort, page, mode: "search", company: sp.get("company") ?? undefined }, ready);
-  const name = useMemo(() => Object.fromEntries(paths.map((p) => [p.id, p.name])), [paths]);
+  const { res, loading, error } = useSearch({ profile, q, filters: f, sort, page, mode: "search", company: sp.get("company") ?? undefined, facets: true }, ready);
+  const fc = res?.facets as Facets | null | undefined;
+
+  // Keep the address bar in step, so any search can be bookmarked or sent to a friend
+  useEffect(() => {
+    const p = new URLSearchParams();
+    if (q) p.set("q", q);
+    const packed = packFilters(f);
+    if (packed) p.set("f", packed);
+    if (sort !== "fit") p.set("sort", sort);
+    if (sp.get("company")) p.set("company", sp.get("company")!);
+    const next = p.toString();
+    if (next !== sp.toString()) router.replace(next ? `/search?${next}` : "/search", { scroll: false });
+  }, [q, f, sort, router, sp]);
+
+  const saveSearch = () => {
+    const label = q.trim() || [f.near?.label, ...f.states, ...f.paths.map((x) => name[x])].filter(Boolean).slice(0, 2).join(", ") || "My search";
+    setSaved([{ id: crypto.randomUUID(), name: label.slice(0, 40), q, filters: f, sort, lastOpened: today() }, ...saved].slice(0, 12));
+  };
+  const openSaved = (s: SavedSearch) => {
+    setInput(s.q); setQ(s.q); setF({ ...EMPTY_FILTERS, ...s.filters }); setSort(s.sort as "fit"); setPage(0);
+    setSaved(saved.map((x) => (x.id === s.id ? { ...x, lastOpened: today() } : x)));
+  };
+  const isSaved = saved.some((s) => s.q === q && JSON.stringify(s.filters) === JSON.stringify(f));
 
   const set = (patch: Partial<Filters>) => { setF({ ...f, ...patch }); setPage(0); };
   const flip = <K extends keyof Filters>(k: K, v: string) => {
@@ -48,11 +97,11 @@ export default function Search({ paths, info, industries, companyNames }: { path
         {(Object.keys(REACH) as Reach[]).map((r) => (
           <label key={r} className="flex items-start gap-2" title={REACH[r].help}>
             <input type="checkbox" className="mt-1" checked={f.reach.includes(r)} onChange={() => flip("reach", r)} />
-            <span>{REACH[r].label}<span className="block text-xs text-muted">{REACH[r].help}</span></span>
+            <span className="flex-1">{REACH[r].label}<span className="block text-xs text-muted">{REACH[r].help}</span></span>{n(fc?.reach[r])}
           </label>
         ))}</div>
       <div className="space-y-2"><div className="label">Level</div>
-        {(Object.keys(LEVEL_NAMES) as Level[]).map((l) => <label key={l} className="flex gap-2"><input type="checkbox" checked={f.levels.includes(l)} onChange={() => flip("levels", l)} />{LEVEL_NAMES[l]}</label>)}</div>
+        {(Object.keys(LEVEL_NAMES) as Level[]).map((l) => <label key={l} className="flex items-center gap-2"><input type="checkbox" checked={f.levels.includes(l)} onChange={() => flip("levels", l)} />{LEVEL_NAMES[l]}{n(fc?.level[l])}</label>)}</div>
       <div className="space-y-2"><div className="label">Paths</div>
         <div className="flex flex-wrap gap-1.5">{f.paths.map((p) => <button key={p} className="chip chip-on" onClick={() => flip("paths", p)}>{name[p]} ✕</button>)}</div>
         <input className="input" placeholder="Add a path…" value={pathQ} onChange={(e) => setPathQ(e.target.value)} />
@@ -62,11 +111,11 @@ export default function Search({ paths, info, industries, companyNames }: { path
         <LocationPicker f={f} set={set} />
         <div className="flex flex-wrap gap-1.5">{Object.keys(CITIES).map((c) => <button key={c} className={`chip ${f.cities.includes(c) ? "chip-on" : ""}`} onClick={() => flip("cities", c)}>{c}</button>)}</div></div>
       <div className="space-y-2"><div className="label">Work setup and pay</div>
-        <div className="flex flex-wrap gap-1.5">{MODES.map(([m, l]) => <button key={m} className={`chip ${f.workModes.includes(m) ? "chip-on" : ""}`} onClick={() => flip("workModes", m)}>{l}</button>)}</div>
+        <div className="flex flex-wrap gap-1.5">{MODES.map(([m, l]) => <button key={m} className={`chip ${f.workModes.includes(m) ? "chip-on" : ""}`} onClick={() => flip("workModes", m)}>{l}{fc?.mode[m] ? <span className="ml-1 text-faint">{fc.mode[m]}</span> : null}</button>)}</div>
         <select className="input" value={f.minPay} onChange={(e) => set({ minPay: Number(e.target.value) })}>
           {PAY.map((p) => <option key={p} value={p}>{p ? `Pays at least $${p / 1000}k a year` : "Any pay"}</option>)}
         </select>
-        {f.minPay > 0 && <p className="text-xs text-muted">Only roles that post pay. Many don&apos;t, so this cuts a lot.</p>}</div>
+        {f.minPay > 0 ? <p className="text-xs text-muted">Only roles that post pay. Many don&apos;t, so this cuts a lot.</p> : fc ? <p className="text-xs text-muted">{fc.pay.toLocaleString()} of these post pay.</p> : null}</div>
       <div className="space-y-2"><div className="label">Companies</div>
         <input className="input" placeholder="Find a company…" value={coQ} onChange={(e) => setCoQ(e.target.value)} />
         {coHits.map((c) => (
@@ -83,7 +132,7 @@ export default function Search({ paths, info, industries, companyNames }: { path
         </form>
         <div className="flex flex-wrap gap-1.5">{f.exclude.map((w) => <button key={w} className="chip line-through" onClick={() => flip("exclude", w)}>{w} ✕</button>)}</div></div>
       <div className="space-y-2"><div className="label">Company size</div>
-        <div className="flex flex-wrap gap-1.5">{SIZES.map((c) => <button key={c} className={`chip ${f.sizes.includes(c) ? "chip-on" : ""}`} onClick={() => flip("sizes", c)}>{c}</button>)}</div></div>
+        <div className="flex flex-wrap gap-1.5">{SIZES.map((c) => <button key={c} className={`chip ${f.sizes.includes(c) ? "chip-on" : ""}`} onClick={() => flip("sizes", c)}>{c}{fc?.size[c] ? <span className="ml-1 text-faint">{fc.size[c]}</span> : null}</button>)}</div></div>
       <div className="space-y-2"><div className="label">Industry</div>
         <select className="input" value="" onChange={(e) => e.target.value && flip("industries", e.target.value)}>
           <option value="">Add an industry…</option>{industries.filter((i) => !f.industries.includes(i)).map((i) => <option key={i}>{i}</option>)}
@@ -96,7 +145,7 @@ export default function Search({ paths, info, industries, companyNames }: { path
         <label className="flex gap-2"><input type="checkbox" checked={f.closingSoon} onChange={(e) => set({ closingSoon: e.target.checked })} />Closing within a week</label></div>
       <div className="space-y-2"><div className="label">Trust and eligibility</div>
         <label className="flex gap-2"><input type="checkbox" checked={f.hideGhost} onChange={(e) => set({ hideGhost: e.target.checked })} />Hide roles reposted 3+ times</label>
-        <label className="flex gap-2"><input type="checkbox" checked={f.hideNoSponsor} onChange={(e) => set({ hideNoSponsor: e.target.checked })} />Hide roles that say they don&apos;t sponsor visas</label>
+        <label className="flex gap-2"><input type="checkbox" checked={f.hideNoSponsor} onChange={(e) => set({ hideNoSponsor: e.target.checked })} />Hide roles that say they don&apos;t sponsor visas{!f.hideNoSponsor && fc?.sponsorNo ? <span className="text-faint"> ({fc.sponsorNo})</span> : null}</label>
         <label className="flex gap-2"><input type="checkbox" checked={f.usOnly} onChange={(e) => set({ usOnly: e.target.checked })} />US and remote only</label>
         <label className="flex gap-2"><input type="checkbox" checked={f.undergradOnly} onChange={(e) => set({ undergradOnly: e.target.checked })} />Hide MBA and PhD roles</label></div>
       <button className="text-accent" onClick={() => { setF(EMPTY_FILTERS); setPage(0); }}>Reset filters</button>
@@ -110,6 +159,12 @@ export default function Search({ paths, info, industries, companyNames }: { path
         <button className="btn btn-primary">Search</button>
       </form>
       {!q && <div className="flex flex-wrap gap-1.5">{EXAMPLES.map((e) => <button key={e} className="chip" onClick={() => go(e)}>{e}</button>)}</div>}
+      <p className="text-xs text-muted">Plain English works. For exact control: <code>&quot;strategy analyst&quot;</code> for a phrase, <code>title:rotational</code> to match the title only, <code>-sdr</code> to leave a word out.</p>
+      {saved.length > 0 && (
+        <div className="flex flex-wrap items-center gap-1.5 text-sm"><span className="text-muted">Saved</span>
+          {saved.map((s) => <SavedChip key={s.id} s={s} profile={profile} onOpen={() => openSaved(s)} onDelete={() => setSaved(saved.filter((x) => x.id !== s.id))} />)}
+        </div>
+      )}
       {u && (u.paths.length + u.cities.length + u.levels.length + u.industries.length + u.companies.length + u.states.length + u.workModes.length + u.exclude.length + (u.near ? 1 : 0) + (u.minPay ? 1 : 0) + (u.sponsorship ? 1 : 0) + (u.classYear ? 1 : 0) > 0) && (
         <div className="flex flex-wrap items-center gap-1.5 text-sm"><span className="text-muted">Searching for</span>
           {u.paths.slice(0, u.paths.length > 6 ? 4 : 6).map((p) => <span key={p} className="chip chip-on">{name[p] ?? p}</span>)}
@@ -144,6 +199,7 @@ export default function Search({ paths, info, industries, companyNames }: { path
           <div className="flex flex-wrap items-center justify-between gap-2">
             <span className="text-sm text-muted">{loading ? "Searching…" : res ? `${res.total.toLocaleString()} roles` : ""}</span>
             <div className="flex gap-2">
+              <button className="btn !py-1 text-sm" onClick={saveSearch} disabled={isSaved}>{isSaved ? "Saved" : "Save search"}</button>
               <button className={`btn !py-1 text-sm ${open ? "chip-on" : ""}`} onClick={() => setOpen(!open)}>All filters{activeCount > 0 && <span className="rounded-full bg-accent px-1.5 text-[11px] text-white">{activeCount}</span>}</button>
               <select className="input !w-auto !py-1" value={sort} onChange={(e) => { setSort(e.target.value as typeof sort); setPage(0); }}>
                 <option value="fit">Best fit</option><option value="newest">Newest</option><option value="closing">Closing soonest</option>
@@ -151,6 +207,20 @@ export default function Search({ paths, info, industries, companyNames }: { path
             </div>
           </div>
           {open && <div className="panel p-5 [&>div]:grid [&>div]:gap-5 sm:[&>div]:grid-cols-2 xl:[&>div]:grid-cols-3">{filters}</div>}
+          {fc && res && res.total > 8 && (
+            <div className="space-y-1.5 text-sm">
+              {([["company", "Companies", "companies"], ["state", "States", "states"], ["industry", "Industries", "industries"]] as const).map(([k, label, fk]) => {
+                const list = Object.entries(fc[k]).filter(([v]) => !(f[fk] as string[]).includes(v)).slice(0, 8);
+                if (list.length < 2) return null;
+                return (
+                  <div key={k} className="flex items-center gap-1.5 overflow-x-auto whitespace-nowrap pb-0.5">
+                    <span className="w-20 shrink-0 text-xs text-muted">{label}</span>
+                    {list.map(([v, c]) => <button key={v} className="chip !px-2.5 !py-0.5 !text-[12.5px]" onClick={() => flip(fk, v)}>{v} <span className="text-faint">{c}</span></button>)}
+                  </div>
+                );
+              })}
+            </div>
+          )}
           {error && <div className="card p-4 text-rose-600">{error}</div>}
           {res && res.rows.length > 0 && <SplitList key={`${q}|${page}|${sort}`} rows={res.rows} info={info} />}
           {res && res.total === 0 && <div className="card p-6 text-center text-muted">No roles match.{(f.minPay > 0 || u?.minPay) ? " Pay filters only keep roles that post pay, so try without it." : f.near ? " Try a bigger radius." : " Loosen a filter or try a broader word."}</div>}

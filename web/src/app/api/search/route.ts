@@ -16,12 +16,23 @@ export async function POST(req: Request) {
     mode?: "feed" | "search";
     company?: string;
     path?: string;
+    since?: string; // count roles first seen after this date (saved searches)
+    facets?: boolean;
   };
   const profile = body.profile ?? null;
   const f: Filters = { ...EMPTY_FILTERS, ...(body.filters ?? {}) };
   const allPaths = paths();
   const names = Object.values(companies()).map((c) => c.name);
-  const parsed = body.q?.trim() ? parseQuery(body.q, allPaths, names, cityList()) : null;
+  // Power syntax first: "exact phrase", title:word, -word. What's left goes to the plain-English reader.
+  let q = body.q ?? "";
+  const phrases: string[] = [];
+  const titleWords: string[] = [];
+  const minus: string[] = [];
+  q = q.replace(/"([^"]{2,})"/g, (_, x: string) => { phrases.push(x.toLowerCase()); return " "; });
+  q = q.replace(/\btitle:(\S+)/gi, (_, x: string) => { titleWords.push(x.toLowerCase()); return " "; });
+  q = q.replace(/(^|\s)-(\w[\w-]*)/g, (_, a: string, x: string) => { minus.push(x.toLowerCase()); return a; });
+  const parsed = q.trim() ? parseQuery(q, allPaths, names, cityList()) : null;
+  if (minus.length) f.exclude = [...new Set([...(f.exclude ?? []), ...minus])];
 
   // What the search understood becomes filters, shown back to the student as removable chips
   if (parsed) {
@@ -51,10 +62,15 @@ export async function POST(req: Request) {
     if (parsed?.companies.length && !parsed.companies.includes(j.company)) continue;
     if (parsed?.industries.length && !parsed.industries.includes(j.industry)) continue;
     if (parsed?.classYear && j.classYear && j.classYear !== parsed.classYear) continue;
+    if (titleWords.length && !titleWords.every((w) => j.title.toLowerCase().includes(w))) continue;
+    if (phrases.length) {
+      const hay = `${j.title} ${j.company} ${j.department} ${j.skills?.join(" ") ?? ""}`.toLowerCase();
+      if (!phrases.every((x) => hay.includes(x))) continue;
+    }
     const s = score(j, ctx);
     // A path typed into search wins over the profile's paths
     if (parsed?.paths.length && !j.paths.some((p) => parsed.paths.includes(p)) && !parsed.paths.some((p) => INDUSTRY_PATHS[p] === j.industry)) continue;
-    if (parsed?.words.length && s.parts.search === 0 && !parsed.paths.length) continue;
+    if (parsed?.words.length && s.parts.search === 0 && !parsed.paths.length && !titleWords.length && !phrases.length) continue;
     if (body.mode === "feed" && !s.group) continue;
     rows.push(s);
   }
@@ -87,8 +103,15 @@ export async function POST(req: Request) {
         }))
       : null;
 
+  // Counts for what's in these results, so every filter shows what clicking it would leave
+  const facets = body.facets ? countFacets(rows) : null;
+  const fresh = body.since ? rows.filter((r) => r.firstSeen > body.since!).length : undefined;
+
   return NextResponse.json({
     total: rows.length,
+    facets,
+    fresh,
+    power: { phrases, titleWords, minus },
     rows: groups ? [] : rows.slice(page * per, page * per + per),
     groups,
     understood: parsed,
@@ -114,4 +137,28 @@ function mixPaths(rows: Scored[]) {
     }
   }
   return out;
+}
+
+function countFacets(rows: Scored[]) {
+  const c = (key: (r: Scored) => string | string[] | undefined, top = 0) => {
+    const m: Record<string, number> = {};
+    for (const r of rows) {
+      const v = key(r);
+      for (const x of Array.isArray(v) ? v : v ? [v] : []) m[x] = (m[x] ?? 0) + 1;
+    }
+    const list = Object.entries(m).sort((a, b) => b[1] - a[1]);
+    return Object.fromEntries(top ? list.slice(0, top) : list);
+  };
+  return {
+    reach: c((r) => r.reach),
+    level: c((r) => r.level || undefined),
+    mode: c((r) => r.facts?.work_mode?.[0] ?? (r.region === "Remote" ? "remote" : undefined)),
+    size: c((r) => r.size || undefined),
+    industry: c((r) => r.industry || undefined, 14),
+    state: c((r) => r.states, 12),
+    company: c((r) => r.company, 12),
+    paths: c((r) => r.paths, 12),
+    pay: rows.filter((r) => r.facts?.pay_min).length,
+    sponsorNo: rows.filter((r) => r.facts?.sponsorship?.[0] === "no").length,
+  };
 }

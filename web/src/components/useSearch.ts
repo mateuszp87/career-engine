@@ -9,6 +9,8 @@ export interface SearchResult {
   groups: { name: string; count: number; rows: Scored[] }[] | null;
   understood: ParsedQuery | null;
   filters: Filters;
+  fresh?: number;
+  facets?: unknown;
 }
 
 export function useSearch(body: Record<string, unknown> & { profile?: Profile | null }, ready = true) {

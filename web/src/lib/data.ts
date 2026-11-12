@@ -40,3 +40,8 @@ export const openByPath = () => {
 // Every US city with coordinates and how many open roles it has (also served to the browser for autocomplete)
 let _cities: import("./score").City[] | null = null;
 export const cityList = () => (_cities ??= JSON.parse(fs.readFileSync(path.join(process.cwd(), "public", "us-cities.json"), "utf8")));
+
+// The first day we tracked. Roles found that day may be months old, so "new" uses the posting date when there is one.
+let start = "";
+export const dataStart = () => (start ||= jobs().reduce((m, j) => (!m || j.firstSeen < m ? j.firstSeen : m), ""));
+export const addedOn = (j: { posted: string; firstSeen: string }) => j.posted || (j.firstSeen > dataStart() ? j.firstSeen : "");
