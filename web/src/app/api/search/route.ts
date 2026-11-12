@@ -1,6 +1,6 @@
 import { NextResponse } from "next/server";
 import { companies, jobs, paths } from "@/lib/data";
-import { ENG_ONLY, makeCtx, parseQuery, passes, score } from "@/lib/score";
+import { ENG_ONLY, INDUSTRY_PATHS, makeCtx, parseQuery, passes, score } from "@/lib/score";
 import { EMPTY_FILTERS, type Filters, type Profile, type Scored } from "@/lib/types";
 
 // POST { profile, q, filters, sort, page, mode }
@@ -25,7 +25,10 @@ export async function POST(req: Request) {
 
   // What the search understood becomes filters, shown back to the student as removable chips
   if (parsed) {
-    if (parsed.levels.length && !f.levels.length) f.levels = parsed.levels;
+    // For a student "new grad" and "entry level" are the same job hunt, so one includes the other
+    const lv = new Set(parsed.levels);
+    if (lv.has("new_grad")) lv.add("entry");
+    if (lv.size && !f.levels.length) f.levels = [...lv];
     if (parsed.cities.length && !f.cities.length) f.cities = parsed.cities;
   }
   const ctx = makeCtx(profile, allPaths, parsed);
@@ -41,7 +44,7 @@ export async function POST(req: Request) {
     if (parsed?.industries.length && !parsed.industries.includes(j.industry)) continue;
     const s = score(j, ctx);
     // A path typed into search wins over the profile's paths
-    if (parsed?.paths.length && !j.paths.some((p) => parsed.paths.includes(p))) continue;
+    if (parsed?.paths.length && !j.paths.some((p) => parsed.paths.includes(p)) && !parsed.paths.some((p) => INDUSTRY_PATHS[p] === j.industry)) continue;
     if (parsed?.words.length && s.parts.search === 0 && !parsed.paths.length) continue;
     if (body.mode === "feed" && !s.group) continue;
     rows.push(s);

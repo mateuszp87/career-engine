@@ -71,6 +71,9 @@ const CITY_WORDS: [RegExp, string][] = [
 ];
 const STOP = new Set(["at", "in", "for", "and", "or", "the", "a", "an", "roles", "role", "jobs", "job", "with", "of", "near"]);
 
+// Paths that are really an industry: searching them also matches any role at a company in that industry
+export const INDUSTRY_PATHS: Record<string, string> = { crypto: "Crypto & Web3" };
+
 export function parseQuery(q: string, paths: Path[], companyNames: string[]): ParsedQuery {
   let rest = ` ${q.toLowerCase()} `;
   const out: ParsedQuery = { paths: [], cities: [], levels: [], industries: [], companies: [], words: [] };
@@ -91,6 +94,15 @@ export function parseQuery(q: string, paths: Path[], companyNames: string[]): Pa
     if (rx.test(rest)) {
       if (!out.paths.includes(id)) out.paths.push(id);
       take(rx);
+    }
+  }
+  // "crypto bd" means BD at crypto companies: an industry-named path plus another path becomes an industry filter
+  if (out.paths.length > 1) {
+    for (const [pid, ind] of Object.entries(INDUSTRY_PATHS)) {
+      if (out.paths.includes(pid)) {
+        out.paths = out.paths.filter((x) => x !== pid);
+        out.industries.push(ind);
+      }
     }
   }
   for (const c of [...companyNames].sort((a, b) => b.length - a.length)) {
