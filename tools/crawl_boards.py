@@ -167,7 +167,10 @@ def main():
     ap = argparse.ArgumentParser()
     ap.add_argument("--max-check", type=int, default=4000)
     ap.add_argument("--index-pages", type=int, default=8)
+    ap.add_argument("--minutes", type=float, default=150, help="stop and save after this long, so later steps always run")
     a = ap.parse_args()
+    t0 = time.time()
+    out_of_time = lambda share: time.time() - t0 > a.minutes * 60 * share
 
     have = {(r["ats"], r["board"].lower()) for r in read(os.path.join(DATA, "feeds.csv"))}
     checked_path = os.path.join(DATA, "crawl_checked.csv")
@@ -181,6 +184,8 @@ def main():
         name = api.split("/")[-1]
         for ats, pats in PATTERNS.items():
             for p in pats:
+                if out_of_time(0.5):
+                    break  # leave the rest of the index for tomorrow; checking boards needs time too
                 nxt, total = prog.get((name, p), (0, -1))
                 if total >= 0 and nxt >= total:
                     continue  # read all of it already
@@ -198,21 +203,32 @@ def main():
 
     found_path = os.path.join(DATA, "crawl_found.csv")
     found = {(r["ats"], r["board"]): r for r in read(found_path)}
+
+    def save():
+        with open(found_path, "w", newline="", encoding="utf-8") as f:
+            w = csv.DictWriter(f, fieldnames=["company", "ats", "board", "open_roles", "us_roles", "student_roles", "titles"])
+            w.writeheader()
+            w.writerows(sorted(found.values(), key=lambda r: -int(r["open_roles"])))
+        with open(checked_path, "w", newline="", encoding="utf-8") as f:
+            w = csv.DictWriter(f, fieldnames=["ats", "board"])
+            w.writeheader()
+            w.writerows({"ats": x, "board": y} for x, y in sorted(checked))
+
+    # Check in chunks and save after each one, so a slow day still keeps what it found
     with cf.ThreadPoolExecutor(6) as ex:
-        for (ats, slug), res in zip(todo, ex.map(lambda c: check(*c), todo)):
-            checked.add((ats, slug))
-            if res:
-                name, n, us, student, titles = res
-                found[(ats, slug)] = {"company": name, "ats": ats, "board": slug, "open_roles": n, "us_roles": us,
-                                      "student_roles": student, "titles": titles}
-    with open(found_path, "w", newline="", encoding="utf-8") as f:
-        w = csv.DictWriter(f, fieldnames=["company", "ats", "board", "open_roles", "us_roles", "student_roles", "titles"])
-        w.writeheader()
-        w.writerows(sorted(found.values(), key=lambda r: -int(r["open_roles"])))
-    with open(checked_path, "w", newline="", encoding="utf-8") as f:
-        w = csv.DictWriter(f, fieldnames=["ats", "board"])
-        w.writeheader()
-        w.writerows({"ats": x, "board": y} for x, y in sorted(checked))
+        for i in range(0, len(todo), 300):
+            if out_of_time(1):
+                print(f"time budget reached after checking {i} boards; the rest wait for the next run", flush=True)
+                break
+            chunk = todo[i:i + 300]
+            for (ats, slug), res in zip(chunk, ex.map(lambda c: check(*c), chunk)):
+                checked.add((ats, slug))
+                if res:
+                    name, n, us, student, titles = res
+                    found[(ats, slug)] = {"company": name, "ats": ats, "board": slug, "open_roles": n, "us_roles": us,
+                                          "student_roles": student, "titles": titles}
+            save()
+    save()
     print(f"live boards found so far: {len(found)}", flush=True)
 
 

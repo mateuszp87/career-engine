@@ -34,16 +34,21 @@ jobs:
       - name: Hand-picked companies across industries
         run: python tools/discover_boards.py
       - name: Bulk board finder
-        run: python tools/crawl_boards.py --max-check "${{ github.event.inputs.max_check || '6000' }}" --index-pages 15
+        timeout-minutes: 200
+        continue-on-error: true
+        run: python tools/crawl_boards.py --max-check "${{ github.event.inputs.max_check || '6000' }}" --index-pages 15 --minutes 170
       - name: Add the ones hiring students
+        if: always()
         env:
           ANTHROPIC_API_KEY: ${{ secrets.ANTHROPIC_API_KEY }}
         run: python tools/add_found.py --limit "${{ github.event.inputs.add_limit || '2500' }}"
       - name: Give every company a real industry
+        if: always()
         env:
           ANTHROPIC_API_KEY: ${{ secrets.ANTHROPIC_API_KEY }}
         run: python tools/label_industry.py
       - name: Save
+        if: always()
         run: |
           git config user.name "mateuszp87"
           git config user.email "206628417+mateuszp87@users.noreply.github.com"
