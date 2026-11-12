@@ -6,7 +6,7 @@ import JobView from "./JobView";
 export async function generateMetadata({ params }: PageProps<"/jobs/[id]">) {
   const { id } = await params;
   const j = jobById(id);
-  return { title: j ? `${j.title} at ${j.company} · Career Engine` : "Role not found" };
+  return { title: j ? `${j.title} at ${j.company} · GradRise` : "Role not found" };
 }
 
 export default async function Page({ params }: PageProps<"/jobs/[id]">) {

@@ -2,7 +2,7 @@ import { Suspense } from "react";
 import { companies, jobs, pathInfo, paths } from "@/lib/data";
 import Search from "./Search";
 
-export const metadata = { title: "Search · Career Engine" };
+export const metadata = { title: "Search · GradRise" };
 
 export default function Page() {
   const inds = [...new Set(Object.values(companies()).map((c) => c.industry).filter(Boolean))].sort();

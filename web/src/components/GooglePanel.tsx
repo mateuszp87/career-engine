@@ -139,7 +139,7 @@ export function PlanBlocks() {
     if (!token) return;
     const p = plan[i];
     try {
-      const r = await addEvent(token, { title: `Apply: ${p.app.company}, ${p.app.title}`, start: p.start, end: p.end, description: `${p.app.url}\n\nAdded by Career Engine` });
+      const r = await addEvent(token, { title: `Apply: ${p.app.company}, ${p.app.title}`, start: p.start, end: p.end, description: `${p.app.url}\n\nAdded by GradRise` });
       setPlan(plan.map((x, k) => (k === i ? { ...x, added: r.htmlLink } : x)));
     } catch (e) {
       setNote((e as Error).message);

@@ -147,7 +147,7 @@ export function calForApplied(a: Application): CalItem[] {
 
 export function toICS(items: CalItem[]) {
   const esc = (s: string) => s.replace(/[\\,;]/g, (m) => `\\${m}`).replace(/\n/g, "\\n");
-  const lines = ["BEGIN:VCALENDAR", "VERSION:2.0", "PRODID:-//Career Engine//EN", "CALSCALE:GREGORIAN", "X-WR-CALNAME:Career"];
+  const lines = ["BEGIN:VCALENDAR", "VERSION:2.0", "PRODID:-//GradRise//EN", "CALSCALE:GREGORIAN", "X-WR-CALNAME:GradRise"];
   for (const i of items) {
     const d = i.date.replace(/-/g, "");
     lines.push("BEGIN:VEVENT", `UID:${i.id}@career-engine`, `DTSTAMP:${d}T000000Z`, `DTSTART;VALUE=DATE:${d}`, `SUMMARY:${esc(i.title)}`, "END:VEVENT");

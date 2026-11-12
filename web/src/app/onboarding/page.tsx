@@ -1,7 +1,7 @@
 import { companies, paths } from "@/lib/data";
 import ProfileForm from "./ProfileForm";
 
-export const metadata = { title: "Your setup · Career Engine" };
+export const metadata = { title: "Your setup · GradRise" };
 
 export default function Page() {
   const names = Object.values(companies()).map((c) => c.name).sort((a, b) => a.localeCompare(b));

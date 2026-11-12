@@ -2,7 +2,7 @@ import { Suspense } from "react";
 import { addedOn, companies, jobs, paths } from "@/lib/data";
 import CompanySearch, { type CoRow } from "./CompanySearch";
 
-export const metadata = { title: "Companies · Career Engine" };
+export const metadata = { title: "Companies · GradRise" };
 const US = new Set(["US", "US + Non-US", "Remote", ""]);
 
 export default function Page() {

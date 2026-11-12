@@ -24,10 +24,10 @@ export function calendarItems(cal: CalItem[], profile: Profile | null, contacts:
   return out.sort((a, b) => a.date.localeCompare(b.date));
 }
 
-export function toICS(items: CalItem[], name = "Career Engine") {
+export function toICS(items: CalItem[], name = "GradRise") {
   const esc = (s: string) => s.replace(/[\\,;]/g, (m) => `\\${m}`).replace(/\n/g, "\\n");
   const stamp = new Date().toISOString().replace(/[-:]/g, "").slice(0, 15) + "Z";
-  const lines = ["BEGIN:VCALENDAR", "VERSION:2.0", "PRODID:-//Career Engine//EN", "CALSCALE:GREGORIAN", "METHOD:PUBLISH",
+  const lines = ["BEGIN:VCALENDAR", "VERSION:2.0", "PRODID:-//GradRise//EN", "CALSCALE:GREGORIAN", "METHOD:PUBLISH",
     `X-WR-CALNAME:${esc(name)}`, "X-PUBLISHED-TTL:PT6H", "REFRESH-INTERVAL;VALUE=DURATION:PT6H"];
   for (const i of items) {
     const d = i.date.replace(/-/g, "");

@@ -87,7 +87,7 @@ export async function addEvent(token: string, ev: { title: string; start: number
   return g<{ htmlLink: string }>(token, "https://www.googleapis.com/calendar/v3/calendars/primary/events", {
     method: "POST",
     body: JSON.stringify({
-      summary: ev.title, description: ev.description ?? "Added by Career Engine",
+      summary: ev.title, description: ev.description ?? "Added by GradRise",
       start: { dateTime: new Date(ev.start).toISOString() }, end: { dateTime: new Date(ev.end).toISOString() },
       reminders: { useDefault: false, overrides: [{ method: "popup", minutes: 30 }] },
     }),

@@ -6,7 +6,7 @@ const US = new Set(["US", "US + Non-US", "Remote", ""]);
 
 export async function generateMetadata({ params }: PageProps<"/companies/[slug]">) {
   const { slug } = await params;
-  return { title: `${companies()[slug]?.name ?? "Company"} · Career Engine` };
+  return { title: `${companies()[slug]?.name ?? "Company"} · GradRise` };
 }
 
 export default async function Page({ params }: PageProps<"/companies/[slug]">) {

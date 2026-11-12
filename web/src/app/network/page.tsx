@@ -1,7 +1,7 @@
 import { companies, jobs, paths } from "@/lib/data";
 import NetworkView from "./NetworkView";
 
-export const metadata = { title: "Network · Career Engine" };
+export const metadata = { title: "Network · GradRise" };
 
 export default function Page() {
   const open = new Map<string, number>();

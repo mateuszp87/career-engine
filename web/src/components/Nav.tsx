@@ -41,7 +41,7 @@ export default function Nav() {
     <>
       {/* Desktop: Jobright / LinkedIn style left rail */}
       <aside className="sticky top-0 hidden h-screen flex-col border-r border-line bg-card px-3 py-4 lg:flex">
-        <Link href="/" className="display mb-6 flex items-center gap-2.5 px-2 text-[18px] font-bold tracking-tight"><Mark /> Career Engine</Link>
+        <Link href="/" className="display mb-6 flex items-center gap-2.5 px-2 text-[18px] font-bold tracking-tight"><Mark /> GradRise</Link>
         <nav className="space-y-0.5" aria-label="Main">
           {LINKS.map((l) => (
             <Link key={l.href} href={l.href} aria-current={on(l.href) ? "page" : undefined}
@@ -67,7 +67,7 @@ export default function Nav() {
 
       {/* Mobile: top bar + bottom tabs */}
       <header className="sticky top-0 z-20 flex items-center gap-3 border-b border-line bg-card/90 px-4 py-2.5 backdrop-blur-md lg:hidden">
-        <Link href="/" className="display flex items-center gap-2 text-[17px] font-bold"><Mark className="h-7 w-7" /> Career Engine</Link>
+        <Link href="/" className="display flex items-center gap-2 text-[17px] font-bold"><Mark className="h-7 w-7" /> GradRise</Link>
         <div className="ml-auto flex items-center gap-3 text-sm font-semibold">
           <Link href="/onboarding" className="text-muted">Setup</Link>
           {enabled && ready && (user

@@ -4,8 +4,11 @@ import Nav from "@/components/Nav";
 import Sync from "@/components/Sync";
 
 export const metadata: Metadata = {
-  title: "Career Engine",
-  description: "Internships, new grad, and entry-level roles matched to the career paths you care about, with a calendar that tells you when to apply and network.",
+  metadataBase: new URL("https://gradrise.app"),
+  title: { default: "GradRise: internships and new grad jobs for every major", template: "%s" },
+  description: "Every internship, new grad, and entry-level role from 800+ company job boards, updated three times a day, for every major. See how gettable each role is and plan your deadlines.",
+  openGraph: { siteName: "GradRise", type: "website", url: "https://gradrise.app" },
+  alternates: { canonical: "/" },
   manifest: "/manifest.webmanifest",
 };
 export const viewport: Viewport = { themeColor: "#2f5bea", width: "device-width", initialScale: 1 };

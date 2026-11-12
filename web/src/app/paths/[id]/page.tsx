@@ -8,7 +8,7 @@ const US = new Set(["US", "US + Non-US", "Remote"]);
 
 export async function generateMetadata({ params }: PageProps<"/paths/[id]">) {
   const { id } = await params;
-  return { title: `${paths().find((p) => p.id === id)?.name ?? "Path"} · Career Engine` };
+  return { title: `${paths().find((p) => p.id === id)?.name ?? "Path"} · GradRise` };
 }
 
 export default async function Page({ params }: PageProps<"/paths/[id]">) {
