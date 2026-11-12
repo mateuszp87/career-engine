@@ -114,8 +114,31 @@ python fetch.py --only "Ramp,Plaid"     # just a few companies
 python tag.py                           # tag what's open
 ```
 
-It runs on its own every night (about 2:41am Pacific) through GitHub Actions (`.github/workflows/daily-fetch.yml`)
-and commits the updated data. You can also run it by hand from the Actions tab.
+It runs on its own 3 times a day (about 2:41am, 10:23am, and 5:37pm Pacific) through GitHub Actions
+(`.github/workflows/daily-fetch.yml`): fetch, tag, pull job facts, export the website data, load
+Supabase, commit. You can also run it by hand from the Actions tab.
+
+| Step | What it does |
+|---|---|
+| `fetch.py` | Pulls every board. Also reads the years of experience each posting asks for (`data/experience.csv`, lowest number plus the sentence) and saves the text of roles that turn out to be gettable. |
+| `tag.py` | Paths, region, level, class year, and a **reach level** per role: `student` (built for students), `open` (no student label, asks 0 to 1 years), `stretch` (2 to 3 years), `reach` (4+ years or MBA/PhD). |
+| `tools/extract_facts.py` | Pay and "no sponsorship" by rules, then an overnight Claude Haiku batch for deadline, class year, GPA, work mode, start date, conversion. Every fact keeps its exact sentence; facts whose sentence isn't in the posting are dropped. |
+| `tools/export_web.py` | Writes `web/data/*.json` for the website. |
+| `tools/load_supabase.py` | Upserts paths, companies, jobs, tags, and facts into Supabase and closes roles that disappeared. |
+| `tools/wayback.py` | Weekly (and on demand): reads archived copies of company job boards on the Wayback Machine to see when student roles showed up in past years. Output in `data/history_archive.csv` and `data/history_summary.csv`. |
+
+## Website
+
+`web/` is a Next.js app. Pages: home (this week), setup, feed, search, job, company, path,
+tracker, calendar, network. Profiles, tracker, calendar, and contacts are saved in the browser
+for the pilot and move to Supabase accounts later.
+
+```
+cd web && npm install && npm run dev     # http://localhost:3000
+```
+
+Hosted on Vercel with the project's root directory set to `web`. Every push (including the
+bot's data commits) redeploys it.
 
 ## Adding a company
 
@@ -131,5 +154,6 @@ For Workday, the board ID is `host/tenant/site`, taken from the career site's ad
 
 - More Workday companies, and custom career sites (Goldman, JPMorgan, McKinsey, Google, and
   others that run their own systems)
-- AI tagging for path, level, term, class year, and sponsorship
-- Moving the data into a real database (Supabase) once the app needs it
+- Logins (Supabase auth) so profiles and trackers sync across devices
+- Google and Outlook connect: inbox scanning and two-way calendar sync
+- Company-specific timing predictions once a full cycle of history exists
