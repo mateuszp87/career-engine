@@ -154,6 +154,11 @@ def test_class_year_picks_the_right_cycle():
     assert ws["mgmt_consulting roles"]["opens"] == "2027-09-01" and ws["mgmt_consulting roles"]["status"] == "upcoming"
 
 
+def test_within_business_days():
+    d, _ = find_deadline("Please submit within 3 business days.", R)
+    assert d == R + timedelta(days=4), d
+
+
 # ---------- experience and reach levels ----------
 def test_years_required_takes_the_lowest_number():
     from fetch import years_required

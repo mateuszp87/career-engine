@@ -94,7 +94,7 @@ def find_deadline(text, received):
         if w:
             n = w.group("n")
             n = int(n) if n.isdigit() else WORDNUM[n.lower()]
-            days = n if w.group("u").lower().startswith("day") else max(1, n // 24)
+            days = n if "day" in w.group("u").lower() else max(1, n // 24)
             if "business" in w.group("u").lower():
                 days = int(days * 7 / 5 + 0.5)
             return received + timedelta(days=days), s

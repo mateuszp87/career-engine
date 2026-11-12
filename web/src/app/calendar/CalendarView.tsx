@@ -1,5 +1,6 @@
 "use client";
 import Link from "next/link";
+import { PlanBlocks } from "@/components/GooglePanel";
 import { useMemo, useState } from "react";
 import { LEVEL_NAMES } from "@/lib/score";
 import { addDays, toICS, today, useCal, useContacts, useProfile, type CalItem } from "@/lib/store";
@@ -73,9 +74,8 @@ export default function CalendarView({ seasons, pathNames }: { seasons: Season[]
           <button className="btn" onClick={download}>Download all (.ics)</button>
         </div>
       </div>
-      <div className="card p-4 text-sm text-muted">
-        Add any item to Google or Outlook with one click below, or download the .ics file and import it once. Automatic two-way sync with Google and Outlook is coming next.
-      </div>
+      <PlanBlocks />
+      <p className="text-sm text-muted">Add any item below to Google or Outlook with one click, or download the .ics file and import it once.</p>
       {!profile && <div className="card p-4 text-sm"><Link href="/onboarding" className="text-accent">Set up your paths</Link> to get networking windows on your calendar.</div>}
 
       <div className="card flex flex-wrap gap-2 p-4">

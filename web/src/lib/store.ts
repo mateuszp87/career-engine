@@ -47,7 +47,7 @@ function read<T>(key: string, fallback: T): T {
   cache.set(key, { raw, val });
   return val;
 }
-export const SYNC_KEYS = ["ce.profile", "ce.apps", "ce.cal", "ce.contacts", "ce.conn", "ce.seen"] as const;
+export const SYNC_KEYS = ["ce.profile", "ce.apps", "ce.cal", "ce.contacts", "ce.conn", "ce.seen", "ce.inbox"] as const;
 
 export function readRaw(key: string): unknown {
   try {
@@ -118,6 +118,7 @@ export const useApps = () => useStored<Application[]>("ce.apps", []);
 export const useCal = () => useStored<CalItem[]>("ce.cal", []);
 export const useContacts = () => useStored<Contact[]>("ce.contacts", []);
 export const useConnections = () => useStored<Connection[]>("ce.conn", []);
+export const useInbox = () => useStored<import("./inbox").InboxEvent[]>("ce.inbox", []);
 export const useSeen = () => useStored<string>("ce.seen", "");
 export const usePrevSeen = () => useStored<string>("ce.prevSeen", "");
 

@@ -1,6 +1,7 @@
 "use client";
 import Link from "next/link";
 import { useState } from "react";
+import { InboxScan } from "@/components/GooglePanel";
 import { daysLeft } from "@/components/JobCard";
 import { STAGES, calForApplied, today, useApps, useCal, type Application, type Stage } from "@/lib/store";
 
@@ -36,6 +37,7 @@ export default function Tracker() {
         </div>
         <button className="btn" onClick={() => setAdding(!adding)}>+ Add a role from somewhere else</button>
       </div>
+      <InboxScan />
       {adding && (
         <div className="card grid gap-2 p-4 sm:grid-cols-5">
           <input className="input" placeholder="Company" value={draft.company} onChange={(e) => setDraft({ ...draft, company: e.target.value })} />
