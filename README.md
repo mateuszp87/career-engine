@@ -76,6 +76,12 @@ group:
 | Worth a look | A path next to theirs on the Career Path Map, or one their resume points to |
 | Your companies | Anything else at a company they follow |
 
+Every role also gets a **fit score from 0 to 100%** with its breakdown: path (40), search
+words (15), location (15), level and class year (15), eligibility (15), plus up to 5 for a
+company or industry you follow. It's fixed rules, so the same role and profile always get the
+same number. Eligibility shows partial credit until AI fact extraction reads each posting's
+requirements. Add `--query "bizops fintech"` to score against search words.
+
 Roles with the wrong class year drop down the list, repeat postings of the same role are
 merged, and each group mixes paths so one kind of job (usually SDR) can't fill it. "Posted
 this week" only counts roles that appeared after we started tracking that company.

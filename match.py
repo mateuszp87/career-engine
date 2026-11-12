@@ -128,6 +128,8 @@ def score(job, ctx):
     if not jp:
         s -= 0.5  # untagged: we don't know what it is yet
 
+    fit, parts = fit_score(job, ctx, picked, near, fromres, company, industry, "in a city you picked" in reasons)
+
     if picked and (ctx["city"] is None or "in a city you picked" in reasons or job["region"] == "Remote"):
         group = "Strong match"
     elif picked:
@@ -138,13 +140,53 @@ def score(job, ctx):
         group = "Your companies"
     else:
         group = ""
-    return s, group, reasons
+    return s, group, reasons, fit, parts
 
 
-def run(profile_path):
+def fit_score(job, ctx, picked, near, fromres, company, industry, in_city):
+    """The 0-100% fit score shown on every job, with its breakdown. Fixed rules, no AI:
+    the same job and profile always get the same number. Weights match the website spec."""
+    parts = {}
+    # Path: 40
+    parts["path"] = 40 if picked else 24 if near else 20 if fromres else 0
+    # Search and filters: 15, the share of the search words found in the job
+    terms = ctx["query_terms"]
+    if terms:
+        pnames = " ".join(ctx["names"].get(x, "") + " " + ctx["terms_of"].get(x, "") for x in split(job["paths"]))
+        hay = " ".join([job["title"], job["company"], job["paths"], pnames, job["location"],
+                        ctx["industry_of"].get(job["company"], ""), job["level"].replace("_", " ")]).lower()
+        hay = hay.replace("fintech & payments", "fintech payments")
+        parts["search"] = round(15 * sum(1 for t in terms if t in hay) / len(terms), 1)
+    else:
+        parts["search"] = 15
+    # Location: 15
+    if in_city or (job["region"] == "Remote" and ctx["remote_ok"]):
+        parts["location"] = 15
+    elif job["region"] in ("US", "US + Non-US", "Remote"):
+        parts["location"] = 6
+    else:
+        parts["location"] = 0
+    # Level and timing: 15
+    cy, mine = job["class_year"], ctx["class_year"]
+    if job["level"] not in ctx["levels"] or (cy and mine and cy != mine):
+        parts["level"] = 0
+    elif cy and cy == mine:
+        parts["level"] = 15
+    else:
+        parts["level"] = 10.5
+    # Eligibility: 15. Unknown until AI fact extraction reads the posting's requirements.
+    parts["eligibility"] = {"ok": 15, "blocker": 0}.get(job.get("eligibility", ""), 10.5)
+    # Company bonus: up to 5
+    parts["company"] = 5 if company else 2 if industry else 0
+    total = min(100, round(sum(parts.values())))
+    return total, parts
+
+
+def run(profile_path, query=""):
     prof = json.load(open(profile_path))
     paths = load_csv("paths.csv")
     names = {p["id"]: p["name"] for p in paths}
+    terms_of = {p["id"]: p.get("search_terms", "") for p in paths}
     adj_of = {p["id"]: split(p["adjacent"]) for p in paths}
     feeds = load_csv("feeds.csv")
     tracked_since = {}
@@ -165,8 +207,10 @@ def run(profile_path):
     ctx = {
         "picked": picked, "adjacent": adjacent, "resume": {k for k in res if k not in picked},
         "companies": set(prof.get("companies", [])), "industries": set(prof.get("industries", [])),
-        "industry_of": industry_of, "names": names, "city": city_rx(prof.get("cities", [])),
+        "industry_of": industry_of, "names": names, "terms_of": terms_of, "city": city_rx(prof.get("cities", [])),
         "class_year": str(prof.get("class_year", "")), "today": date.today(), "tracked_since": tracked_since,
+        "levels": set(prof.get("levels", ["intern", "new_grad", "entry"])), "remote_ok": prof.get("remote_ok", True),
+        "query_terms": [t for t in re.split(r"\W+", (query or prof.get("query", "")).lower()) if len(t) > 1],
     }
     levels = set(prof.get("levels", ["intern", "new_grad", "entry"]))
     us_only = prof.get("us_only", True)
@@ -184,14 +228,14 @@ def run(profile_path):
             continue
         if j["company"] in skip_companies:
             continue
-        s, group, why = score(j, ctx)
+        s, group, why, fit, parts = score(j, ctx)
         if not group:
             continue
-        out.append({**j, "score": round(s, 2), "group": group, "why": why})
+        out.append({**j, "score": round(s, 2), "fit": fit, "fit_parts": parts, "group": group, "why": why})
 
     # One posting per company + title, so 12 cities of the same SDR role show once
     seen, deduped = set(), []
-    for r in sorted(out, key=lambda r: -r["score"]):
+    for r in sorted(out, key=lambda r: (-r["fit"], -r["score"])):
         k = (r["company"], re.sub(r"[\s\-–—|,(]+.*$", "", r["title"]).lower()[:60])
         if k in seen:
             continue
@@ -205,7 +249,7 @@ def mix(rows):
     out = []
     for g in GROUPS:
         buckets = {}
-        for r in [r for r in rows if r["group"] == g]:
+        for r in sorted([r for r in rows if r["group"] == g], key=lambda r: -r["fit"]):
             key = r["company"] if g == "Your companies" else (split(r["paths"]) or ["?"])[0]
             buckets.setdefault(key, []).append(r)
         while buckets:
@@ -224,8 +268,9 @@ def main():
     ap.add_argument("profile")
     ap.add_argument("--json", default="")
     ap.add_argument("--top", type=int, default=15)
+    ap.add_argument("--query", default="", help='search words, like "bizops fintech"')
     a = ap.parse_args()
-    prof, res, rows = run(a.profile)
+    prof, res, rows = run(a.profile, a.query)
     if a.json:
         json.dump({"profile": prof.get("name", ""), "resume_paths": res, "matches": rows}, open(a.json, "w"), indent=1)
     if res:
@@ -234,7 +279,9 @@ def main():
         grp = [r for r in rows if r["group"] == g]
         print(f"\n== {g} ({len(grp)}) ==")
         for r in grp[: a.top]:
-            print(f"{r['score']:5.1f}  {r['company'][:20]:20} {r['title'][:70]:70}  | {'; '.join(r['why'])}")
+            fp = r["fit_parts"]
+            br = f"path {fp['path']:g} loc {fp['location']:g} level {fp['level']:g} elig {fp['eligibility']:g} co {fp['company']:g}"
+            print(f"{r['fit']:3d}%  {r['company'][:18]:18} {r['title'][:60]:60} | {br}")
 
 
 if __name__ == "__main__":
