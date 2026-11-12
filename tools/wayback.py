@@ -10,7 +10,7 @@ at a time with a pause, and an honest User-Agent.
 Output: data/history_archive.csv  (company, ats, board, snapshot, title, level, paths)
         data/history_summary.csv  (company, path, level, year, first_seen_by)
 """
-import csv, json, os, re, sys, time
+import csv, html, json, os, re, sys, time
 from collections import defaultdict
 import requests
 
@@ -37,10 +37,10 @@ TITLE_RX = {
 }
 
 
-def get(url, **params):
+def get(endpoint, params=None):
     for attempt in range(4):
         try:
-            r = requests.get(url, params=params, headers=H, timeout=60)
+            r = requests.get(endpoint, params=params, headers=H, timeout=60)
             if r.status_code in (429, 502, 503, 504):
                 time.sleep(10 * (attempt + 1))
                 continue
@@ -51,8 +51,8 @@ def get(url, **params):
 
 
 def snapshots(url):
-    r = get("https://web.archive.org/cdx/search/cdx", url=url, output="json", **{"from": SINCE},
-            filter="statuscode:200", collapse="timestamp:6", fl="timestamp,original")
+    r = get("https://web.archive.org/cdx/search/cdx", {"url": url, "output": "json", "from": SINCE,
+            "filter": "statuscode:200", "collapse": "timestamp:6", "fl": "timestamp,original"})
     time.sleep(PAUSE)
     if not r or r.status_code != 200 or not r.text.strip():
         return []
@@ -60,11 +60,11 @@ def snapshots(url):
     return rows[1:] if rows and rows[0][0] == "timestamp" else rows
 
 
-def titles(ats, html):
+def titles(ats, page):
     out = set()
     for rx in TITLE_RX[ats]:
-        for t in rx.findall(html):
-            t = re.sub(r"\s+", " ", t).strip()
+        for t in rx.findall(page):
+            t = re.sub(r"\s+", " ", html.unescape(t)).strip()
             if 3 < len(t) < 140:
                 out.add(t)
     return out
