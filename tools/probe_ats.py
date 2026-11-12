@@ -110,21 +110,31 @@ def post(url, body):
 
 
 def workday(tenant, name):
+    """Find the Workday host first (its career-site root redirects to the site name), then confirm with the jobs API."""
     for n in range(1, 13):
         host = f"{tenant}.wd{n}.myworkdayjobs.com"
-        for s in WD_SITES:
-            site = s.replace("{T}", tenant.capitalize())
-            r = post(f"https://{host}/wday/cxs/{tenant}/{site}/jobs", {"appliedFacets": {}, "limit": 1, "offset": 0, "searchText": ""})
-            if r is not None and r.status_code == 200:
+        try:
+            r = requests.get(f"https://{host}/", headers={**H, "Accept": "text/html"}, timeout=15, allow_redirects=True)
+            time.sleep(0.3)
+        except requests.RequestException:
+            continue
+        if r.status_code >= 400 and r.status_code != 406:
+            continue
+        sites = []
+        m = re.search(r"myworkdayjobs\.com/(?:[a-z]{2}-[A-Z]{2}/)?([A-Za-z0-9_-]+)", r.url)
+        if m and m.group(1) not in ("wday",):
+            sites.append(m.group(1))
+        sites += [s.replace("{T}", tenant.capitalize()) for s in WD_SITES]
+        for site in dict.fromkeys(sites):
+            p = post(f"https://{host}/wday/cxs/{tenant}/{site}/jobs", {"appliedFacets": {}, "limit": 1, "offset": 0, "searchText": ""})
+            if p is not None and p.status_code == 200:
                 try:
-                    total = r.json().get("total", 0)
+                    total = p.json().get("total", 0)
                 except ValueError:
                     continue
                 if total:
                     return f"Workday {host}/{tenant}/{site} total={total}"
-            if r is not None and r.status_code == 404 and s == WD_SITES[0]:
-                # host exists but this site doesn't: keep trying sites; unknown host returns other codes fast
-                continue
+        return f"Workday host {host} answered ({r.status_code}) but no site matched"
     return None
 
 
