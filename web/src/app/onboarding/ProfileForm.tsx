@@ -4,6 +4,7 @@ import { useRouter } from "next/navigation";
 import { CITIES } from "@/lib/score";
 import { useProfile } from "@/lib/store";
 import type { Level, Path, Profile } from "@/lib/types";
+import ResumeCard from "./ResumeCard";
 
 const BLANK: Profile = {
   name: "", school: "", classYear: "", levels: ["new_grad", "entry"], paths: [], showAdjacent: true, cities: [],
@@ -96,6 +97,8 @@ function Form({ paths, companyNames, industries, saved, setSaved }: Props & { sa
         </div>
         <label className="flex items-center gap-2 text-sm"><input type="checkbox" checked={p.showAdjacent} onChange={(e) => setP({ ...p, showAdjacent: e.target.checked })} /> Show paths next to mine (Worth a look)</label>
       </section>
+
+      <ResumeCard p={p} setP={setP} paths={paths} />
 
       <section className="card space-y-3 p-5">
         <span className="label">Cities</span>

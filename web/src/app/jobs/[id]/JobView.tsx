@@ -2,6 +2,7 @@
 import Link from "next/link";
 import { useMemo, useState } from "react";
 import Logo from "@/components/Logo";
+import ExperienceMatch from "@/components/ExperienceMatch";
 import { FitRing, ReachBadge, daysLeft, payOf } from "@/components/JobCard";
 import { connectionsAt, whoToContact } from "@/lib/network";
 import { LEVEL_NAMES, levelOf, makeCtx, score } from "@/lib/score";
@@ -50,7 +51,7 @@ export default function JobView({ job, company, description, paths, seasons }: {
   const left = daysLeft(deadline);
   const pay = payOf(job.facts);
   const known = connectionsAt(job.company, conns);
-  const who = whoToContact(job.company, path?.name ?? "the team", path?.searchTerms[0] ?? path?.name ?? "", profile?.school ?? "");
+  const who = whoToContact(job.company, path?.name ?? "the team", path?.searchTerms[0] ?? path?.name ?? "", profile?.school ?? "", profile?.resume?.employers ?? []);
   const timing = path ? windows(seasons, [path.id], [levelOf(job)], profile?.classYear ?? "") : [];
 
   const base = (): Application => ({ jobId: job.id, company: job.company, title: job.title, url: job.url, closes: deadline, stage: "Saved", savedOn: today() });
@@ -67,8 +68,8 @@ export default function JobView({ job, company, description, paths, seasons }: {
   };
 
   const parts: [string, number, number][] = [
-    ["Career path", s.parts.path, 40], ["Your search", s.parts.search, 15], ["Location", s.parts.location, 15],
-    ["Level and class year", s.parts.level, 15], ["Eligibility", s.parts.eligibility, 15], ["Company you follow", s.parts.company, 5],
+    ["Career path", s.parts.path, 35], ["Your experience", s.parts.experience, 15], ["Your search", s.parts.search, 10], ["Location", s.parts.location, 15],
+    ["Level and class year", s.parts.level, 15], ["Eligibility", s.parts.eligibility, 10], ["Company you follow", s.parts.company, 5],
   ];
 
   return (
@@ -113,6 +114,11 @@ export default function JobView({ job, company, description, paths, seasons }: {
           </div>
           {s.reasons.length > 0 && <p className="mt-3 text-sm text-muted">{s.reasons.join(", ")}.</p>}
           {!profile && <p className="mt-3 text-sm text-muted"><Link href="/onboarding" className="text-accent">Set up your search</Link> to score this against your paths.</p>}
+        </div>
+
+        <div className="panel p-5">
+          <h2 className="font-semibold">Your experience vs this role</h2>
+          <div className="mt-3"><ExperienceMatch job={job} profile={profile} description={description} /></div>
         </div>
 
         <div className="panel p-5">

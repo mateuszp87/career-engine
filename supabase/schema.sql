@@ -176,3 +176,20 @@ create table if not exists user_state (
 alter table user_state enable row level security;
 drop policy if exists "own state" on user_state;
 create policy "own state" on user_state for all using (auth.uid() = user_id) with check (auth.uid() = user_id);
+
+-- ---------- private calendar feed links ----------
+create table if not exists cal_tokens (
+  user_id uuid primary key references auth.users(id) on delete cascade,
+  token uuid not null unique default gen_random_uuid(),
+  created_at timestamptz default now()
+);
+alter table cal_tokens enable row level security;
+drop policy if exists "own token" on cal_tokens;
+create policy "own token" on cal_tokens for all using (auth.uid() = user_id) with check (auth.uid() = user_id);
+create or replace function calendar_feed(feed_token uuid) returns jsonb language sql security definer set search_path = public as $$
+  select coalesce(jsonb_object_agg(s.key, s.value), '{}'::jsonb)
+  from cal_tokens t join user_state s on s.user_id = t.user_id
+  where t.token = feed_token and s.key in ('ce.cal', 'ce.profile', 'ce.contacts', 'ce.apps');
+$$;
+revoke all on function calendar_feed(uuid) from public;
+grant execute on function calendar_feed(uuid) to anon, authenticated;

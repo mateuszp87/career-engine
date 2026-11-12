@@ -1,0 +1,158 @@
+// Resume reader. Fixed rules, runs in the browser, never invents: every field points at a line of the resume.
+//
+// The rule that keeps it honest: paths come from YOUR titles and YOUR bullets, never from company names,
+// clients, or industries you happened to work near. "Ops intern at a firm with a construction client"
+// says Operations, not Construction. Paths found only in bullets are "maybe", never added on their own.
+import SKILLS from "./skills.json";
+import type { Path } from "./types";
+
+export interface Evidence { line: string; kind: "title" | "bullet" }
+export interface PathHit { id: string; strength: number; evidence: Evidence[]; sure: boolean }
+export interface Role { title: string; company: string; line: string; dates: string; section: "experience" | "activities" }
+export interface ResumeData {
+  school: string; gradYear: string; major: string; gpa: string;
+  roles: Role[];
+  skills: { name: string; line: string }[];
+  paths: PathHit[];
+  employers: string[];
+  readOn: string;
+}
+
+const MON = "(?:jan|feb|mar|apr|may|jun|jul|aug|sep|sept|oct|nov|dec)[a-z]*\\.?";
+const DATE_RANGE = new RegExp(`((?:${MON}\\s+)?(?:19|20)\\d\\d|(?:summer|fall|spring|winter)\\s+(?:19|20)\\d\\d)\\s*(?:-|–|—|to)\\s*((?:${MON}\\s+)?(?:19|20)\\d\\d|present|current|now)|\\b(?:summer|fall|spring|winter)\\s+(?:19|20)\\d\\d\\b`, "i");
+const TITLE_WORDS = /\b(intern(ship)?|analyst|associate|consultant|manager|assistant|representative|coordinator|director|president|vice president|founder|co-?founder|lead|specialist|engineer|developer|researcher|fellow|officer|chair|treasurer|secretary|member|tutor|ambassador|advisor|strategist|trader|accountant|auditor|scholar|captain|editor|organizer)\b/i;
+const HEADER = /^(education|(work |professional |relevant )?experience|employment|leadership|activities|involvement|extracurricular|projects?|skills|technical skills|interests|additional|awards|honors|certifications|languages|volunteer)\b/i;
+const LOCATION = /^(remote|hybrid|[a-z .'-]+,\s*[a-z]{2}\b|[a-z .'-]+,\s*(usa|united states|canada|uk))$/i;
+// Phrases about who you worked FOR or WITH, removed before any path matching
+const CLIENT_CONTEXT = /\b(for|with|serving|supporting|across|including)\s+(a|an|the|our|\d+|several|multiple|various)?\s*[\w&,'-]+(\s+[\w&,'-]+){0,4}\s+(clients?|customers?|accounts?|companies|firms|industr(y|ies)|sectors?|portfolio companies)\b/gi;
+
+function clean(t: string) {
+  // Keep wide gaps as a double space: on resumes they separate title, company, and location
+  return t.replace(/\r/g, "").replace(/[•●▪◦■]/g, "\n• ").split("\n").map((l) => l.replace(/\t+|[ ]{2,}/g, "  ").replace(/[ ]?  [ ]?/g, "  ").trim()).filter(Boolean);
+}
+const titleCase = (s: string) => s.replace(/\s+/g, " ").trim();
+
+function sections(lines: string[]) {
+  const out: Record<string, string[]> = { top: [] };
+  let cur = "top";
+  for (const l of lines) {
+    const h = l.length < 40 ? l.replace(/[:|]+$/, "").match(HEADER) : null;
+    if (h) {
+      const k = h[1].toLowerCase();
+      cur = /experience|employment/.test(l.toLowerCase()) ? "experience" : /education/.test(k) ? "education" : /skill|language|certif/.test(k) ? "skills" : /leader|activit|involv|extracurr|volunteer|project/.test(k) ? "activities" : "other";
+      out[cur] = out[cur] ?? [];
+      continue;
+    }
+    (out[cur] = out[cur] ?? []).push(l);
+  }
+  return out;
+}
+
+function splitHeader(lines: string[]): { title: string; company: string } {
+  const frags = lines.flatMap((l) => l.replace(DATE_RANGE, " ").split(/\s+[|•·–—-]\s+|\s{2,}|,\s(?=[A-Z])|\sat\s/)).map((f) => f.trim()).filter((f) => f && f.length > 1 && !LOCATION.test(f) && !/^\d/.test(f));
+  const title = frags.find((f) => TITLE_WORDS.test(f) && f.length < 70) ?? "";
+  const company = frags.find((f) => f !== title && !TITLE_WORDS.test(f) && f.length < 60 && /[A-Za-z]/.test(f)) ?? "";
+  return { title: titleCase(title), company: titleCase(company) };
+}
+
+function roles(lines: string[], section: Role["section"]): Role[] {
+  const out: Role[] = [];
+  lines.forEach((l, i) => {
+    if (l.startsWith("•") || !DATE_RANGE.test(l)) return;
+    const near = [lines[i - 1], l, lines[i + 1]].filter((x): x is string => !!x && !x.startsWith("•"));
+    const { title, company } = splitHeader(near);
+    if (title || company) out.push({ title, company, line: near.join(" | "), dates: l.match(DATE_RANGE)?.[0] ?? "", section });
+  });
+  return out;
+}
+
+const esc = (s: string) => s.replace(/[.*+?^${}()|[\]\\]/g, "\\$&");
+function phraseRx(p: string) {
+  return new RegExp(`(^|[^a-z0-9])${esc(p.toLowerCase())}(?=$|[^a-z0-9])`, "i");
+}
+
+export function parseResume(text: string, paths: Path[]): ResumeData {
+  const lines = clean(text);
+  const sec = sections(lines);
+  const all = lines.join("\n");
+  const edu = (sec.education ?? []).concat(sec.top ?? []);
+
+  const schoolLine = edu.find((l) => /(university|college|institute|polytechnic)/i.test(l) && !/high school/i.test(l)) ?? "";
+  const school = schoolLine.match(/((?:the\s+)?(?:university|college) of [a-z][\w&.' -]*?(?=\s*[,|–—-]|\s{2}|\s+(?:19|20)\d\d|$)|[A-Z][\w&.' -]*? (?:university|college|institute of technology|polytechnic institute))/i)?.[1]?.trim() ?? "";
+  const eduText = edu.join("\n");
+  const gradYear = (eduText.match(/(?:expected|anticipated|graduat\w*|class of|grad)\b[^\n]{0,25}?((?:19|20)\d\d)/i)?.[1])
+    ?? (eduText.match(new RegExp(`${MON}\\s+(20\\d\\d)`, "i"))?.[1]) ?? "";
+  const gpa = all.match(/\bGPA\b[^0-9\n]{0,12}([0-4]\.\d{1,2})|([0-4]\.\d{1,2})\s*\/\s*4\.0/i)?.slice(1).find(Boolean) ?? "";
+  const major = eduText.match(/(?:B\.?S\.?|B\.?A\.?|B\.?B\.?A\.?|Bachelor(?:'s)?(?: of [A-Za-z]+)?)\s*(?:in|of|,)?\s+([A-Z][A-Za-z&, ]+?)(?=\s*(?:[;|(]|\s{2}|,\s*(?:[Mm]inor|GPA|[Ee]xpected|[Cc]oncentration)|\s+[Mm]inor|\s+[Ee]xpected|\s+(?:19|20)\d\d|$))/m)?.[1]?.trim()
+    ?? eduText.match(/\bmajors?\s*(?:in|:)\s*([A-Z][A-Za-z&, ]+?)(?=[;|(\n]|$)/im)?.[1]?.trim() ?? "";
+
+  const rs = [...roles(sec.experience ?? lines, "experience"), ...roles(sec.activities ?? [], "activities")];
+  const bullets = lines.filter((l) => l.startsWith("•") || l.startsWith("- ")).map((l) => l.replace(/^[•-]\s*/, ""));
+
+  // Skills: same list the job postings are tagged with, each tied to the line it was found on
+  // Only your bullets and skills list count: never a company name, title line, or school line
+  const skillLines = [...bullets, ...(sec.skills ?? [])];
+  const skills: ResumeData["skills"] = [];
+  for (const [name, src] of Object.entries(SKILLS as Record<string, string>)) {
+    const rx = new RegExp(src, "i");
+    const line = skillLines.find((l) => rx.test(l.replace(CLIENT_CONTEXT, " ")));
+    if (line) skills.push({ name, line: line.replace(/^[•-]\s*/, "").slice(0, 200) });
+  }
+
+  // Paths: titles are strong evidence, bullets are weak, client and industry mentions are ignored
+  const hits = new Map<string, PathHit>();
+  const add = (id: string, line: string, kind: Evidence["kind"], w: number) => {
+    const h = hits.get(id) ?? { id, strength: 0, evidence: [], sure: false };
+    if (h.evidence.some((e) => e.line === line)) return;
+    h.strength += w;
+    h.evidence.push({ line, kind });
+    if (kind === "title") h.sure = true;
+    hits.set(id, h);
+  };
+  for (const p of paths) {
+    const titleTerms = [p.name.replace(/ \/ .*$/, ""), ...p.searchTerms].filter((t) => t.length > 2);
+    for (const r of rs) {
+      if (r.title && titleTerms.some((t) => phraseRx(t).test(r.title))) add(p.id, `${r.title}${r.company ? `, ${r.company}` : ""}`, r.section === "experience" ? "title" : "bullet", r.section === "experience" ? 3 : 1);
+    }
+    const signals = (p.resumeSignals ?? []).filter((t) => t.length > 3);
+    for (const b of bullets) {
+      const stripped = b.replace(CLIENT_CONTEXT, " ");
+      if (signals.some((t) => phraseRx(t).test(stripped))) add(p.id, b.slice(0, 200), "bullet", 1);
+    }
+  }
+  const pathHits = [...hits.values()]
+    .map((h) => ({ ...h, sure: h.sure || h.evidence.filter((e) => e.kind === "bullet").length >= 3 }))
+    .filter((h) => h.strength >= 2)
+    .sort((a, b) => Number(b.sure) - Number(a.sure) || b.strength - a.strength)
+    .slice(0, 10);
+
+  return {
+    school, gradYear, major, gpa, roles: rs, skills, paths: pathHits,
+    employers: [...new Set(rs.filter((r) => r.section === "experience" && r.company).map((r) => r.company))],
+    readOn: new Date().toISOString().slice(0, 10),
+  };
+}
+
+// Pull text from a PDF in the browser (nothing is uploaded anywhere)
+export async function pdfText(file: File): Promise<string> {
+  const pdfjs = await import("pdfjs-dist");
+  pdfjs.GlobalWorkerOptions.workerSrc = "/pdf.worker.min.mjs";
+  const doc = await pdfjs.getDocument({ data: new Uint8Array(await file.arrayBuffer()) }).promise;
+  const pages: string[] = [];
+  for (let i = 1; i <= doc.numPages; i++) {
+    const c = await (await doc.getPage(i)).getTextContent();
+    let lastY: number | null = null;
+    let line = "";
+    const out: string[] = [];
+    for (const it of c.items as { str: string; transform: number[]; hasEOL?: boolean }[]) {
+      const y = Math.round(it.transform[5]);
+      if (lastY !== null && Math.abs(y - lastY) > 2) { out.push(line); line = ""; }
+      line += (line && !line.endsWith(" ") ? " " : "") + it.str;
+      lastY = y;
+      if (it.hasEOL) { out.push(line); line = ""; lastY = null; }
+    }
+    if (line) out.push(line);
+    pages.push(out.join("\n"));
+  }
+  return pages.join("\n");
+}

@@ -10,10 +10,14 @@ export interface Suggestion {
   url: string;
 }
 
-export function whoToContact(company: string, pathName: string, pathTerm: string, school: string): Suggestion[] {
+export function whoToContact(company: string, pathName: string, pathTerm: string, school: string, employers: string[] = []): Suggestion[] {
   const out: Suggestion[] = [];
-  if (school)
+  if (school) {
     out.push({ who: `${school} alumni at ${company}`, why: "Highest reply rate. Lead with the school.", url: li(`${school} ${company}`) });
+    out.push({ who: `${school} students who interned at ${company}`, why: "Went through it last cycle. Ask how they got the interview.", url: li(`${school} student ${company} intern`) });
+  }
+  for (const e of employers.filter((x) => x && x.toLowerCase() !== company.toLowerCase()).slice(0, 2))
+    out.push({ who: `People from ${e} now at ${company}`, why: `You share ${e}. That's an easy opener.`, url: li(`${company} ${e}`) });
   out.push({ who: `${pathName} people at ${company}`, why: "They know the team and can refer you.", url: li(`${company} ${pathTerm}`) });
   out.push({ who: `Analysts 1 to 2 years in`, why: "Went through this exact process recently.", url: li(`${company} analyst ${pathTerm}`) });
   out.push({ who: `Campus or university recruiters`, why: "Can tell you timing and flag your application.", url: li(`${company} university recruiter`) });

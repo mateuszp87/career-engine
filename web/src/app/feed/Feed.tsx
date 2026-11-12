@@ -4,7 +4,7 @@ import { useEffect, useState } from "react";
 import SplitList from "@/components/SplitList";
 import { useSearch } from "@/components/useSearch";
 import type { PathInfo } from "@/lib/lines";
-import { usePrevSeen, useProfile, useSeen } from "@/lib/store";
+import { today, usePrevSeen, useProfile, useSeen } from "@/lib/store";
 import { REACH, type Reach } from "@/lib/types";
 
 const GROUP_HELP: Record<string, string> = {
@@ -27,7 +27,7 @@ export default function Feed({ info, asOf }: { info: PathInfo; asOf: string }) {
   );
   // First visit of the day: remember the last day they looked, so "new since" holds all day
   useEffect(() => {
-    const t = new Date().toISOString().slice(0, 10);
+    const t = today();
     if (ready && seen !== t) {
       setSince(seen);
       setSeen(t);

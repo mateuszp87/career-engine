@@ -150,12 +150,12 @@ export function score(job: Job, ctx: Ctx): Scored {
   const reasons: string[] = [];
   const name = (id: string) => pathMap.get(id)?.name ?? id;
 
-  const parts: FitParts = { path: 0, search: 15, location: 0, level: 0, eligibility: 10.5, company: 0 };
+  const parts: FitParts = { path: 0, experience: 10.5, search: 10, location: 0, level: 0, eligibility: 7, company: 0 };
   if (picked.length) {
-    parts.path = 40;
+    parts.path = 35;
     reasons.push(`${name(picked[0])} is one of your paths`);
   } else if (near.length) {
-    parts.path = 24;
+    parts.path = 21;
     reasons.push(`${name(near[0])} sits next to ${name(adjacentOf.get(near[0])!)}`);
   }
 
@@ -168,7 +168,7 @@ export function score(job: Job, ctx: Ctx): Scored {
       ...query.industries.map((i) => job.industry === i),
       ...query.companies.map((c) => job.company === c),
     ];
-    parts.search = Math.round((15 * checks.filter(Boolean).length) / checks.length * 10) / 10;
+    parts.search = Math.round((10 * checks.filter(Boolean).length) / checks.length * 10) / 10;
   }
 
   if (city || (job.region === "Remote" && profile?.remoteOk !== false)) {
@@ -192,9 +192,22 @@ export function score(job: Job, ctx: Ctx): Scored {
   // Eligibility: only what the posting actually says
   const sponsor = job.facts?.sponsorship?.[0];
   if (profile?.needsSponsorship) {
-    parts.eligibility = sponsor === "yes" ? 15 : sponsor === "no" ? 0 : 10.5;
+    parts.eligibility = sponsor === "yes" ? 10 : sponsor === "no" ? 0 : 7;
     if (sponsor === "yes") reasons.push("says it sponsors visas");
-  } else parts.eligibility = job.degree ? 7.5 : 15;
+  } else parts.eligibility = job.degree ? 5 : 10;
+  const gpaMin = Number(job.facts?.gpa_min?.[0] || 0), myGpa = Number(profile?.resume?.gpa || 0);
+  if (gpaMin && myGpa && myGpa < gpaMin) {
+    parts.eligibility = Math.min(parts.eligibility, 3);
+    reasons.push(`asks for a ${gpaMin} GPA`);
+  }
+
+  // Your experience: only what your resume shows, matched to what this posting asks for
+  const ev = experienceMatch(job, profile);
+  if (ev) {
+    parts.experience = ev.score;
+    if (ev.titlePath) reasons.push(`you've done ${pathMap.get(ev.titlePath)?.name ?? "this"} work before`);
+    else if (ev.matched.length) reasons.push(`your resume shows ${ev.matched.slice(0, 2).join(" and ").toLowerCase()}`);
+  }
 
   if (followed) {
     parts.company = 5;
@@ -207,13 +220,32 @@ export function score(job: Job, ctx: Ctx): Scored {
 
   // A role that asks for years you don't have can't be a top match, however well the rest lines up
   const cap = job.reach === "stretch" ? 80 : job.reach === "reach" ? 60 : 100;
-  const fit = Math.min(cap, Math.round(parts.path + parts.search + parts.location + parts.level + parts.eligibility + parts.company));
+  const fit = Math.min(cap, Math.round(parts.path + parts.experience + parts.search + parts.location + parts.level + parts.eligibility + parts.company));
   let group: Scored["group"] = "";
   if (picked.length && (city || !cities.length || job.region === "Remote")) group = "Strong match";
   else if (picked.length) group = "Your paths, other cities";
   else if (near.length) group = "Worth a look";
   else if (followed) group = "Your companies";
   return { ...job, fit, parts, reasons, group };
+}
+
+// Skills too vague to tell roles apart: shown, never scored
+export const VAGUE_SKILLS = new Set(["Operations", "Strategy", "Leadership", "Stakeholder management", "Marketing", "Sales"]);
+
+// Resume vs posting. Title evidence (a role you held on a path this job is on) counts most;
+// then the share of the posting's specific skills your resume shows. No resume = neutral 10.5 of 15.
+export function experienceMatch(job: Job, profile: Profile | null) {
+  const r = profile?.resume;
+  if (!r) return null;
+  const mine = new Set(r.skills.map((x) => x.name));
+  const asked = (job.skills ?? []).filter((x) => !VAGUE_SKILLS.has(x));
+  const matched = asked.filter((x) => mine.has(x));
+  const missing = asked.filter((x) => !mine.has(x));
+  const titlePath = r.paths.find((p) => p.sure && job.paths.includes(p.id))?.id ?? "";
+  const maybePath = !titlePath && r.paths.some((p) => job.paths.includes(p.id));
+  const skillShare = asked.length ? matched.length / Math.min(asked.length, 6) : 0.6;
+  const score = Math.round(Math.min(15, 15 * (0.55 * Math.min(1, skillShare) + (titlePath ? 0.45 : maybePath ? 0.2 : 0))) * 10) / 10;
+  return { score, matched, missing, titlePath };
 }
 
 // Roles without a student label are scored and filtered like entry-level ones

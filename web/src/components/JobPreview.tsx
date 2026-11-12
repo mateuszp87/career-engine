@@ -3,6 +3,7 @@
 import Link from "next/link";
 import { useEffect, useState } from "react";
 import Logo from "@/components/Logo";
+import ExperienceMatch from "@/components/ExperienceMatch";
 import { BookmarkIcon, FitRing, ReachBadge, ago, daysLeft, fitLabel, payOf, useSave } from "@/components/JobCard";
 import { whoToContact } from "@/lib/network";
 import { LEVEL_NAMES } from "@/lib/score";
@@ -31,10 +32,10 @@ export default function JobPreview({ job, pathName, pathTerm }: { job: Scored; p
   const left = daysLeft(job.closes || job.facts?.deadline?.[0] || "");
   const pay = payOf(job.facts);
   const parts: [string, number, number][] = [
-    ["Career path", job.parts.path, 40], ["Your search", job.parts.search, 15], ["Location", job.parts.location, 15],
-    ["Level and class", job.parts.level, 15], ["Eligibility", job.parts.eligibility, 15],
+    ["Career path", job.parts.path, 35], ["Experience", job.parts.experience, 15], ["Your search", job.parts.search, 10], ["Location", job.parts.location, 15],
+    ["Level and class", job.parts.level, 15], ["Eligibility", job.parts.eligibility, 10],
   ];
-  const who = whoToContact(job.company, pathName, pathTerm, profile?.school ?? "").slice(0, 3);
+  const who = whoToContact(job.company, pathName, pathTerm, profile?.school ?? "", profile?.resume?.employers ?? []).slice(0, 4);
 
   return (
     <div className="overflow-hidden rounded-2xl border border-line bg-card">
@@ -70,6 +71,9 @@ export default function JobPreview({ job, pathName, pathTerm }: { job: Scored; p
           </div>
         </div>
         {job.reasons.length > 0 && <p className="mt-2 text-[13px] text-muted">{job.reasons.slice(0, 3).join(", ")}.</p>}
+
+        <h3 className="mt-5 text-[15px]">Your experience vs this role</h3>
+        <div className="mt-1.5"><ExperienceMatch job={job} profile={profile} description={loaded?.description ?? ""} /></div>
 
         <h3 className="mt-5 text-[15px]">At a glance</h3>
         <dl className="mt-1 divide-y divide-line text-sm">

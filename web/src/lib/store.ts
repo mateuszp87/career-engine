@@ -47,7 +47,7 @@ function read<T>(key: string, fallback: T): T {
   cache.set(key, { raw, val });
   return val;
 }
-export const SYNC_KEYS = ["ce.profile", "ce.apps", "ce.cal", "ce.contacts", "ce.conn", "ce.seen", "ce.inbox"] as const;
+export const SYNC_KEYS = ["ce.profile", "ce.apps", "ce.cal", "ce.contacts", "ce.conn", "ce.seen", "ce.inbox", "ce.goal"] as const;
 
 export function readRaw(key: string): unknown {
   try {
@@ -120,9 +120,11 @@ export const useContacts = () => useStored<Contact[]>("ce.contacts", []);
 export const useConnections = () => useStored<Connection[]>("ce.conn", []);
 export const useInbox = () => useStored<import("./inbox").InboxEvent[]>("ce.inbox", []);
 export const useSeen = () => useStored<string>("ce.seen", "");
+export const useGoal = () => useStored<number>("ce.goal", 5);
 export const usePrevSeen = () => useStored<string>("ce.prevSeen", "");
 
-export const today = () => new Date().toISOString().slice(0, 10);
+// The student's own date, not UTC (late evening in California is already tomorrow in UTC)
+export const today = () => { const d = new Date(); return `${d.getFullYear()}-${String(d.getMonth() + 1).padStart(2, "0")}-${String(d.getDate()).padStart(2, "0")}`; };
 export const addDays = (d: string, n: number) => new Date(new Date(d).getTime() + n * 86400000).toISOString().slice(0, 10);
 
 // Saving a job puts its deadline and an "apply by" day on the calendar

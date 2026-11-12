@@ -27,6 +27,7 @@ export interface Job {
   yearsQuote: string;
   facts: Record<string, [string, string]>; // field -> [value, exact sentence from the posting]
   domain?: string; // company website, for the logo
+  skills?: string[]; // skills the posting asks for (shared list with the resume reader)
 }
 
 // How gettable a role is straight out of school
@@ -69,6 +70,7 @@ export interface Season {
 }
 
 export interface Profile {
+  resume?: import("./resume").ResumeData;
   name: string;
   school: string;
   classYear: string;
@@ -102,6 +104,7 @@ export interface Filters {
 
 export interface FitParts {
   path: number;
+  experience: number;
   search: number;
   location: number;
   level: number;

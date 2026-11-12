@@ -137,6 +137,12 @@ def main():
         c["domain"] = dom
     for j in out_jobs:
         j["domain"] = companies.get(j["companySlug"], {}).get("domain", "")
+    # Skills the posting asks for, from the shared list the resume reader uses too
+    with open(os.path.join(DATA, "skills.json"), encoding="utf-8") as fh:
+        skills = {k: re.compile(v, re.I) for k, v in json.load(fh).items()}
+    for j in out_jobs:
+        t = descs.get(j["id"], "")
+        j["skills"] = [k for k, rx in skills.items() if rx.search(t)] if t else []
 
     runs = load("runs.csv")
     stats = {"asOf": runs[-1]["date"], "openRoles": int(runs[-1]["open"]), "studentRoles": len(out_jobs),

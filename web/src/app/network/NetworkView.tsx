@@ -2,11 +2,11 @@
 import Link from "next/link";
 import { useMemo, useState } from "react";
 import { TEMPLATES, normCompany, parseConnections } from "@/lib/network";
-import { OUT_STAGES, addDays, today, useConnections, useContacts, useProfile, type Contact, type OutStage } from "@/lib/store";
+import { OUT_STAGES, addDays, today, useConnections, useContacts, useGoal, useProfile, type Contact, type OutStage } from "@/lib/store";
 
-type Co = { name: string; slug: string; open: number };
+type Co = { name: string; slug: string; open: number; paths: string[]; domain?: string };
 
-export default function NetworkView({ companies }: { companies: Co[] }) {
+export default function NetworkView({ companies, pathNames }: { companies: Co[]; pathNames: Record<string, string> }) {
   const [profile] = useProfile();
   const [conns, setConns] = useConnections();
   const [contacts, setContacts] = useContacts();
@@ -54,6 +54,14 @@ export default function NetworkView({ companies }: { companies: Co[] }) {
     setTimeout(() => setCopied(""), 1500);
   };
   const due = contacts.filter((c) => c.stage === "Messaged" && addDays(c.lastTouch, 7) <= today());
+  // Weekly outreach goal: people you moved past "To contact" in the last 7 days
+  const [goal, setGoal] = useGoal();
+  const weekAgo = addDays(today(), -7);
+  const sent = contacts.filter((c) => c.stage !== "To contact" && c.lastTouch >= weekAgo).length;
+  // People you know, grouped by your paths
+  const mine = new Set(profile?.paths ?? []);
+  const byPath = new Map<string, { co: Co; people: typeof conns }[]>();
+  for (const k of known) for (const p of k.co.paths.filter((x) => mine.has(x))) { if (!byPath.has(p)) byPath.set(p, []); byPath.get(p)!.push(k); }
 
   return (
     <div className="space-y-5">
@@ -61,6 +69,15 @@ export default function NetworkView({ companies }: { companies: Co[] }) {
         <h1 className="text-2xl font-bold">Network</h1>
         <p className="text-sm text-muted">Who you know, who to reach out to, and who you&apos;re waiting on. Everything stays on this device.</p>
       </div>
+      <section className="panel flex flex-wrap items-center gap-4 p-5">
+        <div className="min-w-0 flex-1">
+          <h2>Outreach this week</h2>
+          <p className="text-sm text-muted">Messages sent in the last 7 days. A steady few a week beats a burst before deadlines.</p>
+          <div className="mt-2 h-2.5 overflow-hidden rounded-full bg-sunk"><div className="h-full rounded-full bg-accent transition-[width]" style={{ width: `${Math.min(100, (sent / Math.max(goal, 1)) * 100)}%` }} /></div>
+        </div>
+        <div className="text-right"><div className="display tabular text-3xl font-bold">{sent}<span className="text-lg text-muted">/{goal}</span></div>
+          <select className="input !w-auto !py-1 !text-xs" value={goal} onChange={(e) => setGoal(Number(e.target.value))} aria-label="Weekly goal">{[3, 5, 8, 10].map((n) => <option key={n} value={n}>Goal: {n} a week</option>)}</select></div>
+      </section>
       {due.length > 0 && <div className="card border-amber-400 p-4 text-sm"><b>{due.length} follow-up{due.length > 1 ? "s" : ""} due:</b> {due.map((c) => `${c.name} (${c.company})`).join(", ")}. A short bump after a week is normal.</div>}
 
       <div className="flex gap-1.5">
@@ -110,6 +127,14 @@ export default function NetworkView({ companies }: { companies: Co[] }) {
             {err && <p className="text-rose-600">{err}</p>}
             {conns.length > 0 && <p>{conns.length} connections loaded. <button className="text-muted underline" onClick={() => setConns([])}>Clear</button></p>}
           </div>
+          {byPath.size > 0 && (
+            <div className="panel p-4 text-sm">
+              <b>Who you know, by your paths</b>
+              <ul className="mt-2 space-y-1.5">{[...byPath.entries()].map(([p, list]) => (
+                <li key={p}><span className="font-semibold">{pathNames[p] ?? p}:</span> <span className="text-muted">{list.reduce((n, x) => n + x.people.length, 0)} people at {list.map((x) => x.co.name).slice(0, 5).join(", ")}{list.length > 5 ? ` and ${list.length - 5} more` : ""}</span></li>
+              ))}</ul>
+            </div>
+          )}
           {known.map(({ co, people }) => (
             <div key={co.slug} className="card p-4 text-sm">
               <div className="flex justify-between"><Link href={`/companies/${co.slug}`} className="font-semibold hover:text-accent">{co.name}</Link><span className="text-muted">{co.open} open roles</span></div>

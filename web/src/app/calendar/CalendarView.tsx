@@ -1,108 +1,217 @@
 "use client";
 import Link from "next/link";
+import { useEffect, useMemo, useState } from "react";
 import { PlanBlocks } from "@/components/GooglePanel";
-import { useMemo, useState } from "react";
-import { LEVEL_NAMES } from "@/lib/score";
-import { addDays, toICS, today, useCal, useContacts, useProfile, type CalItem } from "@/lib/store";
-import { windows } from "@/lib/timing";
+import { calendarItems, toICS } from "@/lib/calitems";
+import { useUser } from "@/lib/auth";
+import { supabase } from "@/lib/supabase";
+import { addDays, today, useApps, useCal, useContacts, useProfile, type CalItem } from "@/lib/store";
 import type { Season } from "@/lib/types";
 
-const KIND: Record<CalItem["kind"], string> = {
-  deadline: "bg-rose-500", apply: "bg-accent", "follow-up": "bg-amber-500", network: "bg-sky-500", season: "bg-violet-500", custom: "bg-zinc-400",
+const KIND: Record<CalItem["kind"], { color: string; label: string }> = {
+  deadline: { color: "var(--bad)", label: "Deadline" },
+  apply: { color: "var(--accent)", label: "Apply" },
+  "follow-up": { color: "var(--warn)", label: "Follow up" },
+  network: { color: "var(--sky)", label: "Network" },
+  season: { color: "#7b4fd6", label: "Season opens" },
+  custom: { color: "var(--faint)", label: "Yours" },
 };
 const compact = (d: string) => d.replace(/-/g, "");
-const gcal = (i: CalItem) =>
-  `https://calendar.google.com/calendar/render?action=TEMPLATE&text=${encodeURIComponent(i.title)}&dates=${compact(i.date)}/${compact(addDays(i.date, 1))}`;
-const outlook = (i: CalItem) =>
-  `https://outlook.live.com/calendar/0/deeplink/compose?subject=${encodeURIComponent(i.title)}&startdt=${i.date}&enddt=${addDays(i.date, 1)}&allday=true`;
+const gcal = (i: CalItem) => `https://calendar.google.com/calendar/render?action=TEMPLATE&text=${encodeURIComponent(i.title)}&dates=${compact(i.date)}/${compact(addDays(i.date, 1))}`;
+const outlook = (i: CalItem) => `https://outlook.live.com/calendar/0/deeplink/compose?subject=${encodeURIComponent(i.title)}&startdt=${i.date}&enddt=${addDays(i.date, 1)}&allday=true`;
+const fmt = (d: string, o: Intl.DateTimeFormatOptions) => new Date(`${d}T12:00`).toLocaleDateString("en-US", o);
+const nextWeekday = (from: string, wd: number) => { const d = new Date(`${from}T12:00`); d.setDate(d.getDate() + ((wd - d.getDay() + 7) % 7)); return d.toISOString().slice(0, 10); };
+
+// ---------- live calendar link ----------
+function Subscribe() {
+  const { user, enabled, ready } = useUser();
+  const [token, setToken] = useState("");
+  const [copied, setCopied] = useState(false);
+  useEffect(() => {
+    const sb = supabase();
+    if (!sb || !user) return;
+    (async () => {
+      const { data } = await sb.from("cal_tokens").select("token").eq("user_id", user.id).maybeSingle();
+      if (data?.token) return setToken(data.token);
+      const ins = await sb.from("cal_tokens").insert({ user_id: user.id }).select("token").single();
+      if (ins.data?.token) setToken(ins.data.token);
+    })();
+  }, [user]);
+  if (!ready || !enabled) return null;
+  if (!user) return (
+    <section className="panel flex flex-wrap items-center justify-between gap-3 p-5">
+      <div><h2>Put this on your real calendar</h2><p className="text-sm text-muted">Sign in to get a private calendar link for Google, Apple, or Outlook that updates on its own.</p></div>
+      <Link href="/account" className="btn btn-primary">Sign in</Link>
+    </section>
+  );
+  const https = token ? `${location.origin}/api/cal/${token}.ics` : "";
+  const webcal = https.replace(/^https?:/, "webcal:");
+  return (
+    <section className="panel space-y-3 p-5">
+      <div><h2>Put this on your real calendar</h2>
+        <p className="text-sm text-muted">Subscribe once. Deadlines, apply days, follow-ups, and networking windows show up in your calendar app and keep updating. Google refreshes subscribed calendars every several hours.</p></div>
+      {token ? (
+        <div className="flex flex-wrap gap-2">
+          <a className="btn btn-primary" href={`https://calendar.google.com/calendar/render?cid=${encodeURIComponent(webcal)}`} target="_blank" rel="noopener noreferrer">Add to Google Calendar</a>
+          <a className="btn" href={webcal}>Add to Apple Calendar</a>
+          <a className="btn" href={`https://outlook.live.com/calendar/0/addfromweb?url=${encodeURIComponent(https)}&name=Career%20Engine`} target="_blank" rel="noopener noreferrer">Add to Outlook</a>
+          <button className="btn" onClick={async () => { await navigator.clipboard.writeText(https); setCopied(true); setTimeout(() => setCopied(false), 1500); }}>{copied ? "Copied" : "Copy link"}</button>
+        </div>
+      ) : <div className="h-10 w-72 animate-pulse rounded-lg bg-sunk" />}
+      <p className="text-xs text-faint">The link is private to you. Anyone with it can see your calendar items, so don&apos;t post it.</p>
+    </section>
+  );
+}
+
+// ---------- this week's plan: at most 5 things ----------
+function WeeklyPlan({ items }: { items: CalItem[] }) {
+  const [apps] = useApps();
+  const [contacts] = useContacts();
+  const [cal, setCal] = useCal();
+  const t = today();
+  const plan: CalItem[] = [];
+  const saved = apps.filter((a) => a.stage === "Saved").sort((a, b) => (a.closes || "9999").localeCompare(b.closes || "9999"));
+  [2, 4].forEach((wd, i) => {
+    const a = saved[i];
+    if (a) plan.push({ id: `plan:apply:${a.jobId}`, date: nextWeekday(t, wd), title: `Apply to ${a.company}: ${a.title}`, kind: "apply", jobId: a.jobId.startsWith("manual") || a.jobId.startsWith("mail") ? undefined : a.jobId });
+  });
+  contacts.filter((c) => c.stage === "To contact").slice(0, 2).forEach((c) => plan.push({ id: `plan:msg:${c.id}`, date: nextWeekday(t, 3), title: `Message ${c.name} (${c.company})`, kind: "network" }));
+  const netNow = items.find((i) => i.kind === "network" && i.date <= addDays(t, 7));
+  if (plan.filter((p) => p.kind === "network").length < 2 && netNow) plan.push({ id: `plan:find:${netNow.id}`, date: nextWeekday(t, 3), title: `${netNow.title.replace("Start networking: ", "Find 2 people for ")}`, kind: "network" });
+  items.filter((i) => i.kind === "follow-up" && i.date <= addDays(t, 7)).slice(0, 1).forEach((i) => plan.push(i));
+  const week = plan.slice(0, 5);
+  const added = week.length > 0 && week.every((p) => cal.some((c) => c.id === p.id) || p.kind === "follow-up");
+
+  return (
+    <section className="panel p-5">
+      <div className="flex flex-wrap items-start justify-between gap-3">
+        <div><h2>This week</h2><p className="text-sm text-muted">Up to five things, so the week stays doable.</p></div>
+        {week.length > 0 && <button className="btn btn-primary" disabled={added} onClick={() => setCal([...cal, ...week.filter((p) => p.kind !== "follow-up" && !cal.some((c) => c.id === p.id))])}>{added ? "On your calendar" : "Add this week to my calendar"}</button>}
+      </div>
+      {week.length ? (
+        <ul className="mt-3 divide-y divide-line">
+          {week.map((p) => (
+            <li key={p.id} className="flex items-center gap-3 py-2 text-sm">
+              <span className="h-2.5 w-2.5 shrink-0 rounded-full" style={{ background: KIND[p.kind].color }} />
+              <span className="tabular w-16 shrink-0 text-muted">{fmt(p.date, { weekday: "short" })}</span>
+              <span className="flex-1">{p.jobId ? <Link href={`/jobs/${p.jobId}`} className="hover:text-accent">{p.title}</Link> : p.title}</span>
+            </li>
+          ))}
+        </ul>
+      ) : <p className="mt-2 text-sm text-muted">Save a couple of roles from <Link href="/feed" className="link">your feed</Link> and add people on the <Link href="/network" className="link">Network</Link> page. Your week builds itself from those.</p>}
+    </section>
+  );
+}
+
+// ---------- month grid ----------
+function Month({ items, month, setMonth }: { items: CalItem[]; month: string; setMonth: (m: string) => void }) {
+  const first = new Date(`${month}-01T12:00`);
+  const start = new Date(first); start.setDate(1 - first.getDay());
+  const days = Array.from({ length: 42 }, (_, i) => { const d = new Date(start); d.setDate(start.getDate() + i); return d.toISOString().slice(0, 10); });
+  const by = new Map<string, CalItem[]>();
+  for (const i of items) { if (!by.has(i.date)) by.set(i.date, []); by.get(i.date)!.push(i); }
+  const shift = (n: number) => { const d = new Date(first); d.setMonth(d.getMonth() + n); setMonth(d.toISOString().slice(0, 7)); };
+  const t = today();
+  return (
+    <section className="panel overflow-hidden">
+      <div className="flex items-center justify-between border-b border-line px-5 py-3">
+        <h2>{first.toLocaleDateString("en-US", { month: "long", year: "numeric" })}</h2>
+        <div className="flex gap-1"><button className="btn !px-3 !py-1" onClick={() => shift(-1)} aria-label="Previous month">‹</button><button className="btn !py-1" onClick={() => setMonth(t.slice(0, 7))}>Today</button><button className="btn !px-3 !py-1" onClick={() => shift(1)} aria-label="Next month">›</button></div>
+      </div>
+      <div className="grid grid-cols-7 border-b border-line bg-sunk text-center text-xs font-semibold text-muted">{["Sun", "Mon", "Tue", "Wed", "Thu", "Fri", "Sat"].map((d) => <div key={d} className="py-1.5">{d}</div>)}</div>
+      <div className="grid grid-cols-7">
+        {days.map((d) => {
+          const list = by.get(d) ?? [];
+          const other = d.slice(0, 7) !== month;
+          return (
+            <div key={d} className={`min-h-[92px] border-b border-r border-line p-1.5 ${other ? "bg-sunk/50 text-faint" : ""}`}>
+              <div className={`mb-1 inline-grid h-6 w-6 place-items-center rounded-full text-xs font-semibold ${d === t ? "bg-accent text-white" : ""}`}>{Number(d.slice(8))}</div>
+              <div className="space-y-0.5">
+                {list.slice(0, 3).map((i) => (
+                  <div key={i.id} title={i.title} className="truncate rounded px-1.5 py-0.5 text-[11px] font-medium" style={{ background: `color-mix(in srgb, ${KIND[i.kind].color} 14%, var(--card))`, color: KIND[i.kind].color }}>
+                    {i.jobId ? <Link href={`/jobs/${i.jobId}`}>{i.title}</Link> : i.title}
+                  </div>
+                ))}
+                {list.length > 3 && <div className="px-1 text-[11px] text-muted">+{list.length - 3} more</div>}
+              </div>
+            </div>
+          );
+        })}
+      </div>
+    </section>
+  );
+}
 
 export default function CalendarView({ seasons, pathNames }: { seasons: Season[]; pathNames: Record<string, string> }) {
   const [profile] = useProfile();
   const [cal, setCal] = useCal();
   const [contacts] = useContacts();
   const [draft, setDraft] = useState({ date: today(), title: "" });
-  const [showPast, setShowPast] = useState(false);
-
-  // Recruiting windows for the student's paths become calendar items too
-  const timing = useMemo(() => {
-    if (!profile) return [] as CalItem[];
-    const out: CalItem[] = [];
-    for (const w of windows(seasons, profile.paths, profile.levels, profile.classYear)) {
-      if (w.status === "passed") continue;
-      const nm = `${pathNames[w.path] ?? w.path} ${LEVEL_NAMES[w.level]}`;
-      out.push({ id: `net:${w.path}:${w.level}`, date: w.networkFrom < today() ? today() : w.networkFrom, title: `Start networking: ${nm}`, kind: "network" });
-      out.push({ id: `open:${w.path}:${w.level}`, date: w.opens, title: `${nm} applications usually open`, kind: "season" });
-    }
-    return out;
-  }, [profile, seasons, pathNames]);
-
-  // Follow-ups on outreach that went quiet for a week
-  const followUps: CalItem[] = contacts
-    .filter((c) => c.stage === "Messaged" && addDays(c.lastTouch, 7) >= addDays(today(), -30))
-    .map((c) => ({ id: `fu:${c.id}`, date: addDays(c.lastTouch, 7), title: `Follow up with ${c.name} (${c.company})`, kind: "follow-up" }));
-
-  const all = [...cal, ...timing, ...followUps].sort((a, b) => a.date.localeCompare(b.date));
-  const shown = showPast ? all : all.filter((i) => i.date >= today());
+  const [view, setView] = useState<"month" | "list">("month");
+  const [month, setMonth] = useState(today().slice(0, 7));
+  const all = useMemo(() => calendarItems(cal, profile, contacts, seasons, pathNames, today()), [cal, profile, contacts, seasons, pathNames]);
+  const upcoming = all.filter((i) => i.date >= today());
   const months = new Map<string, CalItem[]>();
-  for (const i of shown) {
-    const m = i.date.slice(0, 7);
-    if (!months.has(m)) months.set(m, []);
-    months.get(m)!.push(i);
-  }
+  for (const i of upcoming) { const m = i.date.slice(0, 7); if (!months.has(m)) months.set(m, []); months.get(m)!.push(i); }
 
   const download = () => {
-    const blob = new Blob([toICS(all)], { type: "text/calendar" });
     const a = document.createElement("a");
-    a.href = URL.createObjectURL(blob);
+    a.href = URL.createObjectURL(new Blob([toICS(all)], { type: "text/calendar" }));
     a.download = "career-calendar.ics";
     a.click();
   };
   const addCustom = () => {
     if (!draft.title) return;
-    setCal([...cal, { id: `c-${Date.now()}`, date: draft.date, title: draft.title, kind: "custom" }]);
+    setCal([...cal, { id: `c-${draft.date}-${draft.title.slice(0, 20)}`, date: draft.date, title: draft.title, kind: "custom" }]);
     setDraft({ date: today(), title: "" });
   };
 
   return (
     <div className="space-y-5">
-      <div className="flex flex-wrap items-end justify-between gap-3">
-        <div>
-          <h1 className="text-2xl font-bold">Calendar</h1>
-          <p className="text-sm text-muted">Deadlines from saved roles, apply-by days, follow-ups, and when to network for your paths.</p>
-        </div>
+      <header className="flex flex-wrap items-end justify-between gap-3">
+        <div><h1>Calendar</h1><p className="mt-1 text-muted">Deadlines, apply days, follow-ups, and when to network for your paths, timed to your class.</p></div>
         <div className="flex gap-2">
-          <button className="btn" onClick={download}>Download all (.ics)</button>
+          <div className="flex rounded-xl border border-line bg-card p-0.5">{(["month", "list"] as const).map((v) => <button key={v} onClick={() => setView(v)} className={`rounded-lg px-3 py-1.5 text-sm font-semibold capitalize ${view === v ? "bg-accent-soft text-accent" : "text-muted"}`}>{v}</button>)}</div>
+          <button className="btn" onClick={download}>Download .ics</button>
         </div>
-      </div>
-      <PlanBlocks />
-      <p className="text-sm text-muted">Add any item below to Google or Outlook with one click, or download the .ics file and import it once.</p>
-      {!profile && <div className="card p-4 text-sm"><Link href="/onboarding" className="text-accent">Set up your paths</Link> to get networking windows on your calendar.</div>}
+      </header>
+      {!profile && <div className="panel p-4 text-sm"><Link href="/onboarding" className="link">Set up your paths</Link> to get networking windows on your calendar.</div>}
 
-      <div className="card flex flex-wrap gap-2 p-4">
+      <div className="grid gap-5 xl:grid-cols-2"><WeeklyPlan items={all} /><Subscribe /></div>
+
+      <div className="flex flex-wrap items-center gap-x-4 gap-y-1 text-xs text-muted">
+        {Object.entries(KIND).map(([k, v]) => <span key={k} className="inline-flex items-center gap-1.5"><span className="h-2 w-2 rounded-full" style={{ background: v.color }} />{v.label}</span>)}
+      </div>
+
+      {view === "month" ? <Month items={all} month={month} setMonth={setMonth} /> : (
+        <div className="space-y-4">
+          {[...months.entries()].map(([m, items]) => (
+            <section key={m} className="space-y-2">
+              <h2>{fmt(`${m}-15`, { month: "long", year: "numeric" })}</h2>
+              <div className="panel divide-y divide-line">
+                {items.map((i) => (
+                  <div key={i.id} className="flex flex-wrap items-center gap-3 px-4 py-3 text-sm">
+                    <span className="h-2.5 w-2.5 rounded-full" style={{ background: KIND[i.kind].color }} />
+                    <span className="tabular w-24 text-muted">{fmt(i.date, { weekday: "short", month: "short", day: "numeric" })}</span>
+                    <span className="flex-1">{i.jobId ? <Link className="hover:text-accent" href={`/jobs/${i.jobId}`}>{i.title}</Link> : i.title}</span>
+                    <a className="text-xs text-accent" href={gcal(i)} target="_blank" rel="noopener noreferrer">+ Google</a>
+                    <a className="text-xs text-accent" href={outlook(i)} target="_blank" rel="noopener noreferrer">+ Outlook</a>
+                    {cal.some((c) => c.id === i.id) && <button className="text-xs text-muted hover:text-bad" onClick={() => setCal(cal.filter((c) => c.id !== i.id))}>Remove</button>}
+                  </div>
+                ))}
+              </div>
+            </section>
+          ))}
+          {!upcoming.length && <div className="panel p-8 text-center text-muted">Nothing coming up. Save roles from your feed and their deadlines land here.</div>}
+        </div>
+      )}
+
+      <div className="panel flex flex-wrap gap-2 p-4">
         <input className="input !w-auto" type="date" value={draft.date} onChange={(e) => setDraft({ ...draft, date: e.target.value })} />
-        <input className="input flex-1" placeholder="Add your own: coffee chat with…, career fair, HireVue due…" value={draft.title} onChange={(e) => setDraft({ ...draft, title: e.target.value })} onKeyDown={(e) => e.key === "Enter" && addCustom()} />
+        <input className="input min-w-[200px] flex-1" placeholder="Add your own: coffee chat, career fair, HireVue due…" value={draft.title} onChange={(e) => setDraft({ ...draft, title: e.target.value })} onKeyDown={(e) => e.key === "Enter" && addCustom()} />
         <button className="btn btn-primary" onClick={addCustom}>Add</button>
       </div>
-
-      {[...months.entries()].map(([m, items]) => (
-        <section key={m} className="space-y-2">
-          <h2 className="font-semibold">{new Date(`${m}-15`).toLocaleDateString("en-US", { month: "long", year: "numeric" })}</h2>
-          <div className="card divide-y divide-line">
-            {items.map((i) => (
-              <div key={i.id} className="flex flex-wrap items-center gap-3 p-3 text-sm">
-                <span className={`h-2.5 w-2.5 rounded-full ${KIND[i.kind]}`} />
-                <span className="w-24 tabular-nums text-muted">{new Date(`${i.date}T12:00`).toLocaleDateString("en-US", { weekday: "short", month: "short", day: "numeric" })}</span>
-                <span className="flex-1">{i.jobId ? <Link className="hover:text-accent" href={`/jobs/${i.jobId}`}>{i.title}</Link> : i.title}</span>
-                <a className="text-xs text-accent" href={gcal(i)} target="_blank" rel="noopener noreferrer">+ Google</a>
-                <a className="text-xs text-accent" href={outlook(i)} target="_blank" rel="noopener noreferrer">+ Outlook</a>
-                {cal.some((c) => c.id === i.id) && <button className="text-xs text-muted hover:text-rose-600" onClick={() => setCal(cal.filter((c) => c.id !== i.id))}>Remove</button>}
-              </div>
-            ))}
-          </div>
-        </section>
-      ))}
-      {!shown.length && <div className="card p-8 text-center text-muted">Nothing coming up. Save roles from your feed and their deadlines land here.</div>}
-      <button className="text-sm text-muted" onClick={() => setShowPast(!showPast)}>{showPast ? "Hide past items" : "Show past items"}</button>
+      <PlanBlocks />
     </div>
   );
 }
