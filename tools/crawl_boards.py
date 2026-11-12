@@ -40,23 +40,40 @@ def collections(n=3):
     return [c["cdx-api"] for c in r.json()[:n]]
 
 
-def slugs_from_index(api, pattern, max_pages):
+def index_get(api, params, timeout=180):
+    """The public index throttles fast clients; go slow and back off hard when it pushes back."""
+    for wait in (0, 30, 90, 240, 480):
+        time.sleep(wait or 4)
+        try:
+            r = requests.get(api, params=params, headers=H, timeout=timeout)
+            if r.status_code == 200:
+                return r
+        except requests.RequestException:
+            pass
+    return None
+
+
+def slugs_from_index(api, pattern, max_pages, start_page=0):
     found = set()
     q = {"url": pattern, "output": "json"}
     if pattern.startswith("*."):
         q = {"url": pattern[2:], "matchType": "domain", "output": "json"}
+    r = index_get(api, {**q, "showNumPages": "true"}, 120)
     try:
-        pages = requests.get(api, params={**q, "showNumPages": "true"}, headers=H, timeout=120).json().get("pages", 1)
-    except Exception as e:
-        print(f"  index {pattern}: {e}", flush=True)
-        return found
-    for page in range(min(pages, max_pages)):
-        for attempt in range(3):
-            try:
-                r = requests.get(api, params={**q, "fl": "url", "page": page}, headers=H, timeout=180)
-                if r.status_code == 503:
-                    time.sleep(10 * (attempt + 1))
-                    continue
+        pages = r.json().get("pages", 1) if r is not None else 0
+    except ValueError:
+        pages = 0
+    if not pages:
+        print(f"  index {pattern}: no answer, will retry next run", flush=True)
+        return found, start_page, 0
+    end = min(pages, start_page + max_pages)
+    for page in range(start_page, end):
+        for attempt in range(1):
+            r = index_get(api, {**q, "fl": "url", "page": page})
+            if r is None:
+                print(f"  index {pattern}: stopped at page {page}, will resume there next run", flush=True)
+                return found, page, pages
+            if True:
                 for line in r.text.splitlines():
                     try:
                         u = json.loads(line)["url"]
@@ -70,11 +87,7 @@ def slugs_from_index(api, pattern, max_pages):
                     m = re.match(r"https?://[^/]+/([A-Za-z0-9_.-]+)", u)
                     if m and m.group(1).lower() not in SKIP and not m.group(1).startswith("."):
                         found.add(m.group(1).lower() if "greenhouse" in u or "ashby" in u else m.group(1))
-                break
-            except requests.RequestException:
-                time.sleep(5)
-        time.sleep(1)
-    return found
+    return found, end, pages
 
 
 def check(ats, slug):
@@ -160,13 +173,26 @@ def main():
     checked_path = os.path.join(DATA, "crawl_checked.csv")
     checked = {(r["ats"], r["board"]) for r in read(checked_path)}
 
+    # Where each index read stopped last time, so every run reads new pages instead of starting over
+    prog_path = os.path.join(DATA, "crawl_progress.csv")
+    prog = {(r["index"], r["pattern"]): (int(r["next_page"]), int(r["pages"])) for r in read(prog_path)}
     cands = set()
     for api in collections():
+        name = api.split("/")[-1]
         for ats, pats in PATTERNS.items():
             for p in pats:
-                got = slugs_from_index(api, p, a.index_pages)
-                print(f"{api.split('/')[-1]} {p}: {len(got)} boards", flush=True)
+                nxt, total = prog.get((name, p), (0, -1))
+                if total >= 0 and nxt >= total:
+                    continue  # read all of it already
+                got, nxt, total = slugs_from_index(api, p, a.index_pages, nxt)
+                if total:
+                    prog[(name, p)] = (nxt, total)
+                print(f"{name} {p}: {len(got)} boards (pages {nxt}/{total})", flush=True)
                 cands |= {(ats, s) for s in got}
+    with open(prog_path, "w", newline="", encoding="utf-8") as f:
+        w = csv.DictWriter(f, fieldnames=["index", "pattern", "next_page", "pages"])
+        w.writeheader()
+        w.writerows({"index": i, "pattern": p, "next_page": n, "pages": t} for (i, p), (n, t) in sorted(prog.items()))
     todo = sorted(c for c in cands if (c[0], c[1].lower()) not in have and c not in checked)[: a.max_check]
     print(f"{len(cands)} boards in the index, {len(todo)} new to check", flush=True)
 

@@ -12,7 +12,7 @@ on:
         description: "Most companies to add this run"
         default: "2500"
   schedule:
-    - cron: "17 9 * * 0"   # weekly, Sunday
+    - cron: "17 9 * * *"   # daily: each run reads further into the web archive
 
 permissions:
   contents: write
@@ -39,11 +39,15 @@ jobs:
         env:
           ANTHROPIC_API_KEY: ${{ secrets.ANTHROPIC_API_KEY }}
         run: python tools/add_found.py --limit "${{ github.event.inputs.add_limit || '2500' }}"
+      - name: Give every company a real industry
+        env:
+          ANTHROPIC_API_KEY: ${{ secrets.ANTHROPIC_API_KEY }}
+        run: python tools/label_industry.py
       - name: Save
         run: |
           git config user.name "mateuszp87"
           git config user.email "206628417+mateuszp87@users.noreply.github.com"
-          git add data/feeds.csv data/crawl_found.csv data/crawl_checked.csv
+          git add data/feeds.csv data/crawl_found.csv data/crawl_checked.csv data/crawl_progress.csv
           git diff --cached --quiet && exit 0
           git commit -m "Found more companies"
           for i in 1 2 3; do git pull --rebase -X theirs -q && git push && exit 0; git rebase --abort 2>/dev/null; sleep 10; done
