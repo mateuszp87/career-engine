@@ -13,10 +13,12 @@ export const viewport: Viewport = { themeColor: "#2f5bea", width: "device-width"
 export default function RootLayout({ children }: LayoutProps<"/">) {
   return (
     <html lang="en" className="h-full antialiased">
-      <body className="min-h-full flex flex-col">
-        <Nav />
+      <body className="min-h-full">
         <Sync />
-        <main className="mx-auto w-full max-w-6xl flex-1 px-4 pb-24 pt-4 sm:pb-10">{children}</main>
+        <div className="lg:grid lg:grid-cols-[236px_minmax(0,1fr)]">
+          <Nav />
+          <main className="mx-auto w-full min-w-0 max-w-[1240px] px-4 pb-24 pt-5 sm:px-6 lg:px-8 lg:pb-12 lg:pt-7">{children}</main>
+        </div>
       </body>
     </html>
   );

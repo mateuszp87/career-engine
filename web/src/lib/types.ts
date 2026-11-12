@@ -26,6 +26,7 @@ export interface Job {
   years: string; // years of experience asked for, "" when the posting doesn't say
   yearsQuote: string;
   facts: Record<string, [string, string]>; // field -> [value, exact sentence from the posting]
+  domain?: string; // company website, for the logo
 }
 
 // How gettable a role is straight out of school
@@ -47,6 +48,7 @@ export interface Path {
 }
 
 export interface Company {
+  domain?: string;
   name: string;
   slug: string;
   size: string;

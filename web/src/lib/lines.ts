@@ -22,4 +22,4 @@ export const FAMILY_COLOR: Record<string, string> = {
 };
 export const colorOf = (family?: string) => (family && FAMILY_COLOR[family]) || "#8b95aa";
 
-export type PathInfo = Record<string, { name: string; family: string }>;
+export type PathInfo = Record<string, { name: string; family: string; term?: string }>;

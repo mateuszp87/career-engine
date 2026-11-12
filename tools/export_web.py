@@ -6,7 +6,9 @@ This is the bridge until the data moves to Supabase: the site reads these files 
 request time. Only student roles are exported (intern, new grad, entry), with their tags,
 plus the path map, company facts, and DOL salary and sponsorship data.
 """
+import csv
 import csv, glob, gzip, json, os, re
+from collections import Counter
 
 ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
 DATA = os.path.join(ROOT, "data")
@@ -114,6 +116,27 @@ def main():
         companies.setdefault(j["companySlug"], {"name": j["company"], "slug": j["companySlug"], "size": "Large",
                                                 "industry": j["industry"], "paths": [], "source": j["source"],
                                                 "entrySalary": "", "visaFilings": "", "entryFilings": ""})
+
+    # Company website, for logos: a curated list first, then a domain the postings themselves mention
+    known = {r["slug"]: r["domain"] for r in load("domains.csv")} if os.path.exists(os.path.join(DATA, "domains.csv")) else {}
+    dom_rx = re.compile(r"\b(?:https?://)?(?:www\.|careers\.|jobs\.)?([a-z0-9-]{2,40}\.(?:com|io|ai|co|org|xyz|net|finance|tech|app|dev))\b", re.I)
+    norm = lambda x: re.sub(r"[^a-z0-9]", "", x.lower())
+    seen_dom = {}
+    for j in out_jobs:
+        for d in dom_rx.findall(descs.get(j["id"], "")):
+            seen_dom.setdefault(j["companySlug"], Counter())[d.lower()] += 1
+    for sl, c in companies.items():
+        dom = known.get(sl, "")
+        if not dom and sl in seen_dom:
+            n = norm(c["name"])
+            for d, _ in seen_dom[sl].most_common(8):
+                lab = norm(d.split(".")[0])
+                if len(lab) >= 3 and (lab == n or (n.startswith(lab) and len(lab) >= 5) or (lab.startswith(n) and len(n) >= 4)):
+                    dom = d
+                    break
+        c["domain"] = dom
+    for j in out_jobs:
+        j["domain"] = companies.get(j["companySlug"], {}).get("domain", "")
 
     runs = load("runs.csv")
     stats = {"asOf": runs[-1]["date"], "openRoles": int(runs[-1]["open"]), "studentRoles": len(out_jobs),

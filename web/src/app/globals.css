@@ -102,3 +102,5 @@ h2 { font-size: 1.15rem; font-weight: 620; }
 @keyframes draw { from { stroke-dashoffset: var(--len, 600); } to { stroke-dashoffset: 0; } }
 .route-line { stroke-dasharray: var(--len, 600); animation: draw 1.1s cubic-bezier(.6, 0, .2, 1) both; }
 @media (prefers-reduced-motion: reduce) { .route-line { animation: none; stroke-dasharray: none; } }
+
+@keyframes marquee { from { transform: translateX(0); } to { transform: translateX(-50%); } }

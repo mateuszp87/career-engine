@@ -25,7 +25,7 @@ export const pathById = () => new Map(paths().map((p) => [p.id, p]));
 export const jobById = (id: string) => jobs().find((j) => j.id === id);
 
 // Path names and families for coloring lines on the client
-export const pathInfo = () => Object.fromEntries(paths().map((p) => [p.id, { name: p.name, family: p.family }]));
+export const pathInfo = () => Object.fromEntries(paths().map((p) => [p.id, { name: p.name, family: p.family, term: p.searchTerms[0] ?? p.name }]));
 
 // Open US roles a student could realistically get, per path
 export const openByPath = () => {

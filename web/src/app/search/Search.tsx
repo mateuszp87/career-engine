@@ -1,7 +1,7 @@
 "use client";
 import { useSearchParams } from "next/navigation";
 import { useMemo, useState } from "react";
-import JobCard from "@/components/JobCard";
+import SplitList from "@/components/SplitList";
 import { useSearch } from "@/components/useSearch";
 import { CITIES, LEVEL_NAMES } from "@/lib/score";
 import { useProfile } from "@/lib/store";
@@ -30,6 +30,7 @@ export default function Search({ paths, info, industries }: { paths: P[]; info: 
     const a = f[k] as unknown as string[];
     set({ [k]: a.includes(v) ? a.filter((x) => x !== v) : [...a, v] } as Partial<Filters>);
   };
+  const activeCount = f.levels.length + f.paths.length + f.cities.length + f.industries.length + f.sizes.length + (f.postedWithin ? 1 : 0) + (f.closingSoon ? 1 : 0) + (f.hideNoSponsor ? 1 : 0);
   const go = (text: string) => { setInput(text); setQ(text); setPage(0); };
   const u = res?.understood;
   const pathHits = pathQ.length >= 2 ? paths.filter((p) => p.name.toLowerCase().includes(pathQ.toLowerCase()) && !f.paths.includes(p.id)).slice(0, 8) : [];
@@ -90,21 +91,29 @@ export default function Search({ paths, info, industries }: { paths: P[]; info: 
           {u.words.length > 0 && <span className="chip">&quot;{u.words.join(" ")}&quot;</span>}
         </div>
       )}
-      <div className="grid gap-6 lg:grid-cols-[260px_1fr]">
-        <aside className="hidden lg:block">{filters}</aside>
+      <div>
+        
         <div className="space-y-3">
+          <div className="mb-1 flex flex-wrap gap-1.5">
+            {(Object.keys(LEVEL_NAMES) as Level[]).map((l) => <button key={l} className={`chip !px-3 !py-1 !text-[13px] ${f.levels.includes(l) ? "chip-on" : ""}`} onClick={() => flip("levels", l)}>{LEVEL_NAMES[l]}</button>)}
+            <span className="mx-1 w-px self-stretch bg-line" />
+            {["SF Bay Area", "New York", "Seattle", "Remote"].filter((c) => c === "Remote" || CITIES[c]).map((c) => c === "Remote" ? null : <button key={c} className={`chip !px-3 !py-1 !text-[13px] ${f.cities.includes(c) ? "chip-on" : ""}`} onClick={() => flip("cities", c)}>{c}</button>)}
+            <span className="mx-1 w-px self-stretch bg-line" />
+            <button className={`chip !px-3 !py-1 !text-[13px] ${f.postedWithin === 7 ? "chip-on" : ""}`} onClick={() => set({ postedWithin: f.postedWithin === 7 ? 0 : 7 })}>Past week</button>
+            <button className={`chip !px-3 !py-1 !text-[13px] ${f.hideNoSponsor ? "chip-on" : ""}`} onClick={() => set({ hideNoSponsor: !f.hideNoSponsor })}>Sponsors visas</button>
+          </div>
           <div className="flex flex-wrap items-center justify-between gap-2">
             <span className="text-sm text-muted">{loading ? "Searching…" : res ? `${res.total.toLocaleString()} roles` : ""}</span>
             <div className="flex gap-2">
-              <button className="btn !py-1 text-sm lg:hidden" onClick={() => setOpen(!open)}>Filters</button>
+              <button className={`btn !py-1 text-sm ${open ? "chip-on" : ""}`} onClick={() => setOpen(!open)}>All filters{activeCount > 0 && <span className="rounded-full bg-accent px-1.5 text-[11px] text-white">{activeCount}</span>}</button>
               <select className="input !w-auto !py-1" value={sort} onChange={(e) => { setSort(e.target.value as typeof sort); setPage(0); }}>
                 <option value="fit">Best fit</option><option value="newest">Newest</option><option value="closing">Closing soonest</option>
               </select>
             </div>
           </div>
-          {open && <div className="card p-4 lg:hidden">{filters}</div>}
+          {open && <div className="panel p-5 [&>div]:grid [&>div]:gap-5 sm:[&>div]:grid-cols-2 xl:[&>div]:grid-cols-3">{filters}</div>}
           {error && <div className="card p-4 text-rose-600">{error}</div>}
-          {res?.rows.map((j) => <JobCard key={j.id} job={j} info={info} />)}
+          {res && res.rows.length > 0 && <SplitList key={`${q}|${page}|${sort}`} rows={res.rows} info={info} />}
           {res && res.total === 0 && <div className="card p-6 text-center text-muted">No roles match. Loosen a filter or try a broader word.</div>}
           {res && res.total > 30 && (
             <div className="flex items-center justify-center gap-3 pt-2">

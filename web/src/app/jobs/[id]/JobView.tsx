@@ -1,6 +1,7 @@
 "use client";
 import Link from "next/link";
 import { useMemo, useState } from "react";
+import Logo from "@/components/Logo";
 import { FitRing, ReachBadge, daysLeft, payOf } from "@/components/JobCard";
 import { connectionsAt, whoToContact } from "@/lib/network";
 import { LEVEL_NAMES, levelOf, makeCtx, score } from "@/lib/score";
@@ -75,7 +76,7 @@ export default function JobView({ job, company, description, paths, seasons }: {
       <div className="space-y-5">
         <div className="panel p-5">
           <div className="flex gap-4">
-            <FitRing fit={s.fit} />
+            <Logo name={job.company} domain={job.domain} size={64} />
             <div className="min-w-0 flex-1">
               <h1 className="!text-[clamp(1.35rem,1.1rem+1vw,1.75rem)]">{job.title}</h1>
               <div className="text-muted"><Link href={`/companies/${job.companySlug}`} className="font-semibold text-ink hover:text-accent">{job.company}</Link>, {job.location || "location not listed"}</div>
@@ -88,7 +89,8 @@ export default function JobView({ job, company, description, paths, seasons }: {
               </div>
             </div>
           </div>
-          <div className="mt-4 flex flex-wrap gap-2">
+          <div className="mt-4 flex flex-wrap items-center gap-2">
+            <span className="order-last ml-auto hidden sm:block"><FitRing fit={s.fit} size={58} label /></span>
             <a href={job.url} target="_blank" rel="noopener noreferrer" className="btn btn-primary">Apply on {job.company}&apos;s site ↗</a>
             <button className="btn" onClick={save} disabled={!!app}>{app ? `In tracker: ${app.stage}` : "Save to tracker"}</button>
             {app?.stage !== "Applied" && <button className="btn" onClick={applied}>I applied</button>}

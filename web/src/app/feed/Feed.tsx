@@ -1,7 +1,7 @@
 "use client";
 import Link from "next/link";
 import { useEffect, useState } from "react";
-import JobCard from "@/components/JobCard";
+import SplitList from "@/components/SplitList";
 import { useSearch } from "@/components/useSearch";
 import type { PathInfo } from "@/lib/lines";
 import { usePrevSeen, useProfile, useSeen } from "@/lib/store";
@@ -86,7 +86,7 @@ export default function Feed({ info, asOf }: { info: PathInfo; asOf: string }) {
           {g && (
             <section className="space-y-3">
               <p className="text-sm text-muted">{GROUP_HELP[g.name]}{g.count > g.rows.length && <> Showing the top {g.rows.length}. <Link href="/search" className="link">Search all {g.count}</Link></>}</p>
-              <div className="space-y-3">{g.rows.map((j) => <JobCard key={j.id} job={j} info={info} />)}</div>
+              <SplitList key={g.name} rows={g.rows} info={info} />
             </section>
           )}
         </>
