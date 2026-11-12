@@ -280,7 +280,7 @@ def workday_description(detail_url):
         return ""
 
 
-BACKFILL = int(os.environ.get("DESC_BACKFILL", "900"))  # older student roles to fetch missing text for, per run
+BACKFILL = int(os.environ.get("DESC_BACKFILL", "1500"))  # older student roles to fetch missing text for, per run
 
 
 USAJOBS_KEY = os.environ.get("USAJOBS_API_KEY", "").strip()
@@ -385,7 +385,9 @@ def main():
     for pth in glob.glob(os.path.join(DATA, "descriptions", "*.jsonl.gz")):
         with gzip.open(pth, "rt", encoding="utf-8") as f:
             for line in f:
-                saved.add(json.loads(line).get("key"))
+                d = json.loads(line)
+                if d.get("description"):  # saved without text doesn't count: catch it up
+                    saved.add(d.get("key"))
     exp_path = os.path.join(DATA, "experience.csv")
     exp = {r["key"]: r for r in read_csv(exp_path)} if os.path.exists(exp_path) else {}
     new, closed, reopened, health, new_student = 0, 0, 0, [], []
