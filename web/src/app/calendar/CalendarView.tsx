@@ -15,10 +15,15 @@ const KIND: Record<CalItem["kind"], { color: string; label: string }> = {
   network: { color: "var(--sky)", label: "Network" },
   season: { color: "#7b4fd6", label: "Season opens" },
   custom: { color: "var(--faint)", label: "Yours" },
+  interview: { color: "#0e9f6e", label: "Interview" },
 };
 const compact = (d: string) => d.replace(/-/g, "");
-const gcal = (i: CalItem) => `https://calendar.google.com/calendar/render?action=TEMPLATE&text=${encodeURIComponent(i.title)}&dates=${compact(i.date)}/${compact(addDays(i.date, 1))}`;
-const outlook = (i: CalItem) => `https://outlook.live.com/calendar/0/deeplink/compose?subject=${encodeURIComponent(i.title)}&startdt=${i.date}&enddt=${addDays(i.date, 1)}&allday=true`;
+const utc = (t: string) => new Date(t).toISOString().replace(/[-:]/g, "").replace(/\.\d{3}/, "");
+const endOf = (i: CalItem) => i.end ?? new Date(new Date(i.start!).getTime() + 3600000).toISOString();
+// Timed items (interviews) open with their real time; the rest as all-day reminders
+const gcal = (i: CalItem) => `https://calendar.google.com/calendar/render?action=TEMPLATE&text=${encodeURIComponent(i.title)}&dates=${i.start ? `${utc(i.start)}/${utc(endOf(i))}` : `${compact(i.date)}/${compact(addDays(i.date, 1))}`}${i.where ? `&location=${encodeURIComponent(i.where)}` : ""}`;
+const outlook = (i: CalItem) => `https://outlook.live.com/calendar/0/deeplink/compose?subject=${encodeURIComponent(i.title)}${i.start ? `&startdt=${i.start}&enddt=${endOf(i)}` : `&startdt=${i.date}&enddt=${addDays(i.date, 1)}&allday=true`}${i.where ? `&location=${encodeURIComponent(i.where)}` : ""}`;
+const timeOf = (i: CalItem) => (i.start ? new Date(i.start).toLocaleTimeString("en-US", { hour: "numeric", minute: "2-digit" }) : "");
 const fmt = (d: string, o: Intl.DateTimeFormatOptions) => new Date(`${d}T12:00`).toLocaleDateString("en-US", o);
 const nextWeekday = (from: string, wd: number) => { const d = new Date(`${from}T12:00`); d.setDate(d.getDate() + ((wd - d.getDay() + 7) % 7)); return d.toISOString().slice(0, 10); };
 
@@ -49,12 +54,13 @@ function Subscribe() {
   return (
     <section className="panel space-y-3 p-5">
       <div><h2>Put this on your real calendar</h2>
-        <p className="text-sm text-muted">Subscribe once. Deadlines, apply days, follow-ups, and networking windows show up in your calendar app and keep updating. Google refreshes subscribed calendars every several hours.</p></div>
+        <p className="text-sm text-muted">Subscribe once. Deadlines, interviews, apply days, follow-ups, and networking windows show up in your calendar app and keep updating. Works with Google, Apple, Outlook, and any app that takes a calendar link. Google refreshes subscribed calendars every several hours.</p></div>
       {token ? (
         <div className="flex flex-wrap gap-2">
           <a className="btn btn-primary" href={`https://calendar.google.com/calendar/render?cid=${encodeURIComponent(webcal)}`} target="_blank" rel="noopener noreferrer">Add to Google Calendar</a>
           <a className="btn" href={webcal}>Add to Apple Calendar</a>
-          <a className="btn" href={`https://outlook.live.com/calendar/0/addfromweb?url=${encodeURIComponent(https)}&name=Career%20Engine`} target="_blank" rel="noopener noreferrer">Add to Outlook</a>
+          <a className="btn" href={`https://outlook.live.com/calendar/0/addfromweb?url=${encodeURIComponent(https)}&name=GradRise`} target="_blank" rel="noopener noreferrer">Add to Outlook.com</a>
+          <a className="btn" href={`https://outlook.office.com/calendar/0/addfromweb?url=${encodeURIComponent(https)}&name=GradRise`} target="_blank" rel="noopener noreferrer">Add to school or work Outlook</a>
           <button className="btn" onClick={async () => { await navigator.clipboard.writeText(https); setCopied(true); setTimeout(() => setCopied(false), 1500); }}>{copied ? "Copied" : "Copy link"}</button>
         </div>
       ) : <div className="h-10 w-72 animate-pulse rounded-lg bg-sunk" />}
@@ -193,7 +199,7 @@ export default function CalendarView({ seasons, pathNames }: { seasons: Season[]
                   <div key={i.id} className="flex flex-wrap items-center gap-3 px-4 py-3 text-sm">
                     <span className="h-2.5 w-2.5 rounded-full" style={{ background: KIND[i.kind].color }} />
                     <span className="tabular w-24 text-muted">{fmt(i.date, { weekday: "short", month: "short", day: "numeric" })}</span>
-                    <span className="flex-1">{i.jobId ? <Link className="hover:text-accent" href={`/jobs/${i.jobId}`}>{i.title}</Link> : i.title}</span>
+                    <span className="flex-1">{i.jobId && !i.jobId.startsWith("mail-") ? <Link className="hover:text-accent" href={`/jobs/${i.jobId}`}>{i.title}</Link> : i.title}{i.start && <span className="text-muted"> at {timeOf(i)}</span>}{i.where && <span className="text-muted">, {/^https?:/.test(i.where) ? <a className="link" href={i.where} target="_blank" rel="noopener noreferrer">join link</a> : i.where}</span>}</span>
                     <a className="text-xs text-accent" href={gcal(i)} target="_blank" rel="noopener noreferrer">+ Google</a>
                     <a className="text-xs text-accent" href={outlook(i)} target="_blank" rel="noopener noreferrer">+ Outlook</a>
                     {cal.some((c) => c.id === i.id) && <button className="text-xs text-muted hover:text-bad" onClick={() => setCal(cal.filter((c) => c.id !== i.id))}>Remove</button>}

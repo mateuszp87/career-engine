@@ -29,11 +29,16 @@ export function toICS(items: CalItem[], name = "GradRise") {
   const stamp = new Date().toISOString().replace(/[-:]/g, "").slice(0, 15) + "Z";
   const lines = ["BEGIN:VCALENDAR", "VERSION:2.0", "PRODID:-//GradRise//EN", "CALSCALE:GREGORIAN", "METHOD:PUBLISH",
     `X-WR-CALNAME:${esc(name)}`, "X-PUBLISHED-TTL:PT6H", "REFRESH-INTERVAL;VALUE=DURATION:PT6H"];
+  const utc = (t: string) => new Date(t).toISOString().replace(/[-:]/g, "").replace(/\.\d{3}/, "");
   for (const i of items) {
     const d = i.date.replace(/-/g, "");
     const next = addDays(i.date, 1).replace(/-/g, "");
-    lines.push("BEGIN:VEVENT", `UID:${i.id.replace(/[^\w:.-]/g, "_")}@career-engine`, `DTSTAMP:${stamp}`, `DTSTART;VALUE=DATE:${d}`, `DTEND;VALUE=DATE:${next}`,
-      `SUMMARY:${esc(i.title)}`, `CATEGORIES:${i.kind}`, "TRANSP:TRANSPARENT", "END:VEVENT");
+    // Interviews carry a real time; everything else is an all-day marker that doesn't block your day
+    const when = i.start
+      ? [`DTSTART:${utc(i.start)}`, `DTEND:${utc(i.end ?? new Date(new Date(i.start).getTime() + 3600000).toISOString())}`, "TRANSP:OPAQUE"]
+      : [`DTSTART;VALUE=DATE:${d}`, `DTEND;VALUE=DATE:${next}`, "TRANSP:TRANSPARENT"];
+    lines.push("BEGIN:VEVENT", `UID:${i.id.replace(/[^\w:.-]/g, "_")}@gradrise.app`, `DTSTAMP:${stamp}`, ...when,
+      `SUMMARY:${esc(i.title)}`, ...(i.where ? [`LOCATION:${esc(i.where)}`] : []), `CATEGORIES:${i.kind}`, "END:VEVENT");
   }
   lines.push("END:VCALENDAR");
   return lines.join("\r\n");

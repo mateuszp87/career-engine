@@ -23,8 +23,11 @@ export interface CalItem {
   id: string;
   date: string; // YYYY-MM-DD
   title: string;
-  kind: "deadline" | "apply" | "follow-up" | "network" | "season" | "custom";
+  kind: "deadline" | "apply" | "follow-up" | "network" | "season" | "custom" | "interview";
   jobId?: string;
+  start?: string; // ISO date-time, for things with a real time (interviews from calendar invites)
+  end?: string;
+  where?: string; // location or meeting link
 }
 
 // One cached snapshot per key, so useSyncExternalStore gets a stable value between writes
@@ -145,16 +148,6 @@ export function calForApplied(a: Application): CalItem[] {
   return [{ id: `${a.jobId}:follow`, date: addDays(today(), 8), title: `Follow up with ${a.company}`, kind: "follow-up", jobId: a.jobId }];
 }
 
-export function toICS(items: CalItem[]) {
-  const esc = (s: string) => s.replace(/[\\,;]/g, (m) => `\\${m}`).replace(/\n/g, "\\n");
-  const lines = ["BEGIN:VCALENDAR", "VERSION:2.0", "PRODID:-//GradRise//EN", "CALSCALE:GREGORIAN", "X-WR-CALNAME:GradRise"];
-  for (const i of items) {
-    const d = i.date.replace(/-/g, "");
-    lines.push("BEGIN:VEVENT", `UID:${i.id}@career-engine`, `DTSTAMP:${d}T000000Z`, `DTSTART;VALUE=DATE:${d}`, `SUMMARY:${esc(i.title)}`, "END:VEVENT");
-  }
-  lines.push("END:VCALENDAR");
-  return lines.join("\r\n");
-}
 
 // Saved searches: what you typed and picked, plus the day you last opened it (for "N new since")
 export interface SavedSearch { id: string; name: string; q: string; filters: Partial<import("./types").Filters>; sort: string; lastOpened: string }

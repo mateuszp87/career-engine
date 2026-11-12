@@ -2,6 +2,7 @@
 // Keeps a signed-in student's setup, tracker, calendar, and contacts the same on every device.
 // The browser copy is used instantly; the cloud copy is pulled on sign-in and on focus, and every change is pushed.
 import { useEffect } from "react";
+import { endSession, enforceSession, startSession } from "@/lib/session";
 import { supabase } from "@/lib/supabase";
 import { SYNC_KEYS, readRaw, writeFromCloud } from "@/lib/store";
 
@@ -57,13 +58,16 @@ export default function Sync() {
       clearTimeout(timers.get(key));
       timers.set(key, setTimeout(() => push(key), 700));
     };
-    const onFocus = () => pull();
+    const onFocus = () => { enforceSession(); pull(); };
 
     sb.auth.getSession().then(({ data }) => {
       uid = data.session?.user.id ?? null;
       if (uid) pull();
     });
-    const { data: sub } = sb.auth.onAuthStateChange((_evt, session) => {
+    enforceSession();
+    const { data: sub } = sb.auth.onAuthStateChange((evt, session) => {
+      if (evt === "SIGNED_IN" && session) startSession();
+      if (evt === "SIGNED_OUT") endSession();
       const next = session?.user.id ?? null;
       if (next && next !== uid) { uid = next; pull(); }
       if (!next) uid = null;

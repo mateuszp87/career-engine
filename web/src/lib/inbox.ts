@@ -1,6 +1,7 @@
 // Recruiting email reader and free-time finder. TypeScript ports of planner/inbox.py and planner/slots.py.
 // Rules only: job systems send templated email, so fixed patterns cover nearly all of it.
 // Nothing here stores an email: only the type, company, deadline, the one line it came from, and a link.
+import { parseInvite } from "./invite";
 
 export const ATS_DOMAINS = [
   "greenhouse.io", "greenhouse-mail.io", "lever.co", "hire.lever.co", "ashbyhq.com", "myworkday.com",
@@ -100,18 +101,30 @@ export interface InboxEvent {
   link: string;
   subject: string;
   action: string;
+  when?: { start: string; end: string; where: string }; // from a calendar invite: the real interview time
+  cancelled?: boolean;
 }
 
-export function classify(o: { id: string; from: string; fromName: string; subject: string; body: string; received: Date; known: string[] }): InboxEvent | null {
+export function classify(o: { id: string; from: string; fromName: string; subject: string; body: string; received: Date; known: string[]; invite?: string; link?: string }): InboxEvent | null {
   const dom = o.from.split("@").pop()?.toLowerCase() ?? "";
   const recruiting = ATS_DOMAINS.some((d) => dom.endsWith(d)) || SUBJECT_WORDS.some((w) => o.subject.toLowerCase().includes(w));
-  if (!recruiting) return null;
+  const inv = o.invite ? parseInvite(o.invite) : null;
+  // A calendar invite counts when it's from a job system or reads like an interview, never a random meeting
+  const interviewInvite = !!inv && (recruiting || /interview|screen|superday|recruit|candidate|hiring|chat with|conversation/i.test(`${o.subject} ${inv.summary}`));
+  if (!recruiting && !interviewInvite) return null;
   const text = `${o.subject}\n${o.body}`;
-  const type = RULES.find(([, rx]) => rx.test(text))?.[0];
+  let type = RULES.find(([, rx]) => rx.test(text))?.[0];
+  if (interviewInvite && (!type || type === "applied")) type = "interview";
   if (!type) return null;
-  const [deadline, evidence] = ["assessment", "interview", "offer"].includes(type) ? findDeadline(o.body, o.received) : ["", ""];
+  const [deadline, evidence] = ["assessment", "interview", "offer"].includes(type) && !interviewInvite ? findDeadline(o.body, o.received) : ["", ""];
   const links = (o.body.match(/https?:\/\/[^\s<>")']+/gi) ?? []).filter((u) => !/unsubscribe|privacy|facebook|linkedin\.com\/company|twitter|instagram/i.test(u));
-  return { id: o.id, received: iso(o.received), type, company: companyFrom(o.fromName, o.from, o.subject, o.known), deadline, evidence, link: links[0] ?? "", subject: o.subject, action: ACTION_OF[type] };
+  const meet = links.find((u) => /zoom\.us|teams\.microsoft|meet\.google|webex/i.test(u));
+  return {
+    id: o.id, received: iso(o.received), type, company: companyFrom(o.fromName, o.from, o.subject, o.known), deadline,
+    evidence: interviewInvite ? `Calendar invite: ${inv!.summary || o.subject}` : evidence,
+    link: links[0] ?? o.link ?? "", subject: o.subject, action: ACTION_OF[type],
+    ...(interviewInvite ? { when: { start: inv!.start, end: inv!.end, where: inv!.location || meet || "" }, cancelled: inv!.cancelled } : {}),
+  };
 }
 
 // ---------- free time (port of planner/slots.py) ----------

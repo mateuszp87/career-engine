@@ -1,36 +1,62 @@
 "use client";
-// Tracker: scan Gmail for recruiting updates. Calendar: put apply blocks into real free time.
+// Tracker: scan Gmail or Outlook for recruiting updates and interview invites.
+// Calendar: put apply blocks into real free time on Google or Outlook calendar.
 import Link from "next/link";
 import { useEffect, useState } from "react";
 import { useUser } from "@/lib/auth";
-import { addEvent, busyTimes, connectGoogle, googleToken, recruitingMail } from "@/lib/google";
+import { addEvent, busyTimes, connectGoogle, googleToken, recruitingMail, type RawMail } from "@/lib/google";
 import { classify, findSlot, gmailQuery, STAGE_OF, type InboxEvent } from "@/lib/inbox";
-import { STAGES, today, useApps, useCal, useInbox, type Application } from "@/lib/store";
+import { addEventMs, busyTimesMs, connectMicrosoft, microsoftToken, recruitingMailMs } from "@/lib/microsoft";
+import { STAGES, today, useApps, useCal, useInbox, type Application, type CalItem } from "@/lib/store";
 
-function useGoogle() {
-  const [token, setToken] = useState<string | null>(null);
+type Kind = "google" | "microsoft";
+const P = {
+  google: {
+    mailName: "Gmail", calName: "Google Calendar", token: googleToken, connect: connectGoogle,
+    mail: (t: string, days: number) => recruitingMail(t, gmailQuery(days)), busy: busyTimes, add: addEvent,
+  },
+  microsoft: {
+    mailName: "Outlook", calName: "Outlook Calendar", token: microsoftToken, connect: connectMicrosoft,
+    mail: (t: string, days: number) => recruitingMailMs(t, days), busy: busyTimesMs, add: addEventMs,
+  },
+} as const;
+
+function useConnections() {
+  const [tokens, setTokens] = useState<Record<Kind, string | null>>({ google: null, microsoft: null });
   const [checked, setChecked] = useState(false);
   useEffect(() => {
-    googleToken().then((t) => { setToken(t); setChecked(true); });
+    Promise.all([googleToken(), microsoftToken()]).then(([google, microsoft]) => {
+      setTokens({ google, microsoft });
+      setChecked(true);
+      // Drop ?google=1 / ?microsoft=1 so a reload doesn't re-read a stale token
+      if (/[?&](google|microsoft)=1/.test(location.search)) history.replaceState(null, "", location.pathname);
+    });
   }, []);
-  return { token, checked };
+  const connected = (Object.keys(tokens) as Kind[]).filter((k) => tokens[k]);
+  return { tokens, connected, checked };
 }
 
-function ConnectButton({ next, label }: { next: string; label: string }) {
+function ConnectButtons({ next, what, missing }: { next: string; what: "mail" | "cal"; missing: Kind[] }) {
   const [err, setErr] = useState("");
   return (
-    <div>
-      <button className="btn btn-primary" onClick={() => connectGoogle(next).catch((e) => setErr(e.message))}>{label}</button>
-      {err && <p className="mt-2 text-sm text-bad">{err}</p>}
+    <div className="flex flex-wrap items-center gap-2">
+      {missing.map((k) => (
+        <button key={k} className={k === "google" && missing.length > 1 ? "btn btn-primary" : "btn"} onClick={() => P[k].connect(next).catch((e) => setErr(e.message))}>
+          Connect {what === "mail" ? P[k].mailName : P[k].calName}
+        </button>
+      ))}
+      {err && <p className="w-full text-sm text-bad">{err}</p>}
     </div>
   );
 }
 
 const TYPE_LABEL: Record<InboxEvent["type"], string> = { applied: "Application received", assessment: "Assessment", interview: "Interview", rejection: "Rejection", offer: "Offer" };
+const fmtTime = (iso: string) => new Date(iso).toLocaleString("en-US", { weekday: "short", month: "short", day: "numeric", hour: "numeric", minute: "2-digit" });
+const localDay = (iso: string) => { const d = new Date(iso); return `${d.getFullYear()}-${String(d.getMonth() + 1).padStart(2, "0")}-${String(d.getDate()).padStart(2, "0")}`; };
 
 export function InboxScan() {
   const { enabled } = useUser();
-  const { token, checked } = useGoogle();
+  const { tokens, connected, checked } = useConnections();
   const [apps, setApps] = useApps();
   const [cal, setCal] = useCal();
   const [inbox, setInbox] = useInbox();
@@ -40,17 +66,20 @@ export function InboxScan() {
   if (!enabled || !checked) return null;
 
   const scan = async () => {
-    if (!token) return;
     setBusy(true);
     setNote("");
+    const errors: string[] = [];
     try {
       const known = [...new Set(apps.map((a) => a.company))];
-      const mail = await recruitingMail(token, gmailQuery(45));
+      const mail: RawMail[] = [];
+      for (const k of connected) {
+        try { mail.push(...(await P[k].mail(tokens[k]!, 45))); } catch (e) { errors.push((e as Error).message); }
+      }
       const seen = new Set(inbox.map((e) => e.id));
       const found = mail.map((m) => classify({ ...m, known })).filter((e): e is InboxEvent => !!e && !seen.has(e.id));
       // Apply each update to the tracker: move a matching role forward, or add the company if it's new
       let next = [...apps];
-      const calAdds = [];
+      let nextCal: CalItem[] = [...cal];
       for (const e of found.sort((a, b) => a.received.localeCompare(b.received))) {
         const stage = STAGE_OF[e.type];
         const i = next.findIndex((a) => e.company && a.company.toLowerCase() === e.company.toLowerCase() && a.stage !== "Closed");
@@ -60,39 +89,52 @@ export function InboxScan() {
           const a: Application = { jobId: `mail-${e.id}`, company: e.company, title: e.subject.slice(0, 90), url: e.link, closes: "", stage, savedOn: today(), appliedOn: e.received };
           next = [...next, a];
         }
-        if (e.deadline) calAdds.push({ id: `mail:${e.id}`, date: e.deadline, title: `${e.company || "Recruiting"}: ${e.action.toLowerCase()}`, kind: "deadline" as const });
+        const jobId = i >= 0 ? next[i].jobId : undefined;
+        if (e.when) {
+          // Interview invites become real, timed events; a cancellation removes the one it replaced
+          const id = `mail:iv:${e.company || e.id}:${e.when.start}`;
+          nextCal = nextCal.filter((c) => c.id !== id);
+          if (!e.cancelled) nextCal.push({ id, date: localDay(e.when.start), start: e.when.start, end: e.when.end, where: e.when.where, title: `Interview: ${e.company || e.subject.slice(0, 60)}`, kind: "interview", jobId });
+        } else if (e.deadline) {
+          const id = `mail:${e.id}`;
+          if (!nextCal.some((c) => c.id === id)) nextCal.push({ id, date: e.deadline, title: `${e.company || "Recruiting"}: ${e.action.toLowerCase()}`, kind: "deadline", jobId });
+        }
       }
       setApps(next);
-      setCal([...cal, ...calAdds.filter((c) => !cal.some((x) => x.id === c.id))]);
+      setCal(nextCal);
       setInbox([...found, ...inbox].slice(0, 200));
-      setNote(found.length ? `Found ${found.length} new ${found.length === 1 ? "update" : "updates"} in ${mail.length} recruiting emails.` : `Checked ${mail.length} recruiting emails. Nothing new.`);
-    } catch (e) {
-      setNote((e as Error).message);
+      const ivs = found.filter((e) => e.when && !e.cancelled).length;
+      setNote([
+        found.length ? `Found ${found.length} new ${found.length === 1 ? "update" : "updates"} in ${mail.length} recruiting emails${ivs ? `, including ${ivs} interview ${ivs === 1 ? "time" : "times"} now on your calendar` : ""}.` : `Checked ${mail.length} recruiting emails. Nothing new.`,
+        ...errors,
+      ].join(" "));
     } finally {
       setBusy(false);
     }
   };
+  const missing = (["google", "microsoft"] as Kind[]).filter((k) => !tokens[k]);
 
   return (
     <section className="panel space-y-3 p-5">
       <div className="flex flex-wrap items-start justify-between gap-3">
         <div>
           <h2>Inbox updates</h2>
-          <p className="mt-0.5 max-w-xl text-sm text-muted">Reads only emails from job systems and ones with words like interview or application in the subject. We keep the type, company, deadline, and the one line it came from. Never the email.</p>
+          <p className="mt-0.5 max-w-xl text-sm text-muted">Finds application confirmations, assessments, interview invites, offers, and rejections, and moves your tracker for you. Interview invites go on your calendar with the real time. We only open emails from job systems or with words like interview in them, and keep the type, company, date, and the one line it came from. Never the email.</p>
         </div>
-        {token ? <button className="btn btn-primary" disabled={busy} onClick={scan}>{busy ? "Checking…" : "Check Gmail now"}</button>
-          : <ConnectButton next="/tracker" label="Connect Gmail" />}
+        {connected.length > 0 && <button className="btn btn-primary" disabled={busy} onClick={scan}>{busy ? "Checking…" : `Check ${connected.map((k) => P[k].mailName).join(" and ")} now`}</button>}
       </div>
+      {missing.length > 0 && <ConnectButtons next="/tracker" what="mail" missing={missing} />}
       {note && <p className="text-sm">{note}</p>}
       {inbox.length > 0 && (
         <ul className="divide-y divide-line">
-          {inbox.slice(0, 8).map((e) => (
+          {inbox.slice(0, 10).map((e) => (
             <li key={e.id} className="flex flex-wrap items-baseline gap-x-3 gap-y-1 py-2 text-sm">
               <span className="tabular w-20 shrink-0 text-muted">{e.received}</span>
               <span className="font-semibold">{e.company || "Unknown company"}</span>
-              <span className="chip">{TYPE_LABEL[e.type]}</span>
+              <span className="chip">{e.cancelled ? "Interview cancelled" : TYPE_LABEL[e.type]}</span>
+              {e.when && !e.cancelled && <span className="chip" style={{ color: "var(--accent)", borderColor: "currentColor" }}>{fmtTime(e.when.start)}</span>}
               {e.deadline && <span className="chip" title={e.evidence} style={{ color: "var(--bad)", borderColor: "currentColor" }}>Due {e.deadline}</span>}
-              {e.link && <a className="link" href={e.link} target="_blank" rel="noopener noreferrer">Open link ↗</a>}
+              {e.link && <a className="link" href={e.link} target="_blank" rel="noopener noreferrer">Open ↗</a>}
             </li>
           ))}
         </ul>
@@ -103,25 +145,26 @@ export function InboxScan() {
 
 export function PlanBlocks() {
   const { enabled } = useUser();
-  const { token, checked } = useGoogle();
+  const { tokens, connected, checked } = useConnections();
   const [apps] = useApps();
   const [busy, setBusy] = useState(false);
   const [plan, setPlan] = useState<{ app: Application; start: number; end: number; added?: string }[]>([]);
   const [note, setNote] = useState("");
   if (!enabled || !checked) return null;
 
+  const kind: Kind | undefined = connected[0];
   const saved = apps.filter((a) => a.stage === "Saved");
   const propose = async () => {
-    if (!token) return;
+    if (!kind) return;
     setBusy(true);
     setNote("");
     try {
       const now = Date.now();
       const horizon = now + 21 * 86400000;
-      const b = await busyTimes(token, now, horizon);
+      const b = await P[kind].busy(tokens[kind]!, now, horizon);
       const taken: [number, number][] = [];
       const out: typeof plan = [];
-      // Soonest deadlines first; at most 5 blocks a week so the calendar stays livable
+      // Soonest deadlines first; at most 5 blocks so the calendar stays livable
       for (const a of [...saved].sort((x, y) => (x.closes || "9999").localeCompare(y.closes || "9999")).slice(0, 5)) {
         const due = a.closes ? Date.parse(`${a.closes}T23:00`) : now + 10 * 86400000;
         const s = findSlot(b, 45, Math.min(due, horizon), now + 3600000, 2, taken);
@@ -136,10 +179,10 @@ export function PlanBlocks() {
     }
   };
   const add = async (i: number) => {
-    if (!token) return;
+    if (!kind) return;
     const p = plan[i];
     try {
-      const r = await addEvent(token, { title: `Apply: ${p.app.company}, ${p.app.title}`, start: p.start, end: p.end, description: `${p.app.url}\n\nAdded by GradRise` });
+      const r = await P[kind].add(tokens[kind]!, { title: `Apply: ${p.app.company}, ${p.app.title}`, start: p.start, end: p.end, description: `${p.app.url}\n\nAdded by GradRise` });
       setPlan(plan.map((x, k) => (k === i ? { ...x, added: r.htmlLink } : x)));
     } catch (e) {
       setNote((e as Error).message);
@@ -152,11 +195,11 @@ export function PlanBlocks() {
       <div className="flex flex-wrap items-start justify-between gap-3">
         <div>
           <h2>Plan apply time</h2>
-          <p className="mt-0.5 max-w-xl text-sm text-muted">Finds 45-minute blocks in your free time before each deadline, evenings first, with room around classes. We only see when you&apos;re busy, not what the events are. Nothing goes on your calendar until you add it.</p>
+          <p className="mt-0.5 max-w-xl text-sm text-muted">Finds 45-minute blocks in your free time before each deadline, evenings first, with room around classes. We only see when you&apos;re busy, not what your events are. Nothing goes on your calendar until you add it.</p>
         </div>
-        {token ? <button className="btn btn-primary" disabled={busy} onClick={propose}>{busy ? "Looking…" : `Find time for ${Math.min(saved.length, 5) || ""} saved roles`}</button>
-          : <ConnectButton next="/calendar" label="Connect Google Calendar" />}
+        {kind && <button className="btn btn-primary" disabled={busy} onClick={propose}>{busy ? "Looking…" : `Find time for ${Math.min(saved.length, 5) || ""} saved roles`}</button>}
       </div>
+      {!kind && <ConnectButtons next="/calendar" what="cal" missing={["google", "microsoft"]} />}
       {note && <p className="text-sm">{note}</p>}
       {plan.length > 0 && (
         <ul className="divide-y divide-line">
@@ -164,12 +207,12 @@ export function PlanBlocks() {
             <li key={p.app.jobId} className="flex flex-wrap items-center gap-3 py-2 text-sm">
               <span className="tabular w-44 shrink-0 font-semibold">{fmt(p.start)}</span>
               <span className="flex-1">{p.app.company}, {p.app.title}{p.app.closes && <span className="text-muted"> (closes {p.app.closes})</span>}</span>
-              {p.added ? <a href={p.added} target="_blank" rel="noopener noreferrer" className="link">Added ↗</a> : <button className="btn !py-1" onClick={() => add(i)}>Add to Google Calendar</button>}
+              {p.added ? <a href={p.added} target="_blank" rel="noopener noreferrer" className="link">Added ↗</a> : <button className="btn !py-1" onClick={() => add(i)}>Add to {P[kind!].calName}</button>}
             </li>
           ))}
         </ul>
       )}
-      {!saved.length && token && <p className="text-sm text-muted">Nothing saved yet. <Link href="/feed" className="link">Save roles from your feed</Link>.</p>}
+      {!saved.length && kind && <p className="text-sm text-muted">Nothing saved yet. <Link href="/feed" className="link">Save roles from your feed</Link>.</p>}
     </section>
   );
 }

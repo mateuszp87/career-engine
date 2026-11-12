@@ -23,13 +23,13 @@ export default function Privacy() {
       </ul>
       <p>This is stored with Supabase, our database host. We do not store your resume file or its text.</p>
 
-      <h2>Google account access</h2>
-      <p>If you choose to connect Google, GradRise asks only for the access the feature needs:</p>
+      <h2>Google and Microsoft account access</h2>
+      <p>If you choose to connect Gmail, Google Calendar, Outlook, or Outlook Calendar, GradRise asks only for the access the feature needs. These connections run in your browser: your emails and calendar go from Google or Microsoft straight to your screen, not through our servers.</p>
       <ul>
-        <li><strong>Gmail (read only):</strong> to find emails about your applications, like interview invites and decisions, and update your tracker. We read only messages that match job-application patterns, keep only the fact we found (company, role, status, date), and do not store message bodies.</li>
-        <li><strong>Google Calendar:</strong> to add application deadlines and interviews you choose to your calendar.</li>
+        <li><strong>Gmail or Outlook mail (read only):</strong> to find emails about your applications, like interview invites and decisions, and update your tracker. We open only messages that match job-application patterns, keep only the fact we found (company, status, date, interview time), and do not store message bodies.</li>
+        <li><strong>Google or Outlook Calendar:</strong> to see when you are busy (not what your events are) so we can suggest free time, and to add events you choose to add.</li>
       </ul>
-      <p>GradRise&apos;s use and transfer of information received from Google APIs adheres to the <a href="https://developers.google.com/terms/api-services-user-data-policy">Google API Services User Data Policy</a>, including the Limited Use requirements. We do not use Google data for ads, do not sell it, do not let people read it except to fix a problem you ask us to fix, and do not use it to train AI models. You can disconnect at any time in your Google account settings or on your GradRise account page.</p>
+      <p>GradRise&apos;s use and transfer of information received from Google APIs adheres to the <a href="https://developers.google.com/terms/api-services-user-data-policy">Google API Services User Data Policy</a>, including the Limited Use requirements. We do not use Google data for ads, do not sell it, do not let people read it except to fix a problem you ask us to fix, and do not use it to train AI models. Microsoft data is handled the same way. You can disconnect at any time in your Google or Microsoft account settings.</p>
 
       <h2>Job data</h2>
       <p>Job listings come from employers&apos; own public career pages and public job board feeds. We do not collect data from LinkedIn or Indeed.</p>
