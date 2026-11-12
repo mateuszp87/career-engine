@@ -154,6 +154,7 @@ def smartrecruiters(b):
             where = ", ".join(x for x in [loc.get("city"), loc.get("region"), loc.get("country")] if x)
             out.append(job(j["id"], j.get("name"), where, f"https://jobs.smartrecruiters.com/{b}/{j['id']}",
                            j.get("releasedDate"), (j.get("department") or {}).get("label")))
+            out[-1]["detail"] = f"https://api.smartrecruiters.com/v1/companies/{b}/postings/{j['id']}"
         off += 100
         if off >= d.get("totalFound", 0) or off >= 5000:
             return out
@@ -267,11 +268,19 @@ def workday(b):
 
 
 def workday_description(detail_url):
+    """Posting text for boards whose job lists leave it out (Workday, SmartRecruiters)."""
     try:
-        info = get(detail_url, headers={"Accept": "application/json"}).json().get("jobPostingInfo", {})
-        return info.get("jobDescription", "")
+        d = get(detail_url, headers={"Accept": "application/json"}).json()
+        if "smartrecruiters.com" in detail_url:
+            sec = (d.get("jobAd") or {}).get("sections") or {}
+            return "\n\n".join((sec.get(k) or {}).get("text", "") for k in
+                                 ("jobDescription", "qualifications", "additionalInformation", "companyDescription"))
+        return d.get("jobPostingInfo", {}).get("jobDescription", "")
     except Exception:
         return ""
+
+
+BACKFILL = int(os.environ.get("DESC_BACKFILL", "900"))  # older student roles to fetch missing text for, per run
 
 
 USAJOBS_KEY = os.environ.get("USAJOBS_API_KEY", "").strip()
@@ -380,6 +389,7 @@ def main():
     exp_path = os.path.join(DATA, "experience.csv")
     exp = {r["key"]: r for r in read_csv(exp_path)} if os.path.exists(exp_path) else {}
     new, closed, reopened, health, new_student = 0, 0, 0, [], []
+    backfilled = 0
     for feed, jobs, err in results:
         co = feed["company"]
         prefix = f"{feed['ats']}:{feed['board']}:"
@@ -406,6 +416,14 @@ def main():
                                             "path_ids": feed["path_ids"], "description": text_of(j["desc"])[:12000],
                                             "detail": ""})
             jco = j.get("company") or co
+            # Catch up on student roles we saw before but never saved the text for
+            if row is not None and lvl and key not in saved and backfilled < BACKFILL and (j["desc"] or j.get("detail")):
+                saved.add(key)
+                backfilled += 1
+                new_student.append({"key": key, "company": jco, "title": j["title"], "location": j["location"],
+                                    "url": j["url"], "level": lvl, "path_ids": feed["path_ids"],
+                                    "description": text_of(j["desc"])[:12000] if j["desc"] else "",
+                                    "detail": "" if j["desc"] else j.get("detail", "")})
             if row is None:
                 known[key] = {"key": key, "company": jco, "ats": feed["ats"], "job_id": j["job_id"],
                               "title": j["title"], "location": j["location"], "department": j["department"],
@@ -413,6 +431,7 @@ def main():
                               "closed_on": "", "reopened": "0", "closes": j.get("closes", "")}
                 new += 1
                 if lvl:
+                    saved.add(key)
                     new_student.append({"key": key, "company": jco, "title": j["title"], "location": j["location"],
                                         "url": j["url"], "level": lvl, "path_ids": feed["path_ids"],
                                         "description": text_of(j["desc"])[:12000],
@@ -451,7 +470,7 @@ def main():
               sorted(health, key=lambda h: (h["status"] == "ok", h["company"].lower())))
 
     # Workday lists don't include the posting text, so fetch it for new student roles (capped per run).
-    need = [d for d in new_student if d["detail"] and not d["description"]][:600]
+    need = [d for d in new_student if d["detail"] and not d["description"]][:1200]
     if need:
         with cf.ThreadPoolExecutor(8) as ex:
             for d, raw in zip(need, ex.map(workday_description, [d["detail"] for d in need])):

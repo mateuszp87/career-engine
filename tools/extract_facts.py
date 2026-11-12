@@ -20,7 +20,7 @@ OUT = os.path.join(DATA, "job_facts.csv")
 STATE = os.path.join(DATA, "facts_state.json")
 TODAY = datetime.date.today().isoformat()
 MODEL = os.environ.get("FACTS_MODEL", "claude-haiku-5-5")
-PER_NIGHT = int(os.environ.get("FACTS_PER_NIGHT", "400"))
+PER_NIGHT = int(os.environ.get("FACTS_PER_NIGHT", "1500"))
 API = "https://api.anthropic.com/v1/messages/batches"
 FIELDS = ["pay_min", "pay_max", "pay_period", "sponsorship", "deadline", "class_year",
           "gpa_min", "work_mode", "office_days", "start_date", "converts_full_time"]
@@ -107,7 +107,64 @@ def sentence_of(text, start, end):
     return text[a:b + 1].strip()
 
 
+MON = "jan(?:uary)?|feb(?:ruary)?|mar(?:ch)?|apr(?:il)?|may|jun(?:e)?|jul(?:y)?|aug(?:ust)?|sep(?:t(?:ember)?)?|oct(?:ober)?|nov(?:ember)?|dec(?:ember)?"
+MON_N = {m: i + 1 for i, m in enumerate(["jan", "feb", "mar", "apr", "may", "jun", "jul", "aug", "sep", "oct", "nov", "dec"])}
+WORDN = {"one": 1, "two": 2, "three": 3, "four": 4, "five": 5}
+R = {
+    "remote": re.compile(r"\b(fully remote|100% remote|remote[- ]first|this (role|position) is (fully )?remote|work from anywhere)\b", re.I),
+    "hybrid": re.compile(r"\bhybrid\b", re.I),
+    "onsite": re.compile(r"\b(fully (in[- ]office|on[- ]?site)|(five|5) days (a|per) week in (the|our) office|this (role|position) is (fully )?(in[- ]office|on[- ]?site))\b", re.I),
+    "days": re.compile(r"\b(one|two|three|four|five|[1-5])\s+days?\s+(?:a|per|each)\s+week\s+(?:in|at|from)\s+(?:the|our|an?)?\s*(?:office|on[- ]?site|in[- ]person)", re.I),
+    "gpa": re.compile(r"(?:minimum|min\.?|at least|cumulative|overall)\s+(?:cumulative\s+)?(?:GPA|grade point average)\s*(?:of|:)?\s*(?:at least\s*)?([23]\.\d{1,2})|\b([23]\.\d{1,2})\s*(?:/\s*4\.0\s*)?(?:cumulative\s+)?(?:GPA|grade point average)\s*(?:or (?:higher|above|better))", re.I),
+    "class": re.compile(r"\b(?:class of|graduating (?:class of|in)|graduat(?:e|ion|ing)\s+(?:date\s+)?(?:between|in|by|from)[^.\n]{0,40}?)\s*(?:(?:" + MON + r")\.?\s+)?(20(?:2[6-9]))\b", re.I),
+    "deadline": re.compile(r"(?:applications?\s+(?:will\s+)?(?:close|closes|are due|due|deadline)|apply by|deadline to apply|application deadline|accepting applications (?:until|through))[^.\n]{0,30}?\b(" + MON + r")\.?\s+(\d{1,2})(?:st|nd|rd|th)?,?\s+(20\d\d)", re.I),
+    "start": re.compile(r"(?:start(?:ing)? date|start(?:s|ing)? (?:in|on)|begin(?:s|ning)? (?:in|on)|program begins)[^.\n]{0,30}?\b(" + MON + r")\.?\s+(?:\d{1,2}(?:st|nd|rd|th)?,?\s+)?(20\d\d)|\b(summer|fall)\s+(20(?:2[6-9]))\s+(?:start|cohort|class|start date)", re.I),
+    "converts": re.compile(r"\b(return offers?|(?:convert|conversion)(?:ed)? to (?:a )?full[- ]time|full[- ]time conversion|potential (?:for a )?full[- ]time offer)\b", re.I),
+    "sponsor_yes": re.compile(r"\b(?:we|company)\s+(?:will|can|are able to|is able to)\s+(?:provide\s+)?(?:visa\s+)?sponsor(?:ship)?|\bvisa sponsorship (?:is )?(?:available|provided|offered)\b|\boffers? (?:h-?1b |visa )?sponsorship\b", re.I),
+}
+
+
+def extra_rules(key, text, facts):
+    """More free patterns. Each fact keeps the sentence it came from; nothing is inferred."""
+    def put(field, value, m):
+        if (key, field) not in facts:
+            keep(facts, key, field, value, sentence_of(text, m.start(), m.end()), text)
+    if m := R["onsite"].search(text):
+        put("work_mode", "onsite", m)
+    elif m := R["remote"].search(text):
+        put("work_mode", "remote", m)
+    elif m := R["hybrid"].search(text):
+        put("work_mode", "hybrid", m)
+    if m := R["days"].search(text):
+        d = m.group(1).lower()
+        put("office_days", str(WORDN.get(d, d)), m)
+        if (key, "work_mode") not in facts:
+            put("work_mode", "onsite" if str(WORDN.get(d, d)) == "5" else "hybrid", m)
+    if m := R["gpa"].search(text):
+        put("gpa_min", m.group(1) or m.group(2), m)
+    if m := R["class"].search(text):
+        sent = sentence_of(text, m.start(), m.end())
+        years = re.findall(r"\b20(?:2[6-9])\b", sent) if re.search(r"between|through|\band\b|-|–", sent) else []
+        put("class_year", max(years) if years else m.group(1), m)
+    if m := R["deadline"].search(text):
+        try:
+            d = datetime.date(int(m.group(3)), MON_N[m.group(1)[:3].lower()], int(m.group(2)))
+            put("deadline", d.isoformat(), m)
+        except ValueError:
+            pass
+    if m := R["start"].search(text):
+        if m.group(1):
+            put("start_date", f"{m.group(2)}-{MON_N[m.group(1)[:3].lower()]:02d}", m)
+        else:
+            put("start_date", f"{m.group(4)}-{'06' if m.group(3).lower() == 'summer' else '08'}", m)
+    if m := R["converts"].search(text):
+        put("converts_full_time", "yes", m)
+    if (key, "sponsorship") not in facts and (m := R["sponsor_yes"].search(text)):
+        put("sponsorship", "yes", m)
+
+
 def rules(key, text, facts):
+    extra_rules(key, text, facts)
     m = PAY.search(text)
     if m:
         q = sentence_of(text, m.start(), m.end())

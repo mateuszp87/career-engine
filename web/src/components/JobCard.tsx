@@ -96,15 +96,17 @@ export default function JobCard({ job, info, selected, onSelect }: { job: Scored
 
   return (
     <article className={`group relative rounded-2xl border bg-card p-4 transition-[border-color,box-shadow] sm:p-5 ${selected ? "border-accent shadow-[0_0_0_3px_var(--accent-soft)]" : "border-line hover:border-[color-mix(in_srgb,var(--accent)_45%,var(--line))] hover:shadow-[0_6px_24px_-12px_rgba(20,33,61,.18)]"}`}>
+      {/* Click anywhere on the card: preview beside the list on wide screens, full page elsewhere. The title always opens the full page. */}
+      <Link href={`/jobs/${job.id}`} onClick={open} aria-label={`Preview ${job.title} at ${job.company}`} className="absolute inset-0 rounded-2xl" />
       <div className="flex gap-4">
         <Logo name={job.company} domain={job.domain} size={48} />
         <div className="min-w-0 flex-1">
           <div className="flex items-center gap-2 text-[13px] text-muted">
-            <Link href={`/companies/${job.companySlug}`} className="font-semibold text-ink hover:text-accent">{job.company}</Link>
+            <Link href={`/companies/${job.companySlug}`} className="relative z-[1] font-semibold text-ink hover:text-accent">{job.company}</Link>
             {job.industry && <span className="hidden truncate sm:inline">{job.industry}</span>}
             <span className="ml-auto shrink-0 text-faint">{posted}</span>
           </div>
-          <Link href={`/jobs/${job.id}`} onClick={open} className="display mt-0.5 block text-[17px] font-semibold leading-snug after:absolute after:inset-0 after:content-[''] group-hover:text-accent">{job.title}</Link>
+          <Link href={`/jobs/${job.id}`} className="display relative z-[1] mt-0.5 block text-[17px] font-semibold leading-snug hover:text-accent hover:underline hover:underline-offset-4">{job.title}</Link>
           <div className="mt-1 flex flex-wrap gap-x-4 gap-y-0.5 text-[13.5px] text-muted">
             <span className="inline-flex items-center gap-1.5"><svg viewBox="0 0 24 24" className="h-3.5 w-3.5" fill="none" stroke="currentColor" strokeWidth="2"><path d="M12 21s-7-6.2-7-11.5a7 7 0 0 1 14 0C19 14.8 12 21 12 21z" /><circle cx="12" cy="9.5" r="2.5" /></svg>{where}</span>
             {job.level && <span>{LEVEL_NAMES[job.level]}{job.term ? `, ${job.term}` : ""}</span>}

@@ -133,10 +133,13 @@ export default function JobView({ job, company, description, paths, seasons }: {
             <Fact label="How gettable" value={REACH[job.reach].label}
               quote={job.yearsQuote || undefined} />
             <Fact label="Experience asked for" value={job.years === "" ? "Not stated" : job.years === "0" ? "None" : `${job.years}+ years`} quote={job.yearsQuote || undefined} />
-            <Fact label="Pay" value={pay || "Not stated"} quote={job.facts?.pay_min?.[1]} />
-            {FACT_ROWS.map(([k, label, fmt]) => (
-              <Fact key={k} label={label} value={job.facts?.[k] ? fmt(job.facts[k][0]) : "Not stated"} quote={job.facts?.[k]?.[1]} />
+            {pay && <Fact label="Pay" value={pay} quote={job.facts?.pay_min?.[1]} />}
+            {FACT_ROWS.filter(([k]) => job.facts?.[k]).map(([k, label, fmt]) => (
+              <Fact key={k} label={label} value={fmt(job.facts[k][0])} quote={job.facts[k][1]} />
             ))}
+            {FACT_ROWS.some(([k]) => !job.facts?.[k]) && (
+              <p className="pt-2 text-xs text-faint">Not in the posting: {FACT_ROWS.filter(([k]) => !job.facts?.[k]).map(([, l]) => l.toLowerCase()).join(", ")}.</p>
+            )}
           </div>
         </div>
 
