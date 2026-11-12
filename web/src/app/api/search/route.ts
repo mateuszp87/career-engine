@@ -84,7 +84,7 @@ export async function POST(req: Request) {
   const govPenalty = (r: Scored) => (!wantsGov && r.industry === "Federal Government" ? 8 : 0);
   rows.sort((a, b) =>
     sort === "newest"
-      ? (b.isNew ? b.firstSeen : "").localeCompare(a.isNew ? a.firstSeen : "") || b.fit - a.fit
+      ? (b.freshness === "repost" ? "" : b.firstPosted || b.firstSeen).localeCompare(a.freshness === "repost" ? "" : a.firstPosted || a.firstSeen) || b.fit - a.fit
       : sort === "closing"
         ? (a.closes || "9999").localeCompare(b.closes || "9999") || b.fit - a.fit
         : b.fit - govPenalty(b) - (a.fit - govPenalty(a)) || RANK[a.reach] - RANK[b.reach] || (b.isNew ? 1 : 0) - (a.isNew ? 1 : 0),

@@ -326,7 +326,7 @@ export function score(job: Job, ctx: Ctx): Scored {
     parts.company = 2;
     reasons.push(`${job.industry} is an industry you picked`);
   }
-  if (job.isNew) reasons.push("new this week");
+  if (job.isNew) reasons.push("brand new this week");
 
   // A role that asks for years you don't have can't be a top match, however well the rest lines up
   const cap = job.reach === "stretch" ? 80 : job.reach === "reach" ? 60 : 100;
@@ -398,10 +398,10 @@ export function passes(job: Job, f: Filters, ctx: Ctx, today = new Date()): bool
   if (f.industries.length && !f.industries.includes(job.industry)) return false;
   if (f.sizes.length && !f.sizes.includes(job.size)) return false;
   if (f.newOnly && !job.isNew) return false;
-  if (f.hideGhost && job.reopened >= 3) return false;
+  if (f.hideGhost && job.freshness === "repost") return false;
   if (f.postedWithin) {
     const since = new Date(today.getTime() - f.postedWithin * 86400000).toISOString().slice(0, 10);
-    if (!job.isNew || job.firstSeen < since) return false;
+    if ((job.firstPosted || job.firstSeen) < since || job.freshness === "repost") return false;
   }
   if (f.closingSoon) {
     if (!job.closes) return false;

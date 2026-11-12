@@ -18,7 +18,10 @@ export interface Job {
   closes: string;
   url: string;
   reopened: number;
-  isNew: boolean;
+  isNew: boolean; // brand new: first time this role exists, found this week
+  freshness: "new" | "repost" | "old" | ""; // repost = up before under another ID, or came back after closing
+  firstPosted: string; // earliest date this role (or an earlier copy) was up
+  reposts: number;
   industry: string;
   size: string;
   source: string;
@@ -144,7 +147,7 @@ export const EMPTY_FILTERS: Filters = {
   postedWithin: 0,
   closingSoon: false,
   newOnly: false,
-  hideGhost: true,
+  hideGhost: false,
   usOnly: true,
   undergradOnly: true,
   reach: ["student", "open", "stretch"],

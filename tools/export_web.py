@@ -7,7 +7,7 @@ request time. Only student roles are exported (intern, new grad, entry), with th
 plus the path map, company facts, and DOL salary and sponsorship data.
 """
 import csv
-import csv, glob, gzip, json, os, re, sys
+import csv, datetime, glob, gzip, json, os, re, sys
 from collections import Counter
 
 ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
@@ -64,10 +64,50 @@ def main():
 
     # Tracking start per company, so "new" means new since we started watching it
     tracked = {}
-    for r in read_jobs():
+    history = read_jobs()
+    for r in history:
         c = r["company"]
         if r["first_seen"] and (c not in tracked or r["first_seen"] < tracked[c]):
             tracked[c] = r["first_seen"]
+    data_day = max((r["first_seen"] for r in history if r["first_seen"]), default="")
+
+    # Same company + same title under a different posting ID = the company took it down and put it back up.
+    # Copies posted the same day (one per city) are not reposts; only earlier copies count.
+    def title_key(t):
+        t = re.sub(r"\((?:req|job|id)[^)]*\)|\b(?:req|r|jr)[-#]?\d{3,}\b|\b(?!20\d\d\b)\d{4,}\b", " ", (t or "").lower())
+        return re.sub(r"[^a-z0-9]+", " ", t).strip()
+    first_by_title = {}
+    for r in history:
+        g = (r["company"], title_key(r["title"]))
+        d = r["first_seen"] or "9999"
+        if g not in first_by_title or d < first_by_title[g][0]:
+            first_by_title[g] = (d, r["key"])
+    copies = Counter((r["company"], title_key(r["title"]), r["first_seen"]) for r in history)
+    earlier = Counter()
+    for (c, tk, d), n in copies.items():
+        earlier[(c, tk)] += 1
+
+    def days(a, b):
+        try:
+            return (datetime.date.fromisoformat(a[:10]) - datetime.date.fromisoformat(b[:10])).days
+        except ValueError:
+            return 0
+
+    def freshness(j):
+        """new = first time this role exists; repost = it was up before under another ID or came back after closing;
+        old = the company lists it as posted weeks before we first saw it."""
+        g = (j["company"], title_key(j["title"]))
+        first_day, first_key = first_by_title.get(g, (j["first_seen"], j["key"]))
+        reposted = int(j["reopened"] or 0) >= 1 or (first_day < j["first_seen"] and first_key != j["key"])
+        posted = (j.get("posted") or "")[:10]
+        first_posted = min(x for x in (posted, first_day, j["first_seen"]) if x and x != "9999") if (posted or first_day) else j["first_seen"]
+        if reposted:
+            return "repost", first_posted, max(earlier[g] - 1, int(j["reopened"] or 0), 1)
+        if posted and j["first_seen"] and days(j["first_seen"], posted) > 21:
+            return "old", first_posted, 0
+        if j["first_seen"] > tracked.get(j["company"], "9999") and days(data_day, j["first_seen"]) <= 7:
+            return "new", first_posted, 0
+        return "", first_posted, 0
 
     exp = {e["key"]: e for e in load("experience.csv")} if os.path.exists(os.path.join(DATA, "experience.csv")) else {}
     facts = {}
@@ -93,7 +133,7 @@ def main():
             "term": t["term"], "classYear": t["class_year"], "location": j["location"],
             "department": j["department"], "firstSeen": j["first_seen"], "posted": j["posted"],
             "closes": j.get("closes", ""), "url": j["url"], "reopened": int(j["reopened"] or 0),
-            "isNew": j["first_seen"] > tracked.get(j["company"], "9999"),
+            **dict(zip(("freshness", "firstPosted", "reposts"), freshness(j))),
             "industry": meta.get(j["company"], {}).get("industry", "Federal Government" if j["ats"] == "USAJOBS" else ""),
             "size": size_of(j["company"]),
             "source": j["ats"],
@@ -101,6 +141,7 @@ def main():
             "yearsQuote": exp.get(k, {}).get("sentence", ""),
             "facts": {fk: fv for fk, fv in facts.get(jid, {}).items()},
         })
+        out_jobs[-1]["isNew"] = out_jobs[-1]["freshness"] == "new"
         if k in desc:
             descs[jid] = desc[k]
 

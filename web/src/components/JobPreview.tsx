@@ -43,7 +43,7 @@ export default function JobPreview({ job, pathName, pathTerm }: { job: Scored; p
       <div className="-mt-8 px-5 pb-5">
         <div className="flex items-end justify-between">
           <div className="rounded-2xl bg-card p-1"><Logo name={job.company} domain={job.domain} size={60} /></div>
-          <span className="text-xs text-faint">{ago(job.firstSeen)}</span>
+          <span className="text-xs text-faint">{ago(job.firstPosted || job.firstSeen)}</span>
         </div>
         <div className="mt-2 text-sm font-semibold text-muted"><Link href={`/companies/${job.companySlug}`} className="hover:text-accent">{job.company}</Link></div>
         <h2 className="display !text-[21px] !leading-tight">{job.title}</h2>

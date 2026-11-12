@@ -149,11 +149,12 @@ export default function Search({ paths, info, industries, companyNames }: { path
         <div className="flex flex-wrap gap-1.5">{f.industries.map((i) => <button key={i} className="chip chip-on" onClick={() => flip("industries", i)}>{i} ✕</button>)}</div></div>
       <div className="space-y-2"><div className="label">Timing</div>
         <select className="input" value={f.postedWithin} onChange={(e) => set({ postedWithin: Number(e.target.value) })}>
-          <option value={0}>Any time</option><option value={1}>New today</option><option value={3}>Last 3 days</option><option value={7}>Last week</option><option value={30}>Last month</option>
+          <option value={0}>Any time</option><option value={1}>Posted today</option><option value={3}>Last 3 days</option><option value={7}>Last week</option><option value={30}>Last month</option>
         </select>
         <label className="flex gap-2"><input type="checkbox" checked={f.closingSoon} onChange={(e) => set({ closingSoon: e.target.checked })} />Closing within a week</label></div>
       <div className="space-y-2"><div className="label">Trust and eligibility</div>
-        <label className="flex gap-2"><input type="checkbox" checked={f.hideGhost} onChange={(e) => set({ hideGhost: e.target.checked })} />Hide roles reposted 3+ times</label>
+        <label className="flex gap-2"><input type="checkbox" checked={f.newOnly} onChange={(e) => set({ newOnly: e.target.checked })} />Only brand-new roles (first posted this week)</label>
+        <label className="flex gap-2"><input type="checkbox" checked={f.hideGhost} onChange={(e) => set({ hideGhost: e.target.checked })} />Hide reposted roles</label>
         <label className="flex gap-2"><input type="checkbox" checked={f.hideNoSponsor} onChange={(e) => set({ hideNoSponsor: e.target.checked })} />Hide roles that say they don&apos;t sponsor visas{!f.hideNoSponsor && fc?.sponsorNo ? <span className="text-faint"> ({fc.sponsorNo})</span> : null}</label>
         <label className="flex gap-2"><input type="checkbox" checked={f.undergradOnly} onChange={(e) => set({ undergradOnly: e.target.checked })} />Hide MBA and PhD roles</label></div>
       <button className="text-accent" onClick={() => { setF(EMPTY_FILTERS); setPage(0); }}>Reset filters</button>

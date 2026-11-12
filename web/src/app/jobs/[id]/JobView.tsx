@@ -97,7 +97,11 @@ export default function JobView({ job, company, description, paths, seasons }: {
             {app?.stage !== "Applied" && <button className="btn" onClick={applied}>I applied</button>}
           </div>
           <p className="mt-3 text-xs text-muted">
-            We saw this on {job.firstSeen}{job.posted && job.posted !== job.firstSeen ? `, and ${job.company} lists it as posted ${job.posted}` : ""}. Checked again every night{job.reopened >= 2 ? `. Heads up: it's been taken down and reposted ${job.reopened} times` : ""}.
+            {job.freshness === "new" && <><b className="text-good">Brand new.</b> First time this role has been posted; we found it {job.firstSeen}. Early applicants get read first. </>}
+            {job.freshness === "repost" && <><b className="text-warn">Reposted.</b> This role was up before (first seen {job.firstPosted}) and was taken down and posted again{job.reposts > 1 ? ` ${job.reposts} times` : ""}. It can mean they&apos;re still looking, or that it&apos;s always open. </>}
+            {job.freshness === "old" && <><b>Older posting.</b> {job.company} lists it as posted {job.posted}; we found it {job.firstSeen}. It may already have a lot of applicants. </>}
+            {!job.freshness && <>We saw this on {job.firstSeen}{job.posted && job.posted !== job.firstSeen ? `, and ${job.company} lists it as posted ${job.posted}` : ""}. </>}
+            Checked again three times a day.
           </p>
         </div>
 

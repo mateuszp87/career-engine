@@ -86,7 +86,7 @@ export default function JobCard({ job, info, selected, onSelect }: { job: Scored
   const sponsor = job.facts?.sponsorship?.[0];
   const pay = payOf(job.facts);
   const where = job.location ? (job.location.length > 44 ? job.location.slice(0, 44) + "…" : job.location) : "Location not listed";
-  const posted = ago(job.posted && job.posted < job.firstSeen ? job.posted : job.firstSeen);
+  const posted = ago(job.firstPosted || (job.posted && job.posted < job.firstSeen ? job.posted : job.firstSeen));
 
   const open = (e: React.MouseEvent) => {
     if (!onSelect || e.metaKey || e.ctrlKey || window.matchMedia("(max-width: 1279px)").matches) return;
@@ -118,8 +118,7 @@ export default function JobCard({ job, info, selected, onSelect }: { job: Scored
             {left !== null && left >= 0 && <span className="chip" style={left <= 7 ? { color: "var(--bad)", borderColor: "currentColor" } : undefined}>Closes in {left}d</span>}
             {sponsor === "no" && <span className="chip" title={job.facts.sponsorship[1]}>No visa sponsorship</span>}
             {sponsor === "yes" && <span className="chip chip-on" title={job.facts.sponsorship[1]}>Sponsors visas</span>}
-            {job.isNew && <span className="chip chip-on">New</span>}
-            {job.reopened >= 2 && <span className="chip" title="Taken down and reposted more than once">Reposted {job.reopened}×</span>}
+            <Freshness job={job} />
           </div>
           {info && job.paths.length > 0 && (
             <div className="mt-2.5 flex flex-wrap items-center gap-x-3 gap-y-1 text-[12.5px] text-muted">
@@ -140,4 +139,16 @@ export default function JobCard({ job, info, selected, onSelect }: { job: Scored
       </div>
     </article>
   );
+}
+
+// Brand new vs reposted vs an old posting we just found, so students know who's actually early
+export function Freshness({ job, long = false }: { job: Job; long?: boolean }) {
+  const when = job.firstPosted ? new Date(job.firstPosted + "T12:00:00").toLocaleDateString("en-US", { month: "short", day: "numeric" }) : "";
+  if (job.freshness === "new")
+    return <span className="chip !border-transparent !bg-emerald-600 !text-white" title="First time this role has been posted. Apply early.">Brand new</span>;
+  if (job.freshness === "repost")
+    return <span className="chip !border-amber-500 !text-amber-700 dark:!text-amber-300" title={`This role was up before${when ? ` (first seen ${when})` : ""} and was taken down and posted again.`}>Reposted{job.reposts > 1 ? ` ${job.reposts}×` : ""}{long && when ? `, first up ${when}` : ""}</span>;
+  if (job.freshness === "old" && when)
+    return <span className="chip" title="The company lists this as posted weeks before we found it. It may already have lots of applicants.">Posted {when}</span>;
+  return null;
 }
