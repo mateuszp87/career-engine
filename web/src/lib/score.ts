@@ -167,11 +167,22 @@ export function score(job: Job, ctx: Ctx): Scored {
   const levels = profile?.levels?.length ? profile.levels : (["intern", "new_grad", "entry"] as Level[]);
   const cy = job.classYear;
   const mine = profile?.classYear ?? "";
-  if (!levels.includes(job.level) || (cy && mine && cy !== mine)) parts.level = 0;
+  const lvl = levelOf(job);
+  if (!levels.includes(lvl) || (cy && mine && cy !== mine)) parts.level = 0;
   else if (cy && cy === mine) {
     parts.level = 15;
     reasons.push(`hiring the class of ${cy}`);
   } else parts.level = 10.5;
+  if (job.reach === "stretch") parts.level = Math.min(parts.level, 3);
+  if (job.reach === "reach") parts.level = 0;
+  if (job.reach === "open") reasons.push(job.years === "0" ? "asks for no prior experience" : `asks for ${job.years} year of experience`);
+
+  // Eligibility: only what the posting actually says
+  const sponsor = job.facts?.sponsorship?.[0];
+  if (profile?.needsSponsorship) {
+    parts.eligibility = sponsor === "yes" ? 15 : sponsor === "no" ? 0 : 10.5;
+    if (sponsor === "yes") reasons.push("says it sponsors visas");
+  } else parts.eligibility = job.degree ? 7.5 : 15;
 
   if (followed) {
     parts.company = 5;
@@ -182,7 +193,9 @@ export function score(job: Job, ctx: Ctx): Scored {
   }
   if (job.isNew) reasons.push("new this week");
 
-  const fit = Math.min(100, Math.round(parts.path + parts.search + parts.location + parts.level + parts.eligibility + parts.company));
+  // A role that asks for years you don't have can't be a top match, however well the rest lines up
+  const cap = job.reach === "stretch" ? 80 : job.reach === "reach" ? 60 : 100;
+  const fit = Math.min(cap, Math.round(parts.path + parts.search + parts.location + parts.level + parts.eligibility + parts.company));
   let group: Scored["group"] = "";
   if (picked.length && (city || !cities.length || job.region === "Remote")) group = "Strong match";
   else if (picked.length) group = "Your paths, other cities";
@@ -191,11 +204,16 @@ export function score(job: Job, ctx: Ctx): Scored {
   return { ...job, fit, parts, reasons, group };
 }
 
+// Roles without a student label are scored and filtered like entry-level ones
+export const levelOf = (job: Job): Level => (job.level || "entry") as Level;
+
 // ---------- filters ----------
 export function passes(job: Job, f: Filters, ctx: Ctx, today = new Date()): boolean {
   if (f.usOnly && !US.has(job.region) && job.region !== "") return false;
   if (f.undergradOnly && job.degree) return false;
-  if (f.levels.length && !f.levels.includes(job.level)) return false;
+  if (f.levels.length && !f.levels.includes(levelOf(job))) return false;
+  if (f.reach?.length && !f.reach.includes(job.reach)) return false;
+  if (f.hideNoSponsor && job.facts?.sponsorship?.[0] === "no") return false;
   if (f.paths.length) {
     const ok = job.paths.some((p) => f.paths.includes(p) || (f.includeAdjacent && f.paths.some((fp) => ctx.pathMap.get(fp)?.adjacent.includes(p))));
     if (!ok) return false;

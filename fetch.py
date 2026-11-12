@@ -15,7 +15,7 @@ like a wave of closings.
 
 Usage:  python fetch.py [--date YYYY-MM-DD] [--only "Company A,Company B"]
 """
-import argparse, csv, gzip, html, json, os, re, sys, time, threading
+import argparse, glob, csv, gzip, html, json, os, re, sys, time, threading
 import concurrent.futures as cf
 from datetime import datetime, timedelta, timezone
 
@@ -85,6 +85,24 @@ def get(url, **kw):
         r.raise_for_status()
         return r
     return r
+
+
+# Years of experience a posting asks for. Keeps the lowest number and the sentence it came from.
+YEARS = re.compile(r"(\d{1,2})\s*\+?\s*(?:(?:-|–|to)\s*(\d{1,2})\s*\+?\s*)?(?:years?|yrs?)(?:['’]s?)?\s*(?:of\s+)?[a-z/&,()\- ]{0,50}?experience", re.I)
+NOT_STUDENT_TITLE = re.compile(r"\b(senior|sr\.?|staff|principal|lead|director|head|vp|vice president|manager|chief|partner|counsel|iii|iv)\b", re.I)
+
+
+def years_required(text):
+    best = None
+    for m in YEARS.finditer(text or ""):
+        y = int(m.group(1))
+        if y > 15:
+            continue
+        if best is None or y < best[0]:
+            a = max(text.rfind(".", 0, m.start()), text.rfind("\n", 0, m.start())) + 1
+            b = [i for i in (text.find(".", m.end()), text.find("\n", m.end())) if i != -1]
+            best = (y, re.sub(r"\s+", " ", text[a:(min(b) + 1 if b else len(text))]).strip()[:220])
+    return best
 
 
 def job(jid, title, loc="", url="", posted="", dept="", desc=""):
@@ -353,6 +371,14 @@ def main():
     with cf.ThreadPoolExecutor(12) as ex:
         results = list(ex.map(pull, feeds))
 
+    # Keys whose text we already saved, so roles that turn out to be gettable get their text saved once
+    saved = set()
+    for pth in glob.glob(os.path.join(DATA, "descriptions", "*.jsonl.gz")):
+        with gzip.open(pth, "rt", encoding="utf-8") as f:
+            for line in f:
+                saved.add(json.loads(line).get("key"))
+    exp_path = os.path.join(DATA, "experience.csv")
+    exp = {r["key"]: r for r in read_csv(exp_path)} if os.path.exists(exp_path) else {}
     new, closed, reopened, health, new_student = 0, 0, 0, [], []
     for feed, jobs, err in results:
         co = feed["company"]
@@ -368,6 +394,17 @@ def main():
             live.add(key)
             lvl = level_of(j["title"]) or fed_level(j["department"])
             row = known.get(key)
+            if j["desc"] and not NOT_STUDENT_TITLE.search(j["title"]):
+                yr = years_required(text_of(j["desc"]))
+                if yr:
+                    exp[key] = {"key": key, "years": yr[0], "sentence": yr[1]}
+                    # No student label but asks 0-3 years: save its text like a student role
+                    if yr[0] <= 3 and not lvl and key not in saved and len(new_student) < 4000:
+                        saved.add(key)
+                        new_student.append({"key": key, "company": j.get("company") or co, "title": j["title"],
+                                            "location": j["location"], "url": j["url"], "level": "",
+                                            "path_ids": feed["path_ids"], "description": text_of(j["desc"])[:12000],
+                                            "detail": ""})
             jco = j.get("company") or co
             if row is None:
                 known[key] = {"key": key, "company": jco, "ats": feed["ats"], "job_id": j["job_id"],
@@ -408,6 +445,8 @@ def main():
     student = sorted((r for r in open_rows if r["level"]), key=lambda r: (r["first_seen"], r["company"]), reverse=True)
     write_csv(os.path.join(DATA, "student_jobs.csv"),
               ["company", "title", "level", "location", "department", "first_seen", "posted", "url"], student)
+    open_keys = {r["key"] for r in open_rows}
+    write_csv(exp_path, ["key", "years", "sentence"], sorted((v for k, v in exp.items() if k in open_keys), key=lambda r: r["key"]))
     write_csv(os.path.join(DATA, "feed_health.csv"), ["company", "ats", "board", "status", "open", "note"],
               sorted(health, key=lambda h: (h["status"] == "ok", h["company"].lower())))
 

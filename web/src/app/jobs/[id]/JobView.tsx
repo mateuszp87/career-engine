@@ -1,0 +1,191 @@
+"use client";
+import Link from "next/link";
+import { useMemo, useState } from "react";
+import { FitRing, ReachBadge, daysLeft, payOf } from "@/components/JobCard";
+import { connectionsAt, whoToContact } from "@/lib/network";
+import { LEVEL_NAMES, levelOf, makeCtx, score } from "@/lib/score";
+import { calForApplied, calForSaved, today, useApps, useCal, useConnections, useContacts, useProfile, type Application } from "@/lib/store";
+import { windows } from "@/lib/timing";
+import { REACH, type Company, type Job, type Path, type Season } from "@/lib/types";
+
+const FACT_ROWS: [string, string, (v: string) => string][] = [
+  ["sponsorship", "Visa sponsorship", (v) => (v === "yes" ? "Yes" : "No")],
+  ["deadline", "Apply by", (v) => v],
+  ["class_year", "Graduating class", (v) => v],
+  ["gpa_min", "Minimum GPA", (v) => v],
+  ["work_mode", "Where you work", (v) => v[0].toUpperCase() + v.slice(1)],
+  ["office_days", "Days in office", (v) => `${v} a week`],
+  ["start_date", "Start date", (v) => v],
+  ["converts_full_time", "Can convert to full-time", (v) => (v === "yes" ? "Yes" : "No")],
+];
+
+function Fact({ label, value, quote }: { label: string; value: string; quote?: string }) {
+  const [open, setOpen] = useState(false);
+  return (
+    <div className="border-b border-line py-2 last:border-0">
+      <div className="flex items-baseline justify-between gap-3 text-sm">
+        <span className="text-muted">{label}</span>
+        {quote ? (
+          <button onClick={() => setOpen(!open)} className="text-right font-medium underline decoration-dotted underline-offset-4" title="Show where the posting says this">{value}</button>
+        ) : (
+          <span className="text-right text-muted">{value}</span>
+        )}
+      </div>
+      {open && quote && <p className="mt-1 rounded-lg bg-accent-soft p-2 text-xs">From the posting: &ldquo;{quote}&rdquo;</p>}
+    </div>
+  );
+}
+
+export default function JobView({ job, company, description, paths, seasons }: { job: Job; company: Company | null; description: string; paths: Path[]; seasons: Season[] }) {
+  const [profile] = useProfile();
+  const [apps, setApps] = useApps();
+  const [cal, setCal] = useCal();
+  const [conns] = useConnections();
+  const [contacts, setContacts] = useContacts();
+  const s = useMemo(() => score(job, makeCtx(profile, paths, null)), [job, profile, paths]);
+  const app = apps.find((a) => a.jobId === job.id);
+  const path = paths.find((p) => p.id === job.paths[0]);
+  const deadline = job.closes || job.facts?.deadline?.[0] || "";
+  const left = daysLeft(deadline);
+  const pay = payOf(job.facts);
+  const known = connectionsAt(job.company, conns);
+  const who = whoToContact(job.company, path?.name ?? "the team", path?.searchTerms[0] ?? path?.name ?? "", profile?.school ?? "");
+  const timing = path ? windows(seasons, [path.id], [levelOf(job)], profile?.classYear ?? "") : [];
+
+  const base = (): Application => ({ jobId: job.id, company: job.company, title: job.title, url: job.url, closes: deadline, stage: "Saved", savedOn: today() });
+  const addCal = (items: ReturnType<typeof calForSaved>) => setCal([...cal, ...items.filter((i) => !cal.some((c) => c.id === i.id))]);
+  const save = () => { if (!app) { const a = base(); setApps([...apps, a]); addCal(calForSaved(a)); } };
+  const applied = () => {
+    const a = { ...(app ?? base()), stage: "Applied" as const, appliedOn: today() };
+    setApps([...apps.filter((x) => x.jobId !== job.id), a]);
+    addCal(calForApplied(a));
+  };
+  const track = (name: string, how: string, link = "") => {
+    if (contacts.some((c) => c.id === `${job.id}:${name}`)) return;
+    setContacts([...contacts, { id: `${job.id}:${name}`, name, company: job.company, role: "", how, stage: "To contact", lastTouch: today(), link, jobId: job.id }]);
+  };
+
+  const parts: [string, number, number][] = [
+    ["Career path", s.parts.path, 40], ["Your search", s.parts.search, 15], ["Location", s.parts.location, 15],
+    ["Level and class year", s.parts.level, 15], ["Eligibility", s.parts.eligibility, 15], ["Company you follow", s.parts.company, 5],
+  ];
+
+  return (
+    <div className="grid gap-6 lg:grid-cols-[1fr_340px]">
+      <div className="space-y-5">
+        <div className="card p-5">
+          <div className="flex gap-4">
+            <FitRing fit={s.fit} />
+            <div className="min-w-0 flex-1">
+              <h1 className="text-xl font-bold leading-snug">{job.title}</h1>
+              <div className="text-muted"><Link href={`/companies/${job.companySlug}`} className="font-medium text-ink hover:text-accent">{job.company}</Link> · {job.location || "Location not listed"}</div>
+              <div className="mt-2 flex flex-wrap gap-1.5">
+                <ReachBadge reach={job.reach} years={job.years} />
+                {job.level && <span className="chip">{LEVEL_NAMES[job.level]}{job.term ? ` · ${job.term}` : ""}</span>}
+                {left !== null && left >= 0 && <span className="chip">Closes in {left}d</span>}
+                {pay && <span className="chip">{pay}</span>}
+                {job.paths.map((p) => <Link key={p} href={`/paths/${p}`} className="chip hover:text-ink">{paths.find((x) => x.id === p)?.name ?? p}</Link>)}
+              </div>
+            </div>
+          </div>
+          <div className="mt-4 flex flex-wrap gap-2">
+            <a href={job.url} target="_blank" rel="noopener noreferrer" className="btn btn-primary">Apply on {job.company}&apos;s site ↗</a>
+            <button className="btn" onClick={save} disabled={!!app}>{app ? `In tracker: ${app.stage}` : "Save to tracker"}</button>
+            {app?.stage !== "Applied" && <button className="btn" onClick={applied}>I applied</button>}
+          </div>
+          <p className="mt-3 text-xs text-muted">
+            We saw this on {job.firstSeen}{job.posted && job.posted !== job.firstSeen ? `, and ${job.company} lists it as posted ${job.posted}` : ""}. Checked again every night{job.reopened >= 2 ? `. Heads up: it's been taken down and reposted ${job.reopened} times` : ""}.
+          </p>
+        </div>
+
+        <div className="card p-5">
+          <h2 className="font-semibold">Why it&apos;s a {s.fit}% fit</h2>
+          <div className="mt-3 space-y-2">
+            {parts.map(([label, v, max]) => (
+              <div key={label} className="grid grid-cols-[150px_1fr_48px] items-center gap-3 text-sm">
+                <span className="text-muted">{label}</span>
+                <div className="h-2 rounded-full bg-line"><div className="h-2 rounded-full bg-accent" style={{ width: `${(v / max) * 100}%` }} /></div>
+                <span className="text-right tabular-nums">{Math.round(v)}/{max}</span>
+              </div>
+            ))}
+          </div>
+          {s.reasons.length > 0 && <p className="mt-3 text-sm">{s.reasons.join(" · ")}</p>}
+          {!profile && <p className="mt-3 text-sm text-muted"><Link href="/onboarding" className="text-accent">Set up your search</Link> to score this against your paths.</p>}
+        </div>
+
+        <div className="card p-5">
+          <h2 className="font-semibold">The posting</h2>
+          {description ? (
+            <div className="mt-3 max-h-[600px] overflow-y-auto whitespace-pre-line text-sm leading-relaxed">{description}</div>
+          ) : (
+            <p className="mt-2 text-sm text-muted">We don&apos;t have the full text for this one. <a className="text-accent" href={job.url} target="_blank" rel="noopener noreferrer">Read it on {job.company}&apos;s site ↗</a></p>
+          )}
+        </div>
+      </div>
+
+      <aside className="space-y-5">
+        <div className="card p-5">
+          <h2 className="font-semibold">At a glance</h2>
+          <p className="text-xs text-muted">Only what the posting says. Tap an answer to see the exact line.</p>
+          <div className="mt-2">
+            <Fact label="How gettable" value={REACH[job.reach].label}
+              quote={job.yearsQuote || undefined} />
+            <Fact label="Experience asked for" value={job.years === "" ? "Not stated" : job.years === "0" ? "None" : `${job.years}+ years`} quote={job.yearsQuote || undefined} />
+            <Fact label="Pay" value={pay || "Not stated"} quote={job.facts?.pay_min?.[1]} />
+            {FACT_ROWS.map(([k, label, fmt]) => (
+              <Fact key={k} label={label} value={job.facts?.[k] ? fmt(job.facts[k][0]) : "Not stated"} quote={job.facts?.[k]?.[1]} />
+            ))}
+          </div>
+        </div>
+
+        <div className="card p-5">
+          <h2 className="font-semibold">Who to reach out to</h2>
+          {known.length > 0 ? (
+            <div className="mt-2 rounded-lg bg-accent-soft p-3 text-sm">
+              <b>You know {known.length} {known.length === 1 ? "person" : "people"} at {job.company}.</b>
+              <ul className="mt-1 space-y-1">{known.slice(0, 5).map((k) => (
+                <li key={k.url || k.name} className="flex items-center justify-between gap-2">
+                  <a href={k.url} target="_blank" rel="noopener noreferrer" className="truncate hover:underline">{k.name} · <span className="text-muted">{k.position}</span></a>
+                  <button className="text-xs text-accent" onClick={() => track(k.name, "Connection", k.url)}>Track</button>
+                </li>))}</ul>
+            </div>
+          ) : (
+            <p className="mt-1 text-xs text-muted"><Link href="/network" className="text-accent">Upload your LinkedIn connections</Link> to see who you already know here.</p>
+          )}
+          <ul className="mt-3 space-y-3">{who.map((w) => (
+            <li key={w.who} className="text-sm">
+              <a href={w.url} target="_blank" rel="noopener noreferrer" className="font-medium text-accent hover:underline">{w.who} ↗</a>
+              <div className="text-xs text-muted">{w.why}</div>
+            </li>))}</ul>
+          <p className="mt-3 text-xs text-muted">Opens a LinkedIn search in your own account. Message templates are on the <Link href="/network" className="text-accent">Network</Link> page.</p>
+        </div>
+
+        {timing.length > 0 && (
+          <div className="card p-5">
+            <h2 className="font-semibold">Timing for {path?.name}</h2>
+            {timing.map((w) => (
+              <div key={w.level} className="mt-2 text-sm">
+                <div><b className="capitalize">{w.status}.</b> {LEVEL_NAMES[w.level]} roles usually open around {new Date(`${w.opens.slice(0, 7)}-15`).toLocaleDateString("en-US", { month: "long", year: "numeric" })} and close by {new Date(`${w.closes.slice(0, 7)}-15`).toLocaleDateString("en-US", { month: "long", year: "numeric" })}.</div>
+                <div className="text-muted">Best time to network: {w.networkFrom} to {w.networkUntil}.</div>
+                {w.note && <div className="text-xs text-muted">{w.note}</div>}
+              </div>
+            ))}
+            <p className="mt-2 text-xs text-muted">Typical timing for this path, not a promise for this company.</p>
+          </div>
+        )}
+
+        {company && (
+          <div className="card p-5">
+            <h2 className="font-semibold"><Link href={`/companies/${company.slug}`} className="hover:text-accent">{company.name}</Link></h2>
+            <div className="mt-2 text-sm">
+              {company.industry && <Fact label="Industry" value={company.industry} />}
+              {company.size && <Fact label="Size" value={company.size} />}
+              {company.entrySalary && <Fact label="Median entry salary (US Dept. of Labor)" value={`$${Math.round(Number(company.entrySalary) / 1000)}k`} />}
+              {company.visaFilings && <Fact label="Business-role visa filings (DOL)" value={company.visaFilings} />}
+            </div>
+          </div>
+        )}
+      </aside>
+    </div>
+  );
+}

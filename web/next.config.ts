@@ -1,9 +1,8 @@
 import type { NextConfig } from "next";
 
 const nextConfig: NextConfig = {
-  /* config options here */
-  cacheComponents: true,
-  partialPrefetching: true,
+  // Job data is read from web/data at request time; make sure it ships with the server functions
+  outputFileTracingIncludes: { "/**": ["./data/**/*"] },
   turbopack: {
     rules: {
       "*.css": {

@@ -137,7 +137,7 @@ INTERN = re.compile(r"\b(intern(ship)?s?|co-?op|summer (analyst|associate|financ
                     r"off-?cycle|placement|working student|werkstudent|stagiaire|praktikum|estudiante en pr[aá]ctica)\b", re.I)
 NEWGRAD = re.compile(r"\b(new ?grad(uate)?s?|university grad(uate)?|campus(?! (recruit|sourc|relations|program manager))|early[- ]career|entry[- ]level|graduate (program|scheme|trainee)|"
                      r"rotational|leadership development|development program|analyst program|associate program|class of 20\d\d|"
-                     r"recent grad(uate)?s?|20(2[6-9]) (full[- ]time|analyst|associate|graduate)|trainee|fellowship)\b", re.I)
+                     r"recent grad(uate)?s?|(summer |fall )?20(2[6-9]) (full[- ]time|analyst|associate|graduates?|grads?|start)|trainee|fellowship)\b", re.I)
 ENTRY = re.compile(r"\b(sdr|bdr|(sales|business|account|market) development rep(resentative)?|associate account executive|"
                    r"junior|jr\.?|analyst,? (i|1)|associate,? (i|1)|level (i|1)|entry)\b", re.I)
 SENIOR = re.compile(r"\b(senior|sr\.?|staff|principal|lead|manager|director|head of|vp|vice president|chief|executive director|"
@@ -282,7 +282,34 @@ def paths_of(title, dept, company_paths):
     return found[:3]
 
 
+def reach_of(level, title, degree, years):
+    """How gettable a role is straight out of school.
+    student: built for students (intern / new grad / program) and asks 0-1 years or says nothing
+    open:    no student label, but asks 0-1 years
+    stretch: asks 2-3 years
+    reach:   asks 4+ years, or wants an MBA / PhD
+    ""       not a student-range role at all"""
+    if degree in ("MBA", "PhD"):
+        return "reach" if level else ""
+    if level:
+        if years is None or years <= 1:
+            return "student"
+        return "stretch" if years <= 3 else "reach"
+    if SENIOR.search(title or "") and not SENIOR_OK.search(title or ""):
+        return ""
+    if years is None:
+        return ""
+    if years <= 1:
+        return "open"
+    return "stretch" if years <= 3 else ""
+
+
 def main():
+    exp_path = os.path.join(DATA, "experience.csv")
+    exp = {}
+    if os.path.exists(exp_path):
+        with open(exp_path, newline="", encoding="utf-8") as f:
+            exp = {r["key"]: r for r in csv.DictReader(f)}
     with open(os.path.join(DATA, "feeds.csv"), newline="", encoding="utf-8") as f:
         company_paths = {r["company"]: r["path_ids"] for r in csv.DictReader(f)}
     with open(os.path.join(DATA, "jobs.csv"), newline="", encoding="utf-8") as f:
@@ -297,12 +324,15 @@ def main():
              "level": level_of(r["title"]) or fed_level(r["department"]),
              "term": term_of(r["title"]),
              "class_year": class_of(r["title"])}
+        e = exp.get(r["key"])
+        t["years"] = e["years"] if e else ""
+        t["reach"] = reach_of(t["level"], r["title"], t["degree"], int(e["years"]) if e else None)
         tags.append(t)
         if t["level"]:
             student.append({**{k: r[k] for k in ("company", "title", "location", "first_seen", "posted", "url")}, **t})
 
     with open(os.path.join(DATA, "tags.csv"), "w", newline="", encoding="utf-8") as f:
-        w = csv.DictWriter(f, fieldnames=["key", "paths", "region", "level", "degree", "term", "class_year"])
+        w = csv.DictWriter(f, fieldnames=["key", "paths", "region", "level", "degree", "term", "class_year", "years", "reach"])
         w.writeheader()
         w.writerows(sorted(tags, key=lambda t: t["key"]))
 
@@ -320,6 +350,9 @@ def main():
     us = sum(1 for s in student if s["region"] in ("US", "US + Non-US", "Remote"))
     ug = sum(1 for s in student if s["region"] in ("US", "US + Non-US", "Remote") and not s["degree"]
              and "eng_other" not in s["paths"] and "software_eng" not in s["paths"])
+    from collections import Counter
+    reach = Counter(t["reach"] for t in tags if t["reach"] and t["paths"] and t["region"] in ("US", "US + Non-US", "Remote"))
+    print("US roles by reach level:", dict(reach))
     print(f"open postings {len(tags)}, with a path {tagged} ({tagged * 100 // max(len(tags), 1)}%), "
           f"student roles {len(student)}, US or remote {us}, US undergrad business-side {ug}")
 

@@ -154,6 +154,34 @@ def test_class_year_picks_the_right_cycle():
     assert ws["mgmt_consulting roles"]["opens"] == "2027-09-01" and ws["mgmt_consulting roles"]["status"] == "upcoming"
 
 
+# ---------- experience and reach levels ----------
+def test_years_required_takes_the_lowest_number():
+    from fetch import years_required
+    assert years_required("Requires 2+ years of relevant work experience.")[0] == 2
+    assert years_required("0-2 years of experience in consulting")[0] == 0
+    assert years_required("5+ yrs experience. 3 years of SQL experience preferred.")[0] == 3
+    assert years_required("Graduating in 2027 with a BA") is None
+    assert years_required("Founded 15 years ago") is None
+
+
+def test_reach_levels():
+    from tag import reach_of
+    assert reach_of("new_grad", "Analyst, New Grad", "", None) == "student"
+    assert reach_of("new_grad", "Analyst, New Grad", "", 3) == "stretch"
+    assert reach_of("", "Business Operations Analyst", "", 1) == "open"
+    assert reach_of("", "Business Operations Analyst", "", 2) == "stretch"
+    assert reach_of("", "Business Operations Analyst", "", None) == ""
+    assert reach_of("", "Senior Strategy Manager", "", 1) == ""
+    assert reach_of("intern", "MBA Summer Associate", "MBA", None) == "reach"
+
+
+def test_new_grad_titles_with_class_years():
+    from tag import level_of
+    assert level_of("Strategy & Operations Analyst - Summer 2027 Graduates") == "new_grad"
+    assert level_of("Analyst (2027 Start)") == "new_grad"
+    assert level_of("Senior Manager, Strategy") == ""
+
+
 if __name__ == "__main__":
     fails = 0
     for name, fn in list(globals().items()):

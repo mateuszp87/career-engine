@@ -1,7 +1,7 @@
 "use client";
 // Per-browser storage for the pilot: profile, tracker, and calendar items.
 // Moves to Supabase (per-account, synced across devices) once logins are on.
-import { useCallback, useEffect, useState } from "react";
+import { useCallback, useMemo, useState, useSyncExternalStore } from "react";
 import type { Profile } from "./types";
 
 export type Stage = "Saved" | "Applied" | "Online assessment" | "Interviewing" | "Offer" | "Closed";
@@ -27,48 +27,83 @@ export interface CalItem {
   jobId?: string;
 }
 
+// One cached snapshot per key, so useSyncExternalStore gets a stable value between writes
+const cache = new Map<string, { raw: string | null; val: unknown }>();
 function read<T>(key: string, fallback: T): T {
+  let raw: string | null = null;
   try {
-    const v = localStorage.getItem(key);
-    return v ? (JSON.parse(v) as T) : fallback;
+    raw = localStorage.getItem(key);
   } catch {
-    return fallback;
+    /* storage blocked */
   }
+  const hit = cache.get(key);
+  if (hit && hit.raw === raw) return hit.val as T;
+  let val: T = fallback;
+  try {
+    if (raw) val = JSON.parse(raw) as T;
+  } catch {
+    /* bad JSON: start fresh */
+  }
+  cache.set(key, { raw, val });
+  return val;
 }
 function write(key: string, v: unknown) {
   try {
     localStorage.setItem(key, JSON.stringify(v));
-    window.dispatchEvent(new Event(`store:${key}`));
   } catch {
-    /* private mode: keep going in memory */
+    cache.set(key, { raw: JSON.stringify(v), val: v }); // private mode: keep it in memory
   }
+  window.dispatchEvent(new Event(`store:${key}`));
 }
 
+const subscribe = (key: string) => (cb: () => void) => {
+  window.addEventListener(`store:${key}`, cb);
+  window.addEventListener("storage", cb);
+  return () => {
+    window.removeEventListener(`store:${key}`, cb);
+    window.removeEventListener("storage", cb);
+  };
+};
+const noop = () => () => {};
+
 function useStored<T>(key: string, fallback: T) {
-  const [v, setV] = useState<T>(fallback);
-  const [ready, setReady] = useState(false);
-  useEffect(() => {
-    setV(read(key, fallback));
-    setReady(true);
-    const on = () => setV(read(key, fallback));
-    window.addEventListener(`store:${key}`, on);
-    window.addEventListener("storage", on);
-    return () => {
-      window.removeEventListener(`store:${key}`, on);
-      window.removeEventListener("storage", on);
-    };
-    // eslint-disable-next-line react-hooks/exhaustive-deps
-  }, [key]);
-  const set = useCallback((next: T) => {
-    setV(next);
-    write(key, next);
-  }, [key]);
+  const [fb] = useState(fallback);
+  const sub = useMemo(() => subscribe(key), [key]);
+  const v = useSyncExternalStore(sub, () => read(key, fb), () => fb);
+  const ready = useSyncExternalStore(noop, () => true, () => false);
+  const set = useCallback((next: T) => write(key, next), [key]);
   return [v, set, ready] as const;
+}
+
+// Networking: people the student is reaching out to, and their own LinkedIn connections export
+export type OutStage = "To contact" | "Messaged" | "Replied" | "Call set" | "Referred";
+export const OUT_STAGES: OutStage[] = ["To contact", "Messaged", "Replied", "Call set", "Referred"];
+export interface Contact {
+  id: string;
+  name: string;
+  company: string;
+  role: string;
+  how: string; // alum, recruiter, team member...
+  stage: OutStage;
+  lastTouch: string;
+  link?: string;
+  jobId?: string;
+  notes?: string;
+}
+export interface Connection {
+  name: string;
+  company: string;
+  position: string;
+  url: string;
 }
 
 export const useProfile = () => useStored<Profile | null>("ce.profile", null);
 export const useApps = () => useStored<Application[]>("ce.apps", []);
 export const useCal = () => useStored<CalItem[]>("ce.cal", []);
+export const useContacts = () => useStored<Contact[]>("ce.contacts", []);
+export const useConnections = () => useStored<Connection[]>("ce.conn", []);
+export const useSeen = () => useStored<string>("ce.seen", "");
+export const usePrevSeen = () => useStored<string>("ce.prevSeen", "");
 
 export const today = () => new Date().toISOString().slice(0, 10);
 export const addDays = (d: string, n: number) => new Date(new Date(d).getTime() + n * 86400000).toISOString().slice(0, 10);

@@ -40,7 +40,8 @@ export async function POST(req: Request) {
     if (parsed?.companies.length && !parsed.companies.includes(j.company)) continue;
     if (parsed?.industries.length && !parsed.industries.includes(j.industry)) continue;
     const s = score(j, ctx);
-    if (parsed?.paths.length && s.parts.path === 0) continue;
+    // A path typed into search wins over the profile's paths
+    if (parsed?.paths.length && !j.paths.some((p) => parsed.paths.includes(p))) continue;
     if (parsed?.words.length && s.parts.search === 0 && !parsed.paths.length) continue;
     if (body.mode === "feed" && !s.group) continue;
     rows.push(s);
@@ -54,7 +55,7 @@ export async function POST(req: Request) {
       ? (b.isNew ? b.firstSeen : "").localeCompare(a.isNew ? a.firstSeen : "") || b.fit - a.fit
       : sort === "closing"
         ? (a.closes || "9999").localeCompare(b.closes || "9999") || b.fit - a.fit
-        : b.fit - a.fit || (b.isNew ? 1 : 0) - (a.isNew ? 1 : 0),
+        : b.fit - a.fit || RANK[a.reach] - RANK[b.reach] || (b.isNew ? 1 : 0) - (a.isNew ? 1 : 0),
   );
   rows = rows.filter((r) => {
     const k = `${r.company}|${r.title.replace(/[\s\-–—|,(].*$/, "").toLowerCase().slice(0, 60)}|${r.level}`;
@@ -82,6 +83,8 @@ export async function POST(req: Request) {
     filters: f,
   });
 }
+
+const RANK = { student: 0, open: 1, stretch: 2, reach: 3 } as const;
 
 // Round-robin across first paths so one path (usually SDR) can't fill a group
 function mixPaths(rows: Scored[]) {

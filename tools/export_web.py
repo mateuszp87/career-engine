@@ -55,11 +55,25 @@ def main():
         if r["first_seen"] and (c not in tracked or r["first_seen"] < tracked[c]):
             tracked[c] = r["first_seen"]
 
+    exp = {e["key"]: e for e in load("experience.csv")} if os.path.exists(os.path.join(DATA, "experience.csv")) else {}
+    facts = {}
+    if os.path.exists(os.path.join(DATA, "job_facts.csv")):
+        for f in load("job_facts.csv"):
+            facts.setdefault(f["key"], {})[f["field"]] = [f["value"], f["source_sentence"]]
+    US = ("US", "US + Non-US", "Remote")
+    ENG = {"software_eng", "eng_other"}
+
     out_jobs, descs = [], {}
     for k, t in tags.items():
         j = jobs.get(k)
-        if not j or not t["level"]:
+        reach = t.get("reach", "student" if t["level"] else "")
+        if not j or not reach:
             continue
+        if not t["level"]:
+            # Roles without a student label only come in when they're business-side, in the US, and gettable
+            p = set(split(t["paths"]))
+            if not p or p & ENG or t["region"] not in US or re.search(r"\bengineer", j["title"], re.I):
+                continue
         jid = re.sub(r"[^A-Za-z0-9]+", "-", k).strip("-")[-80:]
         out_jobs.append({
             "id": jid, "company": j["company"], "companySlug": slug(j["company"]), "title": j["title"],
@@ -71,6 +85,9 @@ def main():
             "industry": meta.get(j["company"], {}).get("industry", "Federal Government" if j["ats"] == "USAJOBS" else ""),
             "size": meta.get(j["company"], {}).get("size", ""),
             "source": j["ats"],
+            "reach": reach, "years": t.get("years", ""),
+            "yearsQuote": exp.get(k, {}).get("sentence", ""),
+            "facts": {fk: fv for fk, fv in facts.get(jid, {}).items()},
         })
         if k in desc:
             descs[jid] = desc[k]
@@ -106,7 +123,7 @@ def main():
                       ("descriptions", descs), ("stats", stats)]:
         with open(os.path.join(OUT, f"{name}.json"), "w", encoding="utf-8") as f:
             json.dump(obj, f, ensure_ascii=False, separators=(",", ":"))
-    print(f"{len(out_jobs)} student roles, {len(descs)} with descriptions, {len(companies)} companies, "
+    print(f"{len(out_jobs)} roles ({sum(1 for j in out_jobs if j['reach'] in ('open', 'stretch') and not j['level'])} without a student label), {len(descs)} with descriptions, {len(companies)} companies, "
           f"{len(paths)} paths")
 
 

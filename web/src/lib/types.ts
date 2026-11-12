@@ -5,7 +5,7 @@ export interface Job {
   company: string;
   companySlug: string;
   title: string;
-  level: Level;
+  level: Level | "";
   degree: string;
   paths: string[];
   region: string;
@@ -22,7 +22,20 @@ export interface Job {
   industry: string;
   size: string;
   source: string;
+  reach: Reach;
+  years: string; // years of experience asked for, "" when the posting doesn't say
+  yearsQuote: string;
+  facts: Record<string, [string, string]>; // field -> [value, exact sentence from the posting]
 }
+
+// How gettable a role is straight out of school
+export type Reach = "student" | "open" | "stretch" | "reach";
+export const REACH: Record<Reach, { label: string; short: string; dot: string; help: string }> = {
+  student: { label: "Built for students", short: "Student", dot: "bg-emerald-500", help: "Internship, new grad, or a program, and it doesn't ask for years of experience." },
+  open: { label: "Open to you", short: "Open", dot: "bg-sky-500", help: "No student label, but it asks for 0 to 1 years. Easy to miss, very gettable." },
+  stretch: { label: "Stretch", short: "Stretch", dot: "bg-amber-500", help: "Asks for 2 to 3 years. Worth it with strong internships. Many hire new grads anyway." },
+  reach: { label: "Reach", short: "Reach", dot: "bg-rose-500", help: "Asks for 4+ years or an MBA/PhD. Hidden unless you turn it on." },
+};
 
 export interface Path {
   id: string;
@@ -55,6 +68,7 @@ export interface Season {
 
 export interface Profile {
   name: string;
+  school: string;
   classYear: string;
   levels: Level[];
   paths: string[];
@@ -80,6 +94,8 @@ export interface Filters {
   hideGhost: boolean;
   usOnly: boolean;
   undergradOnly: boolean;
+  reach: Reach[];
+  hideNoSponsor: boolean;
 }
 
 export interface FitParts {
@@ -111,4 +127,6 @@ export const EMPTY_FILTERS: Filters = {
   hideGhost: true,
   usOnly: true,
   undergradOnly: true,
+  reach: ["student", "open", "stretch"],
+  hideNoSponsor: false,
 };
