@@ -607,7 +607,6 @@ Ashby:etched:035cd661-6966-4ab3-a5f6-0747a2daca37,3,"- Have 3 - 6 years of exper
 Ashby:etched:045b3672-d7b7-48b5-95e5-3f8793ff819b,10,"- 10+ years of previous experience with chip planning, top level PD, floorplanning"
 Ashby:etched:07b00790-2817-4863-a330-b0caf2322460,5,"- 5+ years of design verification experience, including significant hands-on formal verification experience on complex digital designs or shipping silicon."
 Ashby:etched:127f9760-3069-4152-b882-4e76b8f4ff1d,5,- 5-10+ years of previous experience with PD
-Ashby:etched:13ee168b-41a8-4612-b4c7-15cfe9f9a3ac,3,"Position requires a Bachelor's degree or foreign equivalent in Computer Science, Electrical Engineering, Computer Engineering, Systems Engineering, Information Technology, Network Engineering, and other closely related d"
 Ashby:etched:1c03c13b-6f2e-44e7-b5bd-b7628412f8b9,8,"- Have 8+ years of experience in infrastructure engineering, systems programming, or backend software development - ideally in environments where performance, scale, or hardware interaction mattered."
 Ashby:etched:252ef868-9c97-4d7d-91fe-66bc4f686765,1,"- Have at least 1-5+ years of experience building and shipping software end to end, ideally at a fast-moving startup"
 Ashby:etched:2a26154f-991b-4ed2-b189-555ced916791,10,- 10+ years of SMT manufacturing engineering experience.
@@ -970,7 +969,6 @@ Ashby:inovalon:071e3d34-64da-4788-b319-afe9ee51d7ad,3,"- Minimum 3 years of expe
 Ashby:inovalon:239e13b6-4ab6-4543-93fd-df24073a3f8a,3,• 3 to 8 years of hands on ServiceNow development experience.
 Ashby:inovalon:5733250c-680d-4987-8131-5a066b2a7a02,12,"- 12 years of experience in healthcare, data, technology, or analytics-driven businesses with direct strategic or operational experience for risk adjustment programs."
 Ashby:inovalon:bed30f48-ef43-48f5-8fd2-f5cb83c13ddf,12,"- 12 years of experience in healthcare, data, technology, or analytics-driven businesses with direct strategic or operational experience for risk adjustment programs."
-Ashby:inovalon:cd08dfa8-227d-4201-a858-f5c595c9baad,0,"- 0-2 years of experience as a Software Developer, Software Engineer, or similar role required."
 Ashby:ironcladhq:0911a8d8-dc51-49e5-95e1-f01246a59370,10,"- 10+ years of experience in SaaS sales, with a minimum of 5 years leading a team in Enterprise."
 Ashby:ironcladhq:16b8ba8a-3611-4ab0-afff-95a47b0945ff,3,"- 3+ years of experience in a customer-facing, product-oriented role at a B2B SaaS company (e."
 Ashby:ironcladhq:22342a23-32bb-4600-8f8e-4813b81440a1,1,"- 1+ years of experience as an SDR, ideally in B2B SaaS and with a strong outbound component"
@@ -1339,6 +1337,7 @@ Ashby:openai:9d26d55c-6989-4607-99be-1fa44cb94983,6,"- Have 6+ years of experien
 Ashby:openai:9ddb1bd1-3ee0-4350-88f7-3710057b8c93,5,- Bring 5+ years of engineering or technical deployment experience that includes customer-facing work
 Ashby:openai:9e39d642-6c78-4c21-bc86-49b1773c933c,5,- Bring 5+ years of engineering or technical deployment experience that includes customer-facing work.
 Ashby:openai:9eb3a6a6-adff-4e82-83b6-97df514ba9bd,10,We are seeking a Data Center Network and Structured Cabling Engineer with 10+ years of experience in designing and implementing optimized network and structured cabling solutions at large data centers buildings and data 
+Ashby:openai:a00fce27-16ef-47f0-a584-a1ea37adbc96,6,"- Bring 6+ years of relevant experience in partnerships, external affairs, public policy, campaigns, government, nonprofits, or community engagement, or equivalent experience demonstrating these capabilities."
 Ashby:openai:a12c3c93-51df-437d-862f-4892367fea32,5,"- Bring 5+ years of software/ML engineering or technical deployment experience with customer-facing ownership in biotech, pharma, clinical research, or scientific software; PhD, MS, or equivalent applied experience in a "
 Ashby:openai:a14780e7-0316-478c-8e6a-d7629c31c49d,5,- 5+ years experience building secure embedded firmware for constrained environments
 Ashby:openai:a20b7fc6-6f01-4618-ba35-37b40083f93e,5,"- Have 5+ years of experience building and scaling distributed systems, with a strong focus on caching, load balancing, or storage systems."
@@ -1873,14 +1872,9 @@ Ashby:second-front-systems:4df6d490-238a-470a-834b-118ab3883203,2,"- At least 2 
 Ashby:second-front-systems:76b71f59-836f-4836-bad9-35399d0b57af,2,"- 2–4 years of experience in Revenue Operations, Sales Operations, Business Operations, FP&A, or a similar analytical role, ideally at a B2B software company."
 Ashby:second-front-systems:dbf47dcc-84ae-4809-b8e2-d2978a72afaf,2,"• 2+ years hands-on experience deploying or architecting on AWS, GCP, or Azure; certification or active pursuit required."
 Ashby:second-front-systems:e75017ca-8bfb-4c2f-bdce-b0f0cc8bf4ef,2,"• 2+ years full-time software, ML, or AI engineering experience with hands-on production work building and shipping LLM-based systems."
-Ashby:sentry:1c34ea48-ab62-4b71-a7d7-d0ac9eb07bba,2,"- At least 2-3 years of software engineering experience, with background in distributed systems, data infrastructure, or real-time streaming."
-Ashby:sentry:67f20449-6b01-4cfa-92ca-bace58c10684,2,"- 2-5 years of industry experience designing, building, or securing complex applications and cloud systems"
 Ashby:sentry:889f98a2-07dd-4e7c-9682-3f137c57dc88,4,"- 4+ years of experience in technical support engineering, systems engineering, or software development, with a track record of solving high-complexity SaaS problems."
 Ashby:sentry:9b759583-60d2-4673-9da6-026731956300,3,"- 3+ years of experience, with some mixture being Software Engineering and Solutions Engineering/Implementation and at least 1+ year being a FDE"
-Ashby:sentry:ac1cb3c4-5408-4912-8591-eea2a84480b7,2,"- 2-5 years of industry experience in a detection and response, corporate security, or generalist security engineering role"
-Ashby:sentry:ac8fd540-f3a2-4306-b52c-195fdbd2b998,2,"- 2-5 years of industry experience in a detection and response, corporate security, or generalist security engineering role"
 Ashby:sentry:bb3d05fe-ccc5-418b-b242-3bf0f1335da2,7,"- 7+ years of technology direct sales experience, with current experience selling SaaS."
-Ashby:sentry:dc1e73a4-3cb8-4269-82b5-fdc6495b7e83,2,"- 2-5 years of industry experience designing, building, or securing complex applications and cloud systems"
 Ashby:sequoia:59dfd9d9-6f30-4981-923f-8623cfeb2c4d,5,- 5 + years of experience working in benefits consulting or healthcare fields
 Ashby:sequoia:be0bdc69-8d4d-4b35-b5d2-5179f9a03ce7,3,- 3+ years of client service or administrative experience
 Ashby:sequoia:f2725232-6a09-452f-b76a-3c9c8a9f4f1c,2,"- 2+ years of experience in benefits administration, benefits operations, carrier billing, invoice reconciliation, or a related field"
@@ -2371,7 +2365,6 @@ Greenhouse:adyen:8105598,4,"● You bring 4–8 years of experience in supply ch
 Greenhouse:adyen:8108726,3,Minimum of 3 years hands on experience in tax and/or general ledger accounting;
 Greenhouse:adyen:8132126,5,"Minimum of 5+ years experience in financial control, accounting, and external audit (Big 4 experience is a strong plus);"
 Greenhouse:adyen:8142106,4,"4+ years of experience in technical consulting, integrations, or software engineering"
-Greenhouse:adyen:8176065,5,"You 5+ years of relevant experience in (B2B) pricing, preferably in a strategic, consultancy or other analytical role"
 Greenhouse:adyen:8201457,4,"You're a CDD & Customer Risk Expert: You bring 4+ years of hands-on experience in financial crime, CDD/KYC framework design, or customer risk classification within a fast-scaling fintech, tier-1 bank, or specialized comp"
 Greenhouse:adyen:8201459,4,"AML Framework: You bring 4+ years of hands-on experience in financial crime compliance, framework design, or compliance architecture within a scale-up fintech, BaaS provider, or tech-forward bank."
 Greenhouse:adyen:8207379,6,"6+ years of experience in technical consulting, integrations, or software engineering"
@@ -2538,11 +2531,6 @@ Greenhouse:anaplan:8843985002,10,"Ideally 10-15 years of direct, consultative sa
 Greenhouse:anaplan:8857564002,4,"4+ years’ experience implementing Enterprise Performance Management solutions for use cases: Supply Chain, FP&A, WFP, or Sales Performance solutions."
 Greenhouse:anaplan:8893770002,3,"3+ years of experience in a network engineering role, ideally within a large-scale enterprise or cloud service provider network."
 Greenhouse:anaplan:8893771002,3,3+ years of experience in an infrastructure or systems engineering role.
-Greenhouse:anaplan:8906525002,1,"1+ years of proven experience in a Technical Support or Product Support role, investigating and resolving complex issues for a B2B SaaS company."
-Greenhouse:anaplan:8906526002,1,"1+ years of proven experience in a Technical Support or Product Support role, investigating and resolving complex issues for a B2B SaaS company."
-Greenhouse:anaplan:8906527002,1,"1+ years of proven experience in a Technical Support or Product Support role, investigating and resolving complex issues for a B2B SaaS company."
-Greenhouse:anaplan:8906528002,1,"1+ years of proven experience in a Technical Support or Product Support role, investigating and resolving complex issues for a B2B SaaS company."
-Greenhouse:anaplan:8906529002,1,"1+ years of proven experience in a Technical Support or Product Support role, investigating and resolving complex issues for a B2B SaaS company."
 Greenhouse:anaplan:8906540002,3,Platform Engineer P3 (3-6 years experience)
 Greenhouse:anaplan:8916534002,10,"Ideally 10-15 years of direct, consultative sales experience, with a consistent track record of overachieving quota in a competitive market."
 Greenhouse:anaplan:8916536002,10,"Ideally 10-15 years of direct, consultative sales experience, with a consistent track record of overachieving quota in a competitive market."
@@ -3318,7 +3306,6 @@ Greenhouse:anthropic:5176036008,8,"8+ years of enterprise software sales experie
 Greenhouse:anthropic:5182605008,7,7+ years of experience in data science or analytics roles
 Greenhouse:anthropic:5192805008,3,"3+ years of highly technical experience as a software engineer (or equivalent) with some customer-facing exposure, OR 3+ years as a Solutions Architect, Sales Engineer, or Technical Account Manager with strong hands-on b"
 Greenhouse:anthropic:5194670008,8,"8+ years of enterprise sales experience in the federal civilian space, with a proven track record of driving adoption of emerging technologies"
-Greenhouse:anthropic:5195705008,5,"Have 5+ years of hands-on experience in cyber threat intelligence, threat hunting, or intrusion analysis at an organization facing sophisticated adversaries"
 Greenhouse:anthropic:5196014008,8,"8+ years of enterprise sales experience in the federal civilian space preferably with DOT, USDA, HUD and GSA, alongside a proven track record of driving adoption of emerging technologies"
 Greenhouse:anthropic:5196023008,8,"8+ years of enterprise sales experience in the federal civilian space preferably with DOC & DOI, alongside a proven track record of driving adoption of emerging technologies"
 Greenhouse:anthropic:5196852008,5,5+ years of experience in data science or analytics roles
@@ -3468,6 +3455,7 @@ Greenhouse:applovin:4712559006,4,4+ years of experience developing and deploying
 Greenhouse:applovin:4716524006,1,Have 1 - 3 years of experience and a minimum of a BS and/or MS in Computer Science
 Greenhouse:applovin:4717246006,1,"1-3 years of experience in an Account Management, Sales, or Business Development role within a SaaS, AdTech, investment banking, or consulting company."
 Greenhouse:applovin:4721840006,1,"1-3 years experience in an Account Management/Business Development/Sales role, in mobile advertising, gaming, or relevant industries is essential."
+Greenhouse:applovin:4728213006,1,"1-3 years experience in an Account Management/Business Development/Sales role, in mobile advertising, gaming, or relevant industries is a plus, or fields such as consultancy, finance and banking."
 Greenhouse:applovin:4728502006,1,"1-3 years of experience in an Account Management, Sales, or Business Development role within a SaaS, AdTech, investment banking, or consulting company."
 Greenhouse:applovin:4728532006,1,"1-3 years of experience in an Account Management, Sales, or Business Development role within a SaaS, AdTech, investment banking, or consulting company."
 Greenhouse:aptoslabs:4650606005,3,3+ years of experience in vulnerability research and exploitation.
@@ -4796,9 +4784,6 @@ Greenhouse:carvana:8338188,1,"Entry-Level Painter (min 1 year professional exper
 Greenhouse:carvana:8346127,2,2-3 years of experience within a customer service environment
 Greenhouse:carvana:8346129,1,"Brake and Tire Technician (min 1 year professional experience): perform light maintenance or repairs, including changing brakes and tires"
 Greenhouse:carvana:8346234,1,We’re looking for Automotive Mechanics with a minimum of 1 year of professional automotive repair experience to join us at Carvana - the fastest-growing used automotive retailer in U.
-Greenhouse:carvana:8346247,2,We're looking for Customer Advocates with at least 2 years of customer-facing experience to build an exciting career at Carvana - the fastest-growing used automotive retailer in U.
-Greenhouse:carvana:8346249,2,We're looking for Customer Advocates with at least 2 years of customer-facing experience to build an exciting career at Carvana - the fastest-growing used automotive retailer in U.
-Greenhouse:carvana:8346250,2,We're looking for Customer Advocates with at least 2 years of customer-facing experience to build an exciting career at Carvana - the fastest-growing used automotive retailer in U.
 Greenhouse:carvana:8346278,1,"Brake and Tire Technician (min 1 year professional experience): perform light maintenance or repairs, including changing brakes and tires"
 Greenhouse:carvana:8346280,2,We're looking for Customer Advocates with at least 2 years of customer-facing experience to build an exciting career at Carvana - the fastest-growing used automotive retailer in U.
 Greenhouse:carvana:8346287,2,We're looking for Customer Advocates with at least 2 years of customer-facing experience to build an exciting career at Carvana - the fastest-growing used automotive retailer in U.
@@ -5334,6 +5319,7 @@ Greenhouse:commvault:5429820008,4,"Preferred 4 – 6 years of relevant experienc
 Greenhouse:commvault:5436608008,1,"Preferred 1-2 years of relevant experience in software or SaaS sales, ideally with a strong track record of cold calling and closing high-value deals."
 Greenhouse:commvault:5437060008,3,· 3+ years’ experience in a B2B marketing organization.
 Greenhouse:commvault:5466404008,15,"15+ years of leadership experience in enterprise technology, strategic alliances, business development, partner sales, or ecosystem go-to-market."
+Greenhouse:conga:5287190007,3,"3 to 5 years of hands-on experience in Software Quality Engineering, with practical expertise writing, running, and maintaining UI (Playwright, Selenium) and API (REST Assured, Postman) automation tests using Java, TypeS"
 Greenhouse:coreweave:4577764006,3,"Bring 3+ years of experience in production engineering, SRE, or large-scale infrastructure/platform roles."
 Greenhouse:coreweave:4579319006,3,3+ years of data center experience
 Greenhouse:coreweave:4617112006,4,"4+ years of professional experience in hardware, infrastructure, thermal, or platform engineering roles in data center, cloud, or high-performance computing environments."
@@ -5491,7 +5477,6 @@ Greenhouse:databricks:8741922002,8,"8+ years experience in data engineering, dat
 Greenhouse:databricks:8758263002,3,"3+ years of closing experience in SaaS, Cloud, Big Data or AI sales."
 Greenhouse:databricks:8766584002,7,7+ years of Enterprise Sales experience exceeding quotas in larger accounts
 Greenhouse:databricks:8771056002,5,5+ years of customer-facing presales experience working in the FSI domain.
-Greenhouse:databricks:8779016002,2,"2+ years experience in a technical role, preferably in the data or cloud field"
 Greenhouse:databricks:8780748002,4,4+ years of experience with Open Source Technologies and build vs buy decision-making
 Greenhouse:databricks:8783602002,7,"7+ years of Enterprise Sales experience exceeding quotas, covering relevant accounts and industries"
 Greenhouse:databricks:8785057002,2,[Preferred] 2+ years customer-facing experience in a pre-sales or post-sales role
@@ -5669,6 +5654,7 @@ Greenhouse:devrev:6117242004,3,"3-6 years of experience in instructional design,
 Greenhouse:devrev:6149311004,8,"• 8+ years of experience in a closing role, ideally as an Enterprise Account Executive."
 Greenhouse:devrev:6152245004,4,"4+ years of full-cycle recruiting experience, with meaningful depth in GTM hiring (Sales, Solutions Engineering, Customer Success, Marketing, or adjacent)."
 Greenhouse:devrev:6166569004,5,5+ years of experience in Solutions Engineering / Sales Engineering in a B2B SaaS environment
+Greenhouse:devrev:6255848004,12,"12+ years of experience in Solutions Engineering / Sales Engineering / Pre-Sales in a B2B SaaS environment, ideally with Japanese customers"
 Greenhouse:digitalbridge:5280000007,2,"2-4 year of experience in finance, banking, or a related field, preferably in a private equity or investment banking environment."
 Greenhouse:discord:8703614002,3,3-5+ years of QA automation experience.
 Greenhouse:discord:8822683002,5,"5+ years of experience in technical sourcing or recruitment, preferably in a high-growth tech company environment, on job profiles such as distributed systems and product engineering."
@@ -6239,12 +6225,12 @@ Greenhouse:genscript:5220200007,2,> 2 years of relevant experience in developing
 Greenhouse:genscript:5220214007,1,1+ year of relevant experience of automation development in biomanufacturing environment.
 Greenhouse:genscript:5252719007,2,"Minimum 2 years of experience in office administration, workplace operations, or related functions."
 Greenhouse:genscript:5253568007,3,"Master’s degree or above in Computer Science, Artificial Intelligence, Software Engineering, or a related field, and at least 3 years work experience."
-Greenhouse:genscript:5259751007,0,0-5 years of relevant experience in nucleic acid delivery with hands-on experience in lipid nanoparticle formulation and characterization
 Greenhouse:genscript:5265856007,1,"BS/MS in Molecular Biology, Cellular Biology, Biochemistry or related field with 1+ years of relevant experience in protein purification/characterization."
 Greenhouse:genscript:5277559007,2,"Minimum of 2-4 years of experience in procurement, with a focus on direct materials"
 Greenhouse:genscript:5278288007,1,At least 1 year of relevant experience in cell culture or laboratory operations preferred.
 Greenhouse:genscript:5279718007,3,Direct On-Site Team Management: Minimum of 3+ years of hands-on floor team management experience in a manufacturing or production setting.
 Greenhouse:genscript:5289453007,3,"Professional competence: Master’s degree with 3+ years industry experience (biotech/pharma/CDMO) in cell and gene therapy fields, with hands on exposure to drug development processes."
+Greenhouse:genscript:5293026007,0,"0-5 years of relevant academic or industry laboratory experience, preferably in analytical chemistry, biopharmaceutical characterization, nucleic acid analysis, or a related field."
 Greenhouse:geotab:5230323008,3,3–5 years of experience in an Incident Response or Security Operations role
 Greenhouse:geotab:5230683008,1,"1-3 years of required previous experience in Sales, Business Development, Customer development, Account management, and/or related fields."
 Greenhouse:geotab:5232317008,5,"5+ years experience in Sales, Business Development, Customer development, Account management and/or related fields."
@@ -7338,7 +7324,6 @@ Greenhouse:mongodb:8153131,8,"8+ years of experience in backend engineering and 
 Greenhouse:mongodb:8153137,5,5+ years of hands-on backend engineering experience building and operating production applications
 Greenhouse:mongodb:8153715,4,4+ years field experience of quota-carrying experience in a fast-paced and competitive market
 Greenhouse:mongodb:8170615,2,"5 to 8 years of related industry experience, ideally 2 years of experience in a customer facing role"
-Greenhouse:mongodb:8170628,5,"You should have 5+ years of proven experience, we consider all candidates with an eye for those who are self-taught, insatiably curious, and multi-faceted."
 Greenhouse:mongodb:8192216,1,"1 to 3 years experience in investment banking, management consulting, or an analytical role at a data-driven technology company"
 Greenhouse:mongodb:8194603,5,"You should have 5+ years of proven experience, we consider all candidates with an eye for those who are self-taught, insatiably curious, and multi-faceted."
 Greenhouse:mongodb:8195324,4,4+ years field experience of quota-carrying experience in a fast-paced and competitive market
@@ -7372,6 +7357,8 @@ Greenhouse:mongodb:8352883,4,"4+ years experience supporting executives, or othe
 Greenhouse:mongodb:8359541,1,"At least 1-3 years of Sales experience, full sales cycle in a closing role, with a preference for database or software"
 Greenhouse:mongodb:8359903,3,Minimum of 3 years experience with modern scripting languages (e.
 Greenhouse:mongodb:8359939,2,"2+ years of experience in recruiting coordination, candidate experience, executive assistance, or HR operations environment"
+Greenhouse:mongodb:8366703,3,"3+ years experience of building distributed systems, and/or foundational cloud services at scale and an interest in working with Go, Python, and Typescript"
+Greenhouse:mongodb:8367902,3,Has at least 3 years of professional software development experience
 Greenhouse:mongodb:8372135,2,"2-5 years of experience in strategy, business operations, or financial analysis and operations, preferably as a management consultant or at a data-driven product/technology company"
 Greenhouse:mongodb:8372137,2,"2-5 years of experience in strategy, business operations, or financial analysis and operations, preferably as a management consultant or at a data-driven product/technology company"
 Greenhouse:monsterenergy:4216316009,1,Additional Experience Desired: Between 1-3 years of experience in warehouse
@@ -8492,6 +8479,7 @@ Greenhouse:rubrik:7980440,5,5 years Tech sales experience (selling either IT Inf
 Greenhouse:rubrik:8054518,5,5+ years of sales engineering experience preferably in a software or data center environment.
 Greenhouse:rubrik:8074154,5,5-7 years of sales engineering experience preferably in a software or data center environment.
 Greenhouse:rubrik:8084242,5,5 years Tech sales experience (selling either IT Infrastructure or SaaS Security)
+Greenhouse:rubrik:8108085,6,6+ years of hands-on experience in CPQ or other quote-to-cash system
 Greenhouse:rubrik:8122039,5,5+ years of quota-carrying sales experience with a proven track record of exceeding revenue targets.
 Greenhouse:rubrik:8122613,3,3+ years of experience in Distributed File System
 Greenhouse:rubrik:8140589,8,"Experience: 8–10+ years of direct experience in Service New Product Introduction (NPI), Services Productization, or Solution Engineering within a global SaaS, Enterprise Software, or Cyber Resilience company."
@@ -8499,7 +8487,6 @@ Greenhouse:rubrik:8140591,7,"Experience: 7-10 years of direct experience in reso
 Greenhouse:rubrik:8140609,15,"15+ years overall experience , including 8+ years as a hands-on cloud architect at enterprise scale"
 Greenhouse:rubrik:8144285,5,"5+ years Tech sales experience (selling either IT Infrastructure, Security or SaaS)"
 Greenhouse:rubrik:8154541,15,"15+ years overall experience , including 8+ years as a handson cloud architect at enterprise scale"
-Greenhouse:rubrik:8158611,15,"15+ years overall experience , including 8+ years as a hands-on cloud architect at enterprise scale"
 Greenhouse:rubrik:8177762,1,"Minimum 1-3 years of experience as a Development, DevOps or Site Reliability Engineer Willing to provide 24/7 coverage"
 Greenhouse:rubrik:8202834,3,"SaaS sales experience: 3+ years of quota-carrying sales experience selling SaaS data protection, security, or governance solutions for Microsoft 365, Google Workspace, or Salesforce environments."
 Greenhouse:rubrik:8220011,6,"Minimum of 6 years of experience in Identity and Access Management (IAM), with deep hands-on experience implementing and managing IAM solutions within leading cloud environments such as AWS, Azure, or Google Cloud Platfo"
@@ -8517,6 +8504,7 @@ Greenhouse:rubrik:8224424,3,"Experience : Minimum of 3 years of experience in pr
 Greenhouse:rubrik:8232827,2,"2 to 5 years of closing experience in technology sales (IT infrastructure, SaaS, or ideally both)"
 Greenhouse:rubrik:8243737,0,"0-2 years of software development experience (internships, personal projects, and bootcamps count)."
 Greenhouse:rubrik:8255392,5,"5+ years of experience in enterprise data protection, infrastructure, or a closely related focus area."
+Greenhouse:rubrik:8258201,0,"0-2 years of relevant work experience,"
 Greenhouse:rubrik:8267709,0,0-2 years of product development experience
 Greenhouse:rubrik:8284404,2,A minimum 2+ years full cycle Tech sales experience (selling either IT Infrastructure or SaaS or ideally both)
 Greenhouse:rubrik:8284419,2,A minimum 2+ years full cycle Tech sales experience (selling either IT Infrastructure or SaaS or ideally both)
@@ -8526,6 +8514,7 @@ Greenhouse:rubrik:8304633,3,"SaaS sales experience: 3+ years of quota-carrying s
 Greenhouse:rubrik:8310713,3,Storage sales experience: 3+ years of quota-carrying sales experience selling storage infrastructure (file preferred) with a deep understanding of these technologies.
 Greenhouse:rubrik:8311941,8,8-12 years Tech sales experience (selling either IT Infrastructure or SaaS – ideally both)
 Greenhouse:rubrik:8314327,10,"Experience: 10+ years of experience in Cloud Architecture, Sales Engineering, or Technical Product roles within a cybersecurity or enterprise software company."
+Greenhouse:rubrik:8327940,2,"2+ years of relevant work experience,"
 Greenhouse:rubrik:8328039,3,"SaaS sales experience: 3+ years of quota-carrying sales experience selling SaaS data protection, security, or governance solutions for Microsoft 365, Google Workspace, or Salesforce environments."
 Greenhouse:rubrik:8334733,3,"SaaS sales experience: 3+ years of quota-carrying sales experience selling SaaS data protection, security, or governance solutions for Microsoft 365, Google Workspace, or Salesforce environments."
 Greenhouse:rubrik:8335801,5,5+ years of sales engineering experience preferably in a software or data center environment.
@@ -8834,7 +8823,6 @@ Greenhouse:sofi:8031683003,2,At least 2 years experience as a paralegal in a law
 Greenhouse:sofi:8034148003,2,At least 2 years experience as a paralegal in a law firm is strongly preferred.
 Greenhouse:sofi:8035105003,6,"Minimum Experience Requirement: 6+ years of professional experience providing administrative support to senior leadership, including calendar, travel, and expense management."
 Greenhouse:sofi:8046039003,2,2+ years of experience selling Property & Casualty Insurance
-Greenhouse:sofi:8198207003,2,"Education & Minimum Experience Requirements: Bachelor’s Degree + 2 Years of Experience building and maintaining backend services or distributed systems in production or Master’s Degree in Computer Science, Software Engin"
 Greenhouse:sofi:8200863003,6,"At least 6+ years of professional experience in internal audit, compliance audit, regulatory compliance testing, compliance monitoring, or regulatory risk , preferably within financial services or a regulated banking ins"
 Greenhouse:sothebys:5470094004,8,8+ years of professional experience as an expert in Watches and the Global market
 Greenhouse:sothebys:5994390004,2,2+ years’ work experience with an interest in learning about global financial crime regulations.
@@ -10990,7 +10978,6 @@ Greenhouse:stripe:8351500,5,5+ years of experience in a client-facing/sales role
 Greenhouse:stripe:8351504,1,1+ years of experience in an admin/coordination-based role in a fast-paced environment
 Greenhouse:stripe:8352154,3,"3+ years of hands-on experience with crypto and stablecoin financial services, particularly payments, cross-border transfers, settlement, or fiat-to-crypto on- and off-ramps."
 Greenhouse:stripe:8352238,5,5+ years experience in client facing/sales roles supporting customers in Southeast Asia
-Greenhouse:stripe:8352485,5,"5+ years of analytical or investigative experience, preferably within the financial crimes, AML, risk, threat analysis, or fraud fields;"
 Greenhouse:stripe:8352489,7,"7+ years of experience in full-cycle, consultative B2B technology sales, including meaningful experience in the Indian market"
 Greenhouse:stripe:8353949,2,"2+ years of software development experience, with an emphasis on modern frontend technologies (HTML/CSS/TypeScript/React) and building delightful user interfaces."
 Greenhouse:stripe:8354560,3,3+ years of experience leading risk related projects or initiatives working closely with cross-functional stakeholders
@@ -11008,7 +10995,6 @@ Greenhouse:summittherapeutics:4462904009,6,"6+ years of paralegal experience, pr
 Greenhouse:sweetgreen:8279653,5,"5+ years of restaurant or retail technology experience, ideally supporting a multi-unit restaurant fleet across in-restaurant, digital, and third-party marketplace orders."
 Greenhouse:sweetgreen:8332510,5,"5+ years of photography and content creation experience, preferably in-house"
 Greenhouse:syndigo:6128477004,2,2+ years of experience with C# and .
-Greenhouse:syndigo:6145002004,2,"L1: 2+ years of relevant experience in application, product, or technical support."
 Greenhouse:syndigo:6173530004,2,2+ years of photography experience
 Greenhouse:syndigo:6174110004,2,"2+ years of experience in Accounts Receivable, Billing, Collections, or a related accounting function."
 Greenhouse:syndigo:6194759004,2,"2–4 years of experience in Instructional Design, Learning & Development, Technical Training, or eLearning Development."
@@ -11817,7 +11803,6 @@ Greenhouse:wizinc:4712673006,10,"10+ years of experience in SaaS or security sal
 Greenhouse:wizinc:4714936006,5,"5+ years of closing experience in SaaS or security sales, selling to SMB or Mid-Enterprise accounts."
 Greenhouse:wizinc:4717386006,1,1+ years of experience in a business development or sales role.
 Greenhouse:wizinc:4717735006,2,"Minimum of 2+ years of experience in SaaS or security sales, selling to SMB or Mid-Enterprise accounts."
-Greenhouse:wizinc:4718512006,1,1+ years of sales and lead generation experience.
 Greenhouse:wizinc:4718860006,5,"5 years of experience in SaaS or security sales, selling to Mid-Enterprise accounts in LATAM."
 Greenhouse:wizinc:4718925006,1,1-3 years of experience in physical security operations or site security within a tech company or large enterprise environment.
 Greenhouse:wizinc:4719354006,5,"5+ years of experience as a second-line sales leader managing RVPs, or regional sales directors across international markets."
@@ -12173,6 +12158,7 @@ Greenhouse:zscaler:5272004007,5,5+ years of experience working with enterprise t
 Greenhouse:zscaler:5273283007,2,2+ years of full-cycle sales experience within the software or security industry
 Greenhouse:zscaler:5276812007,6,"6+ years of sales experience with a consistent track record of meeting revenue quotas, including 4+ years selling specifically to the commercial segment"
 Greenhouse:zscaler:5276906007,4,"12+ years of professional sales experience carrying a revenue quota, 4+ years of experience selling into Central Ministries & State Ministries with a focus on IT"
+Greenhouse:zscaler:5277844007,3,"3+ years of full-cycle technical recruiting experience, preferably in-house within the enterprise software, cloud, or cybersecurity industry."
 Greenhouse:zscaler:5280084007,8,8+ years of Sales and Account Management experience
 Greenhouse:zscaler:5281954007,5,5+ years of full-cycle sales experience within the software or security industry
 Greenhouse:zscaler:5284064007,6,6+ years of full-cycle sales experience within the software or security industry
