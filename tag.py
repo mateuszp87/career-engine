@@ -351,8 +351,8 @@ def main():
             exp = {r["key"]: r for r in csv.DictReader(f)}
     with open(os.path.join(DATA, "feeds.csv"), newline="", encoding="utf-8") as f:
         company_paths = {r["company"]: r["path_ids"] for r in csv.DictReader(f)}
-    with open(os.path.join(DATA, "jobs.csv"), newline="", encoding="utf-8") as f:
-        rows = [r for r in csv.DictReader(f) if not r["closed_on"]]
+    from jobstore import read_jobs
+    rows = [r for r in read_jobs() if not r["closed_on"]]
 
     tags, student = [], []
     for r in rows:

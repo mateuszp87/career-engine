@@ -1,0 +1,50 @@
+name: Find more companies
+
+# Finds company job boards in bulk (Common Crawl index + each job system's public API),
+# adds the ones hiring in the US with student roles, and labels each one's industry.
+on:
+  workflow_dispatch:
+    inputs:
+      max_check:
+        description: "Boards to check this run"
+        default: "6000"
+      add_limit:
+        description: "Most companies to add this run"
+        default: "2500"
+  schedule:
+    - cron: "17 9 * * 0"   # weekly, Sunday
+
+permissions:
+  contents: write
+
+concurrency:
+  group: data-commit
+  cancel-in-progress: false
+
+jobs:
+  crawl:
+    runs-on: ubuntu-latest
+    timeout-minutes: 340
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+      - run: pip install -r requirements.txt
+      - name: Hand-picked companies across industries
+        run: python tools/discover_boards.py
+      - name: Bulk board finder
+        run: python tools/crawl_boards.py --max-check "${{ github.event.inputs.max_check || '6000' }}" --index-pages 15
+      - name: Add the ones hiring students
+        env:
+          ANTHROPIC_API_KEY: ${{ secrets.ANTHROPIC_API_KEY }}
+        run: python tools/add_found.py --limit "${{ github.event.inputs.add_limit || '2500' }}"
+      - name: Save
+        run: |
+          git config user.name "mateuszp87"
+          git config user.email "206628417+mateuszp87@users.noreply.github.com"
+          git add data/feeds.csv data/crawl_found.csv data/crawl_checked.csv
+          git diff --cached --quiet && exit 0
+          git commit -m "Found more companies"
+          for i in 1 2 3; do git pull --rebase -X theirs -q && git push && exit 0; git rebase --abort 2>/dev/null; sleep 10; done
+          exit 1

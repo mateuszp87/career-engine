@@ -11,6 +11,8 @@ import csv, glob, gzip, json, os, re, sys
 from collections import Counter
 
 ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
+sys.path.insert(0, ROOT)
+from jobstore import read_jobs  # noqa: E402
 DATA = os.path.join(ROOT, "data")
 OUT = os.path.join(ROOT, "web", "data")
 
@@ -36,10 +38,20 @@ def clean_name(n):
 
 def main():
     os.makedirs(OUT, exist_ok=True)
-    jobs = {r["key"]: r for r in load("jobs.csv") if not r["closed_on"]}
+    jobs = {r["key"]: r for r in read_jobs() if not r["closed_on"]}
     tags = {t["key"]: t for t in load("tags.csv")}
     feeds = load("feeds.csv")
     meta = {f["company"]: f for f in feeds}
+    # Size by how many roles a company has open across its whole board. Hand labels were mostly blank or
+    # "Growth", so almost nothing showed as mid-size. Open roles is a fair, always-current stand-in.
+    health = {h["company"]: int(h["open"] or 0) for h in load("feed_health.csv")} if os.path.exists(os.path.join(DATA, "feed_health.csv")) else {}
+    def size_of(company):
+        n = health.get(company)
+        if n is None:
+            return meta.get(company, {}).get("size", "")
+        return "Startup" if n < 15 else "Growth" if n < 80 else "Mid" if n < 500 else "Large"
+    for f in feeds:
+        f["size"] = size_of(f["company"]) or f["size"]
 
     # Descriptions saved for student roles (newest file wins)
     desc = {}
@@ -52,7 +64,7 @@ def main():
 
     # Tracking start per company, so "new" means new since we started watching it
     tracked = {}
-    for r in load("jobs.csv"):
+    for r in read_jobs():
         c = r["company"]
         if r["first_seen"] and (c not in tracked or r["first_seen"] < tracked[c]):
             tracked[c] = r["first_seen"]
@@ -83,7 +95,7 @@ def main():
             "closes": j.get("closes", ""), "url": j["url"], "reopened": int(j["reopened"] or 0),
             "isNew": j["first_seen"] > tracked.get(j["company"], "9999"),
             "industry": meta.get(j["company"], {}).get("industry", "Federal Government" if j["ats"] == "USAJOBS" else ""),
-            "size": meta.get(j["company"], {}).get("size", ""),
+            "size": size_of(j["company"]),
             "source": j["ats"],
             "reach": reach, "years": t.get("years", ""),
             "yearsQuote": exp.get(k, {}).get("sentence", ""),

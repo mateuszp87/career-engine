@@ -190,7 +190,7 @@ def run(profile_path, query=""):
     adj_of = {p["id"]: split(p["adjacent"]) for p in paths}
     feeds = load_csv("feeds.csv")
     tracked_since = {}
-    for r in load_csv("jobs.csv"):
+    for r in __import__("jobstore").read_jobs():
         c = r["company"]
         if r["first_seen"] and (c not in tracked_since or r["first_seen"] < tracked_since[c]):
             tracked_since[c] = r["first_seen"]

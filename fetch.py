@@ -21,6 +21,8 @@ from datetime import datetime, timedelta, timezone
 
 import requests
 
+from jobstore import read_jobs, write_jobs
+
 ROOT = os.path.dirname(os.path.abspath(__file__))
 DATA = os.path.join(ROOT, "data")
 JOB_FIELDS = ["key", "company", "ats", "job_id", "title", "location", "department", "level",
@@ -503,8 +505,8 @@ def main():
             print(f"Skipping {len(skipped)} USAJOBS searches: set USAJOBS_API_KEY and USAJOBS_EMAIL to turn them on.")
         feeds = [f for f in feeds if f["ats"] != "USAJOBS"]
 
-    known = {r["key"]: r for r in read_csv(os.path.join(DATA, "jobs.csv"))}
-    with cf.ThreadPoolExecutor(12) as ex:
+    known = {r["key"]: r for r in read_jobs()}
+    with cf.ThreadPoolExecutor(24) as ex:
         results = list(ex.map(pull, feeds))
 
     # Keys whose text we already saved, so roles that turn out to be gettable get their text saved once
@@ -588,7 +590,7 @@ def main():
                        "note": note})
 
     rows = sorted(known.values(), key=lambda r: (r["company"].lower(), r["key"]))
-    write_csv(os.path.join(DATA, "jobs.csv"), JOB_FIELDS, rows)
+    write_jobs(rows)
     open_rows = [r for r in rows if not r["closed_on"]]
     student = sorted((r for r in open_rows if r["level"]), key=lambda r: (r["first_seen"], r["company"]), reverse=True)
     write_csv(os.path.join(DATA, "student_jobs.csv"),

@@ -28,10 +28,10 @@ def history_openings(min_years=1):
     tags = {t["key"]: t for t in load("tags.csv")} if os.path.exists(os.path.join(DATA, "tags.csv")) else {}
     tracked = {}
     seen = defaultdict(list)
-    for r in load("jobs.csv"):
+    for r in __import__("jobstore").read_jobs():
         c = r["company"]
         tracked[c] = min(tracked.get(c, r["first_seen"]), r["first_seen"])
-    for r in load("jobs.csv"):
+    for r in __import__("jobstore").read_jobs():
         t = tags.get(r["key"])
         if not t or not t["level"] or r["first_seen"] == tracked[r["company"]]:
             continue  # the first day we tracked a company says nothing about when roles open
