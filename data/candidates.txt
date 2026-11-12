@@ -1,0 +1,197 @@
+Marqeta
+Square
+Circle
+Chainalysis
+Public
+Remote
+Retool
+HubSpot
+Clari
+Apollo
+Jasper
+Mistral
+dbt Labs
+Census
+Segment
+Heap
+Uber
+Calm
+Headspace
+Cerebral
+Devoted Health
+Spring Health
+Lyra Health
+Tempus
+Sword Health
+Abnormal Security
+Snyk
+HashiCorp
+Atlassian
+Zoom
+Shopify
+Wayfair
+Chewy
+Warby Parker
+Allbirds
+DraftKings
+Whatnot
+ThredUp
+Convoy
+Motive
+Hadrian
+Rocket Lab
+Joby
+Archer
+Rivian
+Lucid
+Tesla
+Aurora
+Nuro
+Cruise
+Pilot
+Bench
+Puzzle
+Arc
+Novo
+Found
+Tally
+Truebill
+Monarch Money
+Copilot
+Origin
+Facet
+Range
+AngelList
+Pitchbook
+Addepar
+Clearwater Analytics
+Arcesium
+Allvue
+CAIS
+Moonfare
+Titan
+Composer
+Alpaca
+DriveWealth
+Apex Fintech
+Bilt
+Imprint
+Treasury Prime
+Increase
+Column
+Synctera
+Bond
+Unit21
+Hummingbird
+Sift
+Forter
+Signifyd
+Riskified
+Checkout.com
+Rapyd
+dLocal
+Payoneer
+Revolut
+N26
+Klarna
+Afterpay
+LendingClub
+Better
+Blend
+Redfin
+Arrived
+Fundrise
+Roofstock
+Belong
+Bilt Rewards
+Divvy Homes
+Landis
+Ribbon
+Orchard
+Flyhomes
+Homebound
+EasyKnock
+Valon
+Snapdocs
+Qualia
+Cherre
+VTS
+Measurabl
+Placer.ai
+SafeGraph
+Replicate
+Runway
+Captions
+Tome
+Pitch
+Superhuman
+Grammarly
+Loom
+Clockwise
+Reclaim
+Motion
+ClickUp
+Monday.com
+Coda
+Mural
+Pendo
+FullStory
+Statsig
+Chronosphere
+Cribl
+Neon
+PlanetScale
+Clerk
+Stytch
+WorkOS
+Auth0
+1Password
+Bitwarden
+Tailscale
+Teleport
+Fly.io
+Cursor
+Sourcegraph
+Codeium
+Tabnine
+Warp
+Raycast
+Arc Browser
+The Browser Company
+Brave
+DuckDuckGo
+Medium
+Kickstarter
+Eventbrite
+Hopin
+Cameo
+Hinge
+Tinder
+Match Group
+Yelp
+Rover
+Wag
+Care.com
+Ripplematch
+Wellfound
+Otta
+Hired
+Jobright
+Simplify
+Teal
+Huntr
+Udemy
+Chegg
+Course Hero
+Quizlet
+Brainly
+Outschool
+ClassDojo
+Kahoot
+Guild
+Multiverse
+Lambda School
+Springboard
+Codecademy
+Khan Academy
+Masterclass

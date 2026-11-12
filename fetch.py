@@ -53,6 +53,10 @@ def level_of(title):
 def fed_level(dept):
     """USAJOBS jobs rarely say 'intern' in the title; the hiring path and grade say it instead."""
     d = (dept or "").lower()
+    if "level: student" in d:  # NYC Jobs
+        return "intern"
+    if "level: entry-level" in d:
+        return "entry"
     if "hiring:" not in d:
         return ""
     if "student" in d:
@@ -376,7 +380,32 @@ def amazon(b):
     return out
 
 
-BACKFILL = int(os.environ.get("DESC_BACKFILL", "1500"))  # older student roles to fetch missing text for, per run
+def nyc_jobs(b):
+    """New York City government jobs from NYC Open Data (dataset id as board). Student and entry-level only."""
+    r = S.get(f"https://data.cityofnewyork.us/resource/{b}.json", timeout=60, params={
+        "$where": "career_level in('Student','Entry-Level')", "$limit": 5000, "$order": "posting_date DESC"})
+    r.raise_for_status()
+    out, seen = JobList(), set()
+    for p in r.json():
+        jid = str(p.get("job_id") or "")
+        if not jid or jid in seen:
+            continue
+        seen.add(jid)
+        pay = ""
+        if p.get("salary_range_from"):
+            pay = f"Salary: ${float(p['salary_range_from']):,.0f} - ${float(p.get('salary_range_to') or p['salary_range_from']):,.0f} {p.get('salary_frequency', '')}."
+        desc = "\n\n".join(x for x in (p.get("job_description"), p.get("minimum_qual_requirements"),
+                                       p.get("preferred_skills"), pay) if x)
+        title = p.get("business_title") or p.get("civil_service_title")
+        if p.get("career_level") == "Student" and not INTERN.search(title or ""):
+            title = f"{title} (Student)"
+        out.append(job(jid, title, (p.get("work_location") or "New York") + ", New York, NY",
+                       f"https://cityjobs.nyc.gov/job/{jid}", (p.get("posting_date") or "")[:10],
+                       f"{p.get('agency') or 'NYC'} | level: {p.get('career_level', '')}", desc))
+    return out
+
+
+BACKFILL = int(os.environ.get("DESC_BACKFILL", "2500"))  # older student roles to fetch missing text for, per run
 
 
 USAJOBS_KEY = os.environ.get("USAJOBS_API_KEY", "").strip()
@@ -431,7 +460,8 @@ def usajobs(b):
 FETCHERS = {"Greenhouse": greenhouse, "Lever": lever, "Ashby": ashby, "SmartRecruiters": smartrecruiters,
             "Rippling ATS": rippling, "Recruitee": recruitee, "Breezy": breezy, "Workable": workable,
             "BambooHR": bamboohr, "Workday": workday, "USAJOBS": usajobs,
-            "Oracle": oracle, "Eightfold": eightfold, "Amazon": amazon}
+            "Oracle": oracle, "Eightfold": eightfold, "Amazon": amazon,
+            "NYC Jobs": nyc_jobs}
 
 
 def pull(feed):
@@ -569,7 +599,7 @@ def main():
               sorted(health, key=lambda h: (h["status"] == "ok", h["company"].lower())))
 
     # Workday lists don't include the posting text, so fetch it for new student roles (capped per run).
-    need = [d for d in new_student if d["detail"] and not d["description"]][:1200]
+    need = [d for d in new_student if d["detail"] and not d["description"]][:2500]
     if need:
         with cf.ThreadPoolExecutor(8) as ex:
             for d, raw in zip(need, ex.map(workday_description, [d["detail"] for d in need])):
