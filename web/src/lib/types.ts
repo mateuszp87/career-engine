@@ -16,6 +16,7 @@ export interface Job {
   firstSeen: string;
   posted: string;
   closes: string;
+  closeEst?: CloseEst; // when it will probably stop taking applications, and how sure we are
   url: string;
   reopened: number;
   isNew: boolean; // brand new: first time this role exists, found this week
@@ -162,3 +163,5 @@ export const EMPTY_FILTERS: Filters = {
   companies: [],
   countries: [],
 };
+
+export interface CloseEst { d: string; c: "high" | "medium" | "low"; why: string; rolling?: boolean }

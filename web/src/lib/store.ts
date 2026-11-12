@@ -17,6 +17,7 @@ export interface Application {
   savedOn: string;
   appliedOn?: string;
   notes?: string;
+  est?: import("./types").CloseEst; // our close estimate at the time you saved it
 }
 
 export interface CalItem {
@@ -136,18 +137,37 @@ export const usePrevSeen = () => useStored<string>("ce.prevSeen", "");
 export const today = () => { const d = new Date(); return `${d.getFullYear()}-${String(d.getMonth() + 1).padStart(2, "0")}-${String(d.getDate()).padStart(2, "0")}`; };
 export const addDays = (d: string, n: number) => new Date(new Date(d).getTime() + n * 86400000).toISOString().slice(0, 10);
 
-// Saving a job puts its deadline and an "apply by" day on the calendar
-export function calForSaved(a: Application): CalItem[] {
-  const items: CalItem[] = [];
-  if (a.closes) {
-    items.push({ id: `${a.jobId}:deadline`, date: a.closes, title: `${a.company} closes: ${a.title}`, kind: "deadline", jobId: a.jobId });
-    const by = addDays(a.closes, -2);
-    if (by >= today()) items.push({ id: `${a.jobId}:apply`, date: by, title: `Apply to ${a.company}: ${a.title}`, kind: "apply", jobId: a.jobId });
+// Saving a role plans the work around how sure we are about its close date. One "apply" day per role, set
+// early on purpose: a reminder a week before a guessed date is often a reminder after the role is gone.
+//   stated date:   apply 5 days before it (room for a referral or an assessment), plus a last call the day before
+//   likely date:   apply 10 days before it, never later than 4 days from now
+//   no real date:  apply within 3 days of saving; rolling and long-open roles fill without warning
+// Plus a nudge to find someone at the company the next day, and a check-in if it's still sitting in Saved.
+export function calForSaved(a: Application, est?: import("./types").CloseEst): CalItem[] {
+  const t = today(), items: CalItem[] = [];
+  const at = (d: string) => (d < t ? t : d);
+  const role = `${a.company}: ${a.title}`;
+  const stated = a.closes || (est?.c === "high" ? est.d : "");
+  let applyBy: string;
+  if (stated) {
+    items.push({ id: `${a.jobId}:deadline`, date: stated, title: `${a.company} closes: ${a.title}`, kind: "deadline", jobId: a.jobId });
+    applyBy = at(addDays(stated, -5));
+    const last = addDays(stated, -1);
+    if (last > applyBy) items.push({ id: `${a.jobId}:lastcall`, date: last, title: `Last call, closes tomorrow: ${role}`, kind: "deadline", jobId: a.jobId });
+  } else if (est?.d && est.c === "medium") {
+    items.push({ id: `${a.jobId}:deadline`, date: est.d, title: `Likely closes (estimate): ${role}`, kind: "deadline", jobId: a.jobId });
+    applyBy = at(addDays(est.d, -10) < addDays(t, 4) ? addDays(est.d, -10) : addDays(t, 4));
   } else {
-    items.push({ id: `${a.jobId}:apply`, date: addDays(today(), 3), title: `Apply to ${a.company}: ${a.title}`, kind: "apply", jobId: a.jobId });
+    applyBy = addDays(t, 3);
   }
+  items.push({ id: `${a.jobId}:apply`, date: applyBy, title: `Apply: ${role}`, kind: "apply", jobId: a.jobId });
+  items.push({ id: `${a.jobId}:net`, date: addDays(t, 1), title: `Find one person at ${a.company} to ask about this role`, kind: "network", jobId: a.jobId });
+  items.push({ id: `${a.jobId}:nudge`, date: addDays(applyBy, 4), title: `Still saved, not applied: ${role}`, kind: "follow-up", jobId: a.jobId });
   return items;
 }
+
+// Once you apply, the apply-side reminders go away (the deadline stays as a record)
+export const isApplyReminder = (c: CalItem, jobId: string) => c.jobId === jobId && /:(apply|net|nudge|lastcall)$/.test(c.id);
 
 // Applying adds a follow-up a week later
 export function calForApplied(a: Application): CalItem[] {

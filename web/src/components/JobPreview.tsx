@@ -4,7 +4,7 @@ import Link from "next/link";
 import { useEffect, useState } from "react";
 import Logo from "@/components/Logo";
 import ExperienceMatch from "@/components/ExperienceMatch";
-import { BookmarkIcon, FitRing, ReachBadge, ago, daysLeft, fitLabel, payOf, useSave } from "@/components/JobCard";
+import { BookmarkIcon, CloseChip, FitRing, ReachBadge, ago, daysLeft, fitLabel, payOf, useSave } from "@/components/JobCard";
 import { whoToContact } from "@/lib/network";
 import { LEVEL_NAMES } from "@/lib/score";
 import { useProfile } from "@/lib/store";
@@ -50,7 +50,7 @@ export default function JobPreview({ job, pathName, pathTerm }: { job: Scored; p
         <p className="mt-1 text-sm text-muted">{job.location || "Location not listed"}{job.level && `, ${LEVEL_NAMES[job.level]}`}{pay && `, ${pay}`}</p>
         <div className="mt-3 flex flex-wrap gap-1.5">
           <ReachBadge reach={job.reach} years={job.years} />
-          {left !== null && left >= 0 && <span className="chip">Closes in {left}d</span>}
+          <CloseChip deadline={job.closes || job.facts?.deadline?.[0] || ""} est={job.closeEst} />
         </div>
         <div className="mt-4 flex gap-2">
           <a href={job.url} target="_blank" rel="noopener noreferrer" className="btn btn-primary flex-1">Apply on company site</a>

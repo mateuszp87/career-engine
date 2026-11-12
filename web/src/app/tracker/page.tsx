@@ -3,7 +3,7 @@ import Link from "next/link";
 import { useState } from "react";
 import { InboxScan } from "@/components/GooglePanel";
 import { daysLeft } from "@/components/JobCard";
-import { STAGES, calForApplied, today, useApps, useCal, type Application, type Stage } from "@/lib/store";
+import { STAGES, calForApplied, isApplyReminder, today, useApps, useCal, type Application, type Stage } from "@/lib/store";
 
 export default function Tracker() {
   const [apps, setApps, ready] = useApps();
@@ -14,7 +14,10 @@ export default function Tracker() {
   const move = (a: Application, stage: Stage) => {
     const next = { ...a, stage, appliedOn: stage === "Applied" && !a.appliedOn ? today() : a.appliedOn };
     setApps(apps.map((x) => (x.jobId === a.jobId ? next : x)));
-    if (stage === "Applied") setCal([...cal, ...calForApplied(next).filter((i) => !cal.some((c) => c.id === i.id))]);
+    if (stage !== "Saved") {
+      const kept = cal.filter((c) => !isApplyReminder(c, a.jobId));
+      setCal(stage === "Applied" ? [...kept, ...calForApplied(next).filter((i) => !kept.some((c) => c.id === i.id))] : kept);
+    }
   };
   const remove = (a: Application) => {
     setApps(apps.filter((x) => x.jobId !== a.jobId));
@@ -65,6 +68,7 @@ export default function Tracker() {
                       <div className="truncate text-muted">{a.company}</div>
                     </div>
                     {left !== null && st === "Saved" && <div className={`text-xs ${left <= 7 ? "text-rose-600" : "text-muted"}`}>{left < 0 ? "Deadline passed" : left === 0 ? "Closes today" : `Closes in ${left} ${left === 1 ? "day" : "days"}`}</div>}
+                    {left === null && st === "Saved" && a.est && (a.est.d || a.est.rolling) && <div className="text-xs text-muted" title={a.est.why}>{a.est.rolling ? "Rolling: the earlier the better" : a.est.c === "medium" ? `Likely closes around ${new Date(`${a.est.d}T12:00`).toLocaleDateString("en-US", { month: "short", day: "numeric" })}` : "No stated deadline. Apply this week."}</div>}
                     {a.appliedOn && st !== "Saved" && <div className="text-xs text-muted">Applied {a.appliedOn}</div>}
                     <select aria-label="Stage" className="input w-full !py-1 !text-xs" value={a.stage} onChange={(e) => move(a, e.target.value as Stage)}>{STAGES.map((s) => <option key={s}>{s}</option>)}</select>
                     <textarea aria-label="Notes" className="input w-full resize-y !text-xs" rows={2} placeholder="Notes: referral from…, OA due…" value={a.notes ?? ""} onChange={(e) => note(a, e.target.value)} />

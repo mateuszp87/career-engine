@@ -125,6 +125,8 @@ def main():
         for f in load("job_facts.csv"):
             facts.setdefault(f["key"], {})[f["field"]] = [f["value"], f["source_sentence"]]
     US = ("US", "US + Non-US", "Remote")
+    from tools.close_dates import CloseModel
+    closer = CloseModel(history, {k: t["level"] for k, t in tags.items()}, load("seasons.csv"), data_day)
 
     out_jobs, descs = [], {}
     for k, t in tags.items():
@@ -152,6 +154,7 @@ def main():
             "facts": {fk: fv for fk, fv in facts.get(jid, {}).items()},
         })
         out_jobs[-1]["isNew"] = out_jobs[-1]["freshness"] == "new"
+        out_jobs[-1]["closeEst"] = closer.estimate(out_jobs[-1], out_jobs[-1]["facts"], desc.get(k, ""))
         if k in desc:
             descs[jid] = desc[k]
 

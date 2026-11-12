@@ -3,10 +3,10 @@ import Link from "next/link";
 import { useMemo, useState } from "react";
 import Logo from "@/components/Logo";
 import ExperienceMatch from "@/components/ExperienceMatch";
-import { FitRing, ReachBadge, daysLeft, payOf } from "@/components/JobCard";
+import { CloseChip, FitRing, ReachBadge, daysLeft, payOf } from "@/components/JobCard";
 import { connectionsAt, whoToContact } from "@/lib/network";
 import { LEVEL_NAMES, levelOf, makeCtx, score } from "@/lib/score";
-import { calForApplied, calForSaved, today, useApps, useCal, useConnections, useContacts, useProfile, type Application } from "@/lib/store";
+import { calForApplied, calForSaved, isApplyReminder, today, useApps, useCal, useConnections, useContacts, useProfile, type Application } from "@/lib/store";
 import { windows } from "@/lib/timing";
 import { REACH, type Company, type Job, type Path, type Season } from "@/lib/types";
 
@@ -54,13 +54,14 @@ export default function JobView({ job, company, description, paths, seasons }: {
   const who = whoToContact(job.company, path?.name ?? "the team", path?.searchTerms[0] ?? path?.name ?? "", profile?.school ?? "", profile?.resume?.employers ?? []);
   const timing = path ? windows(seasons, [path.id], [levelOf(job)], profile?.classYear ?? "") : [];
 
-  const base = (): Application => ({ jobId: job.id, company: job.company, title: job.title, url: job.url, closes: deadline, stage: "Saved", savedOn: today() });
+  const base = (): Application => ({ jobId: job.id, company: job.company, title: job.title, url: job.url, closes: deadline, stage: "Saved", savedOn: today(), ...(job.closeEst ? { est: job.closeEst } : {}) });
   const addCal = (items: ReturnType<typeof calForSaved>) => setCal([...cal, ...items.filter((i) => !cal.some((c) => c.id === i.id))]);
-  const save = () => { if (!app) { const a = base(); setApps([...apps, a]); addCal(calForSaved(a)); } };
+  const save = () => { if (!app) { const a = base(); setApps([...apps, a]); addCal(calForSaved(a, job.closeEst)); } };
   const applied = () => {
     const a = { ...(app ?? base()), stage: "Applied" as const, appliedOn: today() };
     setApps([...apps.filter((x) => x.jobId !== job.id), a]);
-    addCal(calForApplied(a));
+    const kept = cal.filter((c) => !isApplyReminder(c, job.id));
+    setCal([...kept, ...calForApplied(a).filter((i) => !kept.some((c) => c.id === i.id))]);
   };
   const track = (name: string, how: string, link = "") => {
     if (contacts.some((c) => c.id === `${job.id}:${name}`)) return;
@@ -84,7 +85,7 @@ export default function JobView({ job, company, description, paths, seasons }: {
               <div className="mt-2 flex flex-wrap gap-1.5">
                 <ReachBadge reach={job.reach} years={job.years} />
                 {job.level && <span className="chip">{LEVEL_NAMES[job.level]}{job.term ? `, ${job.term}` : ""}</span>}
-                {left !== null && left >= 0 && <span className="chip">Closes in {left}d</span>}
+                <CloseChip deadline={deadline} est={job.closeEst} />
                 {pay && <span className="chip">{pay}</span>}
                 {job.paths.map((p) => <Link key={p} href={`/paths/${p}`} className="chip hover:text-ink">{paths.find((x) => x.id === p)?.name ?? p}</Link>)}
               </div>
@@ -174,6 +175,19 @@ export default function JobView({ job, company, description, paths, seasons }: {
             </li>))}</ul>
           <p className="mt-3 text-xs text-muted">Opens a LinkedIn search in your own account. Message templates are on the <Link href="/network" className="text-accent">Network</Link> page.</p>
         </div>
+
+        {job.closeEst && (
+          <div className="panel p-5">
+            <h2 className="font-semibold">When it closes</h2>
+            <p className="mt-2 text-sm">
+              {job.closeEst.c === "high" ? <>Closes <b>{new Date(`${job.closeEst.d}T12:00`).toLocaleDateString("en-US", { weekday: "short", month: "long", day: "numeric" })}</b>.</>
+                : job.closeEst.c === "medium" && job.closeEst.d ? <>Likely closes around <b>{new Date(`${job.closeEst.d}T12:00`).toLocaleDateString("en-US", { month: "long", day: "numeric" })}</b>.</>
+                : <>No stated deadline.</>}{" "}
+              <span className="text-muted">{job.closeEst.why}</span>
+            </p>
+            <p className="mt-1.5 text-xs text-muted">{job.closeEst.c === "high" ? "Confidence: high, it's in writing." : job.closeEst.c === "medium" ? "Confidence: medium, based on roles we've watched close." : "Confidence: low. Treat it as apply this week."} Saving it puts the apply day on your calendar.</p>
+          </div>
+        )}
 
         {timing.length > 0 && (
           <div className="panel p-5">

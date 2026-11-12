@@ -59,6 +59,21 @@ export function ago(d: string) {
   return n <= 0 ? "Today" : n === 1 ? "Yesterday" : n < 7 ? `${n} days ago` : n < 30 ? `${Math.floor(n / 7)} wk ago` : `${Math.floor(n / 30)} mo ago`;
 }
 
+const shortDate = (d: string) => new Date(`${d}T12:00`).toLocaleDateString("en-US", { month: "short", day: "numeric" });
+
+// Closing date, honest about how sure we are: stated dates are plain, estimates say "likely" and why
+export function CloseChip({ deadline, est }: { deadline: string; est?: import("@/lib/types").CloseEst }) {
+  const left = daysLeft(deadline);
+  if (left !== null) {
+    if (left < 0) return null;
+    return <span className="chip" title="Closing date stated in the posting" style={left <= 7 ? { color: "var(--bad)", borderColor: "currentColor" } : undefined}>{left === 0 ? "Closes today" : `Closes in ${left}d`}</span>;
+  }
+  if (est?.rolling) return <span className="chip" title={est.why} style={{ color: "var(--warn)", borderColor: "currentColor" }}>Rolling, apply early</span>;
+  if (est?.d && est.c === "medium") return <span className="chip" title={est.why}>Likely closes ~{shortDate(est.d)}</span>;
+  if (est?.d && est.c === "low" && (daysLeft(est.d) ?? 99) <= 10) return <span className="chip" title={est.why} style={{ color: "var(--warn)", borderColor: "currentColor" }}>Could close soon</span>;
+  return null;
+}
+
 export function useSave(job: Job) {
   const [apps, setApps] = useApps();
   const [cal, setCal] = useCal();
@@ -66,9 +81,9 @@ export function useSave(job: Job) {
   const deadline = job.closes || job.facts?.deadline?.[0] || "";
   const save = () => {
     if (saved) return;
-    const a: Application = { jobId: job.id, company: job.company, title: job.title, url: job.url, closes: deadline, stage: "Saved", savedOn: today() };
+    const a: Application = { jobId: job.id, company: job.company, title: job.title, url: job.url, closes: deadline, stage: "Saved", savedOn: today(), ...(job.closeEst ? { est: job.closeEst } : {}) };
     setApps([...apps, a]);
-    setCal([...cal, ...calForSaved(a).filter((i) => !cal.some((c) => c.id === i.id))]);
+    setCal([...cal, ...calForSaved(a, job.closeEst).filter((i) => !cal.some((c) => c.id === i.id))]);
   };
   return { saved, save };
 }
@@ -115,7 +130,7 @@ export default function JobCard({ job, info, selected, onSelect }: { job: Scored
           <div className="mt-2.5 flex flex-wrap items-center gap-1.5">
             <ReachBadge reach={job.reach} years={job.years} />
             {job.classYear && <span className="chip">Class of {job.classYear}</span>}
-            {left !== null && left >= 0 && <span className="chip" style={left <= 7 ? { color: "var(--bad)", borderColor: "currentColor" } : undefined}>Closes in {left}d</span>}
+            <CloseChip deadline={deadline} est={job.closeEst} />
             {sponsor === "no" && <span className="chip" title={job.facts.sponsorship[1]}>No visa sponsorship</span>}
             {sponsor === "yes" && <span className="chip chip-on" title={job.facts.sponsorship[1]}>Sponsors visas</span>}
             <Freshness job={job} />
