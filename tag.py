@@ -40,7 +40,7 @@ RULES = [
     ("treasury", r"treasury(?! management)|cash management|capital markets (analyst|associate)(?!.*bank)"),
     ("investor_relations", r"investor relations"),
     ("valuation_advisory", r"valuation|transaction (advisory|services)|due diligence|\bdeals\b|financial advisory(?! services)"),
-    ("crypto", r"crypto|blockchain|web3|digital asset|\bdefi\b|on-?chain|\btoken|stablecoin|bitcoin|ethereum|solana"),
+    ("crypto", r"\bcrypto(?!log)|blockchain|web3|digital asset|\bdefi\b|on-?chain|\btoken|stablecoin|bitcoin|ethereum|solana"),
     ("tech_consulting", r"digital transformation|(technology|\bit\b|implementation|salesforce|workday|\bsap\b|servicenow|oracle|cloud|digital|d365|erp) (consult|advisor)|technical consultant|solution consultant(?=.*implement)"),
     ("econ_consulting", r"economic (consult|analyst|associate)|litigation consult|economics (analyst|associate)"),
     ("hr_consulting", r"benefits (consult|analyst)|health (&|and) benefits|\bh&b\b|total rewards|retirement consult"),
@@ -56,7 +56,7 @@ RULES = [
     ("ops_supply_chain", r"supply chain|procurement|logistics|sourcing|purchasing|demand planning|inventory|fulfillment|operations (analyst|associate|intern|specialist|coordinator|rotational)|business operations analyst"),
     ("sales_dev", r"\bsdr\b|\bbdr\b|(sales|business|account|market) development rep|sales development|inside sales|lead development"),
     ("account_exec", r"account executive|sales trainee|\bae\b|sales (representative|associate|intern|executive|specialist)|\bseller\b|territory (manager|rep)|sales consultant"),
-    ("bd_partnerships", r"business development(?! rep)|partnerships?|alliances|\bbd (associate|analyst|manager)|channel (manager|sales)"),
+    ("bd_partnerships", r"business development(?! rep)|\bpartnerships?\b|alliances|\bbd (associate|analyst|manager)|channel (manager|sales)"),
     ("customer_success", r"customer success|account manag|client (success|associate|partner)|relationship manager(?!.*bank)|onboarding (specialist|manager)|implementation (manager|specialist)"),
     ("solutions_eng", r"solutions? (engineer|consultant|architect)|sales engineer|pre-?sales|forward deployed"),
     ("sales_enablement", r"enablement"),
@@ -101,6 +101,8 @@ RULES = [
     ("gov_consulting", r"federal (consult|civilian|practice)|public sector (consult|advisory)|\bgovcon\b|mission (engagement|analyst)"),
     ("gov_statistics", r"statistician|survey (methodolog|statistic)"),
 ]
+RULES.append(("customer_ops", r"customer experience|customer support|customer operations|support (specialist|associate|"
+                             r"agent|representative)|community (associate|manager)|member services"))
 RULES.append(("eng_other", r"engineer|technician|mechanic|machinist|drafter|\bcad\b|fabricat|assembl|welder|"
                           r"electrician|scientist|lab |laborator|\bphd\b|chemist|biolog|physic|manufactur|"
                           r"maintenance|repair|apprentice(ship)?$|production (worker|operator|associate)"))
@@ -108,8 +110,9 @@ COMPILED = [(pid, re.compile(rx, re.I)) for pid, rx in RULES]
 
 # Titles that say nothing about the path on their own ("Analyst", "Associate") borrow from the
 # company's own path list in feeds.csv. Kept off for engineering-only titles.
-GENERIC = re.compile(r"^\W*(20\d\d\s+)?(summer\s+)?(analyst|associate|intern(ship)?|analyst program|associate program|"
-                     r"campus|university|new grad|graduate program)\W*", re.I)
+GENERIC = re.compile(r"^\W*(20\d\d\s+)?(summer\s+)?(full[- ]time\s+)?(analyst|associate|intern(ship)?|analyst program|"
+                     r"associate program|summer analyst|summer associate|new grad|graduate program)"
+                     r"(\s+(program|class))?(\s*[-–(,].*)?$", re.I)
 
 INTERN = re.compile(r"\b(intern(ship)?s?|co-?op|summer (analyst|associate|financial analyst|intern|program)|apprentice(ship)?|"
                     r"off-?cycle|placement|working student|werkstudent|stagiaire|praktikum|estudiante en pr[aá]ctica)\b", re.I)
@@ -130,11 +133,13 @@ CLASS = re.compile(r"class of (20\d\d)|(20\d\d) (graduates?|grads?)|graduating (
 
 US_STATES = ("AL AK AZ AR CA CO CT DE FL GA HI ID IL IN IA KS KY LA ME MD MA MI MN MS MO MT NE NV NH NJ NM NY NC ND OH OK "
              "OR PA RI SC SD TN TX UT VT VA WA WV WI WY DC").split()
-US_NAMES = ("alabama alaska arizona arkansas california colorado connecticut delaware florida georgia hawaii idaho illinois "
-            "indiana iowa kansas kentucky louisiana maine maryland massachusetts michigan minnesota mississippi missouri "
-            "montana nebraska nevada new hampshire|new jersey|new mexico|new york|north carolina|north dakota ohio oklahoma "
-            "oregon pennsylvania rhode island|south carolina|south dakota|tennessee texas utah vermont virginia washington "
-            "west virginia|wisconsin wyoming")
+US_NAMES = ["alabama", "alaska", "arizona", "arkansas", "california", "colorado", "connecticut", "delaware",
+            "florida", "georgia", "hawaii", "idaho", "illinois", "indiana", "iowa", "kansas", "kentucky", "louisiana",
+            "maine", "maryland", "massachusetts", "michigan", "minnesota", "mississippi", "missouri", "montana",
+            "nebraska", "nevada", "new hampshire", "new jersey", "new mexico", "new york", "north carolina",
+            "north dakota", "ohio", "oklahoma", "oregon", "pennsylvania", "rhode island", "south carolina",
+            "south dakota", "tennessee", "texas", "utah", "vermont", "virginia", "washington", "west virginia",
+            "wisconsin", "wyoming"]
 US_CITIES = ("san francisco|new york|nyc|seattle|los angeles|chicago|boston|austin|denver|atlanta|miami|dallas|houston|"
              "palo alto|menlo park|mountain view|san jose|sunnyvale|redwood city|san mateo|oakland|berkeley|santa clara|"
              "cupertino|south san francisco|bay area|silicon valley|portland|san diego|washington,? d\\.?c|arlington|mclean|"
@@ -142,7 +147,7 @@ US_CITIES = ("san francisco|new york|nyc|seattle|los angeles|chicago|boston|aust
              "st\\.? louis|kansas city|greenwich|stamford|jersey city|hoboken|irvine|santa monica|culver city|boulder|"
              "baltimore|tampa|orlando|las vegas|sacramento|beaverton|eugene|bellevue|redmond|kirkland")
 US_RX = re.compile(r"united states|\busa\b|\bu\.s\.?\b|\bus\b(?!-)|north america|remote[ ,-]*(us|usa|united states)|\b("
-                   + US_NAMES.replace(" ", "|").replace("||", "|") + r")\b|" + US_CITIES, re.I)
+                   + "|".join(US_NAMES) + r")\b|" + US_CITIES, re.I)
 US_STATE_RX = re.compile(r"(?:,|-)\s*(" + "|".join(US_STATES) + r")\b(?![a-z])")  # case-sensitive: CA yes, ca no
 COUNTRY_CODE_RX = re.compile(r",\s*([a-z]{2})\s*$")  # SmartRecruiters ends with a lowercase country code
 NON_US_RX = re.compile(r"london|united kingdom|\buk\b|england|ireland|dublin|paris|france|berlin|munich|frankfurt|germany|"
@@ -168,8 +173,10 @@ NON_US_RX = re.compile(r"london|united kingdom|\buk\b|england|ireland|dublin|par
                        r"montevideo|uruguay|san jos[eé],? costa rica|costa rica|panama|guatemala|puerto rico", re.I)
 
 
-def region_of(loc, url=""):
+def region_of(loc, url="", title=""):
     loc = loc or ""
+    if title and NON_US_RX.search(title) and not US_RX.search(title):
+        return "Non-US"
     if re.match(r"^\d+ locations?$", loc.strip(), re.I) or not loc.strip():
         m = re.search(r"/job/([^/]+)/", url or "")  # Workday puts the main location in the link
         if m:
@@ -266,7 +273,7 @@ def main():
     for r in rows:
         t = {"key": r["key"],
              "paths": ", ".join(paths_of(r["title"], r["department"], company_paths.get(r["company"], ""))),
-             "region": region_of(r["location"], r["url"]),
+             "region": region_of(r["location"], r["url"], r["title"]),
              "degree": degree_of(r["title"]),
              "level": level_of(r["title"]),
              "term": term_of(r["title"]),

@@ -50,6 +50,32 @@ title says nothing) and assigns up to three path IDs from the Career Path Map, p
 `eng_other` marks engineering, lab, and technician roles that sit outside the business paths.
 It's all rule-based and free. Titles the rules miss are left blank for AI tagging.
 
+## Matching
+
+`match.py` ranks open student roles for one person, using a profile in `profiles/`:
+
+```
+python match.py profiles/mateusz.json
+```
+
+A profile lists the paths, cities, levels, class year, industries, and companies someone
+cares about, plus optional resume text. Each role gets a score and a reason, and lands in one
+group:
+
+| Group | What's in it |
+|---|---|
+| Strong match | A path they picked, in a city they picked |
+| Your paths, other cities | A path they picked, elsewhere in the US |
+| Worth a look | A path next to theirs on the Career Path Map, or one their resume points to |
+| Your companies | Anything else at a company they follow |
+
+Roles with the wrong class year drop down the list, repeat postings of the same role are
+merged, and each group mixes paths so one kind of job (usually SDR) can't fill it. "Posted
+this week" only counts roles that appeared after we started tracking that company.
+
+`data/paths.csv` is the Career Path Map in the form the code reads: path IDs, names,
+adjacent paths, and the resume signals for each.
+
 ## Running it
 
 ```

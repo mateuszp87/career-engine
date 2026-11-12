@@ -1,0 +1,15 @@
+{
+  "name": "Mateusz",
+  "class_year": "2027",
+  "levels": ["new_grad", "entry"],
+  "paths": ["bizops", "corp_dev", "gtm_strategy", "mgmt_consulting", "strat_fin", "crypto", "bd_partnerships", "sales_dev"],
+  "show_adjacent": true,
+  "industries": ["AI", "Crypto & Web3", "Fintech & Payments", "Big Tech", "Management Consulting"],
+  "companies": ["Galaxy Digital", "Kalshi", "Polymarket", "Google", "Microsoft", "NVIDIA", "McKinsey", "BCG",
+                "Bain & Company", "Plaid", "Whatnot", "Perplexity", "Gemini", "Rivian", "Robinhood", "Coinbase",
+                "Ramp", "Stripe", "Anthropic", "OpenAI", "Depop", "Susquehanna (SIG)", "JPMorgan Chase"],
+  "cities": ["SF Bay Area", "New York", "Seattle"],
+  "us_only": true,
+  "exclude_paths": ["eng_other", "software_eng", "data_science", "it_cyber"],
+  "resume_text": "University of Oregon finance and marketing, multimedia minor. PwC tax intern, private client services. Student consulting group: client projects, market sizing, case competition. Oregon Blockchain Group prediction markets: on-chain research, Kalshi and Polymarket, prediction market fund. Built a Kalshi trading bot in Python: systematic, backtest, probability. Sales and outreach, fundraising."
+}
