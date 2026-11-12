@@ -85,11 +85,11 @@ export default function NetworkView({ companies }: { companies: Co[] }) {
               <div key={c.id} className="card space-y-2 p-3 text-sm">
                 <div className="flex justify-between gap-2">
                   <div>{c.link ? <a href={c.link} target="_blank" rel="noopener noreferrer" className="font-medium hover:text-accent">{c.name} ↗</a> : <span className="font-medium">{c.name}</span>}
-                    <div className="text-muted">{c.company} · {c.how}</div></div>
+                    <div className="text-muted">{c.company}, {c.how.toLowerCase()}</div></div>
                   <button className="text-xs text-muted hover:text-rose-600" onClick={() => setContacts(contacts.filter((x) => x.id !== c.id))}>Remove</button>
                 </div>
                 <select className="input !py-1 !text-xs" value={c.stage} onChange={(e) => update(c, { stage: e.target.value as OutStage })}>{OUT_STAGES.map((s) => <option key={s}>{s}</option>)}</select>
-                <div className="text-xs text-muted">Last touch {c.lastTouch}{c.jobId ? <> · <Link href={`/jobs/${c.jobId}`} className="text-accent">the role</Link></> : null}</div>
+                <div className="text-xs text-muted">Last touch {c.lastTouch}{c.jobId ? <>, <Link href={`/jobs/${c.jobId}`} className="text-accent">the role</Link></> : null}</div>
                 <textarea className="input !text-xs" rows={2} placeholder="Notes" value={c.notes ?? ""} onChange={(e) => update(c, { notes: e.target.value })} />
               </div>
             ))}
@@ -115,7 +115,7 @@ export default function NetworkView({ companies }: { companies: Co[] }) {
               <div className="flex justify-between"><Link href={`/companies/${co.slug}`} className="font-semibold hover:text-accent">{co.name}</Link><span className="text-muted">{co.open} open roles</span></div>
               <ul className="mt-2 space-y-1">{people.slice(0, 6).map((p) => (
                 <li key={p.url || p.name} className="flex justify-between gap-2">
-                  <a href={p.url} target="_blank" rel="noopener noreferrer" className="truncate hover:underline">{p.name} · <span className="text-muted">{p.position}</span></a>
+                  <a href={p.url} target="_blank" rel="noopener noreferrer" className="truncate hover:underline">{p.name} <span className="text-muted">{p.position}</span></a>
                   <button className="shrink-0 text-xs text-accent" onClick={() => add(p.name, co.name, "Connection", p.url)}>Track</button>
                 </li>))}</ul>
             </div>

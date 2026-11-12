@@ -7,7 +7,7 @@ export const metadata: Metadata = {
   description: "Internships, new grad, and entry-level roles matched to the career paths you care about, with a calendar that tells you when to apply and network.",
   manifest: "/manifest.webmanifest",
 };
-export const viewport: Viewport = { themeColor: "#0f766e", width: "device-width", initialScale: 1 };
+export const viewport: Viewport = { themeColor: "#2f5bea", width: "device-width", initialScale: 1 };
 
 export default function RootLayout({ children }: LayoutProps<"/">) {
   return (

@@ -23,3 +23,16 @@ export const description = (id: string) => load<Record<string, string>>("descrip
 
 export const pathById = () => new Map(paths().map((p) => [p.id, p]));
 export const jobById = (id: string) => jobs().find((j) => j.id === id);
+
+// Path names and families for coloring lines on the client
+export const pathInfo = () => Object.fromEntries(paths().map((p) => [p.id, { name: p.name, family: p.family }]));
+
+// Open US roles a student could realistically get, per path
+export const openByPath = () => {
+  const m: Record<string, number> = {};
+  for (const j of jobs()) {
+    if (j.reach === "reach" || !["US", "US + Non-US", "Remote"].includes(j.region)) continue;
+    for (const p of j.paths) m[p] = (m[p] ?? 0) + 1;
+  }
+  return m;
+};

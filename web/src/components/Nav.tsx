@@ -3,41 +3,53 @@ import Link from "next/link";
 import { usePathname } from "next/navigation";
 
 const LINKS = [
-  { href: "/", label: "Home", icon: "M3 11l9-8 9 8v9a1 1 0 01-1 1h-5v-6H9v6H4a1 1 0 01-1-1z" },
-  { href: "/feed", label: "Feed", icon: "M4 6h16M4 12h16M4 18h10" },
-  { href: "/search", label: "Search", icon: "M11 19a8 8 0 100-16 8 8 0 000 16zm10 2l-4.3-4.3" },
-  { href: "/tracker", label: "Tracker", icon: "M4 5h4v14H4zM10 5h4v9h-4zM16 5h4v6h-4z" },
-  { href: "/network", label: "Network", icon: "M16 11a4 4 0 10-8 0M3 21a7 7 0 0118 0M19 8a3 3 0 110 0" },
-  { href: "/calendar", label: "Calendar", icon: "M4 6h16v14H4zM4 10h16M9 3v4M15 3v4" },
+  { href: "/", label: "Home", icon: "M3.5 11 12 4l8.5 7v8.5a1 1 0 0 1-1 1H15v-6H9v6H4.5a1 1 0 0 1-1-1z" },
+  { href: "/feed", label: "Feed", icon: "M4 6.5h16M4 12h16M4 17.5h10" },
+  { href: "/search", label: "Search", icon: "M11 18.5a7.5 7.5 0 1 0 0-15 7.5 7.5 0 0 0 0 15zm9.5 2-4.2-4.2" },
+  { href: "/tracker", label: "Tracker", icon: "M4.5 4.5h4v15h-4zM10 4.5h4v10h-4zM15.5 4.5h4v6h-4z" },
+  { href: "/network", label: "Network", icon: "M9 11a3.5 3.5 0 1 0 0-7 3.5 3.5 0 0 0 0 7zM2.5 20a6.5 6.5 0 0 1 13 0M16 4.5a3.5 3.5 0 0 1 0 6.5M18 14a6.5 6.5 0 0 1 3.5 6" },
+  { href: "/calendar", label: "Calendar", icon: "M4 5.5h16v14.5H4zM4 10h16M8.5 3v4M15.5 3v4" },
 ];
+
+// The mark: three path lines meeting at a transfer stop
+export function Mark({ className = "h-7 w-7" }: { className?: string }) {
+  return (
+    <svg viewBox="0 0 32 32" className={className} aria-hidden>
+      <rect width="32" height="32" rx="9" fill="var(--accent)" />
+      <path d="M6 22h8l6-12h6" stroke="#fff" strokeWidth="3" fill="none" strokeLinecap="round" strokeLinejoin="round" />
+      <path d="M6 10h8" stroke="#ffffff" strokeOpacity=".55" strokeWidth="3" strokeLinecap="round" />
+      <circle cx="17" cy="16" r="3.2" fill="var(--accent)" stroke="#fff" strokeWidth="2" />
+    </svg>
+  );
+}
 
 export default function Nav() {
   const p = usePathname();
   const on = (h: string) => (h === "/" ? p === "/" : p.startsWith(h));
   return (
     <>
-      <header className="sticky top-0 z-20 border-b border-line bg-bg/90 backdrop-blur">
-        <div className="mx-auto flex max-w-6xl items-center gap-6 px-4 py-3">
-          <Link href="/" className="flex items-center gap-2 font-bold">
-            <span className="grid h-7 w-7 place-items-center rounded-lg bg-accent text-white">
-              <svg viewBox="0 0 24 24" className="h-4 w-4" fill="none" stroke="currentColor" strokeWidth="3"><path d="M5 15l4-4 3 3 6-7" strokeLinecap="round" strokeLinejoin="round" /></svg>
-            </span>
+      <header className="sticky top-0 z-20 border-b border-line bg-bg/85 backdrop-blur-md">
+        <div className="mx-auto flex max-w-6xl items-center gap-6 px-4 py-2.5">
+          <Link href="/" className="display flex items-center gap-2.5 text-[17px] font-bold tracking-tight">
+            <Mark />
             Career Engine
           </Link>
-          <nav className="hidden gap-1 sm:flex">
+          <nav className="hidden gap-0.5 sm:flex" aria-label="Main">
             {LINKS.slice(1).map((l) => (
-              <Link key={l.href} href={l.href} className={`rounded-lg px-3 py-1.5 text-sm font-medium ${on(l.href) ? "bg-accent-soft text-accent" : "text-muted hover:text-ink"}`}>
+              <Link key={l.href} href={l.href} aria-current={on(l.href) ? "page" : undefined}
+                className={`rounded-lg px-3 py-1.5 text-[14.5px] font-semibold ${on(l.href) ? "bg-card text-ink shadow-[0_0_0_1px_var(--line)]" : "text-muted hover:text-ink"}`}>
                 {l.label}
               </Link>
             ))}
           </nav>
-          <Link href="/onboarding" className="ml-auto text-sm text-muted hover:text-ink">Settings</Link>
+          <Link href="/onboarding" className="ml-auto text-sm font-semibold text-muted hover:text-ink">Your setup</Link>
         </div>
       </header>
-      <nav className="fixed inset-x-0 bottom-0 z-20 grid grid-cols-6 border-t border-line bg-card sm:hidden">
+      <nav className="fixed inset-x-0 bottom-0 z-20 grid grid-cols-6 border-t border-line bg-card/95 pb-[env(safe-area-inset-bottom)] backdrop-blur sm:hidden" aria-label="Main">
         {LINKS.map((l) => (
-          <Link key={l.href} href={l.href} className={`flex flex-col items-center gap-0.5 py-2 text-[10px] font-medium ${on(l.href) ? "text-accent" : "text-muted"}`}>
-            <svg viewBox="0 0 24 24" className="h-5 w-5" fill="none" stroke="currentColor" strokeWidth="1.8" strokeLinecap="round" strokeLinejoin="round"><path d={l.icon} /></svg>
+          <Link key={l.href} href={l.href} aria-current={on(l.href) ? "page" : undefined}
+            className={`flex flex-col items-center gap-0.5 py-2 text-[10.5px] font-semibold ${on(l.href) ? "text-accent" : "text-muted"}`}>
+            <svg viewBox="0 0 24 24" className="h-[22px] w-[22px]" fill="none" stroke="currentColor" strokeWidth="1.7" strokeLinecap="round" strokeLinejoin="round"><path d={l.icon} /></svg>
             {l.label}
           </Link>
         ))}

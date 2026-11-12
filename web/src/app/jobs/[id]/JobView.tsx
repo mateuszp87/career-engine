@@ -73,15 +73,15 @@ export default function JobView({ job, company, description, paths, seasons }: {
   return (
     <div className="grid gap-6 lg:grid-cols-[1fr_340px]">
       <div className="space-y-5">
-        <div className="card p-5">
+        <div className="panel p-5">
           <div className="flex gap-4">
             <FitRing fit={s.fit} />
             <div className="min-w-0 flex-1">
-              <h1 className="text-xl font-bold leading-snug">{job.title}</h1>
-              <div className="text-muted"><Link href={`/companies/${job.companySlug}`} className="font-medium text-ink hover:text-accent">{job.company}</Link> · {job.location || "Location not listed"}</div>
+              <h1 className="!text-[clamp(1.35rem,1.1rem+1vw,1.75rem)]">{job.title}</h1>
+              <div className="text-muted"><Link href={`/companies/${job.companySlug}`} className="font-semibold text-ink hover:text-accent">{job.company}</Link>, {job.location || "location not listed"}</div>
               <div className="mt-2 flex flex-wrap gap-1.5">
                 <ReachBadge reach={job.reach} years={job.years} />
-                {job.level && <span className="chip">{LEVEL_NAMES[job.level]}{job.term ? ` · ${job.term}` : ""}</span>}
+                {job.level && <span className="chip">{LEVEL_NAMES[job.level]}{job.term ? `, ${job.term}` : ""}</span>}
                 {left !== null && left >= 0 && <span className="chip">Closes in {left}d</span>}
                 {pay && <span className="chip">{pay}</span>}
                 {job.paths.map((p) => <Link key={p} href={`/paths/${p}`} className="chip hover:text-ink">{paths.find((x) => x.id === p)?.name ?? p}</Link>)}
@@ -98,7 +98,7 @@ export default function JobView({ job, company, description, paths, seasons }: {
           </p>
         </div>
 
-        <div className="card p-5">
+        <div className="panel p-5">
           <h2 className="font-semibold">Why it&apos;s a {s.fit}% fit</h2>
           <div className="mt-3 space-y-2">
             {parts.map(([label, v, max]) => (
@@ -109,11 +109,11 @@ export default function JobView({ job, company, description, paths, seasons }: {
               </div>
             ))}
           </div>
-          {s.reasons.length > 0 && <p className="mt-3 text-sm">{s.reasons.join(" · ")}</p>}
+          {s.reasons.length > 0 && <p className="mt-3 text-sm text-muted">{s.reasons.join(", ")}.</p>}
           {!profile && <p className="mt-3 text-sm text-muted"><Link href="/onboarding" className="text-accent">Set up your search</Link> to score this against your paths.</p>}
         </div>
 
-        <div className="card p-5">
+        <div className="panel p-5">
           <h2 className="font-semibold">The posting</h2>
           {description ? (
             <div className="mt-3 max-h-[600px] overflow-y-auto whitespace-pre-line text-sm leading-relaxed">{description}</div>
@@ -124,7 +124,7 @@ export default function JobView({ job, company, description, paths, seasons }: {
       </div>
 
       <aside className="space-y-5">
-        <div className="card p-5">
+        <div className="panel p-5">
           <h2 className="font-semibold">At a glance</h2>
           <p className="text-xs text-muted">Only what the posting says. Tap an answer to see the exact line.</p>
           <div className="mt-2">
@@ -138,14 +138,14 @@ export default function JobView({ job, company, description, paths, seasons }: {
           </div>
         </div>
 
-        <div className="card p-5">
+        <div className="panel p-5">
           <h2 className="font-semibold">Who to reach out to</h2>
           {known.length > 0 ? (
             <div className="mt-2 rounded-lg bg-accent-soft p-3 text-sm">
               <b>You know {known.length} {known.length === 1 ? "person" : "people"} at {job.company}.</b>
               <ul className="mt-1 space-y-1">{known.slice(0, 5).map((k) => (
                 <li key={k.url || k.name} className="flex items-center justify-between gap-2">
-                  <a href={k.url} target="_blank" rel="noopener noreferrer" className="truncate hover:underline">{k.name} · <span className="text-muted">{k.position}</span></a>
+                  <a href={k.url} target="_blank" rel="noopener noreferrer" className="truncate hover:underline">{k.name} <span className="text-muted">{k.position}</span></a>
                   <button className="text-xs text-accent" onClick={() => track(k.name, "Connection", k.url)}>Track</button>
                 </li>))}</ul>
             </div>
@@ -161,7 +161,7 @@ export default function JobView({ job, company, description, paths, seasons }: {
         </div>
 
         {timing.length > 0 && (
-          <div className="card p-5">
+          <div className="panel p-5">
             <h2 className="font-semibold">Timing for {path?.name}</h2>
             {timing.map((w) => (
               <div key={w.level} className="mt-2 text-sm">
@@ -175,7 +175,7 @@ export default function JobView({ job, company, description, paths, seasons }: {
         )}
 
         {company && (
-          <div className="card p-5">
+          <div className="panel p-5">
             <h2 className="font-semibold"><Link href={`/companies/${company.slug}`} className="hover:text-accent">{company.name}</Link></h2>
             <div className="mt-2 text-sm">
               {company.industry && <Fact label="Industry" value={company.industry} />}

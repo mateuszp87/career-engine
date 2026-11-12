@@ -26,13 +26,13 @@ export default async function Page({ params }: PageProps<"/paths/[id]">) {
   return (
     <div className="grid gap-6 lg:grid-cols-[1fr_320px]">
       <div className="space-y-5">
-        <div className="card p-5">
+        <div className="panel p-5">
           <div className="text-sm text-muted">{p.family}</div>
           <h1 className="text-2xl font-bold">{p.name}</h1>
           <p className="mt-2 text-sm"><span className="text-muted">Titles look like:</span> {p.searchTerms.join(", ")}</p>
           {p.resumeSignals.length > 0 && <p className="mt-1 text-sm"><span className="text-muted">What recruiters look for:</span> {p.resumeSignals.join(", ")}</p>}
         </div>
-        <div className="card p-5">
+        <div className="panel p-5">
           <div className="flex items-baseline justify-between"><h2 className="font-semibold">Open in the US ({roles.length})</h2><Link className="text-sm text-accent" href={`/search?path=${id}`}>Filter these</Link></div>
           <RoleList jobs={roles.slice(0, 60)} show="title" />
         </div>

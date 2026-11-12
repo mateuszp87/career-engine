@@ -23,17 +23,17 @@ export default async function Page({ params }: PageProps<"/companies/[slug]">) {
   return (
     <div className="grid gap-6 lg:grid-cols-[1fr_320px]">
       <div className="space-y-5">
-        <div className="card p-5">
+        <div className="panel p-5">
           <h1 className="text-2xl font-bold">{name}</h1>
-          <p className="text-muted">{[c?.industry, c?.size].filter(Boolean).join(" · ")}</p>
+          <p className="text-muted">{[c?.industry, c?.size].filter(Boolean).join(", ")}</p>
           <div className="mt-3 flex flex-wrap gap-1.5">{(c?.paths ?? []).map((p) => <Link key={p} href={`/paths/${p}`} className="chip hover:text-ink">{pathName.get(p) ?? p}</Link>)}</div>
         </div>
-        <div className="card p-5">
+        <div className="panel p-5">
           <h2 className="font-semibold">Open roles for students and early career ({us.length})</h2>
           <RoleList jobs={us} />
         </div>
         {other.length > 0 && (
-          <details className="card p-5"><summary className="cursor-pointer font-semibold">Other roles: outside the US or a reach ({other.length})</summary><RoleList jobs={other} /></details>
+          <details className="panel p-5"><summary className="cursor-pointer font-semibold">Other roles: outside the US or a reach ({other.length})</summary><RoleList jobs={other} /></details>
         )}
       </div>
       <aside className="space-y-5">

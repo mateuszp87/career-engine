@@ -5,13 +5,14 @@ import JobCard from "@/components/JobCard";
 import { useSearch } from "@/components/useSearch";
 import { CITIES, LEVEL_NAMES } from "@/lib/score";
 import { useProfile } from "@/lib/store";
+import type { PathInfo } from "@/lib/lines";
 import { EMPTY_FILTERS, REACH, type Filters, type Level, type Reach } from "@/lib/types";
 
 type P = { id: string; name: string; family: string };
 const SIZES = ["Startup", "Growth", "Mid", "Large"];
 const EXAMPLES = ["bizops new grad sf", "corp dev", "crypto bd", "strategy and operations nyc", "fintech sales seattle", "federal policy internship"];
 
-export default function Search({ paths, industries }: { paths: P[]; industries: string[] }) {
+export default function Search({ paths, info, industries }: { paths: P[]; info: PathInfo; industries: string[] }) {
   const sp = useSearchParams();
   const [profile, , ready] = useProfile();
   const [input, setInput] = useState(sp.get("q") ?? "");
@@ -39,7 +40,7 @@ export default function Search({ paths, industries }: { paths: P[]; industries: 
         {(Object.keys(REACH) as Reach[]).map((r) => (
           <label key={r} className="flex items-start gap-2" title={REACH[r].help}>
             <input type="checkbox" className="mt-1" checked={f.reach.includes(r)} onChange={() => flip("reach", r)} />
-            <span><span className={`mr-1 inline-block h-2 w-2 rounded-full ${REACH[r].dot}`} />{REACH[r].label}<span className="block text-xs text-muted">{REACH[r].help}</span></span>
+            <span>{REACH[r].label}<span className="block text-xs text-muted">{REACH[r].help}</span></span>
           </label>
         ))}</div>
       <div className="space-y-2"><div className="label">Level</div>
@@ -103,7 +104,7 @@ export default function Search({ paths, industries }: { paths: P[]; industries: 
           </div>
           {open && <div className="card p-4 lg:hidden">{filters}</div>}
           {error && <div className="card p-4 text-rose-600">{error}</div>}
-          {res?.rows.map((j) => <JobCard key={j.id} job={j} pathName={(id) => name[id] ?? id} />)}
+          {res?.rows.map((j) => <JobCard key={j.id} job={j} info={info} />)}
           {res && res.total === 0 && <div className="card p-6 text-center text-muted">No roles match. Loosen a filter or try a broader word.</div>}
           {res && res.total > 30 && (
             <div className="flex items-center justify-center gap-3 pt-2">

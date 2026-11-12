@@ -32,7 +32,7 @@ export default function Tracker() {
       <div className="flex flex-wrap items-end justify-between gap-3">
         <div>
           <h1 className="text-2xl font-bold">Tracker</h1>
-          <p className="text-sm text-muted">{apps.length} roles · {apps.filter((a) => a.stage !== "Saved" && a.stage !== "Closed").length} active. Saving a role adds its deadline to your calendar.</p>
+          <p className="text-sm text-muted">{apps.length} {apps.length === 1 ? "role" : "roles"}, {apps.filter((a) => a.stage !== "Saved" && a.stage !== "Closed").length} active. Saving a role adds its deadline to your calendar.</p>
         </div>
         <button className="btn" onClick={() => setAdding(!adding)}>+ Add a role from somewhere else</button>
       </div>
