@@ -24,7 +24,7 @@ import requests
 ROOT = os.path.dirname(os.path.abspath(__file__))
 DATA = os.path.join(ROOT, "data")
 JOB_FIELDS = ["key", "company", "ats", "job_id", "title", "location", "department", "level",
-              "url", "posted", "first_seen", "closed_on", "reopened"]
+              "url", "posted", "first_seen", "closed_on", "reopened", "closes"]
 
 S = requests.Session()
 S.headers["User-Agent"] = "career-engine/0.1 (student project; reads public job boards once a day)"
@@ -46,6 +46,21 @@ def level_of(title):
     if NEWGRAD.search(title):
         return "new_grad"
     if ENTRY.search(title):
+        return "entry"
+    return ""
+
+
+def fed_level(dept):
+    """USAJOBS jobs rarely say 'intern' in the title; the hiring path and grade say it instead."""
+    d = (dept or "").lower()
+    if "hiring:" not in d:
+        return ""
+    if "student" in d:
+        return "intern"
+    if "graduates" in d:
+        return "new_grad"
+    m = re.search(r"\bgs-0?(\d+)", d)
+    if m and int(m.group(1)) <= 7:
         return "entry"
     return ""
 
@@ -241,9 +256,58 @@ def workday_description(detail_url):
         return ""
 
 
+USAJOBS_KEY = os.environ.get("USAJOBS_API_KEY", "").strip()
+USAJOBS_EMAIL = os.environ.get("USAJOBS_EMAIL", "").strip()
+# Each board is one USAJOBS search. "student" and "graduates" are the hiring paths for current
+# students and recent grads (Pathways); "gs5-9" is every open-to-the-public GS-5 to GS-9 job.
+USAJOBS_SEARCHES = {
+    "student": {"HiringPath": "student"},
+    "graduates": {"HiringPath": "graduates"},
+    "gs5-9": {"HiringPath": "public", "PayGradeLow": "05", "PayGradeHigh": "09"},
+}
+
+
+def usajobs(b):
+    """Federal jobs from the official USAJOBS search API (needs a free key from developer.usajobs.gov)."""
+    params = dict(USAJOBS_SEARCHES[b], ResultsPerPage=500)
+    headers = {"Host": "data.usajobs.gov", "User-Agent": USAJOBS_EMAIL, "Authorization-Key": USAJOBS_KEY}
+    out, page = [], 1
+    while page <= 40:
+        d = get("https://data.usajobs.gov/api/search", params=dict(params, Page=page), headers=headers).json()
+        res = d.get("SearchResult", {})
+        items = res.get("SearchResultItems", [])
+        for it in items:
+            m = it.get("MatchedObjectDescriptor", {})
+            ua = (m.get("UserArea") or {}).get("Details") or {}
+            paths = ua.get("HiringPath") or []
+            grade = ""
+            if m.get("JobGrade"):
+                g = m["JobGrade"][0].get("Code", "")
+                lo, hi = ua.get("LowGrade", ""), ua.get("HighGrade", "")
+                grade = f"{g}-{lo}" + (f"/{hi}" if hi and hi != lo else "")
+            agency = m.get("OrganizationName") or m.get("DepartmentName") or "Federal government"
+            dept = " · ".join(x for x in [m.get("DepartmentName", ""), "hiring: " + ",".join(paths) if paths else "",
+                                          grade] if x)
+            pay = ""
+            rem = (m.get("PositionRemuneration") or [{}])[0]
+            if rem.get("MinimumRange"):
+                pay = f"Pay: ${float(rem['MinimumRange']):,.0f} to ${float(rem.get('MaximumRange') or 0):,.0f} {rem.get('RateIntervalCode', '')}\n"
+            j = job(it.get("MatchedObjectId") or m.get("PositionID"), m.get("PositionTitle"),
+                    m.get("PositionLocationDisplay"), m.get("PositionURI"),
+                    m.get("PublicationStartDate"), dept, pay + (ua.get("JobSummary") or m.get("QualificationSummary") or ""))
+            j["company"] = agency
+            j["closes"] = (m.get("ApplicationCloseDate") or "")[:10]
+            out.append(j)
+        total_pages = int(res.get("UserArea", {}).get("NumberOfPages") or 1)
+        if page >= total_pages or not items:
+            break
+        page += 1
+    return out
+
+
 FETCHERS = {"Greenhouse": greenhouse, "Lever": lever, "Ashby": ashby, "SmartRecruiters": smartrecruiters,
             "Rippling ATS": rippling, "Recruitee": recruitee, "Breezy": breezy, "Workable": workable,
-            "BambooHR": bamboohr, "Workday": workday}
+            "BambooHR": bamboohr, "Workday": workday, "USAJOBS": usajobs}
 
 
 def pull(feed):
@@ -279,6 +343,12 @@ def main():
         want = {x.strip().lower() for x in a.only.split(",")}
         feeds = [f for f in feeds if f["company"].lower() in want]
 
+    if not (USAJOBS_KEY and USAJOBS_EMAIL):
+        skipped = [f for f in feeds if f["ats"] == "USAJOBS"]
+        if skipped:
+            print(f"Skipping {len(skipped)} USAJOBS searches: set USAJOBS_API_KEY and USAJOBS_EMAIL to turn them on.")
+        feeds = [f for f in feeds if f["ats"] != "USAJOBS"]
+
     known = {r["key"]: r for r in read_csv(os.path.join(DATA, "jobs.csv"))}
     with cf.ThreadPoolExecutor(12) as ex:
         results = list(ex.map(pull, feeds))
@@ -296,16 +366,17 @@ def main():
         for j in jobs:
             key = f"{feed['ats']}:{feed['board']}:{j['job_id']}"
             live.add(key)
-            lvl = level_of(j["title"])
+            lvl = level_of(j["title"]) or fed_level(j["department"])
             row = known.get(key)
+            jco = j.get("company") or co
             if row is None:
-                known[key] = {"key": key, "company": co, "ats": feed["ats"], "job_id": j["job_id"],
+                known[key] = {"key": key, "company": jco, "ats": feed["ats"], "job_id": j["job_id"],
                               "title": j["title"], "location": j["location"], "department": j["department"],
                               "level": lvl, "url": j["url"], "posted": j["posted"], "first_seen": today,
-                              "closed_on": "", "reopened": "0"}
+                              "closed_on": "", "reopened": "0", "closes": j.get("closes", "")}
                 new += 1
                 if lvl:
-                    new_student.append({"key": key, "company": co, "title": j["title"], "location": j["location"],
+                    new_student.append({"key": key, "company": jco, "title": j["title"], "location": j["location"],
                                         "url": j["url"], "level": lvl, "path_ids": feed["path_ids"],
                                         "description": text_of(j["desc"])[:12000],
                                         "detail": j.get("detail", "")})
@@ -315,7 +386,7 @@ def main():
                     row["reopened"] = str(int(row["reopened"] or 0) + 1)
                     reopened += 1
                 row.update(title=j["title"], location=j["location"], department=j["department"],
-                           level=lvl, url=j["url"])
+                           level=lvl, url=j["url"], closes=j.get("closes", row.get("closes") or ""))
         partial = getattr(jobs, "partial", False)
         if not partial:  # a board that only shows some postings can't tell us what closed
             for key, row in known.items():

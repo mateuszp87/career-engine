@@ -23,6 +23,13 @@ Workable, BambooHR, and Workday. The first nine are public feeds that companies 
 their own career pages. Workday has no official feed: the fetcher reads the same job list the
 public career page loads, 20 postings at a time, once a day.
 
+Federal jobs come from the official USAJOBS search API, in three searches: the student hiring
+path, the recent graduates hiring path (Pathways), and open-to-the-public GS-5 to GS-9 roles.
+Each job is listed under its agency and keeps its application close date in `closes`. These
+searches need two repository secrets, `USAJOBS_API_KEY` (free from developer.usajobs.gov) and
+`USAJOBS_EMAIL` (the email the key was issued to). Without them the fetcher skips USAJOBS and
+runs everything else.
+
 ## Rules it follows
 
 - A posting is marked closed only when its feed loaded fine and the posting is gone. If a
@@ -102,6 +109,5 @@ For Workday, the board ID is `host/tenant/site`, taken from the career site's ad
 
 - More Workday companies, and custom career sites (Goldman, JPMorgan, McKinsey, Google, and
   others that run their own systems)
-- USAJOBS for federal roles
 - AI tagging for path, level, term, class year, and sponsorship
 - Moving the data into a real database (Supabase) once the app needs it

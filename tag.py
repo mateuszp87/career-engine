@@ -10,6 +10,8 @@ for AI tagging to fill in later.
 """
 import csv, os, re
 
+from fetch import fed_level
+
 ROOT = os.path.dirname(os.path.abspath(__file__))
 DATA = os.path.join(ROOT, "data")
 
@@ -101,6 +103,23 @@ RULES = [
     ("gov_consulting", r"federal (consult|civilian|practice)|public sector (consult|advisory)|\bgovcon\b|mission (engagement|analyst)"),
     ("gov_statistics", r"statistician|survey (methodolog|statistic)"),
 ]
+FEDERAL = [
+    ("fed_program_analysis", r"management (and|&) program analyst|program analyst|management analyst|program specialist"),
+    ("gov_budget", r"budget (analyst|specialist|officer)|financial management (analyst|specialist)|financial administrat"),
+    ("gov_audit", r"\bauditor\b|inspector general|audit(ing)? specialist"),
+    ("tax_enforcement", r"revenue (agent|officer)|tax (examiner|specialist|compliance)"),
+    ("fin_crimes", r"financial (investigator|crimes)|criminal investigator(?=.*(irs|treasury|financ))"),
+    ("fed_law_enforcement", r"special agent|border patrol|criminal investigator|police officer|deputy u\.?s\.? marshal|"
+                            r"correctional officer|customs and border|federal air marshal"),
+    ("gov_contracting", r"contract specialist|contracting officer|procurement analyst|acquisition specialist|purchasing agent"),
+    ("grants_mgmt", r"grants? (management )?specialist|grants? (analyst|officer)"),
+    ("public_affairs", r"public affairs specialist"),
+    ("gov_tech_cyber", r"information technology specialist|\bit specialist"),
+    ("intl_development", r"international (trade|relations|program) specialist|foreign affairs"),
+    ("fin_regulation", r"financial institution examiner|securities compliance|bank examiner"),
+    ("gov_statistics", r"\bstatistician\b|mathematical statistician"),
+]
+RULES[:0] = FEDERAL
 RULES.append(("customer_ops", r"customer experience|customer support|customer operations|support (specialist|associate|"
                              r"agent|representative)|community (associate|manager)|member services"))
 RULES.append(("eng_other", r"engineer|technician|mechanic|machinist|drafter|\bcad\b|fabricat|assembl|welder|"
@@ -275,7 +294,7 @@ def main():
              "paths": ", ".join(paths_of(r["title"], r["department"], company_paths.get(r["company"], ""))),
              "region": region_of(r["location"], r["url"], r["title"]),
              "degree": degree_of(r["title"]),
-             "level": level_of(r["title"]),
+             "level": level_of(r["title"]) or fed_level(r["department"]),
              "term": term_of(r["title"]),
              "class_year": class_of(r["title"])}
         tags.append(t)
