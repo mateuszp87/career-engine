@@ -1,0 +1,114 @@
+"""Export the engine's data into the JSON files the website reads (web/data/).
+
+    python tools/export_web.py
+
+This is the bridge until the data moves to Supabase: the site reads these files at build and
+request time. Only student roles are exported (intern, new grad, entry), with their tags,
+plus the path map, company facts, and DOL salary and sponsorship data.
+"""
+import csv, glob, gzip, json, os, re
+
+ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
+DATA = os.path.join(ROOT, "data")
+OUT = os.path.join(ROOT, "web", "data")
+
+
+def load(name):
+    with open(os.path.join(DATA, name), newline="", encoding="utf-8") as f:
+        return list(csv.DictReader(f))
+
+
+def split(s):
+    return [x.strip() for x in (s or "").split(",") if x.strip()]
+
+
+def slug(s):
+    return re.sub(r"[^a-z0-9]+", "-", s.lower()).strip("-")
+
+
+def clean_name(n):
+    n = re.sub(r"\b(inc|llc|l\.?l\.?c|ltd|corp|corporation|co|company|l\.?p|llp|n\.?a|holdings?|group|services|"
+               r"the|us|usa|u\.s\.)\b\.?", " ", n.lower().replace("&", "and"))
+    return re.sub(r"[^a-z0-9]", "", n)
+
+
+def main():
+    os.makedirs(OUT, exist_ok=True)
+    jobs = {r["key"]: r for r in load("jobs.csv") if not r["closed_on"]}
+    tags = {t["key"]: t for t in load("tags.csv")}
+    feeds = load("feeds.csv")
+    meta = {f["company"]: f for f in feeds}
+
+    # Descriptions saved for student roles (newest file wins)
+    desc = {}
+    for p in sorted(glob.glob(os.path.join(DATA, "descriptions", "*.jsonl.gz"))):
+        with gzip.open(p, "rt", encoding="utf-8") as f:
+            for line in f:
+                d = json.loads(line)
+                if d.get("description"):
+                    desc[d["key"]] = d["description"][:8000]
+
+    # Tracking start per company, so "new" means new since we started watching it
+    tracked = {}
+    for r in load("jobs.csv"):
+        c = r["company"]
+        if r["first_seen"] and (c not in tracked or r["first_seen"] < tracked[c]):
+            tracked[c] = r["first_seen"]
+
+    out_jobs, descs = [], {}
+    for k, t in tags.items():
+        j = jobs.get(k)
+        if not j or not t["level"]:
+            continue
+        jid = re.sub(r"[^A-Za-z0-9]+", "-", k).strip("-")[-80:]
+        out_jobs.append({
+            "id": jid, "company": j["company"], "companySlug": slug(j["company"]), "title": j["title"],
+            "level": t["level"], "degree": t["degree"], "paths": split(t["paths"]), "region": t["region"],
+            "term": t["term"], "classYear": t["class_year"], "location": j["location"],
+            "department": j["department"], "firstSeen": j["first_seen"], "posted": j["posted"],
+            "closes": j.get("closes", ""), "url": j["url"], "reopened": int(j["reopened"] or 0),
+            "isNew": j["first_seen"] > tracked.get(j["company"], "9999"),
+            "industry": meta.get(j["company"], {}).get("industry", "Federal Government" if j["ats"] == "USAJOBS" else ""),
+            "size": meta.get(j["company"], {}).get("size", ""),
+            "source": j["ats"],
+        })
+        if k in desc:
+            descs[jid] = desc[k]
+
+    paths = []
+    for p in load("paths.csv"):
+        paths.append({"id": p["id"], "name": p["name"], "family": p["family"], "adjacent": split(p["adjacent"]),
+                      "searchTerms": split(p["search_terms"]), "resumeSignals": split(p["resume_signals"])})
+    seasons = load("seasons.csv")
+
+    dol = {}
+    for e in load("dol_employers.csv"):
+        dol[clean_name(e["employer"])] = e
+    companies = {}
+    for f in feeds:
+        c = f["company"]
+        d = dol.get(clean_name(c), {})
+        companies[slug(c)] = {
+            "name": c, "slug": slug(c), "size": f["size"], "industry": f["industry"], "paths": split(f["path_ids"]),
+            "source": f["ats"], "entrySalary": d.get("median_entry_salary", ""),
+            "visaFilings": d.get("business_filings", ""), "entryFilings": d.get("entry_level_filings", ""),
+        }
+    for j in out_jobs:  # agencies from USAJOBS get a company page too
+        companies.setdefault(j["companySlug"], {"name": j["company"], "slug": j["companySlug"], "size": "Large",
+                                                "industry": j["industry"], "paths": [], "source": j["source"],
+                                                "entrySalary": "", "visaFilings": "", "entryFilings": ""})
+
+    runs = load("runs.csv")
+    stats = {"asOf": runs[-1]["date"], "openRoles": int(runs[-1]["open"]), "studentRoles": len(out_jobs),
+             "companies": len({f["company"] for f in feeds})}
+
+    for name, obj in [("jobs", out_jobs), ("paths", paths), ("seasons", seasons), ("companies", companies),
+                      ("descriptions", descs), ("stats", stats)]:
+        with open(os.path.join(OUT, f"{name}.json"), "w", encoding="utf-8") as f:
+            json.dump(obj, f, ensure_ascii=False, separators=(",", ":"))
+    print(f"{len(out_jobs)} student roles, {len(descs)} with descriptions, {len(companies)} companies, "
+          f"{len(paths)} paths")
+
+
+if __name__ == "__main__":
+    main()

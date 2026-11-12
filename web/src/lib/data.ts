@@ -1,0 +1,25 @@
+import "server-only";
+import fs from "node:fs";
+import path from "node:path";
+import type { Company, Job, Path, Season } from "./types";
+
+// Data exported nightly by tools/export_web.py. Read once per server process.
+const DIR = path.join(process.cwd(), "data");
+const cache = new Map<string, unknown>();
+
+function load<T>(name: string): T {
+  if (!cache.has(name)) {
+    cache.set(name, JSON.parse(fs.readFileSync(path.join(DIR, `${name}.json`), "utf8")));
+  }
+  return cache.get(name) as T;
+}
+
+export const jobs = () => load<Job[]>("jobs");
+export const paths = () => load<Path[]>("paths");
+export const seasons = () => load<Season[]>("seasons");
+export const companies = () => load<Record<string, Company>>("companies");
+export const stats = () => load<{ asOf: string; openRoles: number; studentRoles: number; companies: number }>("stats");
+export const description = (id: string) => load<Record<string, string>>("descriptions")[id] ?? "";
+
+export const pathById = () => new Map(paths().map((p) => [p.id, p]));
+export const jobById = (id: string) => jobs().find((j) => j.id === id);
