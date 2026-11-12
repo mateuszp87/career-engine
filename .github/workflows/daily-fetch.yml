@@ -15,7 +15,7 @@ concurrency:
 jobs:
   fetch:
     runs-on: ubuntu-latest
-    timeout-minutes: 30
+    timeout-minutes: 45
     steps:
       - uses: actions/checkout@v4
       - uses: actions/setup-python@v5
@@ -28,10 +28,16 @@ jobs:
           USAJOBS_API_KEY: ${{ secrets.USAJOBS_API_KEY }}
           USAJOBS_EMAIL: ${{ secrets.USAJOBS_EMAIL }}
       - run: python tag.py
+      - run: python tools/export_web.py
+      - name: Load into Supabase
+        run: python tools/load_supabase.py
+        env:
+          SUPABASE_URL: ${{ secrets.SUPABASE_URL }}
+          SUPABASE_SERVICE_KEY: ${{ secrets.SUPABASE_SERVICE_KEY }}
       - name: Save today's data
         run: |
           git config user.name "career-engine bot"
           git config user.email "actions@users.noreply.github.com"
-          git add data
+          git add data web/data
           git diff --cached --quiet || git commit -m "Daily fetch $(date -u +%F)"
           git push
