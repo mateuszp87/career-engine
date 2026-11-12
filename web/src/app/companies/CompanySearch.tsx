@@ -96,7 +96,7 @@ export default function CompanySearch({ rows, paths, today }: { rows: CoRow[]; p
       </div>
       <input className="input !py-3 !text-base" value={q} onChange={(e) => { setQ(e.target.value); setShown(PAGE); }} placeholder="Ramp, fintech, rotational program, strategy analyst…" aria-label="Search companies" />
 
-      <div className="grid gap-5 lg:grid-cols-[250px_minmax(0,1fr)]">
+      <div className="grid grid-cols-1 gap-5 lg:grid-cols-[250px_minmax(0,1fr)]">
         <aside className="panel h-fit space-y-5 p-4 text-sm lg:sticky lg:top-4">
           <div className="space-y-1.5"><div className="label">Hiring</div>
             {HIRING.map(([v, l]) => <label key={v} className="flex gap-2"><input type="radio" name="hiring" checked={hiring === v} onChange={() => { setHiring(v); setShown(PAGE); }} />{l}</label>)}
@@ -132,14 +132,14 @@ export default function CompanySearch({ rows, paths, today }: { rows: CoRow[]; p
             </select>
           </div>
           {out.length === 0 && <div className="card p-6 text-center text-muted">No companies match. Try &ldquo;Include not hiring&rdquo; or fewer filters.</div>}
-          <ul className="grid gap-3 xl:grid-cols-2">
+          <ul className="grid grid-cols-1 gap-3 xl:grid-cols-2">
             {out.slice(0, shown).map((r) => {
               const overlap = r.paths.filter((p) => mine.has(p));
               return (
-                <li key={r.slug} className="card relative flex gap-3 p-4 hover:border-accent">
+                <li key={r.slug} className="card relative flex min-w-0 gap-3 p-4 hover:border-accent">
                   <Logo name={r.name} domain={r.domain} size={44} />
                   <div className="min-w-0 flex-1">
-                    <div className="flex items-baseline justify-between gap-2">
+                    <div className="flex min-w-0 flex-wrap items-baseline justify-between gap-x-2 gap-y-1">
                       <Link href={`/companies/${r.slug}`} className="truncate font-semibold after:absolute after:inset-0">{r.name}</Link>
                       {r.fresh > 0 && <span className="shrink-0 rounded-full bg-emerald-100 px-2 text-xs font-semibold text-emerald-800 dark:bg-emerald-900/40 dark:text-emerald-300">{r.fresh} new this week</span>}
                     </div>

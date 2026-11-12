@@ -75,10 +75,10 @@ export default function Nav() {
             : <Link href="/account" className="btn !py-1.5">Sign in</Link>)}
         </div>
       </header>
-      <nav className="fixed inset-x-0 bottom-0 z-20 grid grid-cols-6 border-t border-line bg-card/95 pb-[env(safe-area-inset-bottom)] backdrop-blur lg:hidden" aria-label="Main">
+      <nav className="fixed inset-x-0 bottom-0 z-20 grid grid-cols-7 border-t border-line bg-card/95 pb-[env(safe-area-inset-bottom)] backdrop-blur lg:hidden" aria-label="Main">
         {LINKS.map((l) => (
           <Link key={l.href} href={l.href} aria-current={on(l.href) ? "page" : undefined}
-            className={`flex flex-col items-center gap-0.5 py-2 text-[10.5px] font-semibold ${on(l.href) ? "text-accent" : "text-muted"}`}>
+            className={`flex min-w-0 flex-col items-center gap-0.5 truncate py-2 text-[10px] font-semibold ${on(l.href) ? "text-accent" : "text-muted"}`}>
             <Icon d={l.icon} />{l.label}
           </Link>
         ))}

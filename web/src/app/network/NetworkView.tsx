@@ -80,7 +80,7 @@ export default function NetworkView({ companies, pathNames }: { companies: Co[];
       </section>
       {due.length > 0 && <div className="card border-amber-400 p-4 text-sm"><b>{due.length} follow-up{due.length > 1 ? "s" : ""} due:</b> {due.map((c) => `${c.name} (${c.company})`).join(", ")}. A short bump after a week is normal.</div>}
 
-      <div className="flex gap-1.5">
+      <div className="flex flex-wrap gap-1.5">
         {([["people", `Outreach (${contacts.length})`], ["known", `People you know (${conns.length})`], ["templates", "Message templates"]] as const).map(([k, l]) => (
           <button key={k} className={`chip !px-3 !py-1 !text-sm ${tab === k ? "chip-on" : ""}`} onClick={() => setTab(k)}>{l}</button>
         ))}

@@ -48,25 +48,27 @@ export default function Tracker() {
         </div>
       )}
       {ready && !apps.length && <div className="card p-8 text-center text-muted">Nothing tracked yet. Hit Save on any role in your <Link href="/feed" className="text-accent">feed</Link>.</div>}
-      <div className="grid gap-3 overflow-x-auto pb-2 md:grid-cols-3 xl:grid-cols-6">
+      {/* A board that scrolls sideways instead of squeezing six columns into one screen */}
+      <div className="-mx-4 flex snap-x snap-mandatory gap-3 overflow-x-auto px-4 pb-3 sm:mx-0 sm:px-0">
         {STAGES.map((st) => {
           const list = apps.filter((a) => a.stage === st);
           return (
-            <div key={st} className="min-w-[220px] space-y-2">
-              <div className="label">{st} ({list.length})</div>
+            <div key={st} className="w-[min(82vw,272px)] shrink-0 snap-start space-y-2 rounded-2xl bg-sunk/60 p-2">
+              <div className="flex items-center justify-between px-1.5 pt-1"><span className="label">{st}</span><span className="text-xs font-semibold text-muted">{list.length}</span></div>
+              {!list.length && <div className="rounded-xl border border-dashed border-line px-3 py-6 text-center text-xs text-faint">Nothing here yet</div>}
               {list.map((a) => {
                 const left = daysLeft(a.closes);
                 return (
-                  <div key={a.jobId} className="card space-y-2 p-3 text-sm">
-                    <div>
-                      {a.jobId.startsWith("manual-") ? <div className="font-medium">{a.title}</div> : <Link href={`/jobs/${a.jobId}`} className="font-medium hover:text-accent">{a.title}</Link>}
-                      <div className="text-muted">{a.company}</div>
+                  <div key={a.jobId} className="card min-w-0 space-y-2 p-3 text-sm">
+                    <div className="min-w-0">
+                      {a.jobId.startsWith("manual-") || a.jobId.startsWith("mail-") ? <div className="line-clamp-3 font-medium">{a.title}</div> : <Link href={`/jobs/${a.jobId}`} className="line-clamp-3 font-medium hover:text-accent">{a.title}</Link>}
+                      <div className="truncate text-muted">{a.company}</div>
                     </div>
-                    {left !== null && st === "Saved" && <div className={`text-xs ${left <= 7 ? "text-rose-600" : "text-muted"}`}>{left < 0 ? "Deadline passed" : `Closes in ${left} days`}</div>}
-                    {a.appliedOn && <div className="text-xs text-muted">Applied {a.appliedOn}</div>}
-                    <select className="input !py-1 !text-xs" value={a.stage} onChange={(e) => move(a, e.target.value as Stage)}>{STAGES.map((s) => <option key={s}>{s}</option>)}</select>
-                    <textarea className="input !text-xs" rows={2} placeholder="Notes: referral from…, OA due…" value={a.notes ?? ""} onChange={(e) => note(a, e.target.value)} />
-                    <div className="flex justify-between text-xs">
+                    {left !== null && st === "Saved" && <div className={`text-xs ${left <= 7 ? "text-rose-600" : "text-muted"}`}>{left < 0 ? "Deadline passed" : left === 0 ? "Closes today" : `Closes in ${left} ${left === 1 ? "day" : "days"}`}</div>}
+                    {a.appliedOn && st !== "Saved" && <div className="text-xs text-muted">Applied {a.appliedOn}</div>}
+                    <select aria-label="Stage" className="input w-full !py-1 !text-xs" value={a.stage} onChange={(e) => move(a, e.target.value as Stage)}>{STAGES.map((s) => <option key={s}>{s}</option>)}</select>
+                    <textarea aria-label="Notes" className="input w-full resize-y !text-xs" rows={2} placeholder="Notes: referral from…, OA due…" value={a.notes ?? ""} onChange={(e) => note(a, e.target.value)} />
+                    <div className="flex items-center justify-between gap-2 text-xs">
                       {a.url ? <a href={a.url} target="_blank" rel="noopener noreferrer" className="text-accent">Posting ↗</a> : <span />}
                       <button className="text-muted hover:text-rose-600" onClick={() => remove(a)}>Remove</button>
                     </div>

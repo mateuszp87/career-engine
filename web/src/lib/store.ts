@@ -116,7 +116,13 @@ export interface Connection {
   url: string;
 }
 
-export const useProfile = () => useStored<Profile | null>("ce.profile", null);
+// Profiles saved by older versions can miss newer fields; fill them so no page trips over a missing list
+const PROFILE_DEFAULTS: Profile = { name: "", school: "", classYear: "", levels: [], paths: [], showAdjacent: true, cities: [], remoteOk: true, industries: [], companies: [], needsSponsorship: false, usOnly: true, majors: [] };
+export const useProfile = () => {
+  const [p, set, ready] = useStored<Profile | null>("ce.profile", null);
+  const v = useMemo(() => (p ? { ...PROFILE_DEFAULTS, ...p } : null), [p]);
+  return [v, set, ready] as const;
+};
 export const useApps = () => useStored<Application[]>("ce.apps", []);
 export const useCal = () => useStored<CalItem[]>("ce.cal", []);
 export const useContacts = () => useStored<Contact[]>("ce.contacts", []);
