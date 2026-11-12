@@ -755,3 +755,52 @@ Carlyle,Large,Investment Management,"pe, private_credit",Workday,carlyle.wd1.myw
 Oliver Wyman,Large,Professional Services (Big 4 & Advisory),"mgmt_consulting, risk_compliance",Workday,mmc.wd1.myworkdayjobs.com/mmc/Careers
 Mastercard (Campus),Large,Fintech & Payments,"fpa, bizops, product_mgmt, rotational_program",Workday,mastercard.wd1.myworkdayjobs.com/mastercard/Campus
 New York City government,Large,State & Local Government,"state_local_gov, public_finance, urban_planning, public_policy",NYC Jobs,kpav-sd4t
+Public,Growth,Fintech & Payments,"product_mgmt, customer_ops, growth_marketing",Greenhouse,public
+Lyra Health,Growth,Healthcare & Life Sciences,"psych_social, healthcare_clinical, sales_dev",Lever,lyrahealth
+Sword Health,Growth,Healthcare & Life Sciences,"healthcare_clinical, ops_supply_chain",Greenhouse,swordhealth
+Abnormal Security,Growth,Cybersecurity,"sales_dev, account_exec, it_cyber",Greenhouse,abnormalsecurity
+Snyk,Growth,Cybersecurity,"sales_dev, account_exec, it_cyber",Ashby,snyk
+Motive,Large,Transportation & Logistics,"sales_dev, account_exec, ops_supply_chain",Greenhouse,motive
+Rocket Lab,Large,Industrials & Manufacturing,"aero_eng, mech_eng, hardware_eng, ops_supply_chain",Greenhouse,rocketlab
+Nuro,Growth,Automotive & Mobility,"robotics, ml_eng, hardware_eng, mech_eng",Greenhouse,nuro
+Truebill,Growth,Fintech & Payments,"product_mgmt, customer_ops, growth_marketing",Greenhouse,truebill
+Monarch Money,Startup,Fintech & Payments,"product_mgmt, software_eng, customer_ops",Ashby,monarchmoney
+CAIS,Growth,Investment Management,"wealth_mgmt, bd_partnerships, fund_ops",Greenhouse,cais
+Moonfare,Growth,Investment Management,"pe, wealth_mgmt, bd_partnerships",Greenhouse,moonfare
+Alpaca,Growth,Fintech & Payments,"software_eng, bd_partnerships, risk_compliance",Greenhouse,alpaca
+DriveWealth,Growth,Fintech & Payments,"risk_compliance, software_eng, bd_partnerships",Greenhouse,drivewealth
+Imprint,Startup,Fintech & Payments,"bizops, risk_compliance, software_eng",Ashby,imprint
+Treasury Prime,Startup,Fintech & Payments,"software_eng, bd_partnerships",Greenhouse,treasuryprime
+Forter,Growth,Fintech & Payments,"fraud_trust_safety, account_exec",Greenhouse,forter
+Riskified,Growth,Fintech & Payments,"fraud_trust_safety, account_exec",Greenhouse,riskified
+Payoneer,Large,Fintech & Payments,"fpa, risk_compliance, account_exec",Greenhouse,payoneer
+N26,Growth,Fintech & Payments,"risk_compliance, customer_ops, product_mgmt",Greenhouse,n26
+Blend,Growth,Fintech & Payments,"software_eng, account_exec, customer_success",Greenhouse,blend
+Roofstock,Growth,Real Estate,"real_estate, re_finance",Greenhouse,roofstock
+Homebound,Startup,Real Estate,"civil_eng, real_estate, ops_supply_chain",Ashby,homebound
+Valon,Growth,Fintech & Payments,"bizops, software_eng, customer_ops",Ashby,valon
+Snapdocs,Growth,Real Estate,"software_eng, customer_success",Ashby,snapdocs
+VTS,Growth,Real Estate,"real_estate, account_exec, customer_success",Greenhouse,vts
+Placer.ai,Growth,Enterprise Software,"account_exec, data_analytics, customer_success",Greenhouse,placerlabs
+ClickUp,Growth,Enterprise Software,"sales_dev, account_exec, customer_success",Ashby,clickup
+Mural,Growth,Enterprise Software,"sales_dev, customer_success",Ashby,mural
+Pendo,Growth,Enterprise Software,"sales_dev, account_exec, customer_success",Greenhouse,pendo
+FullStory,Growth,Enterprise Software,"sales_dev, account_exec",Ashby,fullstory
+Cribl,Growth,Enterprise Software,"sales_dev, account_exec, software_eng",Greenhouse,cribl
+PlanetScale,Startup,Enterprise Software,"software_eng, solutions_eng",Greenhouse,planetscale
+WorkOS,Startup,Enterprise Software,"software_eng, solutions_eng",Ashby,workos
+1Password,Growth,Cybersecurity,"sales_dev, customer_success, it_cyber",Ashby,1password
+Bitwarden,Growth,Cybersecurity,"software_eng, customer_success",Greenhouse,bitwarden
+Tailscale,Growth,Enterprise Software,"software_eng, sales_dev",Greenhouse,tailscale
+Cursor,Growth,AI,"software_eng, ml_eng, solutions_eng",Ashby,cursor
+Warp,Startup,AI,"software_eng, product_design",Ashby,warp
+Brave,Growth,Consumer Tech,"software_eng, growth_marketing",Greenhouse,brave
+Medium,Growth,Media & Entertainment,"writing_editorial, software_eng",Greenhouse,medium
+Kickstarter,Growth,Consumer Tech,"media_business, arts_culture, customer_ops",Greenhouse,kickstarter
+Match Group,Large,Consumer Tech,"product_mgmt, brand_marketing, data_analytics",Lever,matchgroup
+Rover,Growth,Consumer Tech,"customer_ops, growth_marketing, product_mgmt",Lever,rover
+Outschool,Growth,Education,"education_programs, customer_ops",Ashby,outschool
+ClassDojo,Growth,Education,"software_eng, product_design, education_programs",Ashby,classdojo
+Multiverse,Growth,Education,"education_programs, sales_dev, customer_success",Ashby,multiverse
+Springboard,Growth,Education,"education_programs, sales_dev",Greenhouse,springboard
+Khan Academy,Growth,Nonprofit & Education,"education_programs, software_eng, product_design",Greenhouse,khanacademy
