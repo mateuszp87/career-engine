@@ -91,7 +91,8 @@ function useStored<T>(key: string, fallback: T) {
   const sub = useMemo(() => subscribe(key), [key]);
   const v = useSyncExternalStore(sub, () => read(key, fb), () => fb);
   const ready = useSyncExternalStore(noop, () => true, () => false);
-  const set = useCallback((next: T) => write(key, next), [key]);
+  // Pass a function to update from the latest saved value, never a copy captured earlier in the page's life
+  const set = useCallback((next: T | ((prev: T) => T)) => write(key, typeof next === "function" ? (next as (p: T) => T)(read(key, fb)) : next), [key, fb]);
   return [v, set, ready] as const;
 }
 

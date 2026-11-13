@@ -112,7 +112,7 @@ export default function WorkBlocks() {
 
           <div className="border-t border-line pt-4">
             <div className="flex flex-wrap items-baseline justify-between gap-2">
-              <h3 className="font-semibold">This week</h3>
+              <h3 className="font-semibold">Your blocks</h3>
               {past.length > 0 && <span className="text-sm text-muted"><b className="text-ink">{done} of {past.length}</b> done so far</span>}
             </div>
             {past.length > 0 && <div className="mt-2 h-1.5 overflow-hidden rounded-full bg-sunk"><div className="h-full rounded-full bg-accent" style={{ width: `${Math.round((done / past.length) * 100)}%` }} /></div>}

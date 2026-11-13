@@ -9,7 +9,10 @@ import { classify, findSlot, gmailQuery, STAGE_OF, type InboxEvent } from "@/lib
 import { forwardAddress, forwardedMail } from "@/lib/forward";
 import { addEventMs, busyTimesMs, connectMicrosoft, microsoftToken, recruitingMailMs } from "@/lib/microsoft";
 import { disconnect } from "@/lib/oauth";
-import { STAGES, today, useApps, useCal, useInbox, type Application, type CalItem } from "@/lib/store";
+import { STAGES, readRaw, today, useApps, useCal, useInbox, type Application, type CalItem } from "@/lib/store";
+
+// The latest saved copy, read at the moment of writing (never one captured when the page opened)
+const fresh = <T,>(key: string) => ((readRaw(key) as T | null) ?? ([] as unknown as T));
 
 type Kind = "google" | "microsoft";
 const P = {
@@ -59,8 +62,8 @@ const localDay = (iso: string) => { const d = new Date(iso); return `${d.getFull
 export function InboxScan() {
   const { enabled } = useUser();
   const { tokens, connected, checked } = useConnections();
-  const [apps, setApps] = useApps();
-  const [cal, setCal] = useCal();
+  const [, setApps] = useApps();
+  const [, setCal] = useCal();
   const [inbox, setInbox] = useInbox();
   const [busy, setBusy] = useState(false);
   const [note, setNote] = useState("");
@@ -74,39 +77,45 @@ export function InboxScan() {
     setNote("");
     const errors: string[] = [];
     try {
-      const known = [...new Set(apps.map((a) => a.company))];
+      const known = [...new Set(fresh<Application[]>("ce.apps").map((a) => a.company))];
       const mail: RawMail[] = await forwardedMail().catch(() => []);
       for (const k of connected) {
         try { mail.push(...(await P[k].mail(tokens[k]!, 45))); } catch (e) { errors.push((e as Error).message); }
       }
-      const seen = new Set(inbox.map((e) => e.id));
+      const seen = new Set(fresh<InboxEvent[]>("ce.inbox").map((e) => e.id));
       const found = mail.map((m) => classify({ ...m, known })).filter((e): e is InboxEvent => !!e && !seen.has(e.id));
-      // Apply each update to the tracker: move a matching role forward, or add the company if it's new
-      let next = [...apps];
-      let nextCal: CalItem[] = [...cal];
-      for (const e of found.sort((a, b) => a.received.localeCompare(b.received))) {
-        const stage = STAGE_OF[e.type];
-        const i = next.findIndex((a) => e.company && a.company.toLowerCase() === e.company.toLowerCase() && a.stage !== "Closed");
-        if (i >= 0) {
-          if (STAGES.indexOf(stage) > STAGES.indexOf(next[i].stage) || stage === "Closed") next[i] = { ...next[i], stage, appliedOn: next[i].appliedOn ?? (stage === "Applied" ? e.received : undefined) };
-        } else if (e.company && e.type !== "rejection") {
-          const a: Application = { jobId: `mail-${e.id}`, company: e.company, title: e.subject.slice(0, 90), url: e.link, closes: "", stage, savedOn: today(), appliedOn: e.received };
-          next = [...next, a];
-        }
-        const jobId = i >= 0 ? next[i].jobId : undefined;
-        if (e.when) {
-          // Interview invites become real, timed events; a cancellation removes the one it replaced
-          const id = `mail:iv:${e.company || e.id}:${e.when.start}`;
-          nextCal = nextCal.filter((c) => c.id !== id);
-          if (!e.cancelled) nextCal.push({ id, date: localDay(e.when.start), start: e.when.start, end: e.when.end, where: e.when.where, title: `Interview: ${e.company || e.subject.slice(0, 60)}`, kind: "interview", jobId });
-        } else if (e.deadline) {
-          const id = `mail:${e.id}`;
-          if (!nextCal.some((c) => c.id === id)) nextCal.push({ id, date: e.deadline, title: `${e.company || "Recruiting"}: ${e.action.toLowerCase()}`, kind: "deadline", jobId });
-        }
+      // Apply each update to the tracker: move a matching role forward, or add the company if it's new.
+      // Built from the latest saved tracker at write time, and only written when something changed.
+      if (found.length) {
+        const apply = (curApps: Application[], curCal: CalItem[]) => {
+          let next = [...curApps];
+          let nextCal: CalItem[] = [...curCal];
+          for (const e of [...found].sort((a, b) => a.received.localeCompare(b.received))) {
+            const stage = STAGE_OF[e.type];
+            const i = next.findIndex((a) => e.company && a.company.toLowerCase() === e.company.toLowerCase() && a.stage !== "Closed");
+            if (i >= 0) {
+              if (STAGES.indexOf(stage) > STAGES.indexOf(next[i].stage) || stage === "Closed") next[i] = { ...next[i], stage, appliedOn: next[i].appliedOn ?? (stage === "Applied" ? e.received : undefined) };
+            } else if (e.company && e.type !== "rejection" && !next.some((a) => a.jobId === `mail-${e.id}`)) {
+              next = [...next, { jobId: `mail-${e.id}`, company: e.company, title: e.subject.slice(0, 90), url: e.link, closes: "", stage, savedOn: today(), appliedOn: e.received }];
+            }
+            const jobId = i >= 0 ? next[i].jobId : undefined;
+            if (e.when) {
+              // Interview invites become real, timed events; a cancellation removes the one it replaced
+              const id = `mail:iv:${e.company || e.id}:${e.when.start}`;
+              nextCal = nextCal.filter((c) => c.id !== id);
+              if (!e.cancelled) nextCal.push({ id, date: localDay(e.when.start), start: e.when.start, end: e.when.end, where: e.when.where, title: `Interview: ${e.company || e.subject.slice(0, 60)}`, kind: "interview", jobId });
+            } else if (e.deadline) {
+              const id = `mail:${e.id}`;
+              if (!nextCal.some((c) => c.id === id)) nextCal.push({ id, date: e.deadline, title: `${e.company || "Recruiting"}: ${e.action.toLowerCase()}`, kind: "deadline", jobId });
+            }
+          }
+          return [next, nextCal] as const;
+        };
+        const [a, c] = apply(fresh<Application[]>("ce.apps"), fresh<CalItem[]>("ce.cal"));
+        setApps(a);
+        setCal(c);
       }
-      setApps(next);
-      setCal(nextCal);
-      setInbox([...found, ...inbox].slice(0, 200));
+      if (found.length) setInbox((cur) => [...found, ...cur.filter((x) => !found.some((f) => f.id === x.id))].slice(0, 200));
       const ivs = found.filter((e) => e.when && !e.cancelled).length;
       if (quiet && !found.length && !errors.length) return;
       setNote([

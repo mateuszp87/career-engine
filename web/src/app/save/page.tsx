@@ -28,8 +28,8 @@ function Save() {
     const jobId = `ext-${hash(url)}`;
     if (apps.some((a) => a.jobId === jobId || a.url === url)) { setState("already"); return; }
     const a: Application = { jobId, company: company || "Unknown company", title, url, closes, stage: "Saved", savedOn: today() };
-    setApps([...apps, a]);
-    setCal([...cal, ...calForSaved(a).filter((i) => !cal.some((c) => c.id === i.id))]);
+    setApps((cur) => (cur.some((x) => x.jobId === jobId) ? cur : [...cur, a]));
+    setCal((cur) => [...cur, ...calForSaved(a).filter((i) => !cur.some((c) => c.id === i.id))]);
     setState("saved");
   }, [ready, state, apps, cal, setApps, setCal, title, company, url, closes]);
 

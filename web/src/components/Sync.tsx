@@ -16,15 +16,28 @@ function setStamp(key: string, at: string) {
 }
 const isEmpty = (v: unknown) => v == null || v === "" || (Array.isArray(v) && v.length === 0);
 
+// Lists that can be merged item by item, by their id field
+const IDS: Record<string, string> = { "ce.apps": "jobId", "ce.cal": "id", "ce.contacts": "id", "ce.inbox": "id", "ce.searches": "id" };
+// Cloud list plus anything only this device has; this device's version wins for the same item
+function merge(key: string, remote: unknown, local: unknown) {
+  const id = IDS[key];
+  if (!id || !Array.isArray(remote) || !Array.isArray(local)) return local;
+  const mine = new Map(local.map((x) => [x?.[id], x]));
+  return [...remote.map((x) => mine.get(x?.[id]) ?? x), ...local.filter((x) => !remote.some((r) => r?.[id] === x?.[id]))];
+}
+
 export default function Sync() {
   useEffect(() => {
     const sb = supabase();
     if (!sb) return;
     let uid: string | null = null;
+    let pulled = false; // nothing is pushed until the cloud copy has been read once, so a fresh page can't overwrite it
+    const early = new Set<string>();
     const timers = new Map<string, ReturnType<typeof setTimeout>>();
 
     const push = async (key: string) => {
       if (!uid) return;
+      if (!pulled) { early.add(key); return; }
       const value = readRaw(key);
       if (value == null) return;
       const at = new Date().toISOString();
@@ -39,16 +52,24 @@ export default function Sync() {
       if (error) return window.dispatchEvent(new CustomEvent("sync:status", { detail: "error" }));
       const remote = new Map((data ?? []).map((r) => [r.key as string, r]));
       const mine = stamps();
+      const firstPull = !pulled;
+      pulled = true;
       for (const key of SYNC_KEYS) {
         const r = remote.get(key);
         const local = readRaw(key);
-        if (r && (!mine[key] || r.updated_at > mine[key] || isEmpty(local))) {
+        const changedHere = early.has(key) || (firstPull && !mine[key] && !isEmpty(local));
+        if (r && changedHere && IDS[key] && !isEmpty(r.value)) {
+          // Changed on this device before the cloud copy arrived: keep both
+          writeFromCloud(key, merge(key, r.value, local));
+          await push(key);
+        } else if (r && (!mine[key] || r.updated_at > mine[key] || isEmpty(local))) {
           writeFromCloud(key, r.value);
           setStamp(key, r.updated_at);
-        } else if (!r && !isEmpty(local)) {
-          await push(key); // first sign-in on this device: upload what's here
+        } else if ((!r && !isEmpty(local)) || early.has(key)) {
+          await push(key); // first sign-in on this device, or a change made before the first read
         }
       }
+      early.clear();
       window.dispatchEvent(new CustomEvent("sync:status", { detail: "saved" }));
     };
 
