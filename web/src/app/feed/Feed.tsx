@@ -51,10 +51,10 @@ export default function Feed({ info, asOf }: { info: PathInfo; asOf: string }) {
 
   return (
     <div className="space-y-4">
-      <div className="-mb-4"><PageHeader title={profile?.name ? `${profile.name}'s feed` : "Your feed"}
+      <div className="-mb-4"><PageHeader title="Recommended for you"
         sub={<>Ranked by fit to your paths, cities, and class. Updated {asOf}.{fresh > 0 && <b className="ml-1 font-semibold">{fresh} new since you last looked.</b>}</>}
         actions={
-          <div className="flex flex-wrap gap-1.5" role="group" aria-label="How gettable">
+          <div className="flex flex-wrap gap-1.5" role="group" aria-label="Experience level">
             {(Object.keys(REACH) as Reach[]).map((r) => {
               const on = reach.includes(r);
               return (

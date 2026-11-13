@@ -143,7 +143,7 @@ export default function JobView({ job, company, description, paths, seasons }: {
           <h2>At a glance</h2>
           <p className="text-xs text-muted">Only what the posting says. Tap an answer to see the exact line.</p>
           <div className="mt-2">
-            <Fact label="How gettable" value={REACH[job.reach].label}
+            <Fact label="Fit for students" value={REACH[job.reach].label}
               quote={job.yearsQuote || undefined} />
             <Fact label="Experience asked for" value={job.years === "" ? "Not stated" : job.years === "0" ? "None" : `${job.years}+ years`} quote={job.yearsQuote || undefined} />
             {pay && <Fact label="Pay" value={pay} quote={job.facts?.pay_min?.[1]} />}

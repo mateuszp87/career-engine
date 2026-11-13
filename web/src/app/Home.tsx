@@ -28,20 +28,20 @@ export default function Home({ seasons, info, open, stats, logos, sample }: {
   if (!profile)
     return (
       <div className="space-y-14 pb-6">
-        <section className="relative -mt-5 grid items-center gap-10 py-10 text-brand-ink before:absolute before:inset-y-0 before:left-1/2 before:-z-10 before:w-screen before:-translate-x-1/2 before:bg-brand after:absolute after:bottom-0 after:left-1/2 after:-z-10 after:h-1.5 after:w-screen after:-translate-x-1/2 after:bg-pop lg:-mt-6 lg:grid-cols-[minmax(0,1fr)_minmax(0,480px)] lg:py-16">
+        <section className="relative -mt-5 grid items-center gap-10 py-10 text-brand-ink before:absolute before:inset-y-0 before:left-1/2 before:-z-10 before:w-screen before:-translate-x-1/2 before:bg-brand after:absolute after:bottom-0 after:left-1/2 after:-z-10 after:h-[3px] after:w-screen after:-translate-x-1/2 after:bg-pop lg:-mt-6 lg:grid-cols-[minmax(0,1fr)_minmax(0,480px)] lg:py-16">
           <div>
             <h1 className="max-w-[16ch] !text-[clamp(2.1rem,1.4rem+2.6vw,3.25rem)] !leading-[1.05] !tracking-[-0.03em]">Internships and new grad jobs, straight from the source.</h1>
             <p className="mt-4 max-w-[52ch] text-[17px] leading-relaxed opacity-85">
-              {stats.studentRoles.toLocaleString()} internships and early-career roles pulled from {stats.companies.toLocaleString()} company job boards, checked three times a day. For every major. See how gettable each one is, and get your deadlines and networking planned for you.
+              {stats.studentRoles.toLocaleString()} internships and early-career roles pulled from {stats.companies.toLocaleString()} company job boards, checked three times a day. Built for every major. See how realistic each role is for you, and keep deadlines and outreach on one calendar.
             </p>
             <form action="/search" className="mt-6 flex max-w-xl gap-2">
               <input name="q" className="input !border-transparent !py-3 !text-[15px]" aria-label="Search roles" placeholder="Try: marketing internship chicago" />
               <button className="rounded-lg bg-pop px-6 text-[15px] font-bold text-pop-ink hover:brightness-95">Search</button>
             </form>
             <div className="mt-4 flex flex-wrap items-center gap-x-4 gap-y-2 text-sm">
-              <Link href="/onboarding" className="font-semibold underline underline-offset-4">Or set up your matches in two minutes</Link>
+              <Link href="/onboarding" className="font-semibold underline underline-offset-4">Create your profile for personalized matches</Link>
             </div>
-            <p className="mt-6 text-[13px] opacity-70">Free. Every role links to the real posting. We don&apos;t write resumes with AI or sell your data.</p>
+            <p className="mt-6 text-[13px] opacity-70">Free to use. Every role links to the original posting. We never sell your data.</p>
           </div>
           <div className="min-w-0 text-ink">
             <div className="panel overflow-hidden shadow-xl">
@@ -81,9 +81,9 @@ export default function Home({ seasons, info, open, stats, logos, sample }: {
 
         <section className="grid gap-x-10 gap-y-8 border-t border-line pt-10 md:grid-cols-3">
           {[
-            ["From the source, not a repost", "Each role comes from the company's own careers page. When it closes there, it leaves here. Roles that keep getting taken down and reposted are marked."],
-            ["Honest about the bar", "Every role says how gettable it is, from built for students to a real reach, and shows the exact line from the posting about experience."],
-            ["Your season, planned", "Save a role and its deadline, apply-by day, and follow-ups land on your calendar. You also see when each field starts hiring for your class year."],
+            ["Direct from employers", "Each role comes from the company's own careers page. When it closes there, it leaves here. Roles that keep getting taken down and reposted are marked."],
+            ["Clear about the requirements", "Every role is rated for how realistic it is for a student, from built for students to a reach, with the exact line from the posting about experience."],
+            ["Your recruiting season, organized", "Save a role and its deadline, apply-by day, and follow-ups land on your calendar. You also see when each field starts hiring for your class year."],
           ].map(([t, d]) => (
             <div key={t}>
               <h2 className="!text-[17px]">{t}</h2>
@@ -94,10 +94,10 @@ export default function Home({ seasons, info, open, stats, logos, sample }: {
 
         <section className="flex flex-wrap items-center justify-between gap-4 rounded-2xl bg-brand p-6 text-brand-ink sm:p-8">
           <div>
-            <h2 className="!text-[22px]">Tell us your school, major and class year once.</h2>
-            <p className="mt-1 opacity-80">Your feed, timing, and calendar build themselves. GradRise even switches to your school&apos;s colors.</p>
+            <h2 className="!text-[22px]">Set up your profile in two minutes.</h2>
+            <p className="mt-1 opacity-80">Add your school, major and class year. Your matches, timeline and calendar are built from there.</p>
           </div>
-          <Link href="/onboarding" className="rounded-lg bg-pop px-6 py-2.5 text-[15px] font-bold text-pop-ink hover:brightness-95">Set up my search</Link>
+          <Link href="/onboarding" className="rounded-lg bg-pop px-6 py-2.5 text-[15px] font-bold text-pop-ink hover:brightness-95">Create my profile</Link>
         </section>
       </div>
     );
@@ -119,7 +119,8 @@ export default function Home({ seasons, info, open, stats, logos, sample }: {
     <div>
       <PageHeader
         eyebrow={[profile.school, profile.classYear && `Class of ${profile.classYear}`].filter(Boolean).join(", ") || undefined}
-        title={<>Hey {profile.name || "there"}, here&apos;s your week</>}
+        title={<>Welcome back{profile.name ? `, ${profile.name}` : ""}</>}
+        sub="Your week at a glance: what to apply to, what is due, and who to follow up with."
         actions={<span className="text-[13px] text-brand-ink opacity-75">Roles updated {day(stats.asOf)}</span>}>
         <div className="grid grid-cols-2 gap-3 lg:grid-cols-4">
           {counts.map(([l, n, h, ic]) => <Stat key={l} icon={ic} n={n} label={l} href={h} />)}

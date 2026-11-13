@@ -96,7 +96,7 @@ export default function Search({ paths, info, industries, companyNames }: { path
 
   const filters = (
     <div className="space-y-5 text-sm">
-      <div className="space-y-2"><div className="label">How gettable</div>
+      <div className="space-y-2"><div className="label">Experience level</div>
         {(Object.keys(REACH) as Reach[]).map((r) => (
           <label key={r} className="flex items-start gap-2" title={REACH[r].help}>
             <input type="checkbox" className="mt-1" checked={f.reach.includes(r)} onChange={() => flip("reach", r)} />
@@ -181,7 +181,7 @@ export default function Search({ paths, info, industries, companyNames }: { path
 
   return (
     <div className="space-y-3">
-      <div className="-mb-3"><PageHeader title="Search" sub="Every internship, new grad and early-career role we track. Type it the way you'd say it.">
+      <div className="-mb-3"><PageHeader title="Search" sub="Every internship, new grad and early-career role we track. Search by title, company, or location.">
         <form onSubmit={(e) => { e.preventDefault(); go(input); }} className="flex max-w-3xl gap-2 text-ink">
           <div className="relative flex-1">
             <svg viewBox="0 0 24 24" className="pointer-events-none absolute left-3.5 top-1/2 h-[18px] w-[18px] -translate-y-1/2 text-faint" fill="none" stroke="currentColor" strokeWidth="1.8" strokeLinecap="round" aria-hidden><path d="M11 18.5a7.5 7.5 0 1 0 0-15 7.5 7.5 0 0 0 0 15zm9.5 2-4.2-4.2" /></svg>

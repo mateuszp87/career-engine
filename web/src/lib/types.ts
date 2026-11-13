@@ -42,7 +42,7 @@ export interface Job {
 export type Reach = "student" | "open" | "stretch" | "reach";
 export const REACH: Record<Reach, { label: string; short: string; dot: string; help: string }> = {
   student: { label: "Built for students", short: "Student", dot: "bg-emerald-500", help: "Internship, new grad, or a program, and it doesn't ask for years of experience." },
-  open: { label: "Open to you", short: "Open", dot: "bg-sky-500", help: "No student label, but it asks for 0 to 1 years. Easy to miss, very gettable." },
+  open: { label: "Open to you", short: "Open", dot: "bg-sky-500", help: "No student label, but it asks for 0 to 1 years. Easy to miss, and realistic for a new graduate." },
   stretch: { label: "Stretch", short: "Stretch", dot: "bg-amber-500", help: "Asks for 2 to 3 years. Worth it with strong internships. Many hire new grads anyway." },
   reach: { label: "Reach", short: "Reach", dot: "bg-rose-500", help: "Asks for 4+ years or an MBA/PhD. Hidden unless you turn it on." },
 };

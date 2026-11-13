@@ -20,7 +20,7 @@ export function ReachBadge({ reach, years }: { reach: Scored["reach"]; years?: s
   );
 }
 
-export const fitLabel = (fit: number) => (fit >= 80 ? "Strong fit" : fit >= 65 ? "Good fit" : fit >= 50 ? "Fair fit" : "Long shot");
+export const fitLabel = (fit: number) => (fit >= 80 ? "Strong fit" : fit >= 65 ? "Good fit" : fit >= 50 ? "Fair fit" : "Low match");
 export const fitColor = (fit: number) => (fit >= 80 ? "var(--good)" : fit >= 65 ? "var(--accent)" : fit >= 50 ? "var(--warn)" : "var(--muted)");
 
 export function FitRing({ fit, size = 56, label = false }: { fit: number; size?: number; label?: boolean }) {
@@ -141,7 +141,7 @@ export default function JobCard({ job, selected, onSelect }: { job: Scored; info
       <div className="relative z-[1] flex shrink-0 flex-col items-end justify-between">
         <div className="rounded-lg px-2 py-1 text-center leading-tight" title={`${job.fit}% fit to your setup`} style={{ color: fitColor(job.fit), background: `color-mix(in srgb, ${fitColor(job.fit)} 10%, var(--card))` }}>
           <div className="tabular text-[15px] font-bold">{job.fit}%</div>
-          <div className="text-[10.5px] font-semibold">{fitLabel(job.fit).toLowerCase()}</div>
+          <div className="text-[10.5px] font-semibold">{fitLabel(job.fit)}</div>
         </div>
         <button onClick={save} aria-label={saved ? "Saved to tracker" : "Save to tracker"} title={saved ? "Saved" : "Save to tracker"}
           className={`-mb-1 -mr-1.5 grid h-8 w-8 place-items-center rounded-full ${saved ? "text-accent" : "text-faint hover:bg-line hover:text-ink"}`}>

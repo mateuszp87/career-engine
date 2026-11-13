@@ -40,9 +40,9 @@ const GOV = new Set(["Government", "Public Sector"]);
 type Props = { paths: Path[]; companyNames: string[]; industries: string[] };
 const STEPS = [
   ["About you", "School, class year, what you're looking for"],
-  ["What you want to do", "Your major and the career paths you're after"],
-  ["Where", "Cities, remote, work authorization"],
-  ["Sharpen it", "Optional: resume, industries, companies"],
+  ["Career interests", "Your major and target career paths"],
+  ["Location", "Cities, remote, work authorization"],
+  ["Preferences", "Optional: resume, industries, companies"],
 ] as const;
 
 // Wait for the saved profile to load, then start the form from it
@@ -106,8 +106,8 @@ function Form({ paths, companyNames, industries, saved, setSaved }: Props & { sa
   return (
     <div className="mx-auto grid max-w-5xl gap-6 lg:grid-cols-[250px_minmax(0,1fr)]">
       <aside className="lg:sticky lg:top-[80px] lg:self-start">
-        <h1 className="!text-[22px]">{saved ? "Your setup" : "Set up your search"}</h1>
-        <p className="mt-1 text-[13.5px] text-muted">About two minutes. It drives your feed, your fit scores, and your calendar.</p>
+        <h1 className="!text-[22px]">{saved ? "Your profile" : "Create your profile"}</h1>
+        <p className="mt-1 text-[13.5px] text-muted">Takes about two minutes. Your matches, fit scores and calendar are based on it.</p>
         <ol className="mt-4 flex gap-1.5 lg:flex-col lg:gap-1">
           {STEPS.map(([t, sub], i) => (
             <li key={t} className="flex-1">

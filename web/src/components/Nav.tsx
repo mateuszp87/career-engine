@@ -77,8 +77,8 @@ export default function Nav() {
             <Link href="/companies" aria-label="Companies" className={`grid h-9 w-9 place-items-center rounded-lg lg:hidden ${on("/companies") ? "" : "opacity-70"}`}><Icon d={LINKS[3].icon} /></Link>
             <Link href="/network" aria-label="Network" className={`grid h-9 w-9 place-items-center rounded-lg lg:hidden ${on("/network") ? "" : "opacity-70"}`}><Icon d={LINKS[5].icon} /></Link>
             {profile
-              ? <Link href="/onboarding" className="hidden text-[13.5px] font-medium opacity-75 hover:opacity-100 sm:block" title={`${profile.paths.length} paths, ${profile.cities.length || "any"} ${profile.cities.length === 1 ? "city" : "cities"}`}>Edit setup</Link>
-              : <Link href="/onboarding" className="rounded-lg bg-pop px-3.5 py-1.5 text-sm font-bold text-pop-ink hover:brightness-95">Set up</Link>}
+              ? <Link href="/onboarding" className="hidden text-[13.5px] font-medium opacity-75 hover:opacity-100 sm:block" title={`${profile.paths.length} paths, ${profile.cities.length || "any"} ${profile.cities.length === 1 ? "city" : "cities"}`}>Profile</Link>
+              : <Link href="/onboarding" className="rounded-lg bg-pop px-3.5 py-1.5 text-sm font-bold text-pop-ink hover:brightness-95">Get started</Link>}
             {account}
           </div>
         </div>
