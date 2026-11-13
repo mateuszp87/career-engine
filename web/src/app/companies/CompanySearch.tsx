@@ -17,6 +17,7 @@ const SORTS: [Sort, string][] = [["open", "Most open roles"], ["fresh", "Most ne
   ["salary", "Highest entry salary"], ["visa", "Most visa filings"], ["name", "A to Z"]];
 const SIZES = ["Startup", "Growth", "Mid", "Large"];
 const HIRING = [["any", "Hiring now"], ["intern", "Has internships"], ["new_grad", "Has new grad roles"], ["all", "Include not hiring"]] as const;
+const GOV = new Set(["Federal Government", "State & Local Government", "Government"]);
 const STATES = Object.entries(STATE_NAMES).map(([n, c]) => [c, n.replace(/\b\w/g, (m) => m.toUpperCase())]).sort((a, b) => a[1].localeCompare(b[1]));
 const PAGE = 40;
 
@@ -40,6 +41,8 @@ export default function CompanySearch({ rows, paths, today }: { rows: CoRow[]; p
   const [remote, setRemote] = useState(sp.get("remote") === "1");
   const [visa, setVisa] = useState(sp.get("visa") === "1");
   const [sort, setSort] = useState<Sort>((sp.get("sort") as Sort) ?? "open");
+  const [showFilters, setShowFilters] = useState(false);
+  const activeCount = inds.length + sizes.length + (path ? 1 : 0) + (state ? 1 : 0) + (hiring !== "any" ? 1 : 0) + (freshOnly ? 1 : 0) + (remote ? 1 : 0) + (visa ? 1 : 0);
   const [shown, setShown] = useState(PAGE);
   const pathName = useMemo(() => new Map(paths.map((p) => [p.id, p.name])), [paths]);
   const mine = useMemo(() => new Set(profile?.paths ?? []), [profile]);
@@ -64,7 +67,10 @@ export default function CompanySearch({ rows, paths, today }: { rows: CoRow[]; p
       match: (a, b) => score(b) - score(a) || b.open - a.open, salary: (a, b) => b.salary - a.salary, visa: (a, b) => b.visa - a.visa,
       name: (a, b) => a.name.localeCompare(b.name),
     };
-    return list.sort((a, b) => by[sort](a, b) || a.name.localeCompare(b.name));
+    // Government agencies sit below companies unless you filtered for government
+    const wantGov = inds.some((i) => GOV.has(i));
+    const govLast = (r: CoRow) => (!wantGov && GOV.has(r.industry) ? 1 : 0);
+    return list.sort((a, b) => govLast(a) - govLast(b) || by[sort](a, b) || a.name.localeCompare(b.name));
     // eslint-disable-next-line react-hooks/exhaustive-deps
   }, [rows, q, inds, sizes, path, state, hiring, freshOnly, remote, visa, sort, mine]);
 
@@ -96,8 +102,11 @@ export default function CompanySearch({ rows, paths, today }: { rows: CoRow[]; p
       </div>
       <input className="input !py-3 !text-base" value={q} onChange={(e) => { setQ(e.target.value); setShown(PAGE); }} placeholder="Ramp, fintech, rotational program, strategy analyst…" aria-label="Search companies" />
 
+      <button className="btn w-full lg:hidden" aria-expanded={showFilters} onClick={() => setShowFilters(!showFilters)}>
+        {showFilters ? "Hide filters" : `Filters${activeCount ? ` (${activeCount} on)` : ""}`}
+      </button>
       <div className="grid grid-cols-1 gap-5 lg:grid-cols-[250px_minmax(0,1fr)]">
-        <aside className="panel h-fit space-y-5 p-4 text-sm lg:sticky lg:top-4">
+        <aside className={`panel h-fit space-y-5 p-4 text-sm lg:sticky lg:top-4 ${showFilters ? "" : "hidden"} lg:block`}>
           <div className="space-y-1.5"><div className="label">Hiring</div>
             {HIRING.map(([v, l]) => <label key={v} className="flex gap-2"><input type="radio" name="hiring" checked={hiring === v} onChange={() => { setHiring(v); setShown(PAGE); }} />{l}</label>)}
             <label className="flex gap-2"><input type="checkbox" checked={freshOnly} onChange={(e) => setFreshOnly(e.target.checked)} />Posted a role this week</label>
