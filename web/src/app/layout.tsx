@@ -3,6 +3,8 @@ import "./globals.css";
 import Nav from "@/components/Nav";
 import Sync from "@/components/Sync";
 import Link from "next/link";
+import { Analytics } from "@vercel/analytics/next";
+import ErrorReporter from "@/components/ErrorReporter";
 
 export const metadata: Metadata = {
   metadataBase: new URL("https://gradrise.app"),
@@ -19,6 +21,8 @@ export default function RootLayout({ children }: LayoutProps<"/">) {
     <html lang="en" className="h-full antialiased">
       <body className="min-h-full">
         <Sync />
+        <ErrorReporter />
+        <Analytics />
         <div className="lg:grid lg:grid-cols-[236px_minmax(0,1fr)]">
           <Nav />
           <main className="mx-auto w-full min-w-0 max-w-[1240px] px-4 pb-24 pt-5 sm:px-6 lg:px-8 lg:pb-12 lg:pt-7">

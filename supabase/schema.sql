@@ -204,3 +204,17 @@ create or replace function digest_unsubscribe(feed_token uuid) returns boolean l
 $$;
 revoke all on function digest_unsubscribe(uuid) from public;
 grant execute on function digest_unsubscribe(uuid) to anon, authenticated;
+
+-- ---------- errors students hit in their browser (so we see what breaks) ----------
+-- Anyone can add a row; nobody can read them except you in the dashboard. No personal data: page, message, browser.
+create table if not exists client_errors (
+  id bigint generated always as identity primary key,
+  at timestamptz default now(),
+  page text,
+  message text,
+  stack text,
+  agent text
+);
+alter table client_errors enable row level security;
+drop policy if exists "anyone can report" on client_errors;
+create policy "anyone can report" on client_errors for insert to anon, authenticated with check (length(coalesce(message, '')) < 2000 and length(coalesce(stack, '')) < 4000);

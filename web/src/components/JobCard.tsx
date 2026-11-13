@@ -3,7 +3,8 @@ import Link from "next/link";
 import Logo from "@/components/Logo";
 import { colorOf, type PathInfo } from "@/lib/lines";
 import { LEVEL_NAMES } from "@/lib/score";
-import { calForSaved, today, useApps, useCal, type Application } from "@/lib/store";
+import { connectionsAt } from "@/lib/network";
+import { calForSaved, today, useApps, useCal, useConnections, type Application } from "@/lib/store";
 import { REACH, type Job, type Scored } from "@/lib/types";
 
 export const REACH_COLOR: Record<string, string> = { student: "var(--good)", open: "var(--sky)", stretch: "var(--warn)", reach: "var(--bad)" };
@@ -96,8 +97,9 @@ export function BookmarkIcon({ on }: { on: boolean }) {
 
 export default function JobCard({ job, info, selected, onSelect }: { job: Scored; info?: PathInfo; selected?: boolean; onSelect?: (j: Scored) => void }) {
   const { saved, save } = useSave(job);
+  const [conns] = useConnections();
+  const known = conns.length ? connectionsAt(job.company, conns).length : 0;
   const deadline = job.closes || job.facts?.deadline?.[0] || "";
-  const left = daysLeft(deadline);
   const sponsor = job.facts?.sponsorship?.[0];
   const pay = payOf(job.facts);
   const where = job.location ? (job.location.length > 44 ? job.location.slice(0, 44) + "…" : job.location) : "Location not listed";
@@ -131,6 +133,7 @@ export default function JobCard({ job, info, selected, onSelect }: { job: Scored
             <ReachBadge reach={job.reach} years={job.years} />
             {job.classYear && <span className="chip">Class of {job.classYear}</span>}
             <CloseChip deadline={deadline} est={job.closeEst} />
+            {known > 0 && <span className="chip chip-on" title="From your LinkedIn connections">You know {known} here</span>}
             {sponsor === "no" && <span className="chip" title={job.facts.sponsorship[1]}>No visa sponsorship</span>}
             {sponsor === "yes" && <span className="chip chip-on" title={job.facts.sponsorship[1]}>Sponsors visas</span>}
             <Freshness job={job} />

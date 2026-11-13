@@ -3,11 +3,13 @@ import Link from "next/link";
 import { useState } from "react";
 import { InboxScan } from "@/components/GooglePanel";
 import { daysLeft } from "@/components/JobCard";
-import { STAGES, calForApplied, isApplyReminder, today, useApps, useCal, type Application, type Stage } from "@/lib/store";
+import { connectionsAt } from "@/lib/network";
+import { STAGES, calForApplied, isApplyReminder, today, useApps, useCal, useConnections, type Application, type Stage } from "@/lib/store";
 
 export default function Tracker() {
   const [apps, setApps, ready] = useApps();
   const [cal, setCal] = useCal();
+  const [conns] = useConnections();
   const [adding, setAdding] = useState(false);
   const [draft, setDraft] = useState({ company: "", title: "", url: "", closes: "" });
 
@@ -67,6 +69,7 @@ export default function Tracker() {
                       {a.jobId.startsWith("manual-") || a.jobId.startsWith("mail-") ? <div className="line-clamp-3 font-medium">{a.title}</div> : <Link href={`/jobs/${a.jobId}`} className="line-clamp-3 font-medium hover:text-accent">{a.title}</Link>}
                       <div className="truncate text-muted">{a.company}</div>
                     </div>
+                    {(() => { const k = connectionsAt(a.company, conns); return k.length > 0 && st !== "Closed" ? <div className="text-xs font-semibold text-accent" title={k.slice(0, 5).map((x) => `${x.name}, ${x.position}`).join("\n")}>You know {k.length} {k.length === 1 ? "person" : "people"} here. Ask for a referral first.</div> : null; })()}
                     {left !== null && st === "Saved" && <div className={`text-xs ${left <= 7 ? "text-rose-600" : "text-muted"}`}>{left < 0 ? "Deadline passed" : left === 0 ? "Closes today" : `Closes in ${left} ${left === 1 ? "day" : "days"}`}</div>}
                     {left === null && st === "Saved" && a.est && (a.est.d || a.est.rolling) && <div className="text-xs text-muted" title={a.est.why}>{a.est.rolling ? "Rolling: the earlier the better" : a.est.c === "medium" ? `Likely closes around ${new Date(`${a.est.d}T12:00`).toLocaleDateString("en-US", { month: "short", day: "numeric" })}` : "No stated deadline. Apply this week."}</div>}
                     {a.appliedOn && st !== "Saved" && <div className="text-xs text-muted">Applied {a.appliedOn}</div>}
