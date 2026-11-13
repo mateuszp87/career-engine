@@ -3,6 +3,7 @@ import Link from "next/link";
 import { useEffect, useState } from "react";
 import EmailUpdates from "@/components/EmailUpdates";
 import InstallApp from "@/components/InstallApp";
+import PageHeader from "@/components/PageHeader";
 import { useUser } from "@/lib/auth";
 import { chooseStay, signedInUntil, type Stay } from "@/lib/session";
 import { supabase } from "@/lib/supabase";
@@ -68,8 +69,9 @@ export default function Account() {
   const until = signedInUntil();
   const shown = PROVIDERS.filter((p) => providers?.includes(p.id));
   return (
-    <div className="mx-auto max-w-md space-y-5 pt-4">
-      <h1>{user ? "Your account" : "Sign in"}</h1>
+    <div>
+      <PageHeader title={user ? "Your account" : "Sign in to GradRise"} sub={user ? "Sync, morning email, and the phone app." : "Keep your setup, tracker and calendar the same on your phone and laptop."} />
+      <div className="mx-auto max-w-md space-y-5">
       {!enabled && <div className="panel p-5 text-sm text-muted">Accounts aren&apos;t switched on for this copy of the site yet. Everything you do is saved on this device.</div>}
 
       {enabled && user && (
@@ -92,7 +94,7 @@ export default function Account() {
           {shown.length > 0 && (
             <div className="space-y-2">
               {shown.map((p) => (
-                <button key={p.id} className="btn flex w-full items-center justify-center gap-2.5" onClick={() => social(p.id)}>{p.icon}{p.label}</button>
+                <button key={p.id} className="btn flex w-full items-center justify-center gap-2.5 !py-2.5" onClick={() => social(p.id)}>{p.icon}{p.label}</button>
               ))}
             </div>
           )}
@@ -100,7 +102,7 @@ export default function Account() {
           <form onSubmit={send} className="space-y-3">
             <label className="block space-y-1"><span className="label">Email</span>
               <input className="input" type="email" required autoComplete="email" value={email} onChange={(e) => setEmail(e.target.value)} placeholder="you@school.edu" /></label>
-            <button className="btn btn-primary w-full" disabled={state === "sending"}>{state === "sending" ? "Sending…" : "Email me a sign-in link"}</button>
+            <button className="btn btn-primary w-full !py-2.5" disabled={state === "sending"}>{state === "sending" ? "Sending…" : "Email me a sign-in link"}</button>
           </form>
           <fieldset className="space-y-1.5 text-sm">
             <legend className="label mb-1">Stay signed in</legend>
@@ -111,6 +113,7 @@ export default function Account() {
           {state === "error" && <p className="text-sm text-bad">{msg}</p>}
         </div>
       )}
+      </div>
     </div>
   );
 }

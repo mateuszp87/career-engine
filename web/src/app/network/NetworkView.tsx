@@ -1,4 +1,6 @@
 "use client";
+import Logo from "@/components/Logo";
+import PageHeader, { Icon, Stat } from "@/components/PageHeader";
 import Link from "next/link";
 import { useMemo, useState } from "react";
 import { TEMPLATES, normCompany, parseConnections } from "@/lib/network";
@@ -65,30 +67,32 @@ export default function NetworkView({ companies, pathNames }: { companies: Co[];
 
   return (
     <div className="space-y-5">
-      <div>
-        <h1 className="text-2xl font-bold">Network</h1>
-        <p className="text-sm text-muted">Who you know, who to reach out to, and who you&apos;re waiting on. Everything stays on this device.</p>
-      </div>
-      <section className="panel flex flex-wrap items-center gap-4 p-5">
-        <div className="min-w-0 flex-1">
-          <h2>Outreach this week</h2>
-          <p className="text-sm text-muted">Messages sent in the last 7 days. A steady few a week beats a burst before deadlines.</p>
-          <div className="mt-2 h-2.5 overflow-hidden rounded-full bg-sunk"><div className="h-full rounded-full bg-accent transition-[width]" style={{ width: `${Math.min(100, (sent / Math.max(goal, 1)) * 100)}%` }} /></div>
+      <div className="-mb-1"><PageHeader title="Network" sub="Who you know, who to reach out to, and who you're waiting on. A steady few messages a week beats a burst before deadlines."
+        actions={<select className="input !w-auto !py-1.5 !text-[13px]" value={goal} onChange={(e) => setGoal(Number(e.target.value))} aria-label="Weekly goal">{[3, 5, 8, 10].map((n) => <option key={n} value={n}>Goal: {n} a week</option>)}</select>}>
+        <div className="grid grid-cols-2 gap-3 lg:grid-cols-4">
+          <Stat icon="send" n={<>{sent}<span className="text-[15px] font-semibold opacity-70"> of {goal}</span></>} label="Messages sent this week" />
+          <Stat icon="clock" n={due.length} label="Follow-ups due" />
+          <Stat icon="people" n={contacts.length} label="People you're tracking" />
+          <Stat icon="check" n={conns.length} label="LinkedIn connections loaded" />
         </div>
-        <div className="text-right"><div className="display tabular text-3xl font-bold">{sent}<span className="text-lg text-muted">/{goal}</span></div>
-          <select className="input !w-auto !py-1 !text-xs" value={goal} onChange={(e) => setGoal(Number(e.target.value))} aria-label="Weekly goal">{[3, 5, 8, 10].map((n) => <option key={n} value={n}>Goal: {n} a week</option>)}</select></div>
-      </section>
-      {due.length > 0 && <div className="card border-l-4 !border-l-warn p-4 text-sm"><b>{due.length} follow-up{due.length > 1 ? "s" : ""} due:</b> {due.map((c) => `${c.name} (${c.company})`).join(", ")}. A short bump after a week is normal.</div>}
+        <div className="mt-4 h-2 overflow-hidden rounded-full bg-current/15" role="progressbar" aria-valuenow={sent} aria-valuemax={goal} aria-label="Weekly outreach goal"><div className="h-full rounded-full bg-pop transition-[width]" style={{ width: `${Math.min(100, (sent / Math.max(goal, 1)) * 100)}%` }} /></div>
+      </PageHeader></div>
+      {due.length > 0 && (
+        <div className="panel flex items-center gap-3 p-4 text-sm" style={{ borderLeft: "4px solid var(--warn)" }}>
+          <span className="icon-chip h-9 w-9" style={{ color: "var(--warn)", background: "color-mix(in srgb, var(--warn) 12%, var(--card))" }}><Icon name="clock" /></span>
+          <span><b>{due.length} follow-up{due.length > 1 ? "s" : ""} due:</b> {due.map((c) => `${c.name} (${c.company})`).join(", ")}. A short bump after a week is normal.</span>
+        </div>
+      )}
 
-      <div className="flex flex-wrap gap-1.5">
-        {([["people", `Outreach (${contacts.length})`], ["known", `People you know (${conns.length})`], ["templates", "Message templates"]] as const).map(([k, l]) => (
-          <button key={k} className={`chip !px-3 !py-1 !text-sm ${tab === k ? "chip-on" : ""}`} onClick={() => setTab(k)}>{l}</button>
+      <div className="flex gap-1 overflow-x-auto border-b border-line" role="tablist">
+        {([["people", `Outreach`, contacts.length], ["known", `People you know`, conns.length], ["templates", "Message templates", 0]] as const).map(([k, l, n]) => (
+          <button key={k} role="tab" aria-selected={tab === k} className={`-mb-px shrink-0 border-b-2 px-3 py-2 text-[14px] font-semibold ${tab === k ? "border-accent text-ink" : "border-transparent text-muted hover:text-ink"}`} onClick={() => setTab(k)}>{l}{n > 0 && <span className="ml-1.5 font-normal text-faint">{n}</span>}</button>
         ))}
       </div>
 
       {tab === "people" && (
         <div className="space-y-3">
-          <div className="card grid gap-2 p-4 sm:grid-cols-[1fr_1fr_160px_auto]">
+          <div className="panel grid gap-2 p-4 sm:grid-cols-[1fr_1fr_160px_auto]">
             <input className="input" placeholder="Name" value={draft.name} onChange={(e) => setDraft({ ...draft, name: e.target.value })} />
             <input className="input" placeholder="Company" value={draft.company} onChange={(e) => setDraft({ ...draft, company: e.target.value })} />
             <select className="input" value={draft.how} onChange={(e) => setDraft({ ...draft, how: e.target.value })}>
@@ -99,15 +103,18 @@ export default function NetworkView({ companies, pathNames }: { companies: Co[];
           {!contacts.length && <p className="text-sm text-muted">Add people as you find them, or hit Track on a job page. Each role&apos;s page has one-click LinkedIn searches for alumni, team members, and recruiters.</p>}
           <div className="grid gap-3 md:grid-cols-2 xl:grid-cols-3">
             {contacts.map((c) => (
-              <div key={c.id} className="card space-y-2 p-3 text-sm">
-                <div className="flex justify-between gap-2">
-                  <div>{c.link ? <a href={c.link} target="_blank" rel="noopener noreferrer" className="font-medium hover:text-accent">{c.name} ↗</a> : <span className="font-medium">{c.name}</span>}
-                    <div className="text-muted">{c.company}, {c.how.toLowerCase()}</div></div>
-                  <button className="text-xs text-muted hover:text-bad" onClick={() => setContacts(contacts.filter((x) => x.id !== c.id))}>Remove</button>
+              <div key={c.id} className="card lift space-y-2.5 p-3.5 text-sm">
+                <div className="flex items-start gap-3">
+                  <Logo name={c.name} size={40} />
+                  <div className="min-w-0 flex-1">
+                    {c.link ? <a href={c.link} target="_blank" rel="noopener noreferrer" className="font-semibold hover:underline">{c.name}</a> : <span className="font-semibold">{c.name}</span>}
+                    <div className="truncate text-[13px] text-muted">{c.company}, {c.how.toLowerCase()}</div>
+                  </div>
+                  <button className="text-xs text-faint hover:text-bad" onClick={() => setContacts(contacts.filter((x) => x.id !== c.id))}>Remove</button>
                 </div>
-                <select className="input !py-1 !text-xs" value={c.stage} onChange={(e) => update(c, { stage: e.target.value as OutStage })}>{OUT_STAGES.map((s) => <option key={s}>{s}</option>)}</select>
-                <div className="text-xs text-muted">Last touch {c.lastTouch}{c.jobId ? <>, <Link href={`/jobs/${c.jobId}`} className="text-accent">the role</Link></> : null}</div>
-                <textarea className="input !text-xs" rows={2} placeholder="Notes" value={c.notes ?? ""} onChange={(e) => update(c, { notes: e.target.value })} />
+                <select className="input !py-1.5 !text-[13px] font-medium" value={c.stage} onChange={(e) => update(c, { stage: e.target.value as OutStage })}>{OUT_STAGES.map((s) => <option key={s}>{s}</option>)}</select>
+                <div className="text-xs text-muted">Last touch {new Date(`${c.lastTouch}T12:00`).toLocaleDateString("en-US", { month: "short", day: "numeric" })}{c.jobId ? <>, <Link href={`/jobs/${c.jobId}`} className="link">the role</Link></> : null}</div>
+                <textarea className="input !text-[13px]" rows={2} placeholder="Notes" value={c.notes ?? ""} onChange={(e) => update(c, { notes: e.target.value })} />
               </div>
             ))}
           </div>

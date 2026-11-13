@@ -1,4 +1,5 @@
 "use client";
+import PageHeader from "@/components/PageHeader";
 import EmailUpdates from "@/components/EmailUpdates";
 import Link from "next/link";
 import { useEffect, useState } from "react";
@@ -50,26 +51,21 @@ export default function Feed({ info, asOf }: { info: PathInfo; asOf: string }) {
 
   return (
     <div className="space-y-4">
-      <header className="flex flex-wrap items-end justify-between gap-3">
-        <div>
-          <h1>{profile?.name ? `${profile.name}'s feed` : "Your feed"}</h1>
-          <p className="mt-0.5 text-sm text-muted">
-            Ranked by fit to your paths, cities, and class. Updated {asOf}.
-            {fresh > 0 && <span className="ml-1 font-semibold text-accent">{fresh} new since you last looked.</span>}
-          </p>
-        </div>
-        <div className="flex flex-wrap gap-1.5" role="group" aria-label="How gettable">
-          {(Object.keys(REACH) as Reach[]).map((r) => {
-            const on = reach.includes(r);
-            return (
-              <button key={r} title={REACH[r].help} aria-pressed={on} onClick={() => setReach(on ? reach.filter((x) => x !== r) : [...reach, r])}
-                className="chip !px-3 !py-1 !text-[13px]" style={on ? { color: "var(--ink)", borderColor: "var(--faint)" } : { opacity: 0.55 }}>
-                <span className="h-1.5 w-1.5 rounded-full" style={{ background: REACH_COLOR[r] }} />{REACH[r].label}
-              </button>
-            );
-          })}
-        </div>
-      </header>
+      <div className="-mb-4"><PageHeader title={profile?.name ? `${profile.name}'s feed` : "Your feed"}
+        sub={<>Ranked by fit to your paths, cities, and class. Updated {asOf}.{fresh > 0 && <b className="ml-1 font-semibold">{fresh} new since you last looked.</b>}</>}
+        actions={
+          <div className="flex flex-wrap gap-1.5" role="group" aria-label="How gettable">
+            {(Object.keys(REACH) as Reach[]).map((r) => {
+              const on = reach.includes(r);
+              return (
+                <button key={r} title={REACH[r].help} aria-pressed={on} onClick={() => setReach(on ? reach.filter((x) => x !== r) : [...reach, r])}
+                  className="chip !border-transparent !px-3 !py-1 !text-[13px]" style={on ? { color: "var(--ink)" } : { opacity: 0.6 }}>
+                  <span className="h-1.5 w-1.5 rounded-full" style={{ background: REACH_COLOR[r] }} />{REACH[r].label}
+                </button>
+              );
+            })}
+          </div>
+        } /></div>
 
       <EmailUpdates compact />
       {error && <div className="card p-4 text-bad">{error}</div>}

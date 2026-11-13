@@ -1,4 +1,5 @@
 "use client";
+import PageHeader from "@/components/PageHeader";
 import Link from "next/link";
 import { useEffect, useMemo, useState } from "react";
 import { PlanBlocks } from "@/components/GooglePanel";
@@ -175,13 +176,11 @@ export default function CalendarView({ seasons, pathNames }: { seasons: Season[]
 
   return (
     <div className="space-y-5">
-      <header className="flex flex-wrap items-end justify-between gap-3">
-        <div><h1>Calendar</h1><p className="mt-1 text-muted">Deadlines, apply days, follow-ups, and when to network for your paths, timed to your class.</p></div>
-        <div className="flex gap-2">
+      <div className="-mb-5"><PageHeader title="Calendar" sub="Deadlines, apply days, follow-ups, and when to network for your paths, timed to your class."
+        actions={<>
           <div className="flex rounded-xl border border-line bg-card p-0.5">{(["month", "list"] as const).map((v) => <button key={v} onClick={() => setView(v)} className={`rounded-lg px-3 py-1.5 text-sm font-semibold capitalize ${view === v ? "bg-accent-soft text-accent" : "text-muted"}`}>{v}</button>)}</div>
           <button className="btn" onClick={download}>Download .ics</button>
-        </div>
-      </header>
+        </>} /></div>
       {!profile && <div className="panel p-4 text-sm"><Link href="/onboarding" className="link">Set up your paths</Link> to get networking windows on your calendar.</div>}
 
       <WorkBlocks />

@@ -8,6 +8,7 @@ import { addDays, today, useApps, useCal, useContacts, useProfile } from "@/lib/
 import { windows } from "@/lib/timing";
 import type { Job, Season } from "@/lib/types";
 import Logo from "@/components/Logo";
+import PageHeader, { CardTitle, Stat, type IconName } from "@/components/PageHeader";
 import { ReachBadge, ago } from "@/components/JobCard";
 
 type Stats = { asOf: string; openRoles: number; studentRoles: number; companies: number };
@@ -107,37 +108,27 @@ export default function Home({ seasons, info, open, stats, logos, sample }: {
   const upcoming = cal.filter((c) => c.date >= t && c.date <= addDays(t, 14)).sort((a, b) => a.date.localeCompare(b.date));
   const followUps = contacts.filter((c) => c.stage === "Messaged" && addDays(c.lastTouch, 7) <= t);
   const top = (res?.groups?.[0]?.rows ?? []).slice(0, 6);
-  const counts: [string, number, string][] = [
-    ["Saved", apps.filter((a) => a.stage === "Saved").length, "/tracker"],
-    ["In progress", apps.filter((a) => !["Saved", "Closed"].includes(a.stage)).length, "/tracker"],
-    ["Due in two weeks", upcoming.length, "/calendar"],
-    ["Follow-ups due", followUps.length, "/network"],
+  const counts: [string, number, string, IconName][] = [
+    ["Saved", apps.filter((a) => a.stage === "Saved").length, "/tracker", "bookmark"],
+    ["In progress", apps.filter((a) => !["Saved", "Closed"].includes(a.stage)).length, "/tracker", "send"],
+    ["Due in two weeks", upcoming.length, "/calendar", "clock"],
+    ["Follow-ups due", followUps.length, "/network", "chat"],
   ];
 
   return (
-    <div className="space-y-5">
-      <section className="overflow-hidden rounded-2xl bg-brand text-brand-ink">
-        <div className="flex flex-wrap items-end justify-between gap-2 px-5 pt-5 sm:px-6">
-          <div>
-            {(profile.school || profile.classYear) && <p className="text-[13px] font-semibold opacity-80">{[profile.school, profile.classYear && `Class of ${profile.classYear}`].filter(Boolean).join(", ")}</p>}
-            <h1 className="mt-0.5">Hey {profile.name || "there"}, here&apos;s your week</h1>
-          </div>
-          <p className="text-[13px] opacity-75">Roles updated {day(stats.asOf)}</p>
+    <div>
+      <PageHeader
+        eyebrow={[profile.school, profile.classYear && `Class of ${profile.classYear}`].filter(Boolean).join(", ") || undefined}
+        title={<>Hey {profile.name || "there"}, here&apos;s your week</>}
+        actions={<span className="text-[13px] text-brand-ink opacity-75">Roles updated {day(stats.asOf)}</span>}>
+        <div className="grid grid-cols-2 gap-3 lg:grid-cols-4">
+          {counts.map(([l, n, h, ic]) => <Stat key={l} icon={ic} n={n} label={l} href={h} />)}
         </div>
-        <div className="mt-4 grid grid-cols-2 border-t border-current/15 sm:grid-cols-4">
-          {counts.map(([l, n, h], i) => (
-            <Link key={l} href={h} className={`border-current/15 px-5 py-3.5 hover:bg-current/10 sm:px-6 ${i % 2 ? "" : "border-r"} ${i < 2 ? "max-sm:border-b" : ""} sm:border-r sm:last:border-r-0`}>
-              <div className="tabular text-[26px] font-semibold leading-none tracking-tight">{n}</div>
-              <div className="mt-1.5 text-[13.5px] opacity-80">{l}</div>
-            </Link>
-          ))}
-        </div>
-        <div className="h-1.5 bg-pop" />
-      </section>
+      </PageHeader>
 
       <div className="grid items-start gap-5 lg:grid-cols-[minmax(0,1fr)_360px]">
         <section className="panel overflow-hidden">
-          <div className="flex items-baseline justify-between border-b border-line px-4 py-3"><h2>Top matches</h2><Link href="/feed" className="link text-sm">See all</Link></div>
+          <div className="border-b border-line px-4 py-3"><CardTitle icon="star" right={<Link href="/feed" className="link text-sm">See all</Link>}>Top matches</CardTitle></div>
           <div className="divide-y divide-line">{top.map((j) => <JobCard key={j.id} job={j} />)}</div>
           {res && !top.length && <p className="p-4 text-sm text-muted">No strong matches yet. Add a city or a path in <Link href="/onboarding" className="link">your setup</Link>.</p>}
           {!res && <div className="space-y-px">{[0, 1, 2].map((i) => <div key={i} className="h-24 animate-pulse bg-sunk" />)}</div>}
@@ -145,7 +136,7 @@ export default function Home({ seasons, info, open, stats, logos, sample }: {
 
         <aside className="space-y-5">
           <section className="panel p-4">
-            <div className="flex items-baseline justify-between"><h2>Next two weeks</h2><Link href="/calendar" className="link text-sm">Calendar</Link></div>
+            <CardTitle icon="calendar" right={<Link href="/calendar" className="link text-sm">Calendar</Link>}>Next two weeks</CardTitle>
             {upcoming.length || followUps.length ? (
               <ul className="mt-2 divide-y divide-line">
                 {followUps.map((c) => <li key={c.id} className="py-2 text-[14px]">Follow up with <b className="font-semibold">{c.name}</b> at {c.company}</li>)}
@@ -160,7 +151,7 @@ export default function Home({ seasons, info, open, stats, logos, sample }: {
           </section>
 
           <section className="panel p-4">
-            <h2>Recruiting timing</h2>
+            <CardTitle icon="clock">Recruiting timing</CardTitle>
             {timing.length ? (
               <ul className="mt-2 divide-y divide-line">
                 {timing.slice(0, 5).map((w) => (
@@ -181,7 +172,7 @@ export default function Home({ seasons, info, open, stats, logos, sample }: {
           </section>
 
           <section className="panel p-4">
-            <div className="flex items-baseline justify-between"><h2>Your paths</h2><Link href="/onboarding" className="link text-sm">Edit</Link></div>
+            <CardTitle icon="pin" right={<Link href="/onboarding" className="link text-sm">Edit</Link>}>Your paths</CardTitle>
             <ul className="mt-2 divide-y divide-line">
               {profile.paths.filter((id) => info[id]).slice(0, 8).map((id) => (
                 <li key={id}>

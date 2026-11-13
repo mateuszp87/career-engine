@@ -1,4 +1,5 @@
 "use client";
+import PageHeader from "@/components/PageHeader";
 import { useRouter, useSearchParams } from "next/navigation";
 import { useEffect, useMemo, useState } from "react";
 import LocationPicker from "@/components/LocationPicker";
@@ -180,15 +181,17 @@ export default function Search({ paths, info, industries, companyNames }: { path
 
   return (
     <div className="space-y-3">
-      <div className="panel p-3 sm:p-4">
-        <form onSubmit={(e) => { e.preventDefault(); go(input); }} className="flex gap-2">
+      <div className="-mb-3"><PageHeader title="Search" sub="Every internship, new grad and early-career role we track. Type it the way you'd say it.">
+        <form onSubmit={(e) => { e.preventDefault(); go(input); }} className="flex max-w-3xl gap-2 text-ink">
           <div className="relative flex-1">
-            <svg viewBox="0 0 24 24" className="pointer-events-none absolute left-3 top-1/2 h-[18px] w-[18px] -translate-y-1/2 text-faint" fill="none" stroke="currentColor" strokeWidth="1.8" strokeLinecap="round" aria-hidden><path d="M11 18.5a7.5 7.5 0 1 0 0-15 7.5 7.5 0 0 0 0 15zm9.5 2-4.2-4.2" /></svg>
-            <input className="input !py-2.5 !pl-10 !text-[15px]" aria-label="Search roles" value={input} onChange={(e) => setInput(e.target.value)} placeholder="Job title, company, city, or just describe it" />
+            <svg viewBox="0 0 24 24" className="pointer-events-none absolute left-3.5 top-1/2 h-[18px] w-[18px] -translate-y-1/2 text-faint" fill="none" stroke="currentColor" strokeWidth="1.8" strokeLinecap="round" aria-hidden><path d="M11 18.5a7.5 7.5 0 1 0 0-15 7.5 7.5 0 0 0 0 15zm9.5 2-4.2-4.2" /></svg>
+            <input className="input !border-transparent !py-3 !pl-11 !text-[15px]" aria-label="Search roles" value={input} onChange={(e) => setInput(e.target.value)} placeholder="Job title, company, city, or just describe it" />
           </div>
-          <button className="btn btn-primary !px-5">Search</button>
+          <button className="rounded-[10px] bg-pop px-6 text-[15px] font-bold text-pop-ink hover:brightness-95">Search</button>
         </form>
-        <div className="mt-3 flex items-center gap-1.5 overflow-x-auto pb-0.5">
+      </PageHeader></div>
+      <div className="panel p-3 sm:p-4">
+        <div className="flex items-center gap-1.5 overflow-x-auto pb-0.5">
           <button className={`${pill(open)} font-semibold`} onClick={() => setOpen(!open)} aria-expanded={open}>All filters{activeCount > 0 && <span className="tabular rounded-full bg-accent px-1.5 text-[11px] text-white">{activeCount}</span>}</button>
           <span className="mx-1 h-5 w-px shrink-0 bg-line" />
           {(Object.keys(LEVEL_NAMES) as Level[]).map((l) => <button key={l} className={pill(f.levels.includes(l))} onClick={() => flip("levels", l)}>{LEVEL_NAMES[l]}</button>)}

@@ -1,4 +1,6 @@
 import Link from "next/link";
+import Logo from "@/components/Logo";
+import PageHeader, { CardTitle, Stat } from "@/components/PageHeader";
 import RoleList from "@/components/RoleList";
 import { companies, jobs, paths } from "@/lib/data";
 
@@ -44,7 +46,7 @@ function Timeline({ name, rows }: { name: string; rows: [string, number, number,
           <div key={r[0]} className="flex h-full min-w-0 flex-1 flex-col items-center justify-end gap-1" title={`${monthName(r[0], true)}: ${r[1]} intern, ${r[2]} new grad, ${r[3]} entry level`}>
             <div className="flex w-full flex-col-reverse overflow-hidden rounded-md" style={{ height: total(r) ? `${Math.max(6, (total(r) / max) * 100)}%` : "2px", background: total(r) ? undefined : "var(--line)" }}>
               {r[1] > 0 && <div style={{ flex: r[1], background: "var(--accent)" }} />}
-              {r[2] > 0 && <div style={{ flex: r[2], background: "#0e9f6e" }} />}
+              {r[2] > 0 && <div style={{ flex: r[2], background: "var(--good)" }} />}
               {r[3] > 0 && <div style={{ flex: r[3], background: "var(--warn)" }} />}
             </div>
             <span className="text-[10.5px] text-muted">{monthName(r[0])}</span>
@@ -53,7 +55,7 @@ function Timeline({ name, rows }: { name: string; rows: [string, number, number,
       </div>
       <div className="mt-3 flex flex-wrap gap-x-4 gap-y-1 text-xs text-muted">
         <span className="inline-flex items-center gap-1.5"><span className="h-2 w-2 rounded-full" style={{ background: "var(--accent)" }} />Internships</span>
-        <span className="inline-flex items-center gap-1.5"><span className="h-2 w-2 rounded-full" style={{ background: "#0e9f6e" }} />New grad</span>
+        <span className="inline-flex items-center gap-1.5"><span className="h-2 w-2 rounded-full" style={{ background: "var(--good)" }} />New grad</span>
         <span className="inline-flex items-center gap-1.5"><span className="h-2 w-2 rounded-full" style={{ background: "var(--warn)" }} />Entry level</span>
       </div>
       <p className="mt-2 text-xs text-muted">From the posting dates of roles we&apos;ve tracked. It fills in more each month, so last year&apos;s pattern is the best guide to this year&apos;s.</p>
@@ -72,36 +74,51 @@ export default async function Page({ params }: PageProps<"/companies/[slug]">) {
   const us = roles.filter((j) => US.has(j.region) && j.reach !== "reach");
   const other = roles.filter((j) => !us.includes(j));
 
+  const interns = roles.filter((j) => j.level === "intern").length, grads = roles.filter((j) => j.level === "new_grad").length;
+
   return (
-    <div className="grid gap-6 lg:grid-cols-[1fr_320px]">
-      <div className="space-y-5">
-        <div className="panel p-5">
-          <h1 className="text-2xl font-bold">{name}</h1>
-          <p className="text-muted">{[c?.industry, c?.size].filter(Boolean).join(", ")}</p>
-          <div className="mt-3 flex flex-wrap gap-1.5">{(c?.paths ?? []).map((p) => <Link key={p} href={`/paths/${p}`} className="chip hover:text-ink">{pathName.get(p) ?? p}</Link>)}</div>
+    <div>
+      <PageHeader
+        title={<span className="flex items-center gap-4"><span className="rounded-2xl bg-white p-1"><Logo name={name} domain={c?.domain} size={56} /></span>{name}</span>}
+        sub={[c?.industry, c?.size && `${c.size} company`].filter(Boolean).join(", ")}
+        actions={<Link href={`/search?company=${slug}`} className="btn">Search {name} roles</Link>}>
+        <div className="grid grid-cols-2 gap-3 lg:grid-cols-4">
+          <Stat icon="bolt" n={roles.length} label="Student and early roles open" />
+          <Stat icon="star" n={interns} label="Internships" />
+          <Stat icon="trophy" n={grads} label="New grad roles" />
+          {c?.entrySalary ? <Stat icon="send" n={`$${Math.round(Number(c.entrySalary) / 1000)}k`} label="Median entry salary" /> : <Stat icon="calendar" n={roles[0] ? new Date(`${roles[0].firstSeen}T12:00`).toLocaleDateString("en-US", { month: "short", day: "numeric" }) : "None"} label="Latest posting" />}
         </div>
-        <div className="panel p-5">
-          <h2 className="font-semibold">Open roles for students and early career ({us.length})</h2>
-          <RoleList jobs={us} />
+      </PageHeader>
+      <div className="grid items-start gap-5 lg:grid-cols-[minmax(0,1fr)_320px]">
+        <div className="space-y-5">
+          <div className="panel p-5">
+            <CardTitle icon="bolt">Open roles for students and early career <span className="font-normal text-faint">{us.length}</span></CardTitle>
+            <RoleList jobs={us} />
+          </div>
+          {c?.timeline && c.timeline.length > 0 && <Timeline name={name} rows={c.timeline} />}
+          {other.length > 0 && (
+            <details className="panel p-5"><summary className="cursor-pointer font-semibold">Other roles: outside the US or a reach ({other.length})</summary><RoleList jobs={other} /></details>
+          )}
         </div>
-        {c?.timeline && c.timeline.length > 0 && <Timeline name={name} rows={c.timeline} />}
-        {other.length > 0 && (
-          <details className="panel p-5"><summary className="cursor-pointer font-semibold">Other roles: outside the US or a reach ({other.length})</summary><RoleList jobs={other} /></details>
-        )}
+        <aside className="space-y-5">
+          {(c?.paths ?? []).length > 0 && (
+            <div className="panel p-5">
+              <CardTitle icon="pin">Hires for</CardTitle>
+              <div className="mt-3 flex flex-wrap gap-1.5">{(c?.paths ?? []).map((p) => <Link key={p} href={`/paths/${p}`} className="chip">{pathName.get(p) ?? p}</Link>)}</div>
+            </div>
+          )}
+          {(c?.visaFilings || c?.entryFilings) && (
+            <div className="panel p-5 text-sm">
+              <CardTitle icon="check">Visa sponsorship history</CardTitle>
+              <dl className="mt-3 divide-y divide-line">
+                {c?.visaFilings && <div className="flex justify-between py-2"><dt className="text-muted">Business-role visa filings</dt><dd className="tabular font-semibold">{c.visaFilings}</dd></div>}
+                {c?.entryFilings && <div className="flex justify-between py-2"><dt className="text-muted">Entry-level visa filings</dt><dd className="tabular font-semibold">{c.entryFilings}</dd></div>}
+              </dl>
+              <p className="mt-2 text-xs text-muted">From public US Department of Labor filings. Salary numbers come from the same filings, so they lean toward sponsored roles.</p>
+            </div>
+          )}
+        </aside>
       </div>
-      <aside className="space-y-5">
-        <div className="card p-5 text-sm">
-          <h2 className="font-semibold">Hiring signals</h2>
-          <dl className="mt-2 space-y-2">
-            <div className="flex justify-between"><dt className="text-muted">Student and early roles open</dt><dd>{roles.length}</dd></div>
-            {c?.entrySalary && <div className="flex justify-between"><dt className="text-muted">Median entry salary</dt><dd>${Math.round(Number(c.entrySalary) / 1000)}k</dd></div>}
-            {c?.visaFilings && <div className="flex justify-between"><dt className="text-muted">Business-role visa filings</dt><dd>{c.visaFilings}</dd></div>}
-            {c?.entryFilings && <div className="flex justify-between"><dt className="text-muted">Entry-level visa filings</dt><dd>{c.entryFilings}</dd></div>}
-          </dl>
-          {(c?.entrySalary || c?.visaFilings) && <p className="mt-2 text-xs text-muted">Salary and visa numbers come from public US Department of Labor filings, so they lean toward roles where the company sponsored a visa.</p>}
-        </div>
-        <Link href={`/search?company=${slug}`} className="btn w-full">Search {name} roles with filters</Link>
-      </aside>
     </div>
   );
 }

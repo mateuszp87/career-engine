@@ -22,7 +22,7 @@
   --sky: #1c69ad;
   --warn: #a35f00;
   --bad: #bf3a30;
-  --shadow: 0 1px 2px rgba(15, 26, 51, .06);
+  --shadow: 0 1px 2px rgba(15, 26, 51, .05), 0 10px 28px -18px rgba(15, 26, 51, .28);
   color-scheme: light;
 }
 @media (prefers-color-scheme: dark) {
@@ -71,10 +71,10 @@
   --font-sans: "Hanken Grotesk Variable", ui-sans-serif, system-ui, -apple-system, "Segoe UI", sans-serif;
   --font-display: "Hanken Grotesk Variable", ui-sans-serif, system-ui, -apple-system, "Segoe UI", sans-serif;
   /* Tighter corners everywhere: this is a tool, not a toy */
-  --radius-lg: 6px;
-  --radius-xl: 8px;
-  --radius-2xl: 10px;
-  --radius-3xl: 12px;
+  --radius-lg: 8px;
+  --radius-xl: 12px;
+  --radius-2xl: 16px;
+  --radius-3xl: 20px;
 }
 
 html { -webkit-text-size-adjust: 100%; overflow-x: clip; }
@@ -100,8 +100,17 @@ code { font-size: .92em; background: var(--sunk); padding: 1px 5px; border-radiu
 
 @layer components {
 /* Surfaces */
-.panel { background: var(--card); border: 1px solid var(--line); border-radius: 10px; box-shadow: var(--shadow); }
-.card { background: var(--card); border: 1px solid var(--line); border-radius: 8px; }
+.panel { background: var(--card); border: 1px solid var(--line); border-radius: 16px; box-shadow: var(--shadow); }
+.card { background: var(--card); border: 1px solid var(--line); border-radius: 14px; box-shadow: 0 1px 2px rgba(15, 26, 51, .04); }
+.lift { transition: transform .15s ease, box-shadow .15s ease, border-color .15s ease; }
+.lift:hover { transform: translateY(-2px); box-shadow: 0 2px 4px rgba(15, 26, 51, .06), 0 18px 36px -20px rgba(15, 26, 51, .4); border-color: color-mix(in srgb, var(--accent) 35%, var(--line)); }
+@media (prefers-reduced-motion: reduce) { .lift, .lift:hover { transition: none; transform: none; } }
+/* The colored header every page opens with: brand color, a soft sheen, a highlight stripe under it */
+.band { position: relative; color: var(--brand-ink); }
+.band::before { content: ""; position: absolute; inset: 0 auto 0 50%; width: 100vw; transform: translateX(-50%); z-index: -1; background: radial-gradient(900px 260px at 85% -40%, color-mix(in srgb, var(--pop) 16%, transparent), transparent 70%), linear-gradient(180deg, var(--brand), color-mix(in srgb, var(--brand) 88%, #000)); }
+.band::after { content: ""; position: absolute; left: 50%; bottom: 0; width: 100vw; height: 5px; transform: translateX(-50%); background: var(--pop); z-index: -1; }
+.tile { border-radius: 14px; background: color-mix(in srgb, currentColor 9%, transparent); border: 1px solid color-mix(in srgb, currentColor 14%, transparent); }
+.icon-chip { display: grid; place-items: center; flex-shrink: 0; border-radius: 10px; background: var(--accent-soft); color: var(--accent); }
 .sunk { background: var(--sunk); border-radius: 8px; }
 
 /* Tags: quiet grey labels. Only a tag that means something gets color. */
@@ -112,12 +121,12 @@ button.chip:hover, a.chip:hover { border-color: var(--faint); color: var(--ink);
 button.chip-on, a.chip-on, .btn.chip-on { border-color: var(--accent); color: var(--accent); background: var(--accent-soft); }
 button.chip-on:hover { border-color: var(--accent); color: var(--accent); }
 
-.btn { display: inline-flex; align-items: center; justify-content: center; gap: 6px; border-radius: 8px; padding: 7px 14px; font-size: 14px; font-weight: 600; border: 1px solid var(--line); background: var(--card); color: var(--ink); transition: border-color .12s, background .12s; }
+.btn { display: inline-flex; align-items: center; justify-content: center; gap: 6px; border-radius: 10px; padding: 7px 14px; font-size: 14px; font-weight: 600; border: 1px solid var(--line); background: var(--card); color: var(--ink); transition: border-color .12s, background .12s; }
 .btn:hover { border-color: var(--faint); background: var(--sunk); }
 .btn:disabled { opacity: .5; cursor: default; }
-.btn-primary { background: var(--accent); border-color: var(--accent); color: var(--accent-ink); }
+.btn-primary { background: var(--accent); border-color: var(--accent); color: var(--accent-ink); box-shadow: 0 6px 16px -8px var(--accent); }
 .btn-primary:hover { background: color-mix(in srgb, var(--accent) 88%, #000); border-color: transparent; }
-.input { width: 100%; border: 1px solid var(--line); background: var(--card); color: var(--ink); border-radius: 8px; padding: 8px 12px; font-size: 14px; }
+.input { width: 100%; border: 1px solid var(--line); background: var(--card); color: var(--ink); border-radius: 10px; padding: 8px 12px; font-size: 14px; }
 .input:hover { border-color: var(--faint); }
 .input:focus { outline: 2px solid var(--accent); outline-offset: -1px; border-color: transparent; }
 .input::placeholder { color: var(--faint); }

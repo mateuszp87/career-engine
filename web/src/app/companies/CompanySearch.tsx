@@ -1,5 +1,6 @@
 "use client";
 // Find companies, not just roles: who is hiring students right now, where, and on which paths.
+import PageHeader from "@/components/PageHeader";
 import Link from "next/link";
 import { useRouter, useSearchParams } from "next/navigation";
 import { useMemo, useState } from "react";
@@ -96,11 +97,12 @@ export default function CompanySearch({ rows, paths, today }: { rows: CoRow[]; p
 
   return (
     <div className="space-y-4">
-      <div>
-        <h1 className="display text-2xl font-bold">Companies</h1>
-        <p className="text-sm text-muted">Who is hiring students right now, where, and for what. Search a name, an industry, or a kind of role (&ldquo;strategy analyst&rdquo;, &ldquo;rotational&rdquo;).</p>
-      </div>
-      <input className="input !py-3 !text-base" value={q} onChange={(e) => { setQ(e.target.value); setShown(PAGE); }} placeholder="Ramp, fintech, rotational program, strategy analyst…" aria-label="Search companies" />
+      <div className="-mb-2"><PageHeader title="Companies" sub="Who is hiring students right now, where, and for what.">
+        <div className="relative max-w-3xl text-ink">
+          <svg viewBox="0 0 24 24" className="pointer-events-none absolute left-3.5 top-1/2 h-[18px] w-[18px] -translate-y-1/2 text-faint" fill="none" stroke="currentColor" strokeWidth="1.8" strokeLinecap="round" aria-hidden><path d="M11 18.5a7.5 7.5 0 1 0 0-15 7.5 7.5 0 0 0 0 15zm9.5 2-4.2-4.2" /></svg>
+          <input className="input !border-transparent !py-3 !pl-11 !text-[15px]" value={q} onChange={(e) => { setQ(e.target.value); setShown(PAGE); }} placeholder="A name, an industry, or a kind of role: Ramp, fintech, rotational program…" aria-label="Search companies" />
+        </div>
+      </PageHeader></div>
 
       <button className="btn w-full lg:hidden" aria-expanded={showFilters} onClick={() => setShowFilters(!showFilters)}>
         {showFilters ? "Hide filters" : `Filters${activeCount ? ` (${activeCount} on)` : ""}`}
@@ -145,8 +147,8 @@ export default function CompanySearch({ rows, paths, today }: { rows: CoRow[]; p
             {out.slice(0, shown).map((r) => {
               const overlap = r.paths.filter((p) => mine.has(p));
               return (
-                <li key={r.slug} className="card relative flex min-w-0 gap-3 p-4 hover:border-accent">
-                  <Logo name={r.name} domain={r.domain} size={44} />
+                <li key={r.slug} className="card lift relative flex min-w-0 gap-3.5 p-4">
+                  <Logo name={r.name} domain={r.domain} size={48} />
                   <div className="min-w-0 flex-1">
                     <div className="flex min-w-0 flex-wrap items-baseline justify-between gap-x-2 gap-y-1">
                       <Link href={`/companies/${r.slug}`} className="truncate font-semibold after:absolute after:inset-0">{r.name}</Link>
@@ -154,7 +156,7 @@ export default function CompanySearch({ rows, paths, today }: { rows: CoRow[]; p
                     </div>
                     <p className="truncate text-xs text-muted">{[r.industry, r.size].filter(Boolean).join(", ")}</p>
                     <p className="mt-1.5 text-sm">
-                      {r.open ? <><b>{r.open}</b> open{r.intern > 0 && <>, {r.intern} intern</>}{r.newGrad > 0 && <>, {r.newGrad} new grad</>}{r.newest && <span className="text-muted">, latest {ago(r.newest, today)}</span>}</> : <span className="text-muted">No open student roles right now</span>}
+                      {r.open ? <><b className="tabular font-bold">{r.open}</b> open{r.intern > 0 && <>, {r.intern} intern</>}{r.newGrad > 0 && <>, {r.newGrad} new grad</>}{r.newest && <span className="text-muted">, latest {ago(r.newest, today)}</span>}</> : <span className="text-muted">No open student roles right now</span>}
                     </p>
                     {r.cities.length > 0 && <p className="truncate text-xs text-muted">{r.cities.join(", ")}{r.states.length > 3 ? ` and ${r.states.length} states` : ""}</p>}
                     <div className="mt-2 flex flex-wrap gap-1">

@@ -75,9 +75,11 @@ export default function JobView({ job, company, description, paths, seasons }: {
   return (
     <div className="grid items-start gap-5 lg:grid-cols-[minmax(0,1fr)_340px]">
       <div className="space-y-5">
-        <div className="panel p-5 sm:p-6">
-          <div className="flex gap-4">
-            <Logo name={job.company} domain={job.domain} size={64} />
+        <div className="panel overflow-hidden">
+          <div className="h-20 bg-brand" />
+          <div className="px-5 pb-5 sm:px-6 sm:pb-6">
+          <div className="-mt-9 w-fit rounded-2xl bg-card p-1 shadow-[var(--shadow)]"><Logo name={job.company} domain={job.domain} size={64} /></div>
+          <div className="mt-3 flex gap-4">
             <div className="min-w-0 flex-1">
               <h1 className="!text-[clamp(1.35rem,1.1rem+1vw,1.75rem)]">{job.title}</h1>
               <div className="mt-1 flex flex-wrap gap-x-3 text-[15px] text-muted"><Link href={`/companies/${job.companySlug}`} className="font-medium text-ink hover:underline">{job.company}</Link><span>{job.location || "Location not listed"}</span></div>
@@ -103,6 +105,7 @@ export default function JobView({ job, company, description, paths, seasons }: {
             {!job.freshness && <>We saw this on {job.firstSeen}{job.posted && job.posted !== job.firstSeen ? `, and ${job.company} lists it as posted ${job.posted}` : ""}. </>}
             Checked again three times a day.
           </p>
+          </div>
         </div>
 
         <div className="panel p-5">
