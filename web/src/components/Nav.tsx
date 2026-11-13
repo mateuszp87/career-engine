@@ -20,10 +20,10 @@ const TABS = ["/", "/feed", "/search", "/tracker", "/calendar"];
 export function Mark({ className = "h-7 w-7" }: { className?: string }) {
   return (
     <svg viewBox="0 0 32 32" className={className} aria-hidden>
-      <rect width="32" height="32" rx="7" fill="var(--accent)" />
-      <path d="M6 22h8l6-12h6" stroke="#fff" strokeWidth="3" fill="none" strokeLinecap="round" strokeLinejoin="round" />
-      <path d="M6 10h8" stroke="#ffffff" strokeOpacity=".55" strokeWidth="3" strokeLinecap="round" />
-      <circle cx="17" cy="16" r="3.2" fill="var(--accent)" stroke="#fff" strokeWidth="2" />
+      <rect width="32" height="32" rx="7" fill="var(--pop)" />
+      <path d="M6 22h8l6-12h6" stroke="var(--pop-ink)" strokeWidth="3" fill="none" strokeLinecap="round" strokeLinejoin="round" />
+      <path d="M6 10h8" stroke="var(--pop-ink)" strokeOpacity=".45" strokeWidth="3" strokeLinecap="round" />
+      <circle cx="17" cy="16" r="3.2" fill="var(--pop)" stroke="var(--pop-ink)" strokeWidth="2" />
     </svg>
   );
 }
@@ -33,7 +33,7 @@ const Icon = ({ d, className = "h-5 w-5" }: { d: string; className?: string }) =
 );
 
 function Avatar({ email }: { email: string }) {
-  return <span className="grid h-8 w-8 place-items-center rounded-full bg-ink text-[13px] font-semibold text-card">{(email || "?")[0].toUpperCase()}</span>;
+  return <span className="grid h-8 w-8 place-items-center rounded-full bg-pop text-[13px] font-bold text-pop-ink">{(email || "?")[0].toUpperCase()}</span>;
 }
 
 export default function Nav() {
@@ -47,11 +47,11 @@ export default function Nav() {
   const active = apps.filter((a) => !["Saved", "Closed"].includes(a.stage)).length;
   const account = enabled && ready && (user
     ? <Link href="/account" aria-label="Your account" title={user.email ?? "Account"}><Avatar email={user.email ?? ""} /></Link>
-    : <Link href="/account" className="btn !py-1.5">Sign in</Link>);
+    : <Link href="/account" className="rounded-lg border border-current/30 px-3 py-1.5 text-sm font-semibold hover:bg-white/10">Sign in</Link>);
 
   return (
     <>
-      <header className="sticky top-0 z-30 border-b border-line bg-card">
+      <header className="sticky top-0 z-30 bg-brand text-brand-ink">
         <div className="mx-auto flex h-14 max-w-[1240px] items-center gap-2 px-4 sm:px-6">
           <Link href="/" className="mr-3 flex items-center gap-2 text-[17px] font-bold tracking-tight"><Mark /> GradRise</Link>
 
@@ -59,9 +59,9 @@ export default function Nav() {
           <nav className="hidden h-full items-stretch lg:flex" aria-label="Main">
             {LINKS.map((l) => (
               <Link key={l.href} href={l.href} aria-current={on(l.href) ? "page" : undefined}
-                className={`relative flex items-center gap-1.5 px-3 text-[14px] font-medium transition-colors ${on(l.href) ? "text-ink after:absolute after:inset-x-3 after:bottom-0 after:h-0.5 after:rounded-full after:bg-ink" : "text-muted hover:text-ink"}`}>
+                className={`relative flex items-center gap-1.5 px-3 text-[14px] font-medium transition-colors ${on(l.href) ? "font-semibold after:absolute after:inset-x-3 after:bottom-0 after:h-[3px] after:rounded-t-full after:bg-pop" : "opacity-75 hover:opacity-100"}`}>
                 {l.label}
-                {l.href === "/tracker" && active > 0 && <span className="tabular rounded-full bg-accent-soft px-1.5 text-[11px] font-semibold text-accent">{active}</span>}
+                {l.href === "/tracker" && active > 0 && <span className="tabular rounded-full bg-pop px-1.5 text-[11px] font-bold text-pop-ink">{active}</span>}
               </Link>
             ))}
           </nav>
@@ -69,16 +69,16 @@ export default function Nav() {
           <div className="ml-auto flex items-center gap-2 sm:gap-3">
             {!p.startsWith("/search") && (
               <form className="relative hidden md:block" role="search" onSubmit={(e) => { e.preventDefault(); if (q.trim()) router.push(`/search?q=${encodeURIComponent(q.trim())}`); }}>
-                <Icon d={LINKS[2].icon} className="pointer-events-none absolute left-2.5 top-1/2 h-4 w-4 -translate-y-1/2 text-faint" />
-                <input className="input !w-56 !bg-sunk !py-1.5 !pl-8 xl:!w-64" aria-label="Search roles" placeholder="Search roles" value={q} onChange={(e) => setQ(e.target.value)} />
+                <Icon d={LINKS[2].icon} className="pointer-events-none absolute left-2.5 top-1/2 h-4 w-4 -translate-y-1/2 opacity-60" />
+                <input className="w-56 rounded-lg border border-current/20 bg-current/10 py-1.5 pl-8 pr-3 text-sm text-inherit placeholder:text-current placeholder:opacity-60 focus:outline-2 focus:outline-pop xl:w-64" aria-label="Search roles" placeholder="Search roles" value={q} onChange={(e) => setQ(e.target.value)} />
               </form>
             )}
             {/* Phone: the two links that aren't in the tab bar */}
-            <Link href="/companies" aria-label="Companies" className={`grid h-9 w-9 place-items-center rounded-lg lg:hidden ${on("/companies") ? "text-ink" : "text-muted"}`}><Icon d={LINKS[3].icon} /></Link>
-            <Link href="/network" aria-label="Network" className={`grid h-9 w-9 place-items-center rounded-lg lg:hidden ${on("/network") ? "text-ink" : "text-muted"}`}><Icon d={LINKS[5].icon} /></Link>
+            <Link href="/companies" aria-label="Companies" className={`grid h-9 w-9 place-items-center rounded-lg lg:hidden ${on("/companies") ? "" : "opacity-70"}`}><Icon d={LINKS[3].icon} /></Link>
+            <Link href="/network" aria-label="Network" className={`grid h-9 w-9 place-items-center rounded-lg lg:hidden ${on("/network") ? "" : "opacity-70"}`}><Icon d={LINKS[5].icon} /></Link>
             {profile
-              ? <Link href="/onboarding" className="hidden text-[13.5px] font-medium text-muted hover:text-ink sm:block" title={`${profile.paths.length} paths, ${profile.cities.length || "any"} ${profile.cities.length === 1 ? "city" : "cities"}`}>Edit setup</Link>
-              : <Link href="/onboarding" className="btn btn-primary !py-1.5">Set up</Link>}
+              ? <Link href="/onboarding" className="hidden text-[13.5px] font-medium opacity-75 hover:opacity-100 sm:block" title={`${profile.paths.length} paths, ${profile.cities.length || "any"} ${profile.cities.length === 1 ? "city" : "cities"}`}>Edit setup</Link>
+              : <Link href="/onboarding" className="rounded-lg bg-pop px-3.5 py-1.5 text-sm font-bold text-pop-ink hover:brightness-95">Set up</Link>}
             {account}
           </div>
         </div>
@@ -87,7 +87,7 @@ export default function Nav() {
       <nav className="fixed inset-x-0 bottom-0 z-30 grid grid-cols-5 border-t border-line bg-card pb-[env(safe-area-inset-bottom)] lg:hidden" aria-label="Main">
         {LINKS.filter((l) => TABS.includes(l.href)).map((l) => (
           <Link key={l.href} href={l.href} aria-current={on(l.href) ? "page" : undefined}
-            className={`relative flex min-w-0 flex-col items-center gap-0.5 py-2 text-[11px] font-medium ${on(l.href) ? "text-ink" : "text-faint"}`}>
+            className={`relative flex min-w-0 flex-col items-center gap-0.5 py-2 text-[11px] font-medium ${on(l.href) ? "text-accent" : "text-faint"}`}>
             <Icon d={l.icon} className="h-[22px] w-[22px]" />{l.label}
             {l.href === "/tracker" && active > 0 && <span className="absolute right-[calc(50%-18px)] top-1.5 h-2 w-2 rounded-full bg-accent" />}
           </Link>

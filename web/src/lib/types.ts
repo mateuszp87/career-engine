@@ -82,6 +82,7 @@ export interface Profile {
   resume?: import("./resume").ResumeData;
   name: string;
   school: string;
+  schoolColors?: boolean; // false = keep GradRise's own colors
   classYear: string;
   levels: Level[];
   paths: string[];

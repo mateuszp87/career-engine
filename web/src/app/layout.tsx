@@ -5,6 +5,10 @@ import Sync from "@/components/Sync";
 import Link from "next/link";
 import { Analytics } from "@vercel/analytics/next";
 import ErrorReporter from "@/components/ErrorReporter";
+import SchoolTheme from "@/components/SchoolTheme";
+
+// Applies saved school colors before the page paints, so there is no flash of the default colors
+const THEME_BOOT = `try{var c=localStorage.getItem("ce.themecss");if(c){var s=document.createElement("style");s.id="school-theme";s.textContent=c;document.head.appendChild(s)}}catch(e){}`;
 
 export const metadata: Metadata = {
   metadataBase: new URL("https://gradrise.app"),
@@ -16,13 +20,15 @@ export const metadata: Metadata = {
   icons: { apple: "/apple-touch-icon.png" },
   appleWebApp: { capable: true, title: "GradRise", statusBarStyle: "default" },
 };
-export const viewport: Viewport = { themeColor: "#1d4fc4", width: "device-width", initialScale: 1 };
+export const viewport: Viewport = { themeColor: "#14296b", width: "device-width", initialScale: 1 };
 
 export default function RootLayout({ children }: LayoutProps<"/">) {
   return (
-    <html lang="en" className="h-full antialiased">
+    <html lang="en" className="h-full antialiased" suppressHydrationWarning>
+      <head><script dangerouslySetInnerHTML={{ __html: THEME_BOOT }} /></head>
       <body className="min-h-full">
         <Sync />
+        <SchoolTheme />
         <ErrorReporter />
         <Analytics />
         <Nav />

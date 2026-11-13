@@ -1,0 +1,175 @@
+// School colors: [name, primary, secondary, ...other names students type]. Close to each school's published
+// brand colors, not official assets. No logos or marks, only the two colors.
+const S: [string, string, string, ...string[]][] = [
+  ["University of Oregon", "#154733", "#FEE123", "oregon", "uo"],
+  ["Oregon State University", "#DC4405", "#000000", "oregon state", "osu oregon"],
+  ["University of Washington", "#4B2E83", "#B7A57A", "washington", "uw", "udub"],
+  ["Washington State University", "#981E32", "#5E6A71", "wsu", "washington state"],
+  ["Stanford University", "#8C1515", "#2E2D29", "stanford"],
+  ["University of California, Berkeley", "#003262", "#FDB515", "uc berkeley", "berkeley", "cal"],
+  ["University of California, Los Angeles", "#2774AE", "#FFD100", "ucla"],
+  ["University of Southern California", "#990000", "#FFCC00", "usc"],
+  ["University of California, San Diego", "#182B49", "#C69214", "ucsd", "uc san diego"],
+  ["University of California, Davis", "#022851", "#FFBF00", "uc davis", "ucd"],
+  ["University of California, Irvine", "#0064A4", "#FFD200", "uci", "uc irvine"],
+  ["University of California, Santa Barbara", "#003660", "#FEBC11", "ucsb", "uc santa barbara"],
+  ["University of California, Santa Cruz", "#003C6C", "#FDC700", "ucsc", "uc santa cruz"],
+  ["University of California, Riverside", "#003DA5", "#FFB81C", "ucr", "uc riverside"],
+  ["Cal Poly San Luis Obispo", "#154734", "#BD8B13", "cal poly", "cal poly slo", "california polytechnic state university"],
+  ["Cal Poly Pomona", "#1E4D2B", "#FFB500", "cpp"],
+  ["San Jose State University", "#0055A2", "#E5A823", "sjsu", "san jose state"],
+  ["San Diego State University", "#A6192E", "#000000", "sdsu", "san diego state"],
+  ["San Francisco State University", "#231161", "#C99700", "sfsu", "sf state"],
+  ["California State University, Long Beach", "#000000", "#ECAA00", "csulb", "long beach state", "cal state long beach"],
+  ["California State University, Fullerton", "#00274C", "#FF7900", "csuf", "cal state fullerton"],
+  ["Santa Clara University", "#862633", "#FFFFFF", "santa clara", "scu"],
+  ["University of San Francisco", "#00543C", "#FDBB30", "usfca"],
+  ["University of San Diego", "#003B70", "#75BEE9"],
+  ["Loyola Marymount University", "#00447C", "#AB0C2F", "lmu"],
+  ["Pepperdine University", "#00205C", "#C25700", "pepperdine"],
+  ["Chapman University", "#A50034", "#000000", "chapman"],
+  ["California Institute of Technology", "#FF6C0C", "#000000", "caltech"],
+  ["Arizona State University", "#8C1D40", "#FFC627", "asu", "arizona state"],
+  ["University of Arizona", "#0C234B", "#AB0520", "arizona", "u of a"],
+  ["University of Colorado Boulder", "#000000", "#CFB87C", "cu boulder", "colorado", "university of colorado"],
+  ["Colorado State University", "#1E4D2B", "#C8C372", "csu", "colorado state"],
+  ["University of Utah", "#CC0000", "#FFFFFF", "utah"],
+  ["Brigham Young University", "#002E5D", "#FFFFFF", "byu"],
+  ["Boise State University", "#0033A0", "#D64309", "boise state"],
+  ["Gonzaga University", "#002967", "#C8102E", "gonzaga"],
+  ["Seattle University", "#AA0000", "#000000"],
+  ["University of Nevada, Las Vegas", "#CF0A2C", "#000000", "unlv"],
+  ["University of New Mexico", "#BA0C2F", "#63666A", "unm"],
+  ["University of Hawaii at Manoa", "#024731", "#FFFFFF", "hawaii", "university of hawaii"],
+  ["University of Texas at Austin", "#BF5700", "#FFFFFF", "ut austin", "texas", "university of texas"],
+  ["Texas A&M University", "#500000", "#FFFFFF", "texas a&m", "tamu"],
+  ["Rice University", "#00205B", "#7C7E7F", "rice"],
+  ["Baylor University", "#154734", "#FFB81C", "baylor"],
+  ["Southern Methodist University", "#0033A0", "#C8102E", "smu"],
+  ["Texas Christian University", "#4D1979", "#A3A9AC", "tcu"],
+  ["Texas Tech University", "#CC0000", "#000000", "texas tech"],
+  ["University of Houston", "#C8102E", "#FFFFFF", "houston"],
+  ["University of Oklahoma", "#841617", "#FDF9D8", "oklahoma", "ou"],
+  ["Oklahoma State University", "#FF7300", "#000000", "oklahoma state"],
+  ["University of Kansas", "#0051BA", "#E8000D", "kansas", "ku"],
+  ["Kansas State University", "#512888", "#D1D1D1", "k-state", "kansas state"],
+  ["University of Nebraska-Lincoln", "#E41C38", "#FDF2D9", "nebraska"],
+  ["University of Iowa", "#FFCD00", "#000000", "iowa"],
+  ["Iowa State University", "#C8102E", "#F1BE48", "iowa state"],
+  ["University of Minnesota", "#7A0019", "#FFCC33", "minnesota", "umn"],
+  ["University of Wisconsin-Madison", "#C5050C", "#FFFFFF", "wisconsin", "uw madison"],
+  ["University of Michigan", "#00274C", "#FFCB05", "michigan", "umich"],
+  ["Michigan State University", "#18453B", "#FFFFFF", "michigan state", "msu"],
+  ["Ohio State University", "#BB0000", "#666666", "ohio state", "the ohio state university"],
+  ["Pennsylvania State University", "#041E42", "#FFFFFF", "penn state", "psu"],
+  ["University of Illinois Urbana-Champaign", "#13294B", "#E84A27", "illinois", "uiuc"],
+  ["Northwestern University", "#4E2A84", "#FFFFFF", "northwestern"],
+  ["Indiana University", "#990000", "#EEEDEB", "indiana", "iu", "indiana university bloomington"],
+  ["Purdue University", "#CEB888", "#000000", "purdue"],
+  ["University of Notre Dame", "#0C2340", "#C99700", "notre dame"],
+  ["University of Chicago", "#800000", "#767676", "uchicago", "chicago"],
+  ["University of Maryland", "#E03A3E", "#FFD520", "maryland", "umd"],
+  ["Rutgers University", "#CC0033", "#5F6A72", "rutgers"],
+  ["University of Pittsburgh", "#003594", "#FFB81C", "pitt", "pittsburgh"],
+  ["Carnegie Mellon University", "#C41230", "#6D6E71", "cmu", "carnegie mellon"],
+  ["University of Pennsylvania", "#011F5B", "#990000", "penn", "upenn"],
+  ["Princeton University", "#E77500", "#000000", "princeton"],
+  ["Harvard University", "#A51C30", "#1E1E1E", "harvard"],
+  ["Yale University", "#00356B", "#286DC0", "yale"],
+  ["Columbia University", "#B9D9EB", "#1D4F91", "columbia"],
+  ["Cornell University", "#B31B1B", "#222222", "cornell"],
+  ["Brown University", "#4E3629", "#ED1C24", "brown"],
+  ["Dartmouth College", "#00693E", "#FFFFFF", "dartmouth"],
+  ["Massachusetts Institute of Technology", "#750014", "#8B959E", "mit"],
+  ["New York University", "#57068C", "#FFFFFF", "nyu"],
+  ["Boston University", "#CC0000", "#FFFFFF", "bu"],
+  ["Boston College", "#8A100B", "#B29D6C", "bc"],
+  ["Northeastern University", "#D41B2C", "#000000", "northeastern"],
+  ["Tufts University", "#3E8EDE", "#512C1D", "tufts"],
+  ["University of Massachusetts Amherst", "#881C1C", "#212721", "umass", "umass amherst"],
+  ["University of Connecticut", "#000E2F", "#E4002B", "uconn"],
+  ["Syracuse University", "#F76900", "#000E54", "syracuse"],
+  ["Georgetown University", "#041E42", "#63666A", "georgetown"],
+  ["George Washington University", "#033C5A", "#AA9868", "gwu", "gw"],
+  ["American University", "#C4122F", "#004FA2"],
+  ["Johns Hopkins University", "#002D72", "#68ACE5", "johns hopkins", "jhu"],
+  ["University of Virginia", "#232D4B", "#E57200", "uva", "virginia"],
+  ["Virginia Tech", "#861F41", "#E5751F", "vt"],
+  ["College of William & Mary", "#115740", "#B9975B", "william & mary", "william and mary"],
+  ["University of North Carolina at Chapel Hill", "#7BAFD4", "#13294B", "unc", "north carolina", "unc chapel hill"],
+  ["Duke University", "#012169", "#FFFFFF", "duke"],
+  ["North Carolina State University", "#CC0000", "#000000", "nc state", "ncsu"],
+  ["Wake Forest University", "#9E7E38", "#000000", "wake forest"],
+  ["Clemson University", "#F56600", "#522D80", "clemson"],
+  ["University of South Carolina", "#73000A", "#000000", "south carolina"],
+  ["University of Georgia", "#BA0C2F", "#000000", "georgia", "uga"],
+  ["Georgia Institute of Technology", "#B3A369", "#003057", "georgia tech", "gatech"],
+  ["Georgia State University", "#0039A6", "#C60C30", "georgia state"],
+  ["Emory University", "#012169", "#F2A900", "emory"],
+  ["University of Florida", "#0021A5", "#FA4616", "florida", "uf"],
+  ["Florida State University", "#782F40", "#CEB888", "florida state", "fsu"],
+  ["University of Miami", "#F47321", "#005030", "miami"],
+  ["University of Central Florida", "#FFC904", "#000000", "ucf"],
+  ["University of South Florida", "#006747", "#CFC493", "usf"],
+  ["University of Alabama", "#9E1B32", "#828A8F", "alabama"],
+  ["Auburn University", "#0C2340", "#E87722", "auburn"],
+  ["University of Tennessee", "#FF8200", "#58595B", "tennessee", "utk"],
+  ["Vanderbilt University", "#000000", "#CFAE70", "vanderbilt"],
+  ["University of Kentucky", "#0033A0", "#FFFFFF", "kentucky", "uk"],
+  ["University of Louisville", "#AD0000", "#000000", "louisville"],
+  ["Louisiana State University", "#461D7C", "#FDD023", "lsu"],
+  ["University of Mississippi", "#CE1126", "#14213D", "ole miss"],
+  ["Mississippi State University", "#660000", "#FFFFFF", "mississippi state"],
+  ["University of Arkansas", "#9D2235", "#FFFFFF", "arkansas"],
+  ["University of Missouri", "#F1B82D", "#000000", "missouri", "mizzou"],
+  ["Washington University in St. Louis", "#A51417", "#007360", "washu", "wustl"],
+  ["Tulane University", "#006747", "#418FDE", "tulane"],
+  ["University of Cincinnati", "#E00122", "#000000", "cincinnati"],
+  ["Miami University", "#C41230", "#000000", "miami ohio", "miami university ohio"],
+  ["Ohio University", "#00694E", "#FFFFFF"],
+  ["Case Western Reserve University", "#0A304E", "#626262", "case western", "cwru"],
+  ["Temple University", "#9D2235", "#FFFFFF", "temple"],
+  ["Drexel University", "#07294D", "#FFC600", "drexel"],
+  ["Villanova University", "#00205B", "#13B5EA", "villanova"],
+  ["Fordham University", "#900028", "#FFFFFF", "fordham"],
+  ["Howard University", "#003A63", "#E51937", "howard"],
+  ["University of Delaware", "#00539F", "#FFD200", "delaware", "udel"],
+  ["University at Buffalo", "#005BBB", "#FFFFFF", "buffalo", "suny buffalo"],
+  ["Marquette University", "#003366", "#FFCC00", "marquette"],
+  ["DePaul University", "#054696", "#E4002B", "depaul"],
+  ["Loyola University Chicago", "#922247", "#FDB913", "loyola chicago"],
+  ["University of Toronto", "#1E3765", "#FFFFFF", "toronto", "u of t"],
+  ["McGill University", "#ED1B2F", "#FFFFFF", "mcgill"],
+  ["University of British Columbia", "#002145", "#6EC4E8", "ubc"],
+  ["University of Waterloo", "#FFD54F", "#000000", "waterloo"],
+];
+
+export const SCHOOL_NAMES = S.map((s) => s[0]).sort();
+const norm = (s: string) => s.toLowerCase().replace(/&/g, " and ").replace(/[^a-z0-9 ]/g, " ").replace(/\b(the|at|of|in)\b/g, " ").replace(/\s+/g, " ").trim();
+const INDEX = new Map<string, [string, string]>();
+for (const [name, a, b, ...alts] of S) for (const k of [name, ...alts]) INDEX.set(norm(k), [a, b]);
+export const schoolColors = (school: string) => INDEX.get(norm(school || "")) ?? null;
+
+// ---------- color math ----------
+type RGB = [number, number, number];
+const rgb = (h: string): RGB => [1, 3, 5].map((i) => parseInt(h.slice(i, i + 2), 16)) as RGB;
+const hex = (c: RGB) => "#" + c.map((v) => Math.round(Math.max(0, Math.min(255, v))).toString(16).padStart(2, "0")).join("");
+const mix = (a: string, b: string, t: number) => { const x = rgb(a), y = rgb(b); return hex([0, 1, 2].map((i) => x[i] + (y[i] - x[i]) * t) as RGB); };
+const lum = (h: string) => { const [r, g, b] = rgb(h).map((v) => { const s = v / 255; return s <= 0.03928 ? s / 12.92 : ((s + 0.055) / 1.055) ** 2.4; }); return 0.2126 * r + 0.7152 * g + 0.0722 * b; };
+export const contrast = (a: string, b: string) => { const [x, y] = [lum(a), lum(b)].sort((p, q) => q - p); return (x + 0.05) / (y + 0.05); };
+const on = (bg: string) => (contrast("#ffffff", bg) >= 3.2 ? "#ffffff" : "#14161a");
+// Move a color toward black or white until text in it is readable on `bg`
+const readable = (c: string, bg: string, toward: string, need = 4.5) => { let out = c; for (let t = 0.1; contrast(out, bg) < need && t <= 1; t += 0.1) out = mix(c, toward, t); return out; };
+
+// The site's colors, rebuilt from a school's two. Header takes the main color; buttons and links take whichever
+// of the two reads well; the second color is the highlight. Everything is checked for readable contrast.
+export function themeCSS(primary: string, secondary: string) {
+  const brand = primary, brandInk = on(brand);
+  const pop = contrast(secondary, brand) >= 1.7 ? secondary : brandInk;
+  const base = contrast(primary, "#ffffff") >= 4.5 ? primary : contrast(secondary, "#ffffff") >= 4.5 ? secondary : readable(primary, "#ffffff", "#000000");
+  const light = `--brand:${brand};--brand-ink:${brandInk};--pop:${pop};--pop-ink:${on(pop)};--accent:${base};--accent-ink:${on(base)};--accent-soft:${mix(base, "#ffffff", 0.9)};`;
+  const dBrand = lum(brand) > 0.25 ? mix(brand, "#000000", 0.15) : brand;
+  const dAccent = readable(lum(primary) < 0.03 && lum(secondary) > 0.2 ? secondary : primary, "#191b1f", "#ffffff");
+  const dark = `--brand:${dBrand};--brand-ink:${on(dBrand)};--pop:${pop};--pop-ink:${on(pop)};--accent:${dAccent};--accent-ink:${on(dAccent)};--accent-soft:${mix(dAccent, "#191b1f", 0.8)};`;
+  return `:root{${light}}@media (prefers-color-scheme: dark){:root{${dark}}}`;
+}

@@ -1,4 +1,5 @@
 "use client";
+import { SCHOOL_NAMES, schoolColors } from "@/lib/schools";
 import { useMemo, useState } from "react";
 import { MAJORS, MAJOR_NAMES } from "@/lib/majors";
 import { useRouter } from "next/navigation";
@@ -80,7 +81,15 @@ function Form({ paths, companyNames, industries, saved, setSaved }: Props & { sa
           <label className="block space-y-1"><span className="label">First name</span>
             <input className="input" value={p.name} onChange={(e) => setP({ ...p, name: e.target.value })} placeholder="Mateusz" /></label>
           <label className="block space-y-1"><span className="label">School</span>
-            <input className="input" value={p.school} onChange={(e) => setP({ ...p, school: e.target.value })} placeholder="University of Oregon" /></label>
+            <input className="input" list="schools" value={p.school} onChange={(e) => setP({ ...p, school: e.target.value })} placeholder="University of Oregon" />
+            <datalist id="schools">{SCHOOL_NAMES.map((n) => <option key={n} value={n} />)}</datalist>
+            {schoolColors(p.school) && (
+              <span className="flex items-center gap-2 pt-1 text-[13px] text-muted">
+                <span className="flex overflow-hidden rounded border border-line">{schoolColors(p.school)!.map((c) => <span key={c} className="h-4 w-4" style={{ background: c }} />)}</span>
+                <input type="checkbox" checked={p.schoolColors !== false} onChange={(e) => setP({ ...p, schoolColors: e.target.checked })} aria-label="Use my school's colors" />
+                Use my school&apos;s colors on GradRise
+              </span>
+            )}</label>
         </div>
         <div className="space-y-2"><span className="label">Graduating class</span>
           <div className="flex flex-wrap gap-2">{YEARS.map((y) => <Toggle key={y} on={p.classYear === y} onClick={() => setP({ ...p, classYear: y })}>{y}</Toggle>)}</div></div>

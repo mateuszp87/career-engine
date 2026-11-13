@@ -44,9 +44,9 @@ export default function Home({ seasons, info, open, stats, logos, sample }: {
           </div>
           <div className="min-w-0">
             <div className="panel overflow-hidden">
-              <div className="flex items-baseline justify-between border-b border-line px-4 py-2.5 text-[13px]">
+              <div className="flex items-baseline justify-between bg-brand px-4 py-2.5 text-[13px] text-brand-ink">
                 <span className="font-semibold">Posted this week</span>
-                <span className="text-muted"><b className="tabular font-semibold text-ink">{stats.studentRoles.toLocaleString()}</b> open now</span>
+                <span className="opacity-85"><b className="tabular font-semibold">{stats.studentRoles.toLocaleString()}</b> open now</span>
               </div>
               <ul className="divide-y divide-line">
                 {sample.map((j) => (
@@ -91,12 +91,12 @@ export default function Home({ seasons, info, open, stats, logos, sample }: {
           ))}
         </section>
 
-        <section className="panel flex flex-wrap items-center justify-between gap-4 p-6 sm:p-8">
+        <section className="flex flex-wrap items-center justify-between gap-4 rounded-2xl bg-brand p-6 text-brand-ink sm:p-8">
           <div>
-            <h2 className="!text-[22px]">Tell us your major and class year once.</h2>
-            <p className="mt-1 text-muted">Your feed, timing, and calendar build themselves from there.</p>
+            <h2 className="!text-[22px]">Tell us your school, major and class year once.</h2>
+            <p className="mt-1 opacity-80">Your feed, timing, and calendar build themselves. GradRise even switches to your school&apos;s colors.</p>
           </div>
-          <Link href="/onboarding" className="btn btn-primary !px-6 !py-2.5 !text-[15px]">Set up my search</Link>
+          <Link href="/onboarding" className="rounded-lg bg-pop px-6 py-2.5 text-[15px] font-bold text-pop-ink hover:brightness-95">Set up my search</Link>
         </section>
       </div>
     );
@@ -116,19 +116,24 @@ export default function Home({ seasons, info, open, stats, logos, sample }: {
 
   return (
     <div className="space-y-5">
-      <header className="flex flex-wrap items-end justify-between gap-2">
-        <h1>Hey {profile.name || "there"}, here&apos;s your week</h1>
-        <p className="text-[13px] text-muted">Roles updated {day(stats.asOf)}</p>
-      </header>
-
-      <div className="panel grid grid-cols-2 divide-line overflow-hidden max-sm:[&>*:nth-child(-n+2)]:border-b max-sm:[&>*:nth-child(odd)]:border-r sm:grid-cols-4 sm:divide-x">
-        {counts.map(([l, n, h]) => (
-          <Link key={l} href={h} className="border-line px-5 py-4 hover:bg-sunk">
-            <div className="tabular text-[26px] font-semibold leading-none tracking-tight">{n}</div>
-            <div className="mt-1.5 text-[13.5px] text-muted">{l}</div>
-          </Link>
-        ))}
-      </div>
+      <section className="overflow-hidden rounded-2xl bg-brand text-brand-ink">
+        <div className="flex flex-wrap items-end justify-between gap-2 px-5 pt-5 sm:px-6">
+          <div>
+            {(profile.school || profile.classYear) && <p className="text-[13px] font-semibold opacity-80">{[profile.school, profile.classYear && `Class of ${profile.classYear}`].filter(Boolean).join(", ")}</p>}
+            <h1 className="mt-0.5">Hey {profile.name || "there"}, here&apos;s your week</h1>
+          </div>
+          <p className="text-[13px] opacity-75">Roles updated {day(stats.asOf)}</p>
+        </div>
+        <div className="mt-4 grid grid-cols-2 border-t border-current/15 sm:grid-cols-4">
+          {counts.map(([l, n, h], i) => (
+            <Link key={l} href={h} className={`border-current/15 px-5 py-3.5 hover:bg-current/10 sm:px-6 ${i % 2 ? "" : "border-r"} ${i < 2 ? "max-sm:border-b" : ""} sm:border-r sm:last:border-r-0`}>
+              <div className="tabular text-[26px] font-semibold leading-none tracking-tight">{n}</div>
+              <div className="mt-1.5 text-[13.5px] opacity-80">{l}</div>
+            </Link>
+          ))}
+        </div>
+        <div className="h-1.5 bg-pop" />
+      </section>
 
       <div className="grid items-start gap-5 lg:grid-cols-[minmax(0,1fr)_360px]">
         <section className="panel overflow-hidden">

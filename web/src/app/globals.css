@@ -1,38 +1,46 @@
 @import "tailwindcss";
 @import "@fontsource-variable/hanken-grotesk/wght.css";
 
-/* GradRise: a working tool. Neutral paper, white surfaces, near-black ink, one deep blue for actions.
-   One typeface. Color is kept for meaning (how gettable, how soon it closes), never for decoration. */
+/* GradRise: deep blue and marigold. A colored top bar, cool blue-tinted paper, white cards.
+   --brand (top bar), --accent (buttons, links) and --pop (highlight) get swapped for a student's school colors. */
 :root {
-  --bg: #f3f3f1;
+  --bg: #eff3fa;
   --card: #ffffff;
-  --sunk: #f1f1ef;
-  --ink: #1a1c21;
-  --muted: #595f6b;
-  --faint: #868c97;
-  --line: #e1e1dd;
-  --accent: #1d4fc4;
+  --sunk: #edf1f8;
+  --ink: #0f1a33;
+  --muted: #535e78;
+  --faint: #8590a8;
+  --line: #dbe2ee;
+  --accent: #2450e0;
   --accent-ink: #ffffff;
-  --accent-soft: #e9effb;
+  --accent-soft: #e6ecfd;
+  --brand: #14296b;
+  --brand-ink: #ffffff;
+  --pop: #ffb224;
+  --pop-ink: #2b1c00;
   --good: #14784e;
   --sky: #1c69ad;
   --warn: #a35f00;
   --bad: #bf3a30;
-  --shadow: 0 1px 2px rgba(18, 20, 26, .05);
+  --shadow: 0 1px 2px rgba(15, 26, 51, .06);
   color-scheme: light;
 }
 @media (prefers-color-scheme: dark) {
   :root {
-    --bg: #101214;
-    --card: #191b1f;
-    --sunk: #212429;
-    --ink: #e9eaec;
-    --muted: #a4a9b3;
-    --faint: #767c88;
-    --line: #2b2e35;
-    --accent: #86a8ff;
+    --bg: #0d1220;
+    --card: #161c2c;
+    --sunk: #1e2538;
+    --ink: #e8ebf2;
+    --muted: #a2abc0;
+    --faint: #727c94;
+    --line: #283047;
+    --accent: #8aa8ff;
     --accent-ink: #0d1524;
-    --accent-soft: #1c2742;
+    --accent-soft: #1c2848;
+    --brand: #101f52;
+    --brand-ink: #ffffff;
+    --pop: #ffb224;
+    --pop-ink: #2b1c00;
     --good: #4cc391;
     --sky: #64b1ee;
     --warn: #e9ad4a;
@@ -52,6 +60,10 @@
   --color-line: var(--line);
   --color-accent: var(--accent);
   --color-accent-soft: var(--accent-soft);
+  --color-brand: var(--brand);
+  --color-brand-ink: var(--brand-ink);
+  --color-pop: var(--pop);
+  --color-pop-ink: var(--pop-ink);
   --color-good: var(--good);
   --color-sky: var(--sky);
   --color-warn: var(--warn);
