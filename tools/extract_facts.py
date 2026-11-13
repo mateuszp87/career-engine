@@ -6,7 +6,8 @@ word for word in the posting, or the fact is thrown out. Missing facts stay blan
 Flow (runs nightly, needs ANTHROPIC_API_KEY):
   1. Collect last night's batch if it finished (Message Batches API, about half price).
   2. Cheap rules first: pay ranges and "no sponsorship" lines.
-  3. Send roles not yet read to a new batch (capped per night), collect it tomorrow.
+  3. Send roles not yet read to a new batch, collect it next run. Only fact-bearing lines are sent,
+     identical postings are read once, and there's one daily budget across all runs.
 Output: data/job_facts.csv (key, field, value, source_sentence, extracted_on)
         data/facts_state.json (which roles are done, pending batch id)
 """
@@ -20,7 +21,32 @@ OUT = os.path.join(DATA, "job_facts.csv")
 STATE = os.path.join(DATA, "facts_state.json")
 TODAY = datetime.date.today().isoformat()
 MODEL = os.environ.get("FACTS_MODEL", "claude-haiku-5-5")
-PER_NIGHT = int(os.environ.get("FACTS_PER_NIGHT", "1500"))
+# A daily budget shared by all three refreshes, not a cap per run
+PER_DAY = int(os.environ.get("FACTS_PER_DAY", "700"))
+# Only the lines that can hold a fact go to the model. Company boilerplate ("our mission", benefits lists)
+# is most of a posting and never holds pay, deadlines, or sponsorship.
+RELEVANT = re.compile(r"\$|salary|compensation|pay\b|per hour|hourly|stipend|sponsor|visa|work authori|authorized to work|deadline|apply by|"
+                      r"applications? (?:close|due|will be accepted)|no later than|class of|graduat|gpa|grade point|remote|hybrid|on-?site|in[- ]office|"
+                      r"days (?:a|per) week|start date|starting (?:in|on)|summer 20|full[- ]time offer|return offer|convert|conversion|"
+                      r"\bstart(?:s|ing)?\b|beginning|will close|posting (?:will )?(?:close|expire|end)|accepted (?:at least )?until|until (?:jan|feb|mar|apr|may|jun|jul|aug|sep|oct|nov|dec)|"
+                      r"in[- ]person|office|work from home|wfh|flexib|workplace|\busd\b|\d{2},\d{3}|\d{2}k\b|per year|annual|base (?:pay|range)|pay range|range", re.I)
+MAX_CHARS = 2500
+STRONG = re.compile(r"\$|\d{2},\d{3}|salary|compensation|pay range|per hour|hourly|sponsor|visa|deadline|apply by|close|until|class of|graduat|gpa", re.I)
+
+
+def trimmed(text):
+    """The sentences of a posting that could state one of our facts, in order, capped. Empty if none."""
+    parts = re.split(r"(?<=[.!?])\s+|\n+", text or "")
+    keep = [p.strip() for p in parts if p.strip() and RELEVANT.search(p)]
+    # Pay, deadlines, sponsorship and class year first, so the length cap never cuts the facts that matter most
+    keep.sort(key=lambda p: not STRONG.search(p))
+    out, n = [], 0
+    for p in keep:
+        if n + len(p) > MAX_CHARS:
+            continue
+        out.append(p)
+        n += len(p) + 1
+    return "\n".join(out)
 API = "https://api.anthropic.com/v1/messages/batches"
 FIELDS = ["pay_min", "pay_max", "pay_period", "sponsorship", "deadline", "class_year",
           "gpa_min", "work_mode", "office_days", "start_date", "converts_full_time"]
@@ -204,8 +230,9 @@ def collect(api_key, state, facts, texts):
         if not line.strip():
             continue
         item = json.loads(line)
-        key = state.get("pending_ids", {}).get(item["custom_id"], item["custom_id"])
-        state["done"].append(key)
+        keys = state.get("pending_ids", {}).get(item["custom_id"], item["custom_id"])
+        keys = keys if isinstance(keys, list) else [keys]
+        state["done"].extend(keys)
         if item["result"]["type"] != "succeeded":
             continue
         raw = "".join(c.get("text", "") for c in item["result"]["message"]["content"])
@@ -216,12 +243,13 @@ def collect(api_key, state, facts, texts):
             continue
         for f in out.get("facts", []):
             got += 1
-            if (key, f.get("field")) in facts:
-                continue  # rules already have it
-            if keep(facts, key, f.get("field"), f.get("value"), f.get("quote"), texts.get(key, "")):
-                kept += 1
-            else:
-                dropped += 1
+            for key in keys:
+                if (key, f.get("field")) in facts:
+                    continue  # rules already have it
+                if keep(facts, key, f.get("field"), f.get("value"), f.get("quote"), texts.get(key, "")):
+                    kept += 1
+                else:
+                    dropped += 1
     print(f"collected batch {bid}: {got} facts, kept {kept}, dropped {dropped} without a matching quote")
     state["pending"] = None
     state["pending_ids"] = {}
@@ -229,22 +257,47 @@ def collect(api_key, state, facts, texts):
 
 def submit(api_key, state, jobs, texts):
     done = set(state["done"])
-    todo = [j for j in jobs if j["id"] not in done and texts.get(j["id"])][:PER_NIGHT]
-    if not todo:
-        print("nothing new to read")
+    sent = state.setdefault("sent", {})
+    for d in [d for d in sent if d < TODAY]:
+        del sent[d]
+    budget = PER_DAY - sent.get(TODAY, 0)
+    if budget <= 0:
+        print(f"today's budget of {PER_DAY} postings is used up")
+        return
+    # Same posting text (the same role listed in 12 cities) is read once and the facts copied to every listing
+    groups, skipped = {}, 0
+    for j in jobs:
+        if j["id"] in done or not texts.get(j["id"]):
+            continue
+        t = trimmed(texts[j["id"]])
+        if not t:
+            state["done"].append(j["id"])  # nothing in it that could be a fact: no need to ask
+            skipped += 1
+            continue
+        h = hashlib.md5(f"{j['company']}|{norm(j['title'])}|{t}".encode()).hexdigest()
+        if h not in groups:
+            if len(groups) >= budget:
+                continue
+            groups[h] = {"job": j, "text": t, "ids": []}
+        groups[h]["ids"].append(j["id"])
+    if not groups:
+        print(f"nothing new to read ({skipped} postings had no fact-bearing lines)")
         return
     reqs = [{
-        "custom_id": hashlib.md5(j["id"].encode()).hexdigest(),
-        "params": {"model": MODEL, "max_tokens": 700,
-                   "messages": [{"role": "user", "content": PROMPT.replace("{today}", TODAY).replace("{title}", j["title"])
-                                 .replace("{company}", j["company"]).replace("{text}", texts[j["id"]][:6000])}]},
-    } for j in todo]
-    state["pending_ids"] = {hashlib.md5(j["id"].encode()).hexdigest(): j["id"] for j in todo}
+        "custom_id": h,
+        "params": {"model": MODEL, "max_tokens": 400,
+                   "messages": [{"role": "user", "content": PROMPT.replace("{today}", TODAY).replace("{title}", g["job"]["title"])
+                                 .replace("{company}", g["job"]["company"]).replace("{text}", g["text"])}]},
+    } for h, g in groups.items()]
+    state["pending_ids"] = {h: g["ids"] for h, g in groups.items()}
     r = requests.post(API, headers=headers(api_key), json={"requests": reqs}, timeout=120)
     if r.status_code >= 300:
         sys.exit(f"batch submit failed ({r.status_code}): {r.text[:400]}")
     state["pending"] = r.json()["id"]
-    print(f"submitted {len(reqs)} roles as batch {state['pending']} (model {MODEL})")
+    sent[TODAY] = sent.get(TODAY, 0) + len(reqs)
+    n = sum(len(g["ids"]) for g in groups.values())
+    print(f"submitted {len(reqs)} postings covering {n} listings as batch {state['pending']} (model {MODEL}); "
+          f"skipped {skipped} with nothing to find; {PER_DAY - sent[TODAY]} left in today's budget")
 
 
 def main():

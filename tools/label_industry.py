@@ -47,8 +47,16 @@ def main():
     for r in read_jobs():
         if len(titles[r["company"]]) < 30 and r["title"] not in titles[r["company"]]:
             titles[r["company"]].append(r["title"])
-    todo = [f for f in feeds if (f.get("industry") or "") in VAGUE and f["ats"] != "USAJOBS"]
-    print(f"{len(todo)} companies to label", flush=True)
+    # Only ask again about a company when we've seen new titles from it since last time; asking twice about
+    # the same evidence gets the same answer and costs money
+    tried_path = os.path.join(DATA, "industry_tried.csv")
+    tried = {}
+    if os.path.exists(tried_path):
+        with open(tried_path, newline="", encoding="utf-8") as f:
+            tried = {r["company"]: int(r["titles"]) for r in csv.DictReader(f)}
+    vague = [f for f in feeds if (f.get("industry") or "") in VAGUE and f["ats"] != "USAJOBS"]
+    todo = [f for f in vague if len(titles.get(f["company"], [])) > tried.get(f["company"], -1)]
+    print(f"{len(vague)} companies without a real industry, {len(todo)} with new evidence to label", flush=True)
     with cf.ThreadPoolExecutor(6) as ex:
         labels = list(ex.map(lambda f: ask(f["company"], " | ".join(titles.get(f["company"], []))), todo))
     changed = 0
@@ -56,6 +64,12 @@ def main():
         if lab and lab != f.get("industry"):
             f["industry"] = lab
             changed += 1
+    for f in todo:
+        tried[f["company"]] = len(titles.get(f["company"], []))
+    with open(tried_path, "w", newline="", encoding="utf-8") as fh:
+        w = csv.writer(fh)
+        w.writerow(["company", "titles"])
+        w.writerows(sorted(tried.items()))
     with open(path, "w", newline="", encoding="utf-8") as fh:
         w = csv.DictWriter(fh, fieldnames=fields)
         w.writeheader()

@@ -52,7 +52,7 @@ jobs:
         run: |
           git config user.name "mateuszp87"
           git config user.email "206628417+mateuszp87@users.noreply.github.com"
-          git add data/feeds.csv data/crawl_found.csv data/crawl_checked.csv data/crawl_progress.csv
+          git add data/feeds.csv data/crawl_found.csv data/crawl_checked.csv data/crawl_progress.csv data/industry_tried.csv
           git diff --cached --quiet && exit 0
           git commit -m "Found more companies"
           for i in 1 2 3; do git pull --rebase -X theirs -q && git push && exit 0; git rebase --abort 2>/dev/null; sleep 10; done
