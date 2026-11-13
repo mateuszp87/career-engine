@@ -7,7 +7,10 @@ import type { Profile, Season } from "./types";
 const iso = (d: Date) => d.toISOString().slice(0, 10);
 const addDays = (d: string, n: number) => iso(new Date(new Date(d).getTime() + n * 86400000));
 
-export function calendarItems(cal: CalItem[], profile: Profile | null, contacts: Contact[], seasons: Season[], pathNames: Record<string, string>, today = iso(new Date())): CalItem[] {
+// The feed runs on a server in UTC; "today" for a student is their local day (US time, the latest common zone)
+const localToday = () => new Intl.DateTimeFormat("en-CA", { timeZone: "America/Los_Angeles" }).format(new Date());
+
+export function calendarItems(cal: CalItem[], profile: Profile | null, contacts: Contact[], seasons: Season[], pathNames: Record<string, string>, today = localToday()): CalItem[] {
   const out: CalItem[] = [...cal];
   if (profile) {
     for (const w of windows(seasons, profile.paths, profile.levels, profile.classYear)) {

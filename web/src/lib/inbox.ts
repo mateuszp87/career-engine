@@ -75,6 +75,63 @@ export function findDeadline(text: string, received: Date): [string, string] {
   return ["", ""];
 }
 
+// Interview time written in the email text ("Tuesday, Nov 17 at 10:00 AM PT"). Only a single, confirmed-sounding
+// time counts: an email listing several options ("are any of these good?") is a request for availability, not a booking.
+const ZONES: Record<string, string> = {
+  pt: "America/Los_Angeles", pst: "America/Los_Angeles", pdt: "America/Los_Angeles", pacific: "America/Los_Angeles",
+  mt: "America/Denver", mst: "America/Denver", mdt: "America/Denver", mountain: "America/Denver",
+  ct: "America/Chicago", cst: "America/Chicago", cdt: "America/Chicago", central: "America/Chicago",
+  et: "America/New_York", est: "America/New_York", edt: "America/New_York", eastern: "America/New_York",
+  gmt: "Etc/UTC", utc: "Etc/UTC", bst: "Europe/London",
+};
+const TIME_RX = /\b(?<h>\d{1,2})(?::(?<mi>\d{2}))?\s*(?<ap>a\.?m\.?|p\.?m\.?)(?:\s*(?:\(|-)?\s*(?<z>[pmce][sd]?t|pacific|mountain|central|eastern|gmt|utc|bst)\b)?/gi;
+const OPTIONS = /\b(options?|slots?|which (of these|time)|any of (these|the following)|availability|available times|let us know (what|which)|please (choose|select|pick))\b/i;
+
+// Wall-clock time in an IANA zone → ISO instant
+function zoned(y: number, mo: number, d: number, h: number, mi: number, zone?: string) {
+  const guess = Date.UTC(y, mo, d, h, mi);
+  if (!zone) return new Date(y, mo, d, h, mi).toISOString(); // no zone written: the student's own time
+  const parts = Object.fromEntries(new Intl.DateTimeFormat("en-US", { timeZone: zone, hourCycle: "h23", year: "numeric", month: "numeric", day: "numeric", hour: "numeric", minute: "numeric" })
+    .formatToParts(new Date(guess)).map((p) => [p.type, Number(p.value)]));
+  const asZone = Date.UTC(parts.year, parts.month - 1, parts.day, parts.hour, parts.minute);
+  return new Date(guess - (asZone - guess)).toISOString();
+}
+
+export function findInterviewTime(text: string, received: Date): { start: string; end: string; evidence: string } | null {
+  if (OPTIONS.test(text)) return null;
+  const hits: { start: string; end?: string; evidence: string }[] = [];
+  for (const s of sentences(text)) {
+    const dm = [...s.matchAll(DATE_RX)][0];
+    const times = [...s.matchAll(TIME_RX)];
+    // One time, or one range ("9:00 am - 3:00 pm ET", "2 to 3pm")
+    const range = times.length === 2 && /^\s*(-|–|—|to|until)\s*$/i.test(s.slice(times[0].index! + times[0][0].length, times[1].index));
+    if (!dm || !(times.length === 1 || range)) continue;
+    const g = dm.groups!, t = times[0].groups!;
+    const zone = (t.z ?? times[range ? 1 : 0].groups!.z)?.toLowerCase();
+    let y: number, mo: number, d: number;
+    if (g.m) { y = g.y ? Number(g.y) : received.getFullYear(); mo = MON_IDX.indexOf(g.m.slice(0, 3).toLowerCase()); d = Number(g.d); }
+    else { y = g.yy ? (g.yy.length === 2 ? 2000 + Number(g.yy) : Number(g.yy)) : received.getFullYear(); mo = Number(g.mm) - 1; d = Number(g.dd); }
+    if (mo < 0 || !d || d > 31) continue;
+    if (!g.y && !g.yy && new Date(y, mo, d).getTime() < received.getTime() - 7 * 86400000) y += 1;
+    let h = Number(t.h) % 12;
+    if (/p/i.test(t.ap)) h += 12;
+    const start = zoned(y, mo, d, h, Number(t.mi ?? 0), zone ? ZONES[zone] : undefined);
+    if (new Date(start).getTime() < received.getTime() - 86400000) continue;
+    let end: string | undefined;
+    if (range) {
+      const t2 = times[1].groups!;
+      let h2 = Number(t2.h) % 12;
+      if (/p/i.test(t2.ap)) h2 += 12;
+      end = zoned(y, mo, d, h2, Number(t2.mi ?? 0), zone ? ZONES[zone] : undefined);
+      if (end <= start) end = undefined;
+    }
+    if (!hits.some((x) => x.start === start)) hits.push({ start, end, evidence: s });
+  }
+  if (hits.length !== 1) return null;
+  const mins = Number(text.match(/\b(\d{2,3})[- ]?min(?:ute)?s?\b/i)?.[1] ?? 0) || (/\b(one|1)[- ]hour\b/i.test(text) ? 60 : 30);
+  return { start: hits[0].start, end: hits[0].end ?? new Date(new Date(hits[0].start).getTime() + Math.min(mins, 240) * 60000).toISOString(), evidence: hits[0].evidence };
+}
+
 export function companyFrom(senderName: string, senderAddr: string, subject: string, known: string[]) {
   const hay = `${senderName} ${subject}`.toLowerCase();
   for (const c of [...known].sort((a, b) => b.length - a.length)) {
@@ -119,11 +176,16 @@ export function classify(o: { id: string; from: string; fromName: string; subjec
   const [deadline, evidence] = ["assessment", "interview", "offer"].includes(type) && !interviewInvite ? findDeadline(o.body, o.received) : ["", ""];
   const links = (o.body.match(/https?:\/\/[^\s<>")']+/gi) ?? []).filter((u) => !/unsubscribe|privacy|facebook|linkedin\.com\/company|twitter|instagram/i.test(u));
   const meet = links.find((u) => /zoom\.us|teams\.microsoft|meet\.google|webex/i.test(u));
+  // No invite attached: a single interview time written in the email still goes on the calendar
+  const typed = !interviewInvite && type === "interview" ? findInterviewTime(o.body, o.received) : null;
+  const cancelledText = /\b(cancel(l?ed|l?ing)?|reschedul(e|ed|ing))\b/i.test(text);
   return {
-    id: o.id, received: iso(o.received), type, company: companyFrom(o.fromName, o.from, o.subject, o.known), deadline,
-    evidence: interviewInvite ? `Calendar invite: ${inv!.summary || o.subject}` : evidence,
+    id: o.id, received: iso(o.received), type, company: companyFrom(o.fromName, o.from, o.subject, o.known),
+    deadline: typed ? "" : deadline,
+    evidence: interviewInvite ? `Calendar invite: ${inv!.summary || o.subject}` : typed ? typed.evidence : evidence,
     link: links[0] ?? o.link ?? "", subject: o.subject, action: ACTION_OF[type],
     ...(interviewInvite ? { when: { start: inv!.start, end: inv!.end, where: inv!.location || meet || "" }, cancelled: inv!.cancelled } : {}),
+    ...(typed && !cancelledText ? { when: { start: typed.start, end: typed.end, where: meet || "" } } : {}),
   };
 }
 
