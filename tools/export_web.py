@@ -196,7 +196,10 @@ def main():
                                                 "entrySalary": "", "visaFilings": "", "entryFilings": ""})
 
     # Company website, for logos: a curated list first, then a domain the postings themselves mention
-    known = {r["slug"]: r["domain"] for r in load("domains.csv")} if os.path.exists(os.path.join(DATA, "domains.csv")) else {}
+    known = {}
+    for name in ("domains_found.csv", "domains.csv"):  # found by tools/find_domains.py, then the hand-checked list wins
+        if os.path.exists(os.path.join(DATA, name)):
+            known.update({r["slug"]: r["domain"] for r in load(name)})
     dom_rx = re.compile(r"\b(?:https?://)?(?:www\.|careers\.|jobs\.)?([a-z0-9-]{2,40}\.(?:com|io|ai|co|org|xyz|net|finance|tech|app|dev))\b", re.I)
     norm = lambda x: re.sub(r"[^a-z0-9]", "", x.lower())
     seen_dom = {}

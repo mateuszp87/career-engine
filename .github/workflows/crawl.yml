@@ -47,12 +47,16 @@ jobs:
         env:
           ANTHROPIC_API_KEY: ${{ secrets.ANTHROPIC_API_KEY }}
         run: python tools/label_industry.py
+      - name: Find company sites for logos
+        if: always()
+        continue-on-error: true
+        run: python tools/find_domains.py --minutes 15 --limit 800
       - name: Save
         if: always()
         run: |
           git config user.name "mateuszp87"
           git config user.email "206628417+mateuszp87@users.noreply.github.com"
-          git add data/feeds.csv data/crawl_found.csv data/crawl_checked.csv data/crawl_progress.csv $(ls data/industry_tried.csv 2>/dev/null)
+          git add data/feeds.csv data/crawl_found.csv data/crawl_checked.csv data/crawl_progress.csv $(ls data/industry_tried.csv data/domains_found.csv data/domains_tried.csv 2>/dev/null)
           git diff --cached --quiet && exit 0
           git commit -m "Found more companies"
           for i in 1 2 3; do git pull --rebase -X theirs -q && git push && exit 0; git rebase --abort 2>/dev/null; sleep 10; done
