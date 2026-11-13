@@ -53,8 +53,8 @@ export function tasksFor(apps: Application[], contacts: Contact[], kinds: BlockK
       const due = a.closes || (a.est && a.est.c !== "low" ? a.est.d : "");
       if (due && due < today) continue;
       const link = a.jobId.startsWith("ext-") || a.jobId.startsWith("mail-") ? a.url : `${site}/jobs/${a.jobId}`;
-      // Sooner deadlines first; no deadline ranks behind anything dated, oldest saves first
-      out.push({ ref: `apply:${a.jobId}`, kind: "apply", title: `Apply: ${a.title} at ${a.company}`.slice(0, 120), link, due, rank: due ? Date.parse(due) : 9e15 + Date.parse(a.savedOn || today) });
+      // Order: dated applications (soonest first), follow-ups, undated applications, then networking
+      out.push({ ref: `apply:${a.jobId}`, kind: "apply", title: `Apply: ${a.title} at ${a.company}`.slice(0, 120), link, due, rank: due ? Date.parse(due) : 6e15 + Date.parse(a.savedOn || today) });
     }
   }
   if (kinds.includes("follow-up")) {
