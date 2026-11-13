@@ -1,7 +1,7 @@
 "use client";
-import InstallApp from "./InstallApp";
 import Link from "next/link";
-import { usePathname } from "next/navigation";
+import { usePathname, useRouter } from "next/navigation";
+import { useState } from "react";
 import { useUser } from "@/lib/auth";
 import { useApps, useProfile } from "@/lib/store";
 
@@ -14,11 +14,13 @@ const LINKS = [
   { href: "/network", label: "Network", icon: "M9 11a3.5 3.5 0 1 0 0-7 3.5 3.5 0 0 0 0 7zM2.5 20a6.5 6.5 0 0 1 13 0M16 4.5a3.5 3.5 0 0 1 0 6.5M18 14a6.5 6.5 0 0 1 3.5 6" },
   { href: "/calendar", label: "Calendar", icon: "M4 5.5h16v14.5H4zM4 10h16M8.5 3v4M15.5 3v4" },
 ];
+// Phone tab bar: the five things you do daily. Companies and Network sit in the top bar.
+const TABS = ["/", "/feed", "/search", "/tracker", "/calendar"];
 
-export function Mark({ className = "h-8 w-8" }: { className?: string }) {
+export function Mark({ className = "h-7 w-7" }: { className?: string }) {
   return (
     <svg viewBox="0 0 32 32" className={className} aria-hidden>
-      <rect width="32" height="32" rx="9" fill="var(--accent)" />
+      <rect width="32" height="32" rx="7" fill="var(--accent)" />
       <path d="M6 22h8l6-12h6" stroke="#fff" strokeWidth="3" fill="none" strokeLinecap="round" strokeLinejoin="round" />
       <path d="M6 10h8" stroke="#ffffff" strokeOpacity=".55" strokeWidth="3" strokeLinecap="round" />
       <circle cx="17" cy="16" r="3.2" fill="var(--accent)" stroke="#fff" strokeWidth="2" />
@@ -26,62 +28,68 @@ export function Mark({ className = "h-8 w-8" }: { className?: string }) {
   );
 }
 
-const Icon = ({ d }: { d: string }) => (
-  <svg viewBox="0 0 24 24" className="h-[20px] w-[20px] shrink-0" fill="none" stroke="currentColor" strokeWidth="1.7" strokeLinecap="round" strokeLinejoin="round"><path d={d} /></svg>
+const Icon = ({ d, className = "h-5 w-5" }: { d: string; className?: string }) => (
+  <svg viewBox="0 0 24 24" className={`${className} shrink-0`} fill="none" stroke="currentColor" strokeWidth="1.7" strokeLinecap="round" strokeLinejoin="round"><path d={d} /></svg>
 );
+
+function Avatar({ email }: { email: string }) {
+  return <span className="grid h-8 w-8 place-items-center rounded-full bg-ink text-[13px] font-semibold text-card">{(email || "?")[0].toUpperCase()}</span>;
+}
 
 export default function Nav() {
   const p = usePathname();
+  const router = useRouter();
   const on = (h: string) => (h === "/" ? p === "/" : p.startsWith(h));
   const { user, ready, enabled } = useUser();
   const [profile] = useProfile();
   const [apps] = useApps();
+  const [q, setQ] = useState("");
   const active = apps.filter((a) => !["Saved", "Closed"].includes(a.stage)).length;
+  const account = enabled && ready && (user
+    ? <Link href="/account" aria-label="Your account" title={user.email ?? "Account"}><Avatar email={user.email ?? ""} /></Link>
+    : <Link href="/account" className="btn !py-1.5">Sign in</Link>);
 
   return (
     <>
-      {/* Desktop: Jobright / LinkedIn style left rail */}
-      <aside className="sticky top-0 hidden h-screen flex-col border-r border-line bg-card px-3 py-4 lg:flex">
-        <Link href="/" className="display mb-6 flex items-center gap-2.5 px-2 text-[18px] font-bold tracking-tight"><Mark /> GradRise</Link>
-        <nav className="space-y-0.5" aria-label="Main">
-          {LINKS.map((l) => (
-            <Link key={l.href} href={l.href} aria-current={on(l.href) ? "page" : undefined}
-              className={`flex items-center gap-3 rounded-xl px-3 py-2.5 text-[14.5px] font-semibold transition-colors ${on(l.href) ? "bg-accent-soft text-accent" : "text-muted hover:bg-sunk hover:text-ink"}`}>
-              <Icon d={l.icon} />{l.label}
-              {l.href === "/tracker" && active > 0 && <span className="ml-auto rounded-full bg-accent px-2 text-[11px] text-white">{active}</span>}
-            </Link>
-          ))}
-        </nav>
-        <div className="mt-auto space-y-2">
-          {profile && (
-            <Link href="/onboarding" className="block rounded-xl border border-line p-3 hover:border-accent">
-              <div className="text-[13.5px] font-semibold">{profile.name || "Your setup"}{profile.classYear && <span className="font-normal text-muted">, class of {profile.classYear}</span>}</div>
-              <div className="mt-0.5 text-xs text-muted">{profile.paths.length} paths, {profile.cities.length || "any"} {profile.cities.length === 1 ? "city" : "cities"}. Edit setup</div>
-            </Link>
-          )}
-          {!profile && <Link href="/onboarding" className="btn btn-primary w-full">Set up your search</Link>}
-          <InstallApp />
-          {enabled && ready && (user
-            ? <Link href="/account" className="flex items-center gap-2 rounded-xl px-2 py-1.5 text-sm text-muted hover:text-ink"><span className="grid h-7 w-7 place-items-center rounded-full bg-accent-soft font-bold text-accent">{(user.email ?? "?")[0].toUpperCase()}</span><span className="truncate">{user.email}</span></Link>
-            : <Link href="/account" className="btn w-full">Sign in to sync</Link>)}
-        </div>
-      </aside>
+      <header className="sticky top-0 z-30 border-b border-line bg-card">
+        <div className="mx-auto flex h-14 max-w-[1240px] items-center gap-2 px-4 sm:px-6">
+          <Link href="/" className="mr-3 flex items-center gap-2 text-[17px] font-bold tracking-tight"><Mark /> GradRise</Link>
 
-      {/* Mobile: top bar + bottom tabs */}
-      <header className="sticky top-0 z-20 flex items-center gap-3 border-b border-line bg-card/90 px-4 py-2.5 backdrop-blur-md lg:hidden">
-        <Link href="/" className="display flex items-center gap-2 text-[17px] font-bold"><Mark className="h-7 w-7" /> GradRise</Link>
-        <div className="ml-auto flex items-center gap-3 text-sm font-semibold">
-          <Link href="/onboarding" className="text-muted">Setup</Link>
-          {enabled && ready && (user
-            ? <Link href="/account" className="grid h-8 w-8 place-items-center rounded-full bg-accent-soft font-bold text-accent">{(user.email ?? "?")[0].toUpperCase()}</Link>
-            : <Link href="/account" className="btn !py-1.5">Sign in</Link>)}
+          {/* Desktop: one row of plain links, the current one underlined */}
+          <nav className="hidden h-full items-stretch lg:flex" aria-label="Main">
+            {LINKS.map((l) => (
+              <Link key={l.href} href={l.href} aria-current={on(l.href) ? "page" : undefined}
+                className={`relative flex items-center gap-1.5 px-3 text-[14px] font-medium transition-colors ${on(l.href) ? "text-ink after:absolute after:inset-x-3 after:bottom-0 after:h-0.5 after:rounded-full after:bg-ink" : "text-muted hover:text-ink"}`}>
+                {l.label}
+                {l.href === "/tracker" && active > 0 && <span className="tabular rounded-full bg-accent-soft px-1.5 text-[11px] font-semibold text-accent">{active}</span>}
+              </Link>
+            ))}
+          </nav>
+
+          <div className="ml-auto flex items-center gap-2 sm:gap-3">
+            {!p.startsWith("/search") && (
+              <form className="relative hidden md:block" role="search" onSubmit={(e) => { e.preventDefault(); if (q.trim()) router.push(`/search?q=${encodeURIComponent(q.trim())}`); }}>
+                <Icon d={LINKS[2].icon} className="pointer-events-none absolute left-2.5 top-1/2 h-4 w-4 -translate-y-1/2 text-faint" />
+                <input className="input !w-56 !bg-sunk !py-1.5 !pl-8 xl:!w-64" aria-label="Search roles" placeholder="Search roles" value={q} onChange={(e) => setQ(e.target.value)} />
+              </form>
+            )}
+            {/* Phone: the two links that aren't in the tab bar */}
+            <Link href="/companies" aria-label="Companies" className={`grid h-9 w-9 place-items-center rounded-lg lg:hidden ${on("/companies") ? "text-ink" : "text-muted"}`}><Icon d={LINKS[3].icon} /></Link>
+            <Link href="/network" aria-label="Network" className={`grid h-9 w-9 place-items-center rounded-lg lg:hidden ${on("/network") ? "text-ink" : "text-muted"}`}><Icon d={LINKS[5].icon} /></Link>
+            {profile
+              ? <Link href="/onboarding" className="hidden text-[13.5px] font-medium text-muted hover:text-ink sm:block" title={`${profile.paths.length} paths, ${profile.cities.length || "any"} ${profile.cities.length === 1 ? "city" : "cities"}`}>Edit setup</Link>
+              : <Link href="/onboarding" className="btn btn-primary !py-1.5">Set up</Link>}
+            {account}
+          </div>
         </div>
       </header>
-      <nav className="fixed inset-x-0 bottom-0 z-20 grid grid-cols-7 border-t border-line bg-card/95 pb-[env(safe-area-inset-bottom)] backdrop-blur lg:hidden" aria-label="Main">
-        {LINKS.map((l) => (
+
+      <nav className="fixed inset-x-0 bottom-0 z-30 grid grid-cols-5 border-t border-line bg-card pb-[env(safe-area-inset-bottom)] lg:hidden" aria-label="Main">
+        {LINKS.filter((l) => TABS.includes(l.href)).map((l) => (
           <Link key={l.href} href={l.href} aria-current={on(l.href) ? "page" : undefined}
-            className={`flex min-w-0 flex-col items-center gap-0.5 truncate py-2 text-[10px] font-semibold ${on(l.href) ? "text-accent" : "text-muted"}`}>
-            <Icon d={l.icon} />{l.label}
+            className={`relative flex min-w-0 flex-col items-center gap-0.5 py-2 text-[11px] font-medium ${on(l.href) ? "text-ink" : "text-faint"}`}>
+            <Icon d={l.icon} className="h-[22px] w-[22px]" />{l.label}
+            {l.href === "/tracker" && active > 0 && <span className="absolute right-[calc(50%-18px)] top-1.5 h-2 w-2 rounded-full bg-accent" />}
           </Link>
         ))}
       </nav>

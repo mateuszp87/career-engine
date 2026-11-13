@@ -4,7 +4,7 @@ import Link from "next/link";
 import { useEffect, useState } from "react";
 import Logo from "@/components/Logo";
 import ExperienceMatch from "@/components/ExperienceMatch";
-import { BookmarkIcon, CloseChip, FitRing, ReachBadge, ago, fitLabel, payOf, useSave } from "@/components/JobCard";
+import { BookmarkIcon, CloseChip, FitRing, ReachBadge, ago, fitColor, fitLabel, payOf, useSave } from "@/components/JobCard";
 import { whoToContact } from "@/lib/network";
 import { LEVEL_NAMES } from "@/lib/score";
 import { useProfile } from "@/lib/store";
@@ -37,61 +37,81 @@ export default function JobPreview({ job, pathName, pathTerm }: { job: Scored; p
   const who = whoToContact(job.company, pathName, pathTerm, profile?.school ?? "", profile?.resume?.employers ?? []).slice(0, 4);
 
   return (
-    <div className="overflow-hidden rounded-2xl border border-line bg-card">
-      <div className="h-16 bg-[linear-gradient(120deg,var(--accent-soft),color-mix(in_srgb,var(--accent)_22%,var(--card)))]" />
-      <div className="-mt-8 px-5 pb-5">
-        <div className="flex items-end justify-between">
-          <div className="rounded-2xl bg-card p-1"><Logo name={job.company} domain={job.domain} size={60} /></div>
-          <span className="text-xs text-faint">{ago(job.firstPosted || job.firstSeen)}</span>
+    <div className="panel">
+      <div className="border-b border-line p-6">
+        <div className="flex items-start gap-4">
+          <Logo name={job.company} domain={job.domain} size={56} />
+          <div className="min-w-0 flex-1">
+            <h2 className="!text-[21px] !leading-tight">{job.title}</h2>
+            <div className="mt-1 text-[15px]"><Link href={`/companies/${job.companySlug}`} className="font-medium hover:underline">{job.company}</Link></div>
+            <div className="mt-0.5 flex flex-wrap gap-x-3 text-sm text-muted">
+              <span>{job.location || "Location not listed"}</span>
+              {job.level && <span>{LEVEL_NAMES[job.level]}</span>}
+              {pay && <span className="font-medium text-ink">{pay}</span>}
+              <span>Posted {ago(job.firstPosted || job.firstSeen).toLowerCase()}</span>
+            </div>
+          </div>
         </div>
-        <div className="mt-2 text-sm font-semibold text-muted"><Link href={`/companies/${job.companySlug}`} className="hover:text-accent">{job.company}</Link></div>
-        <h2 className="display !text-[21px] !leading-tight">{job.title}</h2>
-        <p className="mt-1 text-sm text-muted">{job.location || "Location not listed"}{job.level && `, ${LEVEL_NAMES[job.level]}`}{pay && `, ${pay}`}</p>
         <div className="mt-3 flex flex-wrap gap-1.5">
           <ReachBadge reach={job.reach} years={job.years} />
           <CloseChip deadline={job.closes || job.facts?.deadline?.[0] || ""} est={job.closeEst} />
         </div>
-        <div className="mt-4 flex gap-2">
-          <a href={job.url} target="_blank" rel="noopener noreferrer" className="btn btn-primary flex-1">Apply on company site</a>
+        <div className="mt-4 flex flex-wrap gap-2">
+          <a href={job.url} target="_blank" rel="noopener noreferrer" className="btn btn-primary !px-5">Apply on company site
+            <svg viewBox="0 0 24 24" className="h-3.5 w-3.5" fill="none" stroke="currentColor" strokeWidth="2.2" strokeLinecap="round" strokeLinejoin="round" aria-hidden><path d="M8 16 16 8M9 8h7v7" /></svg>
+          </a>
           <button onClick={save} className={`btn ${saved ? "chip-on" : ""}`} aria-label="Save to tracker"><BookmarkIcon on={!!saved} />{saved ? "Saved" : "Save"}</button>
+          <Link href={`/jobs/${job.id}`} className="btn ml-auto">Full page</Link>
         </div>
+      </div>
 
-        <div className="mt-5 flex items-center gap-4 rounded-xl bg-sunk p-4">
-          <FitRing fit={job.fit} size={64} />
-          <div className="min-w-0 flex-1 space-y-1.5">
-            <div className="text-sm font-bold">{fitLabel(job.fit)}</div>
-            {parts.map(([l, v, m]) => (
-              <div key={l} className="grid grid-cols-[96px_1fr_34px] items-center gap-2 text-[11.5px]">
-                <span className="text-muted">{l}</span>
-                <span className="h-1.5 rounded-full bg-line"><span className="block h-1.5 rounded-full bg-accent" style={{ width: `${(v / m) * 100}%` }} /></span>
-                <span className="tabular text-right text-muted">{Math.round(v)}/{m}</span>
-              </div>
-            ))}
+      <div className="grid gap-x-8 gap-y-6 p-6 grid-cols-2">
+        <section>
+          <h3>How you fit</h3>
+          <div className="mt-2 flex items-center gap-4">
+            <FitRing fit={job.fit} size={60} />
+            <div className="min-w-0 flex-1 space-y-1.5">
+              <div className="text-sm font-semibold" style={{ color: fitColor(job.fit) }}>{fitLabel(job.fit)}</div>
+              {parts.map(([l, v, m]) => (
+                <div key={l} className="grid grid-cols-[100px_1fr] items-center gap-2 text-[12.5px]">
+                  <span className="text-muted">{l}</span>
+                  <span className="h-1 rounded-full bg-line" title={`${Math.round(v)} of ${m}`}><span className="block h-1 rounded-full bg-ink" style={{ width: `${(v / m) * 100}%` }} /></span>
+                </div>
+              ))}
+            </div>
           </div>
-        </div>
-        {job.reasons.length > 0 && <p className="mt-2 text-[13px] text-muted">{job.reasons.slice(0, 3).join(", ")}.</p>}
+          {job.reasons.length > 0 && <p className="mt-2 text-[13px] text-muted">{job.reasons.slice(0, 3).join(", ")}.</p>}
+        </section>
 
-        <h3 className="mt-5 text-[15px]">Your experience vs this role</h3>
-        <div className="mt-1.5"><ExperienceMatch job={job} profile={profile} description={loaded?.description ?? ""} /></div>
+        <section>
+          <h3>At a glance</h3>
+          <dl className="mt-1 divide-y divide-line text-sm">
+            <div className="flex justify-between gap-3 py-1.5"><dt className="text-muted">Experience asked for</dt><dd title={job.yearsQuote}>{job.years === "" ? "Not stated" : job.years === "0" ? "None" : `${job.years}+ years`}</dd></div>
+            {FACTS.filter(([k]) => job.facts?.[k]).map(([k, l, f]) => (
+              <div key={k} className="flex justify-between gap-3 py-1.5"><dt className="text-muted">{l}</dt><dd className="underline decoration-dotted underline-offset-4" title={`From the posting: "${job.facts[k][1]}"`}>{f(job.facts[k][0])}</dd></div>
+            ))}
+          </dl>
+        </section>
 
-        <h3 className="mt-5 text-[15px]">At a glance</h3>
-        <dl className="mt-1 divide-y divide-line text-sm">
-          <div className="flex justify-between gap-3 py-1.5"><dt className="text-muted">Experience asked for</dt><dd title={job.yearsQuote}>{job.years === "" ? "Not stated" : job.years === "0" ? "None" : `${job.years}+ years`}</dd></div>
-          {FACTS.filter(([k]) => job.facts?.[k]).map(([k, l, f]) => (
-            <div key={k} className="flex justify-between gap-3 py-1.5"><dt className="text-muted">{l}</dt><dd className="underline decoration-dotted underline-offset-4" title={`From the posting: "${job.facts[k][1]}"`}>{f(job.facts[k][0])}</dd></div>
-          ))}
-        </dl>
+        <section>
+          <h3>Your experience vs this role</h3>
+          <div className="mt-1.5"><ExperienceMatch job={job} profile={profile} description={loaded?.description ?? ""} /></div>
+        </section>
 
-        <h3 className="mt-5 text-[15px]">Who to reach out to</h3>
-        <ul className="mt-1 space-y-1.5 text-sm">
-          {who.map((w) => <li key={w.who}><a href={w.url} target="_blank" rel="noopener noreferrer" className="link">{w.who} ↗</a></li>)}
-        </ul>
+        <section>
+          <h3>Who to reach out to</h3>
+          <ul className="mt-1.5 space-y-1.5 text-sm">
+            {who.map((w) => <li key={w.who}><a href={w.url} target="_blank" rel="noopener noreferrer" className="link">{w.who}</a></li>)}
+          </ul>
+        </section>
 
-        <h3 className="mt-5 text-[15px]">About the role</h3>
-        {!loaded ? <div className="mt-2 h-24 animate-pulse rounded-lg bg-sunk" /> : loaded.description ? (
-          <p className="mt-1 line-clamp-[10] whitespace-pre-line text-[13.5px] leading-relaxed text-muted">{loaded.description}</p>
-        ) : <p className="mt-1 text-sm text-muted">Full text is on the company&apos;s site.</p>}
-        <Link href={`/jobs/${job.id}`} className="btn mt-4 w-full">Open full page</Link>
+        <section className="col-span-2">
+          <h3>About the role</h3>
+          {!loaded ? <div className="mt-2 h-24 animate-pulse rounded-lg bg-sunk" /> : loaded.description ? (
+            <p className="mt-1.5 line-clamp-[14] max-w-[70ch] whitespace-pre-line text-[14px] leading-relaxed text-muted">{loaded.description}</p>
+          ) : <p className="mt-1 text-sm text-muted">Full text is on the company&apos;s site.</p>}
+          <Link href={`/jobs/${job.id}`} className="link mt-2 inline-block text-sm">Read the whole posting</Link>
+        </section>
       </div>
     </div>
   );

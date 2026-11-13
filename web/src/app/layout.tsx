@@ -16,7 +16,7 @@ export const metadata: Metadata = {
   icons: { apple: "/apple-touch-icon.png" },
   appleWebApp: { capable: true, title: "GradRise", statusBarStyle: "default" },
 };
-export const viewport: Viewport = { themeColor: "#2f5bea", width: "device-width", initialScale: 1 };
+export const viewport: Viewport = { themeColor: "#1d4fc4", width: "device-width", initialScale: 1 };
 
 export default function RootLayout({ children }: LayoutProps<"/">) {
   return (
@@ -25,18 +25,16 @@ export default function RootLayout({ children }: LayoutProps<"/">) {
         <Sync />
         <ErrorReporter />
         <Analytics />
-        <div className="lg:grid lg:grid-cols-[236px_minmax(0,1fr)]">
-          <Nav />
-          <main className="mx-auto w-full min-w-0 max-w-[1240px] px-4 pb-24 pt-5 sm:px-6 lg:px-8 lg:pb-12 lg:pt-7">
-            {children}
-            <footer className="mt-16 flex flex-wrap gap-x-5 gap-y-1 border-t border-line pt-5 text-[13px] text-muted">
-              <span>GradRise</span>
-              <Link href="/privacy" className="hover:text-ink">Privacy</Link>
-              <Link href="/terms" className="hover:text-ink">Terms</Link>
-              <a href="mailto:hello@gradrise.app" className="hover:text-ink">hello@gradrise.app</a>
-            </footer>
-          </main>
-        </div>
+        <Nav />
+        <main className="mx-auto w-full min-w-0 max-w-[1240px] px-4 pb-24 pt-5 sm:px-6 lg:pb-12 lg:pt-6">
+          {children}
+          <footer className="mt-16 flex flex-wrap gap-x-5 gap-y-1 border-t border-line pt-5 text-[13px] text-muted">
+            <span>GradRise</span>
+            <Link href="/privacy" className="hover:text-ink">Privacy</Link>
+            <Link href="/terms" className="hover:text-ink">Terms</Link>
+            <a href="mailto:hello@gradrise.app" className="hover:text-ink">hello@gradrise.app</a>
+          </footer>
+        </main>
       </body>
     </html>
   );

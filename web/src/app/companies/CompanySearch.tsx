@@ -106,7 +106,7 @@ export default function CompanySearch({ rows, paths, today }: { rows: CoRow[]; p
         {showFilters ? "Hide filters" : `Filters${activeCount ? ` (${activeCount} on)` : ""}`}
       </button>
       <div className="grid grid-cols-1 gap-5 lg:grid-cols-[250px_minmax(0,1fr)]">
-        <aside className={`panel h-fit space-y-5 p-4 text-sm lg:sticky lg:top-4 ${showFilters ? "" : "hidden"} lg:block`}>
+        <aside className={`panel h-fit space-y-5 p-4 text-sm lg:sticky lg:top-[72px] ${showFilters ? "" : "hidden"} lg:block`}>
           <div className="space-y-1.5"><div className="label">Hiring</div>
             {HIRING.map(([v, l]) => <label key={v} className="flex gap-2"><input type="radio" name="hiring" checked={hiring === v} onChange={() => { setHiring(v); setShown(PAGE); }} />{l}</label>)}
             <label className="flex gap-2"><input type="checkbox" checked={freshOnly} onChange={(e) => setFreshOnly(e.target.checked)} />Posted a role this week</label>
@@ -150,7 +150,7 @@ export default function CompanySearch({ rows, paths, today }: { rows: CoRow[]; p
                   <div className="min-w-0 flex-1">
                     <div className="flex min-w-0 flex-wrap items-baseline justify-between gap-x-2 gap-y-1">
                       <Link href={`/companies/${r.slug}`} className="truncate font-semibold after:absolute after:inset-0">{r.name}</Link>
-                      {r.fresh > 0 && <span className="shrink-0 rounded-full bg-emerald-100 px-2 text-xs font-semibold text-emerald-800 dark:bg-emerald-900/40 dark:text-emerald-300">{r.fresh} new this week</span>}
+                      {r.fresh > 0 && <span className="shrink-0 chip font-semibold !text-good">{r.fresh} new this week</span>}
                     </div>
                     <p className="truncate text-xs text-muted">{[r.industry, r.size].filter(Boolean).join(", ")}</p>
                     <p className="mt-1.5 text-sm">

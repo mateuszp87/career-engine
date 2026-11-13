@@ -161,14 +161,53 @@ export default function Search({ paths, info, industries, companyNames }: { path
     </div>
   );
 
+  const pill = (onState: boolean) => `chip shrink-0 !px-3 !py-1 !text-[13px] ${onState ? "chip-on" : ""}`;
+  const facetRows = fc && res && res.total > 8 ? (
+    <div className="space-y-2 border-b border-line pb-4 text-sm">
+      <div className="label">Common in these results</div>
+      {([["company", "Companies", "companies"], ["state", "States", "states"], ["country", "Countries", "countries"], ["industry", "Industries", "industries"]] as const).map(([k, label, fk]) => {
+        const list = Object.entries(fc[k]).filter(([v]) => !(f[fk] as string[]).includes(v)).slice(0, 8);
+        if (list.length < 2) return null;
+        return (
+          <div key={k} className="flex items-center gap-1.5 overflow-x-auto whitespace-nowrap pb-0.5">
+            <span className="w-20 shrink-0 text-xs text-muted">{label}</span>
+            {list.map(([v, c]) => <button key={v} className="chip !py-0.5 !text-[12.5px]" onClick={() => flip(fk, v)}>{v} <span className="text-faint">{c}</span></button>)}
+          </div>
+        );
+      })}
+    </div>
+  ) : null;
+
   return (
-    <div className="space-y-4">
-      <form onSubmit={(e) => { e.preventDefault(); go(input); }} className="flex gap-2">
-        <input className="input !py-3 !text-base" value={input} onChange={(e) => setInput(e.target.value)} placeholder="Try: bizops new grad sf, crypto bd, corp dev nyc…" />
-        <button className="btn btn-primary">Search</button>
-      </form>
-      {!q && <div className="flex flex-wrap gap-1.5">{EXAMPLES.map((e) => <button key={e} className="chip" onClick={() => go(e)}>{e}</button>)}</div>}
-      <p className="text-xs text-muted">Plain English works. For exact control: <code>&quot;strategy analyst&quot;</code> for a phrase, <code>title:rotational</code> to match the title only, <code>-sdr</code> to leave a word out.</p>
+    <div className="space-y-3">
+      <div className="panel p-3 sm:p-4">
+        <form onSubmit={(e) => { e.preventDefault(); go(input); }} className="flex gap-2">
+          <div className="relative flex-1">
+            <svg viewBox="0 0 24 24" className="pointer-events-none absolute left-3 top-1/2 h-[18px] w-[18px] -translate-y-1/2 text-faint" fill="none" stroke="currentColor" strokeWidth="1.8" strokeLinecap="round" aria-hidden><path d="M11 18.5a7.5 7.5 0 1 0 0-15 7.5 7.5 0 0 0 0 15zm9.5 2-4.2-4.2" /></svg>
+            <input className="input !py-2.5 !pl-10 !text-[15px]" aria-label="Search roles" value={input} onChange={(e) => setInput(e.target.value)} placeholder="Job title, company, city, or just describe it" />
+          </div>
+          <button className="btn btn-primary !px-5">Search</button>
+        </form>
+        <div className="mt-3 flex items-center gap-1.5 overflow-x-auto pb-0.5">
+          <button className={`${pill(open)} font-semibold`} onClick={() => setOpen(!open)} aria-expanded={open}>All filters{activeCount > 0 && <span className="tabular rounded-full bg-accent px-1.5 text-[11px] text-white">{activeCount}</span>}</button>
+          <span className="mx-1 h-5 w-px shrink-0 bg-line" />
+          {(Object.keys(LEVEL_NAMES) as Level[]).map((l) => <button key={l} className={pill(f.levels.includes(l))} onClick={() => flip("levels", l)}>{LEVEL_NAMES[l]}</button>)}
+          <span className="mx-1 h-5 w-px shrink-0 bg-line" />
+          {["SF Bay Area", "New York", "Seattle"].filter((c) => CITIES[c]).map((c) => <button key={c} className={pill(f.cities.includes(c))} onClick={() => flip("cities", c)}>{c}</button>)}
+          <button className={pill(f.workModes.includes("remote"))} onClick={() => flip("workModes", "remote")}>Remote</button>
+          <button className={pill(!!f.near || f.states.length > 0)} onClick={() => setOpen(true)}>{f.near ? f.near.label : f.states.length ? f.states.join(", ") : "Other city"}</button>
+          <span className="mx-1 h-5 w-px shrink-0 bg-line" />
+          <button className={pill(f.postedWithin === 7)} onClick={() => set({ postedWithin: f.postedWithin === 7 ? 0 : 7 })}>Past week</button>
+          <button className={pill(f.hideNoSponsor)} onClick={() => set({ hideNoSponsor: !f.hideNoSponsor })}>Sponsors visas</button>
+        </div>
+        {open && <div className="mt-4 space-y-4 border-t border-line pt-4">{facetRows}<div className="[&>div]:grid [&>div]:gap-x-8 [&>div]:gap-y-5 sm:[&>div]:grid-cols-2 xl:[&>div]:grid-cols-3">{filters}</div></div>}
+      </div>
+      {!q && (
+        <p className="text-[13px] text-muted">Try{" "}
+          {EXAMPLES.slice(0, 5).map((e, i) => <span key={e}>{i > 0 && ", "}<button className="text-accent hover:underline" onClick={() => go(e)}>{e}</button></span>)}.
+          {" "}Quotes match a phrase, <code>title:analyst</code> matches titles only, <code>-sdr</code> leaves a word out.
+        </p>
+      )}
       {saved.length > 0 && (
         <div className="flex flex-wrap items-center gap-1.5 text-sm"><span className="text-muted">Saved</span>
           {saved.map((s) => <SavedChip key={s.id} s={s} profile={profile} onOpen={() => openSaved(s)} onDelete={() => setSaved(saved.filter((x) => x.id !== s.id))} />)}
@@ -194,44 +233,19 @@ export default function Search({ paths, info, industries, companyNames }: { path
         </div>
       )}
       <div>
-        
         <div className="space-y-3">
-          <div className="mb-1 flex flex-wrap gap-1.5">
-            {(Object.keys(LEVEL_NAMES) as Level[]).map((l) => <button key={l} className={`chip !px-3 !py-1 !text-[13px] ${f.levels.includes(l) ? "chip-on" : ""}`} onClick={() => flip("levels", l)}>{LEVEL_NAMES[l]}</button>)}
-            <span className="mx-1 w-px self-stretch bg-line" />
-            {["SF Bay Area", "New York", "Seattle"].filter((c) => CITIES[c]).map((c) => <button key={c} className={`chip !px-3 !py-1 !text-[13px] ${f.cities.includes(c) ? "chip-on" : ""}`} onClick={() => flip("cities", c)}>{c}</button>)}
-            <button className={`chip !px-3 !py-1 !text-[13px] ${f.workModes.includes("remote") ? "chip-on" : ""}`} onClick={() => flip("workModes", "remote")}>Remote</button>
-            <button className={`chip !px-3 !py-1 !text-[13px] ${f.near || f.states.length ? "chip-on" : ""}`} onClick={() => setOpen(true)}>{f.near ? f.near.label : f.states.length ? f.states.join(", ") : "Any city…"}</button>
-            <span className="mx-1 w-px self-stretch bg-line" />
-            <button className={`chip !px-3 !py-1 !text-[13px] ${f.postedWithin === 7 ? "chip-on" : ""}`} onClick={() => set({ postedWithin: f.postedWithin === 7 ? 0 : 7 })}>Past week</button>
-            <button className={`chip !px-3 !py-1 !text-[13px] ${f.hideNoSponsor ? "chip-on" : ""}`} onClick={() => set({ hideNoSponsor: !f.hideNoSponsor })}>Sponsors visas</button>
-          </div>
           <div className="flex flex-wrap items-center justify-between gap-2">
-            <span className="text-sm text-muted">{loading ? "Searching…" : res ? `${res.total.toLocaleString()} roles` : ""}</span>
-            <div className="flex gap-2">
-              <button className="btn !py-1 text-sm" onClick={saveSearch} disabled={isSaved}>{isSaved ? "Saved" : "Save search"}</button>
-              <button className={`btn !py-1 text-sm ${open ? "chip-on" : ""}`} onClick={() => setOpen(!open)}>All filters{activeCount > 0 && <span className="rounded-full bg-accent px-1.5 text-[11px] text-white">{activeCount}</span>}</button>
-              <select className="input !w-auto !py-1" value={sort} onChange={(e) => { setSort(e.target.value as typeof sort); setPage(0); }}>
-                <option value="fit">Best fit</option><option value="newest">Newest</option><option value="closing">Closing soonest</option>
-              </select>
+            <span className="text-sm text-muted">{loading ? "Searching…" : res ? <><b className="tabular font-semibold text-ink">{res.total.toLocaleString()}</b> roles</> : ""}</span>
+            <div className="flex items-center gap-2">
+              <button className="btn !py-1 text-sm" onClick={saveSearch} disabled={isSaved}>{isSaved ? "Search saved" : "Save this search"}</button>
+              <label className="flex items-center gap-1.5 text-sm text-muted">Sort
+                <select className="input !w-auto !py-1" value={sort} onChange={(e) => { setSort(e.target.value as typeof sort); setPage(0); }}>
+                  <option value="fit">Best fit</option><option value="newest">Newest</option><option value="closing">Closing soonest</option>
+                </select>
+              </label>
             </div>
           </div>
-          {open && <div className="panel p-5 [&>div]:grid [&>div]:gap-5 sm:[&>div]:grid-cols-2 xl:[&>div]:grid-cols-3">{filters}</div>}
-          {fc && res && res.total > 8 && (
-            <div className="space-y-1.5 text-sm">
-              {([["company", "Companies", "companies"], ["state", "States", "states"], ["country", "Countries", "countries"], ["industry", "Industries", "industries"]] as const).map(([k, label, fk]) => {
-                const list = Object.entries(fc[k]).filter(([v]) => !(f[fk] as string[]).includes(v)).slice(0, 8);
-                if (list.length < 2) return null;
-                return (
-                  <div key={k} className="flex items-center gap-1.5 overflow-x-auto whitespace-nowrap pb-0.5">
-                    <span className="w-20 shrink-0 text-xs text-muted">{label}</span>
-                    {list.map(([v, c]) => <button key={v} className="chip !px-2.5 !py-0.5 !text-[12.5px]" onClick={() => flip(fk, v)}>{v} <span className="text-faint">{c}</span></button>)}
-                  </div>
-                );
-              })}
-            </div>
-          )}
-          {error && <div className="card p-4 text-rose-600">{error}</div>}
+          {error && <div className="card p-4 text-bad">{error}</div>}
           {res && res.rows.length > 0 && <SplitList key={`${q}|${page}|${sort}`} rows={res.rows} info={info} />}
           {res && res.total === 0 && <div className="card p-6 text-center text-muted">No roles match.{(f.minPay > 0 || u?.minPay) ? " Pay filters only keep roles that post pay, so try without it." : f.near ? " Try a bigger radius." : " Loosen a filter or try a broader word."}</div>}
           {res && res.total > 30 && (

@@ -49,11 +49,11 @@ export default function Feed({ info, asOf }: { info: PathInfo; asOf: string }) {
   const fresh = since ? (res?.groups ?? []).flatMap((x) => x.rows).filter((j) => j.firstSeen > since).length : 0;
 
   return (
-    <div className="space-y-6">
-      <header className="flex flex-wrap items-end justify-between gap-4">
+    <div className="space-y-4">
+      <header className="flex flex-wrap items-end justify-between gap-3">
         <div>
           <h1>{profile?.name ? `${profile.name}'s feed` : "Your feed"}</h1>
-          <p className="mt-1 text-muted">
+          <p className="mt-0.5 text-sm text-muted">
             Ranked by fit to your paths, cities, and class. Updated {asOf}.
             {fresh > 0 && <span className="ml-1 font-semibold text-accent">{fresh} new since you last looked.</span>}
           </p>
@@ -63,7 +63,7 @@ export default function Feed({ info, asOf }: { info: PathInfo; asOf: string }) {
             const on = reach.includes(r);
             return (
               <button key={r} title={REACH[r].help} aria-pressed={on} onClick={() => setReach(on ? reach.filter((x) => x !== r) : [...reach, r])}
-                className="chip !px-3 !py-1 !text-[13px]" style={on ? { color: REACH_COLOR[r], borderColor: "currentColor", background: "var(--card)" } : { opacity: 0.6 }}>
+                className="chip !px-3 !py-1 !text-[13px]" style={on ? { color: "var(--ink)", borderColor: "var(--faint)" } : { opacity: 0.55 }}>
                 <span className="h-1.5 w-1.5 rounded-full" style={{ background: REACH_COLOR[r] }} />{REACH[r].label}
               </button>
             );
@@ -80,7 +80,7 @@ export default function Feed({ info, asOf }: { info: PathInfo; asOf: string }) {
           <nav className="flex gap-1 overflow-x-auto border-b border-line" aria-label="Feed groups">
             {groups.map((x, i) => (
               <button key={x.name} onClick={() => setTab(i)}
-                className={`-mb-px shrink-0 border-b-2 px-3 py-2 text-[14.5px] font-semibold ${g?.name === x.name ? "border-accent text-ink" : "border-transparent text-muted hover:text-ink"}`}>
+                className={`-mb-px shrink-0 border-b-2 px-3 py-2 text-[14px] font-semibold ${g?.name === x.name ? "border-ink text-ink" : "border-transparent text-muted hover:text-ink"}`}>
                 {x.name} <span className="tabular font-normal text-faint">{x.count}</span>
               </button>
             ))}

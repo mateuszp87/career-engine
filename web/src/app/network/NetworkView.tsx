@@ -78,7 +78,7 @@ export default function NetworkView({ companies, pathNames }: { companies: Co[];
         <div className="text-right"><div className="display tabular text-3xl font-bold">{sent}<span className="text-lg text-muted">/{goal}</span></div>
           <select className="input !w-auto !py-1 !text-xs" value={goal} onChange={(e) => setGoal(Number(e.target.value))} aria-label="Weekly goal">{[3, 5, 8, 10].map((n) => <option key={n} value={n}>Goal: {n} a week</option>)}</select></div>
       </section>
-      {due.length > 0 && <div className="card border-amber-400 p-4 text-sm"><b>{due.length} follow-up{due.length > 1 ? "s" : ""} due:</b> {due.map((c) => `${c.name} (${c.company})`).join(", ")}. A short bump after a week is normal.</div>}
+      {due.length > 0 && <div className="card border-l-4 !border-l-warn p-4 text-sm"><b>{due.length} follow-up{due.length > 1 ? "s" : ""} due:</b> {due.map((c) => `${c.name} (${c.company})`).join(", ")}. A short bump after a week is normal.</div>}
 
       <div className="flex flex-wrap gap-1.5">
         {([["people", `Outreach (${contacts.length})`], ["known", `People you know (${conns.length})`], ["templates", "Message templates"]] as const).map(([k, l]) => (
@@ -103,7 +103,7 @@ export default function NetworkView({ companies, pathNames }: { companies: Co[];
                 <div className="flex justify-between gap-2">
                   <div>{c.link ? <a href={c.link} target="_blank" rel="noopener noreferrer" className="font-medium hover:text-accent">{c.name} ↗</a> : <span className="font-medium">{c.name}</span>}
                     <div className="text-muted">{c.company}, {c.how.toLowerCase()}</div></div>
-                  <button className="text-xs text-muted hover:text-rose-600" onClick={() => setContacts(contacts.filter((x) => x.id !== c.id))}>Remove</button>
+                  <button className="text-xs text-muted hover:text-bad" onClick={() => setContacts(contacts.filter((x) => x.id !== c.id))}>Remove</button>
                 </div>
                 <select className="input !py-1 !text-xs" value={c.stage} onChange={(e) => update(c, { stage: e.target.value as OutStage })}>{OUT_STAGES.map((s) => <option key={s}>{s}</option>)}</select>
                 <div className="text-xs text-muted">Last touch {c.lastTouch}{c.jobId ? <>, <Link href={`/jobs/${c.jobId}`} className="text-accent">the role</Link></> : null}</div>
@@ -124,7 +124,7 @@ export default function NetworkView({ companies, pathNames }: { companies: Co[];
               <li>Unzip it and upload <b>Connections.csv</b> here. It never leaves this device.</li>
             </ol>
             <input type="file" accept=".csv" onChange={(e) => upload(e.target.files?.[0])} className="text-sm" />
-            {err && <p className="text-rose-600">{err}</p>}
+            {err && <p className="text-bad">{err}</p>}
             {conns.length > 0 && <p>{conns.length} connections loaded. <button className="text-muted underline" onClick={() => setConns([])}>Clear</button></p>}
           </div>
           {byPath.size > 0 && (

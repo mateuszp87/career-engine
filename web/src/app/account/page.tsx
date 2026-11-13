@@ -84,7 +84,7 @@ export default function Account() {
         </div>
       )}
       {enabled && user && <EmailUpdates />}
-      <InstallApp className="lg:hidden" />
+      <InstallApp />
 
       {enabled && !user && (
         <div className="panel space-y-4 p-5">

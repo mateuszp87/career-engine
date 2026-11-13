@@ -73,14 +73,14 @@ export default function JobView({ job, company, description, paths, seasons }: {
   ];
 
   return (
-    <div className="grid gap-6 lg:grid-cols-[1fr_340px]">
+    <div className="grid items-start gap-5 lg:grid-cols-[minmax(0,1fr)_340px]">
       <div className="space-y-5">
-        <div className="panel p-5">
+        <div className="panel p-5 sm:p-6">
           <div className="flex gap-4">
             <Logo name={job.company} domain={job.domain} size={64} />
             <div className="min-w-0 flex-1">
               <h1 className="!text-[clamp(1.35rem,1.1rem+1vw,1.75rem)]">{job.title}</h1>
-              <div className="text-muted"><Link href={`/companies/${job.companySlug}`} className="font-semibold text-ink hover:text-accent">{job.company}</Link>, {job.location || "location not listed"}</div>
+              <div className="mt-1 flex flex-wrap gap-x-3 text-[15px] text-muted"><Link href={`/companies/${job.companySlug}`} className="font-medium text-ink hover:underline">{job.company}</Link><span>{job.location || "Location not listed"}</span></div>
               <div className="mt-2 flex flex-wrap gap-1.5">
                 <ReachBadge reach={job.reach} years={job.years} />
                 {job.level && <span className="chip">{LEVEL_NAMES[job.level]}{job.term ? `, ${job.term}` : ""}</span>}
@@ -106,12 +106,12 @@ export default function JobView({ job, company, description, paths, seasons }: {
         </div>
 
         <div className="panel p-5">
-          <h2 className="font-semibold">Why it&apos;s a {s.fit}% fit</h2>
+          <h2>Why it&apos;s a {s.fit}% fit</h2>
           <div className="mt-3 space-y-2">
             {parts.map(([label, v, max]) => (
               <div key={label} className="grid grid-cols-[150px_1fr_48px] items-center gap-3 text-sm">
                 <span className="text-muted">{label}</span>
-                <div className="h-2 rounded-full bg-line"><div className="h-2 rounded-full bg-accent" style={{ width: `${(v / max) * 100}%` }} /></div>
+                <div className="h-1.5 rounded-full bg-line"><div className="h-1.5 rounded-full bg-ink" style={{ width: `${(v / max) * 100}%` }} /></div>
                 <span className="text-right tabular-nums">{Math.round(v)}/{max}</span>
               </div>
             ))}
@@ -121,14 +121,14 @@ export default function JobView({ job, company, description, paths, seasons }: {
         </div>
 
         <div className="panel p-5">
-          <h2 className="font-semibold">Your experience vs this role</h2>
+          <h2>Your experience vs this role</h2>
           <div className="mt-3"><ExperienceMatch job={job} profile={profile} description={description} /></div>
         </div>
 
         <div className="panel p-5">
-          <h2 className="font-semibold">The posting</h2>
+          <h2>The posting</h2>
           {description ? (
-            <div className="mt-3 max-h-[600px] overflow-y-auto whitespace-pre-line text-sm leading-relaxed">{description}</div>
+            <div className="mt-3 max-w-[74ch] whitespace-pre-line text-[14.5px] leading-relaxed">{description}</div>
           ) : (
             <p className="mt-2 text-sm text-muted">We don&apos;t have the full text for this one. <a className="text-accent" href={job.url} target="_blank" rel="noopener noreferrer">Read it on {job.company}&apos;s site ↗</a></p>
           )}
@@ -137,7 +137,7 @@ export default function JobView({ job, company, description, paths, seasons }: {
 
       <aside className="space-y-5">
         <div className="panel p-5">
-          <h2 className="font-semibold">At a glance</h2>
+          <h2>At a glance</h2>
           <p className="text-xs text-muted">Only what the posting says. Tap an answer to see the exact line.</p>
           <div className="mt-2">
             <Fact label="How gettable" value={REACH[job.reach].label}
@@ -154,7 +154,7 @@ export default function JobView({ job, company, description, paths, seasons }: {
         </div>
 
         <div className="panel p-5">
-          <h2 className="font-semibold">Who to reach out to</h2>
+          <h2>Who to reach out to</h2>
           {known.length > 0 ? (
             <div className="mt-2 rounded-lg bg-accent-soft p-3 text-sm">
               <b>You know {known.length} {known.length === 1 ? "person" : "people"} at {job.company}.</b>
@@ -177,7 +177,7 @@ export default function JobView({ job, company, description, paths, seasons }: {
 
         {job.closeEst && (
           <div className="panel p-5">
-            <h2 className="font-semibold">When it closes</h2>
+            <h2>When it closes</h2>
             <p className="mt-2 text-sm">
               {job.closeEst.c === "high" ? <>Closes <b>{new Date(`${job.closeEst.d}T12:00`).toLocaleDateString("en-US", { weekday: "short", month: "long", day: "numeric" })}</b>.</>
                 : job.closeEst.c === "medium" && job.closeEst.d ? <>Likely closes around <b>{new Date(`${job.closeEst.d}T12:00`).toLocaleDateString("en-US", { month: "long", day: "numeric" })}</b>.</>
@@ -190,7 +190,7 @@ export default function JobView({ job, company, description, paths, seasons }: {
 
         {timing.length > 0 && (
           <div className="panel p-5">
-            <h2 className="font-semibold">Timing for {path?.name}</h2>
+            <h2>Timing for {path?.name}</h2>
             {timing.map((w) => (
               <div key={w.level} className="mt-2 text-sm">
                 <div><b className="capitalize">{w.status}.</b> {LEVEL_NAMES[w.level]} roles usually open around {new Date(`${w.opens.slice(0, 7)}-15`).toLocaleDateString("en-US", { month: "long", year: "numeric" })} and close by {new Date(`${w.closes.slice(0, 7)}-15`).toLocaleDateString("en-US", { month: "long", year: "numeric" })}.</div>
@@ -204,7 +204,7 @@ export default function JobView({ job, company, description, paths, seasons }: {
 
         {company && (
           <div className="panel p-5">
-            <h2 className="font-semibold"><Link href={`/companies/${company.slug}`} className="hover:text-accent">{company.name}</Link></h2>
+            <h2><Link href={`/companies/${company.slug}`} className="hover:text-accent">{company.name}</Link></h2>
             <div className="mt-2 text-sm">
               {company.industry && <Fact label="Industry" value={company.industry} />}
               {company.size && <Fact label="Size" value={company.size} />}

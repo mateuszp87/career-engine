@@ -1,9 +1,8 @@
 "use client";
 import Link from "next/link";
 import JobCard from "@/components/JobCard";
-import RouteMap, { type Route } from "@/components/RouteMap";
 import { useSearch } from "@/components/useSearch";
-import { colorOf, type PathInfo } from "@/lib/lines";
+import type { PathInfo } from "@/lib/lines";
 import { LEVEL_NAMES } from "@/lib/score";
 import { addDays, today, useApps, useCal, useContacts, useProfile } from "@/lib/store";
 import { windows } from "@/lib/timing";
@@ -15,8 +14,8 @@ type Stats = { asOf: string; openRoles: number; studentRoles: number; companies:
 const mon = (d: string) => new Date(`${d.slice(0, 7)}-15`).toLocaleDateString("en-US", { month: "long" });
 const day = (d: string) => new Date(`${d}T12:00`).toLocaleDateString("en-US", { month: "short", day: "numeric" });
 
-export default function Home({ seasons, info, adjacent, open, stats, logos, sample }: {
-  seasons: Season[]; info: PathInfo; adjacent: Record<string, string[]>; open: Record<string, number>; stats: Stats;
+export default function Home({ seasons, info, open, stats, logos, sample }: {
+  seasons: Season[]; info: PathInfo; adjacent?: Record<string, string[]>; open: Record<string, number>; stats: Stats;
   logos: { name: string; domain: string }[]; sample: Job[];
 }) {
   const [profile, , ready] = useProfile();
@@ -24,81 +23,80 @@ export default function Home({ seasons, info, adjacent, open, stats, logos, samp
   const [cal] = useCal();
   const [contacts] = useContacts();
   const { res } = useSearch({ profile, mode: "feed", filters: { levels: profile?.levels ?? [] } }, ready && !!profile);
-  const routes = (ids: string[]): Route[] =>
-    ids.filter((id) => info[id]).map((id) => ({ id, open: open[id] ?? 0, transfers: (adjacent[id] ?? []).filter((a) => info[a]) }));
-
   if (!ready) return null;
   if (!profile)
     return (
-      <div className="-mx-4 -mt-5 space-y-16 pb-8 sm:-mx-6 lg:-mx-8 lg:-mt-7">
-        <section className="relative overflow-hidden px-4 pb-14 pt-12 sm:px-8 lg:pt-16">
-          <div aria-hidden className="pointer-events-none absolute inset-0 bg-[radial-gradient(60%_70%_at_85%_10%,color-mix(in_srgb,var(--accent)_22%,transparent),transparent_70%),radial-gradient(45%_60%_at_5%_90%,color-mix(in_srgb,#0f9d8a_16%,transparent),transparent_70%)]" />
-          <div className="relative mx-auto grid max-w-[1180px] items-center gap-12 xl:grid-cols-[minmax(0,1fr)_400px]">
-            <div className="space-y-6">
-              <span className="inline-flex items-center gap-2 rounded-full border border-line bg-card px-3 py-1 text-[13px] font-semibold text-muted">
-                <span className="h-2 w-2 animate-pulse rounded-full bg-good" />{stats.studentRoles.toLocaleString()} student roles open today
-              </span>
-              <h1 className="max-w-xl text-[clamp(2.3rem,1.5rem+3vw,3.8rem)] font-bold leading-[1.02] tracking-[-0.025em]">Land the internship or new grad role you actually want.</h1>
-              <p className="max-w-lg text-[17.5px] leading-relaxed text-muted">
-                Any major, any field: engineering, business, nursing, design, research and more. Pick your major and paths once. We pull every internship, new grad, and early-career role from {stats.companies.toLocaleString()} company job boards three times a day, show you how gettable each one really is, and plan your deadlines and networking for you.
-              </p>
-              <div className="flex flex-wrap items-center gap-3">
-                <Link href="/onboarding" className="btn btn-primary !rounded-xl !px-7 !py-3.5 !text-[15.5px] shadow-[0_10px_30px_-12px_var(--accent)]">Get my matches, free</Link>
-                <Link href="/search" className="btn !rounded-xl !px-6 !py-3.5 !text-[15.5px]">Browse roles</Link>
-              </div>
-              <p className="text-sm text-faint">No AI-written resumes. No selling your data. Every role links to the real posting.</p>
+      <div className="space-y-14 pb-6 pt-4 lg:pt-10">
+        <section className="grid items-center gap-10 lg:grid-cols-[minmax(0,1fr)_minmax(0,480px)]">
+          <div>
+            <h1 className="max-w-[16ch] !text-[clamp(2.1rem,1.4rem+2.6vw,3.25rem)] !leading-[1.05] !tracking-[-0.03em]">Internships and new grad jobs, straight from the source.</h1>
+            <p className="mt-4 max-w-[52ch] text-[17px] leading-relaxed text-muted">
+              {stats.studentRoles.toLocaleString()} internships and early-career roles pulled from {stats.companies.toLocaleString()} company job boards, checked three times a day. For every major. See how gettable each one is, and get your deadlines and networking planned for you.
+            </p>
+            <form action="/search" className="mt-6 flex max-w-xl gap-2">
+              <input name="q" className="input !py-3 !text-[15px]" aria-label="Search roles" placeholder="Try: marketing internship chicago" />
+              <button className="btn btn-primary !px-6">Search</button>
+            </form>
+            <div className="mt-4 flex flex-wrap items-center gap-x-4 gap-y-2 text-sm">
+              <Link href="/onboarding" className="link">Or set up your matches in two minutes</Link>
             </div>
-            <div className="relative min-w-0">
-              <div className="space-y-3">
-                {sample.map((j, i) => (
-                  <Link key={j.id} href={`/jobs/${j.id}`} className="flex items-center gap-4 rounded-2xl border border-line bg-card p-4 shadow-[0_18px_40px_-24px_rgba(20,33,61,.35)] transition-transform hover:-translate-y-0.5"
-                    style={{ marginLeft: `${[0, 24, 10][i] ?? 0}px`, marginRight: `${[24, 0, 14][i] ?? 0}px` }}>
-                    <Logo name={j.company} domain={j.domain} size={46} />
-                    <div className="min-w-0 flex-1">
-                      <div className="text-[13px] font-semibold text-muted">{j.company}</div>
-                      <div className="display truncate text-[15.5px] font-semibold">{j.title}</div>
-                      <div className="mt-1.5"><ReachBadge reach={j.reach} /></div>
-                    </div>
-                    <span className="shrink-0 text-right text-[12px] text-muted">{j.location.split(/[;,]/)[0].slice(0, 22)}<br /><span className="text-faint">{ago(j.firstSeen)}</span></span>
-                  </Link>
+            <p className="mt-6 text-[13px] text-faint">Free. Every role links to the real posting. We don&apos;t write resumes with AI or sell your data.</p>
+          </div>
+          <div className="min-w-0">
+            <div className="panel overflow-hidden">
+              <div className="flex items-baseline justify-between border-b border-line px-4 py-2.5 text-[13px]">
+                <span className="font-semibold">Posted this week</span>
+                <span className="text-muted"><b className="tabular font-semibold text-ink">{stats.studentRoles.toLocaleString()}</b> open now</span>
+              </div>
+              <ul className="divide-y divide-line">
+                {sample.map((j) => (
+                  <li key={j.id}>
+                    <Link href={`/jobs/${j.id}`} className="flex items-start gap-3 px-4 py-3.5 hover:bg-sunk">
+                      <Logo name={j.company} domain={j.domain} size={44} />
+                      <div className="min-w-0 flex-1">
+                        <div className="truncate text-[15px] font-semibold">{j.title}</div>
+                        <div className="text-[14px]">{j.company}</div>
+                        <div className="text-[13.5px] text-muted">{j.location.split(/[;]/)[0].slice(0, 34) || "Location not listed"}</div>
+                        <div className="mt-1.5 flex items-center gap-2"><ReachBadge reach={j.reach} /><span className="text-[12.5px] text-faint">{ago(j.firstSeen)}</span></div>
+                      </div>
+                    </Link>
+                  </li>
                 ))}
-              </div>
-              <p className="mt-4 text-center text-[13px] text-faint">Real roles, open right now. Click one.</p>
+              </ul>
+              <Link href="/search" className="block border-t border-line px-4 py-2.5 text-center text-sm font-semibold text-accent hover:bg-sunk">See all {stats.studentRoles.toLocaleString()} roles</Link>
             </div>
           </div>
         </section>
 
-        <section className="overflow-hidden border-y border-line bg-card py-6" aria-label="Some of the companies we track">
-          <p className="mb-4 text-center text-[13px] font-semibold text-muted">Roles straight from the job boards of companies like</p>
-          <div className="flex w-max animate-[marquee_45s_linear_infinite] gap-10 motion-reduce:animate-none">
-            {[...logos, ...logos].map((l, i) => (
-              <span key={i} className="flex items-center gap-2.5 text-[15px] font-semibold text-muted"><Logo name={l.name} domain={l.domain} size={30} />{l.name}</span>
+        <section aria-label="Some of the companies we track">
+          <p className="text-[13px] font-semibold text-muted">Straight from the job boards of</p>
+          <div className="mt-3 flex flex-wrap gap-x-7 gap-y-3">
+            {logos.slice(0, 14).map((l) => (
+              <span key={l.name} className="flex items-center gap-2 text-[14.5px] font-medium text-muted"><Logo name={l.name} domain={l.domain} size={24} />{l.name}</span>
             ))}
+            <span className="self-center text-[14.5px] text-faint">and {(stats.companies - 14).toLocaleString()} more</span>
           </div>
         </section>
 
-        <section className="mx-auto grid max-w-[1180px] gap-6 px-4 sm:grid-cols-3 sm:px-8">
+        <section className="grid gap-x-10 gap-y-8 border-t border-line pt-10 md:grid-cols-3">
           {[
-            ["Straight from the source", "Every role links to the company's own posting, checked three times a day. Closed roles disappear. Roles that keep getting reposted get flagged.", "M4 12l5 5L20 6"],
-            ["Honest about the bar", "Each role says how gettable it is, from built for students to a reach, with the exact line on experience from the posting. No guessing.", "M12 3v18M3 12h18"],
-            ["Plans ahead for you", "Deadlines, apply-by days, follow-ups, and when to start networking for each path, timed to your graduating class.", "M4 6h16v14H4zM4 10h16M9 3v4M15 3v4"],
-          ].map(([t, d, icon]) => (
-            <div key={t} className="rounded-2xl border border-line bg-card p-6">
-              <span className="grid h-10 w-10 place-items-center rounded-xl bg-accent-soft text-accent"><svg viewBox="0 0 24 24" className="h-5 w-5" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round"><path d={icon} /></svg></span>
-              <h2 className="mt-4 text-[18px]">{t}</h2>
-              <p className="mt-1.5 text-[14.5px] text-muted">{d}</p>
+            ["From the source, not a repost", "Each role comes from the company's own careers page. When it closes there, it leaves here. Roles that keep getting taken down and reposted are marked."],
+            ["Honest about the bar", "Every role says how gettable it is, from built for students to a real reach, and shows the exact line from the posting about experience."],
+            ["Your season, planned", "Save a role and its deadline, apply-by day, and follow-ups land on your calendar. You also see when each field starts hiring for your class year."],
+          ].map(([t, d]) => (
+            <div key={t}>
+              <h2 className="!text-[17px]">{t}</h2>
+              <p className="mt-1.5 max-w-[42ch] text-[14.5px] leading-relaxed text-muted">{d}</p>
             </div>
           ))}
         </section>
 
-        <section className="mx-auto max-w-[1180px] px-4 sm:px-8">
-          <div className="relative overflow-hidden rounded-3xl bg-accent px-8 py-10 text-white sm:px-12">
-            <div aria-hidden className="absolute -right-10 -top-16 h-64 w-64 rounded-full bg-white/10" />
-            <div aria-hidden className="absolute -bottom-20 right-32 h-48 w-48 rounded-full bg-white/10" />
-            <h2 className="relative max-w-lg !text-[28px] font-bold">Two minutes of setup. A whole recruiting season, planned.</h2>
-            <p className="relative mt-2 max-w-lg text-white/85">Pick your paths, cities, and class year. Your feed, timing, and calendar build themselves.</p>
-            <Link href="/onboarding" className="relative mt-5 inline-flex rounded-xl bg-white px-6 py-3 font-semibold text-[#2f5bea]">Set up my search</Link>
+        <section className="panel flex flex-wrap items-center justify-between gap-4 p-6 sm:p-8">
+          <div>
+            <h2 className="!text-[22px]">Tell us your major and class year once.</h2>
+            <p className="mt-1 text-muted">Your feed, timing, and calendar build themselves from there.</p>
           </div>
+          <Link href="/onboarding" className="btn btn-primary !px-6 !py-2.5 !text-[15px]">Set up my search</Link>
         </section>
       </div>
     );
@@ -108,7 +106,7 @@ export default function Home({ seasons, info, adjacent, open, stats, logos, samp
     .filter((w) => w.status === "open now" || w.status === "network now" || (w.status === "upcoming" && w.networkFrom <= addDays(t, 60)));
   const upcoming = cal.filter((c) => c.date >= t && c.date <= addDays(t, 14)).sort((a, b) => a.date.localeCompare(b.date));
   const followUps = contacts.filter((c) => c.stage === "Messaged" && addDays(c.lastTouch, 7) <= t);
-  const top = (res?.groups?.[0]?.rows ?? []).slice(0, 4);
+  const top = (res?.groups?.[0]?.rows ?? []).slice(0, 6);
   const counts: [string, number, string][] = [
     ["Saved", apps.filter((a) => a.stage === "Saved").length, "/tracker"],
     ["In progress", apps.filter((a) => !["Saved", "Closed"].includes(a.stage)).length, "/tracker"],
@@ -117,70 +115,80 @@ export default function Home({ seasons, info, adjacent, open, stats, logos, samp
   ];
 
   return (
-    <div className="space-y-8">
-      <section className="grid gap-6 lg:grid-cols-[1fr_1.1fr]">
-        <div className="space-y-4">
-          <h1>Hey {profile.name || "there"}, here&apos;s your week</h1>
-          <div className="grid grid-cols-2 gap-px overflow-hidden rounded-2xl border border-line bg-line">
-            {counts.map(([l, n, h]) => (
-              <Link key={l} href={h} className="bg-card p-4 hover:bg-sunk">
-                <div className="display tabular text-[28px] font-bold leading-none">{n}</div>
-                <div className="mt-1 text-sm text-muted">{l}</div>
-              </Link>
-            ))}
-          </div>
-          <p className="text-[13px] text-faint">Roles updated {stats.asOf}.</p>
-        </div>
-        <div className="panel p-5">
-          <div className="mb-2 flex items-baseline justify-between"><h2>Your lines</h2><Link href="/onboarding" className="link text-sm">Change paths</Link></div>
-          <RouteMap routes={routes(profile.paths)} info={info} compact />
-        </div>
-      </section>
+    <div className="space-y-5">
+      <header className="flex flex-wrap items-end justify-between gap-2">
+        <h1>Hey {profile.name || "there"}, here&apos;s your week</h1>
+        <p className="text-[13px] text-muted">Roles updated {day(stats.asOf)}</p>
+      </header>
 
-      <section className="grid gap-5 lg:grid-cols-2">
-        <div className="panel p-5">
-          <h2>Recruiting timing</h2>
-          {timing.length ? (
-            <ul className="mt-3 space-y-3.5">
-              {timing.slice(0, 6).map((w) => (
-                <li key={w.path + w.level} className="flex gap-3">
-                  <span className="mt-1.5 h-2.5 w-2.5 shrink-0 rounded-full" style={{ background: colorOf(info[w.path]?.family) }} />
-                  <div className="text-[14.5px]">
-                    <b className="font-semibold">{info[w.path]?.name ?? w.path}</b>, {LEVEL_NAMES[w.level].toLowerCase()}
-                    <span className={`ml-2 rounded-full px-2 py-0.5 text-xs font-semibold ${w.status === "open now" ? "bg-accent-soft text-accent" : "bg-sunk text-muted"}`}>{w.status === "open now" ? "Open now" : w.status === "network now" ? "Network now" : "Coming up"}</span>
-                    <div className="text-muted">
+      <div className="panel grid grid-cols-2 divide-line overflow-hidden max-sm:[&>*:nth-child(-n+2)]:border-b max-sm:[&>*:nth-child(odd)]:border-r sm:grid-cols-4 sm:divide-x">
+        {counts.map(([l, n, h]) => (
+          <Link key={l} href={h} className="border-line px-5 py-4 hover:bg-sunk">
+            <div className="tabular text-[26px] font-semibold leading-none tracking-tight">{n}</div>
+            <div className="mt-1.5 text-[13.5px] text-muted">{l}</div>
+          </Link>
+        ))}
+      </div>
+
+      <div className="grid items-start gap-5 lg:grid-cols-[minmax(0,1fr)_360px]">
+        <section className="panel overflow-hidden">
+          <div className="flex items-baseline justify-between border-b border-line px-4 py-3"><h2>Top matches</h2><Link href="/feed" className="link text-sm">See all</Link></div>
+          <div className="divide-y divide-line">{top.map((j) => <JobCard key={j.id} job={j} />)}</div>
+          {res && !top.length && <p className="p-4 text-sm text-muted">No strong matches yet. Add a city or a path in <Link href="/onboarding" className="link">your setup</Link>.</p>}
+          {!res && <div className="space-y-px">{[0, 1, 2].map((i) => <div key={i} className="h-24 animate-pulse bg-sunk" />)}</div>}
+        </section>
+
+        <aside className="space-y-5">
+          <section className="panel p-4">
+            <div className="flex items-baseline justify-between"><h2>Next two weeks</h2><Link href="/calendar" className="link text-sm">Calendar</Link></div>
+            {upcoming.length || followUps.length ? (
+              <ul className="mt-2 divide-y divide-line">
+                {followUps.map((c) => <li key={c.id} className="py-2 text-[14px]">Follow up with <b className="font-semibold">{c.name}</b> at {c.company}</li>)}
+                {upcoming.slice(0, 8).map((c) => (
+                  <li key={c.id} className="flex gap-3 py-2 text-[14px]">
+                    <span className="tabular w-12 shrink-0 text-muted">{day(c.date)}</span>
+                    {c.jobId ? <Link className="hover:underline" href={`/jobs/${c.jobId}`}>{c.title}</Link> : c.title}
+                  </li>
+                ))}
+              </ul>
+            ) : <p className="mt-1.5 text-sm text-muted">Nothing due yet. Save a role and its deadline and apply-by day land here.</p>}
+          </section>
+
+          <section className="panel p-4">
+            <h2>Recruiting timing</h2>
+            {timing.length ? (
+              <ul className="mt-2 divide-y divide-line">
+                {timing.slice(0, 5).map((w) => (
+                  <li key={w.path + w.level} className="py-2.5 text-[14px]">
+                    <div className="flex items-baseline justify-between gap-2">
+                      <span><b className="font-semibold">{info[w.path]?.name ?? w.path}</b> <span className="text-muted">{LEVEL_NAMES[w.level].toLowerCase()}</span></span>
+                      <span className="chip shrink-0" style={w.status === "open now" ? { color: "var(--good)", background: "color-mix(in srgb, var(--good) 9%, var(--card))" } : undefined}>{w.status === "open now" ? "Open now" : w.status === "network now" ? "Network now" : "Coming up"}</span>
+                    </div>
+                    <div className="mt-0.5 text-[13px] text-muted">
                       {w.status === "open now" ? `Usually runs through ${mon(w.closes)}. Apply early, many roll.` :
                         w.status === "network now" ? `Usually opens in ${mon(w.opens)}. Reach out to people now.` :
                           `Start networking ${day(w.networkFrom)}. Usually opens in ${mon(w.opens)}.`}
                     </div>
-                  </div>
+                  </li>
+                ))}
+              </ul>
+            ) : <p className="mt-1.5 text-sm text-muted">Your paths hire year-round, or their season has passed for your class. Keep an eye on the feed.</p>}
+          </section>
+
+          <section className="panel p-4">
+            <div className="flex items-baseline justify-between"><h2>Your paths</h2><Link href="/onboarding" className="link text-sm">Edit</Link></div>
+            <ul className="mt-2 divide-y divide-line">
+              {profile.paths.filter((id) => info[id]).slice(0, 8).map((id) => (
+                <li key={id}>
+                  <Link href={`/search?path=${id}`} className="flex items-baseline justify-between gap-3 py-2 text-[14px] hover:underline">
+                    <span>{info[id].name}</span><span className="tabular shrink-0 text-muted">{(open[id] ?? 0).toLocaleString()} open</span>
+                  </Link>
                 </li>
               ))}
             </ul>
-          ) : <p className="mt-2 text-sm text-muted">Your paths hire year-round, or their season has passed for your class. Keep an eye on the feed.</p>}
-        </div>
-
-        <div className="panel p-5">
-          <h2>Next two weeks</h2>
-          {upcoming.length || followUps.length ? (
-            <ul className="mt-3 divide-y divide-line">
-              {followUps.map((c) => <li key={c.id} className="py-2 text-[14.5px]">Follow up with <b>{c.name}</b> at {c.company}</li>)}
-              {upcoming.slice(0, 8).map((c) => (
-                <li key={c.id} className="flex gap-4 py-2 text-[14.5px]">
-                  <span className="tabular w-14 shrink-0 text-muted">{day(c.date)}</span>
-                  {c.jobId ? <Link className="hover:text-accent" href={`/jobs/${c.jobId}`}>{c.title}</Link> : c.title}
-                </li>
-              ))}
-            </ul>
-          ) : <p className="mt-2 text-sm text-muted">Nothing due yet. Save a role and its deadline and apply-by day land here.</p>}
-        </div>
-      </section>
-
-      <section className="space-y-3">
-        <div className="flex items-baseline justify-between"><h2 className="!text-xl">Top matches</h2><Link href="/feed" className="link text-sm">Open your feed</Link></div>
-        <div className="grid gap-3 lg:grid-cols-2">{top.map((j) => <JobCard key={j.id} job={j} info={info} />)}</div>
-        {res && !top.length && <p className="text-sm text-muted">No strong matches yet. Add a city or a path in <Link href="/onboarding" className="link">your setup</Link>.</p>}
-      </section>
+          </section>
+        </aside>
+      </div>
     </div>
   );
 }

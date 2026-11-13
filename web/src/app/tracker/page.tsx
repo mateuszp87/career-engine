@@ -70,14 +70,14 @@ export default function Tracker() {
                       <div className="truncate text-muted">{a.company}</div>
                     </div>
                     {(() => { const k = connectionsAt(a.company, conns); return k.length > 0 && st !== "Closed" ? <div className="text-xs font-semibold text-accent" title={k.slice(0, 5).map((x) => `${x.name}, ${x.position}`).join("\n")}>You know {k.length} {k.length === 1 ? "person" : "people"} here. Ask for a referral first.</div> : null; })()}
-                    {left !== null && st === "Saved" && <div className={`text-xs ${left <= 7 ? "text-rose-600" : "text-muted"}`}>{left < 0 ? "Deadline passed" : left === 0 ? "Closes today" : `Closes in ${left} ${left === 1 ? "day" : "days"}`}</div>}
+                    {left !== null && st === "Saved" && <div className={`text-xs ${left <= 7 ? "text-bad" : "text-muted"}`}>{left < 0 ? "Deadline passed" : left === 0 ? "Closes today" : `Closes in ${left} ${left === 1 ? "day" : "days"}`}</div>}
                     {left === null && st === "Saved" && a.est && (a.est.d || a.est.rolling) && <div className="text-xs text-muted" title={a.est.why}>{a.est.rolling ? "Rolling: the earlier the better" : a.est.c === "medium" ? `Likely closes around ${new Date(`${a.est.d}T12:00`).toLocaleDateString("en-US", { month: "short", day: "numeric" })}` : "No stated deadline. Apply this week."}</div>}
                     {a.appliedOn && st !== "Saved" && <div className="text-xs text-muted">Applied {a.appliedOn}</div>}
                     <select aria-label="Stage" className="input w-full !py-1 !text-xs" value={a.stage} onChange={(e) => move(a, e.target.value as Stage)}>{STAGES.map((s) => <option key={s}>{s}</option>)}</select>
                     <textarea aria-label="Notes" className="input w-full resize-y !text-xs" rows={2} placeholder="Notes: referral from…, OA due…" value={a.notes ?? ""} onChange={(e) => note(a, e.target.value)} />
                     <div className="flex items-center justify-between gap-2 text-xs">
                       {a.url ? <a href={a.url} target="_blank" rel="noopener noreferrer" className="text-accent">Posting ↗</a> : <span />}
-                      <button className="text-muted hover:text-rose-600" onClick={() => remove(a)}>Remove</button>
+                      <button className="text-muted hover:text-bad" onClick={() => remove(a)}>Remove</button>
                     </div>
                   </div>
                 );
