@@ -13,6 +13,8 @@ export const metadata: Metadata = {
   openGraph: { siteName: "GradRise", type: "website", url: "https://gradrise.app" },
   alternates: { canonical: "/" },
   manifest: "/manifest.webmanifest",
+  icons: { apple: "/apple-touch-icon.png" },
+  appleWebApp: { capable: true, title: "GradRise", statusBarStyle: "default" },
 };
 export const viewport: Viewport = { themeColor: "#2f5bea", width: "device-width", initialScale: 1 };
 

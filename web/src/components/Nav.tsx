@@ -1,4 +1,5 @@
 "use client";
+import InstallApp from "./InstallApp";
 import Link from "next/link";
 import { usePathname } from "next/navigation";
 import { useUser } from "@/lib/auth";
@@ -59,6 +60,7 @@ export default function Nav() {
             </Link>
           )}
           {!profile && <Link href="/onboarding" className="btn btn-primary w-full">Set up your search</Link>}
+          <InstallApp />
           {enabled && ready && (user
             ? <Link href="/account" className="flex items-center gap-2 rounded-xl px-2 py-1.5 text-sm text-muted hover:text-ink"><span className="grid h-7 w-7 place-items-center rounded-full bg-accent-soft font-bold text-accent">{(user.email ?? "?")[0].toUpperCase()}</span><span className="truncate">{user.email}</span></Link>
             : <Link href="/account" className="btn w-full">Sign in to sync</Link>)}

@@ -1,1 +1,22 @@
-{"name":"GradRise","short_name":"GradRise","start_url":"/","display":"standalone","background_color":"#f4f6fa","theme_color":"#2f5bea","icons":[{"src":"/icon.svg","sizes":"any","type":"image/svg+xml"}]}
+{
+  "name": "GradRise",
+  "short_name": "GradRise",
+  "description": "Internships and new grad jobs for every major, with a tracker, calendar, and reminders.",
+  "id": "/",
+  "start_url": "/feed?source=app",
+  "scope": "/",
+  "display": "standalone",
+  "background_color": "#f4f6fa",
+  "theme_color": "#2f5bea",
+  "icons": [
+    { "src": "/icon-192.png", "sizes": "192x192", "type": "image/png" },
+    { "src": "/icon-512.png", "sizes": "512x512", "type": "image/png" },
+    { "src": "/icon-maskable-512.png", "sizes": "512x512", "type": "image/png", "purpose": "maskable" },
+    { "src": "/icon.svg", "sizes": "any", "type": "image/svg+xml" }
+  ],
+  "shortcuts": [
+    { "name": "Tracker", "url": "/tracker" },
+    { "name": "Calendar", "url": "/calendar" },
+    { "name": "Search", "url": "/search" }
+  ]
+}

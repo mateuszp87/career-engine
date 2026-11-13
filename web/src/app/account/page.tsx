@@ -2,6 +2,7 @@
 import Link from "next/link";
 import { useEffect, useState } from "react";
 import EmailUpdates from "@/components/EmailUpdates";
+import InstallApp from "@/components/InstallApp";
 import { useUser } from "@/lib/auth";
 import { chooseStay, signedInUntil, type Stay } from "@/lib/session";
 import { supabase } from "@/lib/supabase";
@@ -83,6 +84,7 @@ export default function Account() {
         </div>
       )}
       {enabled && user && <EmailUpdates />}
+      <InstallApp className="lg:hidden" />
 
       {enabled && !user && (
         <div className="panel space-y-4 p-5">
