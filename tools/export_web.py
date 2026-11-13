@@ -176,6 +176,20 @@ def main():
             "source": f["ats"], "entrySalary": d.get("median_entry_salary", ""),
             "visaFilings": d.get("business_filings", ""), "entryFilings": d.get("entry_level_filings", ""),
         }
+    # Hiring timeline: when each company posted student roles, month by month, across everything we've tracked
+    # (open and closed). Uses the company's own posted date when it gives one, so it reaches back before we started.
+    timeline = {}
+    for r in history:
+        t = tags.get(r["key"])
+        if not t or not t.get("level"):
+            continue
+        m = ((r.get("posted") or "")[:7] or r["first_seen"][:7])
+        if len(m) == 7 and m >= "2024-01":
+            timeline.setdefault(slug(r["company"]), Counter())[(m, t["level"])] += 1
+    for sl, cnt in timeline.items():
+        if sl in companies:
+            months = sorted({m for m, _ in cnt})
+            companies[sl]["timeline"] = [[m, cnt[(m, "intern")], cnt[(m, "new_grad")], cnt[(m, "entry")]] for m in months]
     for j in out_jobs:  # agencies from USAJOBS get a company page too
         companies.setdefault(j["companySlug"], {"name": j["company"], "slug": j["companySlug"], "size": "Large",
                                                 "industry": j["industry"], "paths": [], "source": j["source"],

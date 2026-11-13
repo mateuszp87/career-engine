@@ -67,6 +67,7 @@ export interface Company {
   entrySalary: string;
   visaFilings: string;
   entryFilings: string;
+  timeline?: [string, number, number, number][]; // month (YYYY-MM), intern, new grad, entry-level roles posted
 }
 
 export interface Season {
