@@ -2,6 +2,7 @@
 import Link from "next/link";
 import { useEffect, useMemo, useState } from "react";
 import { PlanBlocks } from "@/components/GooglePanel";
+import WorkBlocks from "@/components/WorkBlocks";
 import { calendarItems, toICS } from "@/lib/calitems";
 import { useUser } from "@/lib/auth";
 import { supabase } from "@/lib/supabase";
@@ -183,6 +184,7 @@ export default function CalendarView({ seasons, pathNames }: { seasons: Season[]
       </header>
       {!profile && <div className="panel p-4 text-sm"><Link href="/onboarding" className="link">Set up your paths</Link> to get networking windows on your calendar.</div>}
 
+      <WorkBlocks />
       <div className="grid gap-5 xl:grid-cols-2"><WeeklyPlan items={all} /><Subscribe /></div>
 
       <div className="flex flex-wrap items-center gap-x-4 gap-y-1 text-xs text-muted">

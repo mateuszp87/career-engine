@@ -288,3 +288,45 @@ begin
 end $$;
 revoke all on function ingest_forward(text, text, text, text, text) from public;
 grant execute on function ingest_forward(text, text, text, text, text) to anon;
+
+-- ---------- work blocks: calendar invites the student accepts or declines ----------
+-- GradRise emails a real invite ("Apply: Analyst at Ramp, Tue 7pm"). The Yes/No reply comes back to
+-- rsvp-<token>@gradrise.app, the email worker records it here, and a No gets rebooked at the next good time.
+create table if not exists work_blocks (
+  id uuid primary key default gen_random_uuid(),
+  user_id uuid not null references auth.users on delete cascade,
+  ref text not null,
+  title text not null,
+  kind text not null,
+  link text,
+  starts timestamptz not null,
+  ends timestamptz not null,
+  seq int not null default 0,
+  status text not null default 'sent' check (status in ('sent', 'accepted', 'declined', 'done', 'cancelled', 'replaced')),
+  rsvp_token text unique not null default lower(substr(md5(gen_random_uuid()::text), 1, 16)),
+  created_at timestamptz default now(),
+  updated_at timestamptz default now()
+);
+create index if not exists work_blocks_user on work_blocks (user_id, starts);
+alter table work_blocks enable row level security;
+drop policy if exists "read own blocks" on work_blocks;
+create policy "read own blocks" on work_blocks for select to authenticated using (auth.uid() = user_id);
+drop policy if exists "update own blocks" on work_blocks;
+create policy "update own blocks" on work_blocks for update to authenticated using (auth.uid() = user_id) with check (auth.uid() = user_id);
+
+-- Yes / No from the student's calendar app, via the email worker (public key; the token is the only way in)
+create or replace function ingest_rsvp(tok text, partstat text) returns boolean
+language sql security definer set search_path = public as $$
+  update work_blocks set status = case upper(partstat) when 'ACCEPTED' then 'accepted' when 'DECLINED' then 'declined' else status end, updated_at = now()
+  where rsvp_token = lower(tok) and status in ('sent', 'accepted', 'declined')
+  returning true;
+$$;
+-- "I did it" from the link in the invite
+create or replace function block_done(tok text) returns text
+language sql security definer set search_path = public as $$
+  update work_blocks set status = 'done', updated_at = now() where rsvp_token = lower(tok) and status <> 'cancelled' returning title;
+$$;
+revoke all on function ingest_rsvp(text, text) from public;
+revoke all on function block_done(text) from public;
+grant execute on function ingest_rsvp(text, text) to anon;
+grant execute on function block_done(text) to anon;

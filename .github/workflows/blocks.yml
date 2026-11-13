@@ -1,0 +1,30 @@
+name: Work blocks
+on:
+  schedule:
+    - cron: "23 */3 * * *" # every 3 hours: books new blocks, rebooks a No within a few hours
+  workflow_dispatch:
+    inputs:
+      only_email:
+        description: "Only this student (testing)"
+        required: false
+      dry_run:
+        description: "Plan but send and save nothing (1 = yes)"
+        required: false
+concurrency: work-blocks
+jobs:
+  book:
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 22
+      - run: npx -y tsx scripts/blocks.ts
+        working-directory: web
+        env:
+          SUPABASE_URL: ${{ secrets.SUPABASE_URL }}
+          SUPABASE_SERVICE_KEY: ${{ secrets.SUPABASE_SERVICE_KEY }}
+          RESEND_API_KEY: ${{ secrets.RESEND_API_KEY }}
+          ONLY_EMAIL: ${{ github.event.inputs.only_email }}
+          DRY_RUN: ${{ github.event.inputs.dry_run }}

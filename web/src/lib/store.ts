@@ -51,7 +51,7 @@ function read<T>(key: string, fallback: T): T {
   cache.set(key, { raw, val });
   return val;
 }
-export const SYNC_KEYS = ["ce.profile", "ce.apps", "ce.cal", "ce.contacts", "ce.conn", "ce.seen", "ce.inbox", "ce.goal", "ce.searches", "ce.digest"] as const;
+export const SYNC_KEYS = ["ce.profile", "ce.apps", "ce.cal", "ce.contacts", "ce.conn", "ce.seen", "ce.inbox", "ce.goal", "ce.searches", "ce.digest", "ce.blocks"] as const;
 
 export function readRaw(key: string): unknown {
   try {
@@ -133,6 +133,7 @@ export const useSeen = () => useStored<string>("ce.seen", "");
 export const useGoal = () => useStored<number>("ce.goal", 5);
 export type DigestFreq = "daily" | "weekly" | "off";
 export const useDigest = () => useStored<{ freq?: DigestFreq; asked?: boolean }>("ce.digest", {});
+export const useBlockSettings = () => useStored<import("./blocks").BlockSettings>("ce.blocks", {});
 export const usePrevSeen = () => useStored<string>("ce.prevSeen", "");
 
 // The student's own date, not UTC (late evening in California is already tomorrow in UTC)

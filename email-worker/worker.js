@@ -40,6 +40,27 @@ const htmlToText = (h) => h.replace(/<(script|style)[\s\S]*?<\/\1>/gi, "").repla
 
 export default {
   async email(message) {
+    // A Yes / No / Maybe on a GradRise work block, sent by the student's calendar app
+    const rsvp = (message.to.match(/^rsvp-([a-z0-9]{8,32})@/i) || [])[1];
+    if (rsvp) {
+      if (message.rawSize > 500_000) { message.setReject("Message too large"); return; }
+      const raw = await new Response(message.raw).text();
+      const out = {};
+      walk(raw, out);
+      const head = raw.slice(0, Math.max(0, raw.search(/\r?\n\r?\n/)));
+      const subject = decodeWords(headerOf(head, "Subject"));
+      const ics = (out.invite || "").replace(/\r?\n[ \t]/g, "");
+      let part = (ics.match(/PARTSTAT=([A-Z-]+)/i) || [])[1] || "";
+      if (!part) part = /^\s*accepted\b/i.test(subject) ? "ACCEPTED" : /^\s*declined\b/i.test(subject) ? "DECLINED" : /^\s*tentative/i.test(subject) ? "TENTATIVE" : "";
+      // Maybe counts as No: a block you're unsure about is one we should move
+      if (part.toUpperCase() === "TENTATIVE") part = "DECLINED";
+      if (part) await fetch(`${SUPABASE_URL}/rest/v1/rpc/ingest_rsvp`, {
+        method: "POST",
+        headers: { apikey: SUPABASE_KEY, Authorization: `Bearer ${SUPABASE_KEY}`, "Content-Type": "application/json" },
+        body: JSON.stringify({ tok: rsvp, partstat: part.toUpperCase() }),
+      });
+      return; // accept and drop: nothing else to do with it
+    }
     const token = (message.to.match(/^in-([a-z0-9]{6,20})@/i) || [])[1];
     if (!token) { message.setReject("Unknown address"); return; }
     if (message.rawSize > 2_000_000) { message.setReject("Message too large"); return; }
