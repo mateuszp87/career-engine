@@ -68,6 +68,9 @@ function build(name: string, fresh: Scored[], closing: { a: Application; when: s
 async function main() {
   if (!SB || !KEY) throw new Error("SUPABASE_URL and SUPABASE_SERVICE_KEY are needed");
   if (!RESEND && !DRY) throw new Error("RESEND_API_KEY is needed (or set DRY_RUN=1)");
+  // Never send an email whose unsubscribe link wouldn't work
+  const probe = await fetch(`${SB}/rest/v1/rpc/digest_unsubscribe`, { method: "POST", headers: { apikey: KEY, Authorization: `Bearer ${KEY}`, "Content-Type": "application/json" }, body: JSON.stringify({ feed_token: "00000000-0000-0000-0000-000000000000" }) });
+  if (!probe.ok && !DRY) throw new Error("The unsubscribe function isn't in the database yet (run the last part of supabase/schema.sql). Not sending.");
   const jobs = load<Job[]>("jobs.json"), paths = load<Path[]>("paths.json"), seasons = load<Season[]>("seasons.json");
   const names = Object.fromEntries(paths.map((p) => [p.id, p.name]));
 
