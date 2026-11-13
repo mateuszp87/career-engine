@@ -5,7 +5,7 @@ import { supabase } from "./supabase";
 
 export const FORWARD_DOMAIN = "gradrise.app";
 // Flip on once the email worker is deployed and the catch-all rule points at it
-export const FORWARDING_LIVE = false;
+export const FORWARDING_LIVE = true;
 
 export async function forwardAddress(): Promise<string | null> {
   if (!FORWARDING_LIVE) return null;
