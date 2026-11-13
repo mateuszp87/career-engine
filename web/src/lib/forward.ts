@@ -4,8 +4,11 @@ import type { RawMail } from "./google";
 import { supabase } from "./supabase";
 
 export const FORWARD_DOMAIN = "gradrise.app";
+// Flip on once the email worker is deployed and the catch-all rule points at it
+export const FORWARDING_LIVE = false;
 
 export async function forwardAddress(): Promise<string | null> {
+  if (!FORWARDING_LIVE) return null;
   const sb = supabase();
   const { data } = (await sb?.auth.getSession()) ?? { data: { session: null } };
   if (!sb || !data.session) return null;
