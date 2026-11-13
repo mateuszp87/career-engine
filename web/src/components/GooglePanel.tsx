@@ -6,7 +6,9 @@ import { useEffect, useState } from "react";
 import { useUser } from "@/lib/auth";
 import { addEvent, busyTimes, connectGoogle, googleToken, recruitingMail, type RawMail } from "@/lib/google";
 import { classify, findSlot, gmailQuery, STAGE_OF, type InboxEvent } from "@/lib/inbox";
+import { forwardAddress, forwardedMail } from "@/lib/forward";
 import { addEventMs, busyTimesMs, connectMicrosoft, microsoftToken, recruitingMailMs } from "@/lib/microsoft";
+import { disconnect } from "@/lib/oauth";
 import { STAGES, today, useApps, useCal, useInbox, type Application, type CalItem } from "@/lib/store";
 
 type Kind = "google" | "microsoft";
@@ -63,15 +65,28 @@ export function InboxScan() {
   const [busy, setBusy] = useState(false);
   const [note, setNote] = useState("");
 
+  const [fwd, setFwd] = useState<string | null>(null);
+  const [copied, setCopied] = useState(false);
+  useEffect(() => { if (enabled) forwardAddress().then(setFwd).catch(() => {}); }, [enabled]);
+  // Check on its own when you open the tracker, at most every 3 hours
+  useEffect(() => {
+    if (!checked || !enabled) return;
+    let last = 0;
+    try { last = Number(localStorage.getItem("ce.inbox.last") || 0); } catch { /* ignore */ }
+    if (Date.now() - last > 3 * 3600000 && (connected.length || fwd)) scan(true);
+    // eslint-disable-next-line react-hooks/exhaustive-deps
+  }, [checked, enabled, fwd]);
+
   if (!enabled || !checked) return null;
 
-  const scan = async () => {
+  const scan = async (quiet = false) => {
+    try { localStorage.setItem("ce.inbox.last", String(Date.now())); } catch { /* ignore */ }
     setBusy(true);
     setNote("");
     const errors: string[] = [];
     try {
       const known = [...new Set(apps.map((a) => a.company))];
-      const mail: RawMail[] = [];
+      const mail: RawMail[] = await forwardedMail().catch(() => []);
       for (const k of connected) {
         try { mail.push(...(await P[k].mail(tokens[k]!, 45))); } catch (e) { errors.push((e as Error).message); }
       }
@@ -104,6 +119,7 @@ export function InboxScan() {
       setCal(nextCal);
       setInbox([...found, ...inbox].slice(0, 200));
       const ivs = found.filter((e) => e.when && !e.cancelled).length;
+      if (quiet && !found.length && !errors.length) return;
       setNote([
         found.length ? `Found ${found.length} new ${found.length === 1 ? "update" : "updates"} in ${mail.length} recruiting emails${ivs ? `, including ${ivs} interview ${ivs === 1 ? "time" : "times"} now on your calendar` : ""}.` : `Checked ${mail.length} recruiting emails. Nothing new.`,
         ...errors,
@@ -121,9 +137,24 @@ export function InboxScan() {
           <h2>Inbox updates</h2>
           <p className="mt-0.5 max-w-xl text-sm text-muted">Finds application confirmations, assessments, interview invites, offers, and rejections, and moves your tracker for you. Interview invites go on your calendar with the real time. We only open emails from job systems or with words like interview in them, and keep the type, company, date, and the one line it came from. Never the email.</p>
         </div>
-        {connected.length > 0 && <button className="btn btn-primary" disabled={busy} onClick={scan}>{busy ? "Checking…" : `Check ${connected.map((k) => P[k].mailName).join(" and ")} now`}</button>}
+        {(connected.length > 0 || fwd) && <button className="btn btn-primary" disabled={busy} onClick={() => scan()}>{busy ? "Checking…" : "Check now"}</button>}
       </div>
+      {connected.length > 0 && (
+        <p className="text-sm text-muted">Connected: {connected.map((k) => (
+          <span key={k} className="mr-3"><b className="text-ink">{P[k].mailName}</b> <button className="link text-xs" onClick={() => disconnect(k).then(() => location.reload())}>Disconnect</button></span>
+        ))}</p>
+      )}
       {missing.length > 0 && <ConnectButtons next="/tracker" what="mail" missing={missing} />}
+      {fwd && (
+        <div className="rounded-xl border border-line p-3 text-sm">
+          <div className="font-semibold">Or forward job emails to your GradRise address</div>
+          <p className="mt-0.5 text-muted">Works with any email, including school Outlook. Forward an interview invite, assessment link, or decision here and your tracker updates next time you open it.</p>
+          <div className="mt-2 flex flex-wrap items-center gap-2">
+            <code className="rounded-lg bg-sunk px-2 py-1 text-[13px]">{fwd}</code>
+            <button className="btn !py-1 !text-xs" onClick={() => { navigator.clipboard?.writeText(fwd); setCopied(true); setTimeout(() => setCopied(false), 1500); }}>{copied ? "Copied" : "Copy"}</button>
+          </div>
+        </div>
+      )}
       {note && <p className="text-sm">{note}</p>}
       {inbox.length > 0 && (
         <ul className="divide-y divide-line">

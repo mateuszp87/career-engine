@@ -218,3 +218,73 @@ create table if not exists client_errors (
 alter table client_errors enable row level security;
 drop policy if exists "anyone can report" on client_errors;
 create policy "anyone can report" on client_errors for insert to anon, authenticated with check (length(coalesce(message, '')) < 2000 and length(coalesce(stack, '')) < 4000);
+
+-- ---------- staying connected to Google / Microsoft (layer 5) ----------
+-- The long-lived "refresh" token each provider gives once at connect time. Students can save and remove their own,
+-- but nobody can read tokens through the API: only the token-exchange route (as that student) and the morning job.
+create table if not exists oauth_links (
+  user_id uuid not null references auth.users on delete cascade,
+  provider text not null check (provider in ('google', 'microsoft')),
+  refresh_token text not null,
+  updated_at timestamptz default now(),
+  primary key (user_id, provider)
+);
+alter table oauth_links enable row level security;
+drop policy if exists "save own link" on oauth_links;
+create policy "save own link" on oauth_links for insert to authenticated with check (auth.uid() = user_id);
+drop policy if exists "update own link" on oauth_links;
+create policy "update own link" on oauth_links for update to authenticated using (auth.uid() = user_id) with check (auth.uid() = user_id);
+drop policy if exists "remove own link" on oauth_links;
+create policy "remove own link" on oauth_links for delete to authenticated using (auth.uid() = user_id);
+
+create or replace function my_links() returns table (provider text, updated_at timestamptz) language sql security definer set search_path = public as $$
+  select provider, updated_at from oauth_links where user_id = auth.uid();
+$$;
+create or replace function my_refresh_token(p text) returns text language sql security definer set search_path = public as $$
+  select refresh_token from oauth_links where user_id = auth.uid() and provider = p;
+$$;
+revoke all on function my_links() from public;
+revoke all on function my_refresh_token(text) from public;
+grant execute on function my_links() to authenticated;
+grant execute on function my_refresh_token(text) to authenticated;
+
+-- ---------- forward-to-GradRise inbox (layer 4) ----------
+-- Each student gets a private address. Mail sent there is held here only until their next visit, where it's read
+-- in their browser, turned into tracker updates, and deleted. Anything unread is deleted after 14 days.
+create table if not exists forward_addresses (
+  user_id uuid primary key references auth.users on delete cascade,
+  token text unique not null default lower(substr(md5(gen_random_uuid()::text), 1, 10))
+);
+alter table forward_addresses enable row level security;
+drop policy if exists "own address" on forward_addresses;
+create policy "own address" on forward_addresses for select to authenticated using (auth.uid() = user_id);
+drop policy if exists "make own address" on forward_addresses;
+create policy "make own address" on forward_addresses for insert to authenticated with check (auth.uid() = user_id);
+
+create table if not exists forwarded_mail (
+  id bigint generated always as identity primary key,
+  user_id uuid not null references auth.users on delete cascade,
+  received timestamptz default now(),
+  sender text, subject text, body text, invite text
+);
+alter table forwarded_mail enable row level security;
+drop policy if exists "read own mail" on forwarded_mail;
+create policy "read own mail" on forwarded_mail for select to authenticated using (auth.uid() = user_id);
+drop policy if exists "clear own mail" on forwarded_mail;
+create policy "clear own mail" on forwarded_mail for delete to authenticated using (auth.uid() = user_id);
+
+-- Called by the email worker with the public key: the address token is the only way in
+create or replace function ingest_forward(addr text, sender text, subject text, body text, invite text) returns boolean
+language plpgsql security definer set search_path = public as $$
+declare uid uuid;
+begin
+  select user_id into uid from forward_addresses where token = lower(addr);
+  if uid is null then return false; end if;
+  delete from forwarded_mail where received < now() - interval '14 days';
+  if (select count(*) from forwarded_mail where user_id = uid) >= 200 then return false; end if;
+  insert into forwarded_mail (user_id, sender, subject, body, invite)
+  values (uid, left(sender, 300), left(subject, 500), left(body, 20000), left(invite, 20000));
+  return true;
+end $$;
+revoke all on function ingest_forward(text, text, text, text, text) from public;
+grant execute on function ingest_forward(text, text, text, text, text) to anon;

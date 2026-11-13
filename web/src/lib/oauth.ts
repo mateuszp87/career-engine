@@ -18,24 +18,45 @@ export async function oauth(provider: "google" | "azure", scopes: string, redire
   if (error) throw new Error(/provider is not enabled|Unsupported provider/i.test(error.message) ? `${provider === "google" ? "Google" : "Outlook"} sign-in isn't set up yet.` : error.message);
 }
 
-// The provider token arrives once, right after the redirect back (?google=1 or ?microsoft=1). Keep it for this
-// browser session under that provider's name; it lasts about an hour.
-export async function providerToken(kind: "google" | "microsoft"): Promise<string | null> {
-  const key = `ce.tok.${kind}`;
-  if (typeof window !== "undefined" && new URLSearchParams(location.search).get(kind) === "1") {
-    const { data } = (await supabase()?.auth.getSession()) ?? { data: { session: null } };
-    const t = data.session?.provider_token;
-    if (t) {
-      try { sessionStorage.setItem(key, JSON.stringify({ t, exp: Date.now() + 55 * 60000 })); } catch { /* ignore */ }
-      return t;
+// Right after connecting (?google=1 / ?microsoft=1) the session carries this provider's tokens: keep the access
+// token for this browser session, and save the long-lived refresh token so the connection keeps working.
+// Later, a fresh access token comes from /api/oauth/token, so nobody has to reconnect every hour.
+type Kind = "google" | "microsoft";
+const cacheKey = (k: Kind) => `ce.tok.${k}`;
+const remember = (k: Kind, t: string, secs = 3300) => { try { sessionStorage.setItem(cacheKey(k), JSON.stringify({ t, exp: Date.now() + secs * 1000 })); } catch { /* ignore */ } };
+
+export async function providerToken(kind: Kind): Promise<string | null> {
+  const sb = supabase();
+  if (!sb) return null;
+  const { data } = await sb.auth.getSession();
+  const s = data.session;
+  if (typeof window !== "undefined" && new URLSearchParams(location.search).get(kind) === "1" && s?.provider_token) {
+    remember(kind, s.provider_token);
+    if (s.provider_refresh_token) {
+      await sb.from("oauth_links").upsert({ user_id: s.user.id, provider: kind, refresh_token: s.provider_refresh_token, updated_at: new Date().toISOString() });
     }
+    return s.provider_token;
   }
   try {
-    const s = JSON.parse(sessionStorage.getItem(key) || "null");
-    if (s && s.exp > Date.now()) return s.t;
+    const c = JSON.parse(sessionStorage.getItem(cacheKey(kind)) || "null");
+    if (c && c.exp > Date.now()) return c.t;
   } catch { /* ignore */ }
-  return null;
+  if (!s) return null;
+  const r = await fetch("/api/oauth/token", { method: "POST", headers: { Authorization: `Bearer ${s.access_token}`, "Content-Type": "application/json" }, body: JSON.stringify({ provider: kind }) }).catch(() => null);
+  if (!r?.ok) return null;
+  const j = (await r.json()) as { access_token: string; expires_in: number };
+  remember(kind, j.access_token, Math.max(60, j.expires_in - 300));
+  return j.access_token;
 }
-export function forgetToken(kind: "google" | "microsoft") {
-  try { sessionStorage.removeItem(`ce.tok.${kind}`); } catch { /* ignore */ }
+
+export function forgetToken(kind: Kind) {
+  try { sessionStorage.removeItem(cacheKey(kind)); } catch { /* ignore */ }
+}
+
+// Disconnect: drop the saved connection and the cached token
+export async function disconnect(kind: Kind) {
+  forgetToken(kind);
+  const sb = supabase();
+  const { data } = (await sb?.auth.getSession()) ?? { data: { session: null } };
+  if (sb && data.session) await sb.from("oauth_links").delete().eq("user_id", data.session.user.id).eq("provider", kind);
 }

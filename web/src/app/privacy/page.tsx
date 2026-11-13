@@ -31,6 +31,12 @@ export default function Privacy() {
       </ul>
       <p>GradRise&apos;s use and transfer of information received from Google APIs adheres to the <a href="https://developers.google.com/terms/api-services-user-data-policy">Google API Services User Data Policy</a>, including the Limited Use requirements. We do not use Google data for ads, do not sell it, do not let people read it except to fix a problem you ask us to fix, and do not use it to train AI models. Microsoft data is handled the same way. You can disconnect at any time in your Google or Microsoft account settings.</p>
 
+      <h2>Staying connected</h2>
+      <p>So you don&apos;t have to reconnect every hour, we save the long-lived connection token Google or Microsoft gives us when you connect. It can only be used to read recruiting emails and your busy times as described above. Disconnect any time from your tracker, or in your Google or Microsoft account, and it&apos;s deleted.</p>
+
+      <h2>Forwarded emails</h2>
+      <p>If you forward emails to your private GradRise address, we hold each one only until your next visit, when it&apos;s read in your browser, turned into tracker updates, and deleted. Anything not picked up is deleted after 14 days.</p>
+
       <h2>Job data</h2>
       <p>Job listings come from employers&apos; own public career pages and public job board feeds. We do not collect data from LinkedIn or Indeed.</p>
 
