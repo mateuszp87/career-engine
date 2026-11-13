@@ -1,0 +1,11 @@
+{
+  "manifest_version": 3,
+  "name": "GradRise: save any job",
+  "short_name": "GradRise",
+  "version": "1.0.0",
+  "description": "Save the job you're looking at to your GradRise tracker in one click, with its deadline on your calendar.",
+  "action": { "default_title": "Save to GradRise", "default_popup": "popup.html", "default_icon": { "16": "icon-16.png", "48": "icon-48.png", "128": "icon-128.png" } },
+  "icons": { "16": "icon-16.png", "48": "icon-48.png", "128": "icon-128.png" },
+  "permissions": ["activeTab", "scripting"],
+  "host_permissions": []
+}

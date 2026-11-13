@@ -66,7 +66,7 @@ export default function Tracker() {
                 return (
                   <div key={a.jobId} className="card min-w-0 space-y-2 p-3 text-sm">
                     <div className="min-w-0">
-                      {a.jobId.startsWith("manual-") || a.jobId.startsWith("mail-") ? <div className="line-clamp-3 font-medium">{a.title}</div> : <Link href={`/jobs/${a.jobId}`} className="line-clamp-3 font-medium hover:text-accent">{a.title}</Link>}
+                      {/^(manual|mail|ext)-/.test(a.jobId) ? <div className="line-clamp-3 font-medium">{a.title}</div> : <Link href={`/jobs/${a.jobId}`} className="line-clamp-3 font-medium hover:text-accent">{a.title}</Link>}
                       <div className="truncate text-muted">{a.company}</div>
                     </div>
                     {(() => { const k = connectionsAt(a.company, conns); return k.length > 0 && st !== "Closed" ? <div className="text-xs font-semibold text-accent" title={k.slice(0, 5).map((x) => `${x.name}, ${x.position}`).join("\n")}>You know {k.length} {k.length === 1 ? "person" : "people"} here. Ask for a referral first.</div> : null; })()}
