@@ -1,0 +1,5 @@
+name = "gradrise-inbox"
+main = "worker.js"
+compatibility_date = "2026-06-01"
+account_id = "c2ece98475669dc9b6ce2c5882105236"
+workers_dev = false
