@@ -1,0 +1,16 @@
+index,pattern,next_page,pages
+CC-MAIN-2026-34-index,*.myworkdayjobs.com,5,5
+CC-MAIN-2026-34-index,boards.greenhouse.io/*,2,2
+CC-MAIN-2026-34-index,job-boards.greenhouse.io/*,2,5
+CC-MAIN-2026-34-index,jobs.ashbyhq.com/*,2,2
+CC-MAIN-2026-34-index,jobs.lever.co/*,1,1
+CC-MAIN-2026-34-index,jobs.smartrecruiters.com/*,1,1
+CC-MAIN-2026-39-index,boards.greenhouse.io/*,0,1
+CC-MAIN-2026-39-index,job-boards.greenhouse.io/*,0,5
+CC-MAIN-2026-39-index,jobs.smartrecruiters.com/*,0,1
+CC-MAIN-2026-43-index,*.myworkdayjobs.com,0,6
+CC-MAIN-2026-43-index,boards.greenhouse.io/*,2,2
+CC-MAIN-2026-43-index,job-boards.greenhouse.io/*,1,5
+CC-MAIN-2026-43-index,jobs.ashbyhq.com/*,1,1
+CC-MAIN-2026-43-index,jobs.lever.co/*,1,1
+CC-MAIN-2026-43-index,jobs.smartrecruiters.com/*,1,1
