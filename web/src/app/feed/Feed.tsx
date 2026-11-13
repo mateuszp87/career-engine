@@ -1,4 +1,5 @@
 "use client";
+import EmailUpdates from "@/components/EmailUpdates";
 import Link from "next/link";
 import { useEffect, useState } from "react";
 import SplitList from "@/components/SplitList";
@@ -70,6 +71,7 @@ export default function Feed({ info, asOf }: { info: PathInfo; asOf: string }) {
         </div>
       </header>
 
+      <EmailUpdates compact />
       {error && <div className="card p-4 text-bad">{error}</div>}
       {loading && !res && <div className="space-y-3">{[0, 1, 2, 3].map((i) => <div key={i} className="card h-28 animate-pulse" />)}</div>}
 

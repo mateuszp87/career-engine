@@ -193,3 +193,14 @@ create or replace function calendar_feed(feed_token uuid) returns jsonb language
 $$;
 revoke all on function calendar_feed(uuid) from public;
 grant execute on function calendar_feed(uuid) to anon, authenticated;
+
+-- ---------- email updates: one-click unsubscribe from the link in every email ----------
+-- The private calendar token doubles as the unsubscribe token, so no new secret is needed.
+create or replace function digest_unsubscribe(feed_token uuid) returns boolean language sql security definer set search_path = public as $$
+  insert into user_state (user_id, key, value, updated_at)
+  select user_id, 'ce.digest', '{"freq":"off"}'::jsonb, now() from cal_tokens where token = feed_token
+  on conflict (user_id, key) do update set value = excluded.value, updated_at = now()
+  returning true;
+$$;
+revoke all on function digest_unsubscribe(uuid) from public;
+grant execute on function digest_unsubscribe(uuid) to anon, authenticated;

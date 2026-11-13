@@ -1,0 +1,31 @@
+name: Morning email
+on:
+  schedule:
+    - cron: "47 14 * * *" # about 6:47am Pacific (7:47 in summer)
+  workflow_dispatch:
+    inputs:
+      only_email:
+        description: "Send only to this address (testing)"
+        required: false
+      dry_run:
+        description: "Build emails but send nothing (1 = yes)"
+        required: false
+jobs:
+  send:
+    runs-on: ubuntu-latest
+    timeout-minutes: 20
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 22
+      - run: npm ci --omit=dev --ignore-scripts
+        working-directory: web
+      - run: npx -y tsx scripts/digest.ts
+        working-directory: web
+        env:
+          SUPABASE_URL: ${{ secrets.SUPABASE_URL }}
+          SUPABASE_SERVICE_KEY: ${{ secrets.SUPABASE_SERVICE_KEY }}
+          RESEND_API_KEY: ${{ secrets.RESEND_API_KEY }}
+          ONLY_EMAIL: ${{ github.event.inputs.only_email }}
+          DRY_RUN: ${{ github.event.inputs.dry_run }}

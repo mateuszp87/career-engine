@@ -51,7 +51,7 @@ function read<T>(key: string, fallback: T): T {
   cache.set(key, { raw, val });
   return val;
 }
-export const SYNC_KEYS = ["ce.profile", "ce.apps", "ce.cal", "ce.contacts", "ce.conn", "ce.seen", "ce.inbox", "ce.goal", "ce.searches"] as const;
+export const SYNC_KEYS = ["ce.profile", "ce.apps", "ce.cal", "ce.contacts", "ce.conn", "ce.seen", "ce.inbox", "ce.goal", "ce.searches", "ce.digest"] as const;
 
 export function readRaw(key: string): unknown {
   try {
@@ -118,7 +118,7 @@ export interface Connection {
 }
 
 // Profiles saved by older versions can miss newer fields; fill them so no page trips over a missing list
-const PROFILE_DEFAULTS: Profile = { name: "", school: "", classYear: "", levels: [], paths: [], showAdjacent: true, cities: [], remoteOk: true, industries: [], companies: [], needsSponsorship: false, usOnly: true, majors: [] };
+export const PROFILE_DEFAULTS: Profile = { name: "", school: "", classYear: "", levels: [], paths: [], showAdjacent: true, cities: [], remoteOk: true, industries: [], companies: [], needsSponsorship: false, usOnly: true, majors: [] };
 export const useProfile = () => {
   const [p, set, ready] = useStored<Profile | null>("ce.profile", null);
   const v = useMemo(() => (p ? { ...PROFILE_DEFAULTS, ...p } : null), [p]);
@@ -131,6 +131,8 @@ export const useConnections = () => useStored<Connection[]>("ce.conn", []);
 export const useInbox = () => useStored<import("./inbox").InboxEvent[]>("ce.inbox", []);
 export const useSeen = () => useStored<string>("ce.seen", "");
 export const useGoal = () => useStored<number>("ce.goal", 5);
+export type DigestFreq = "daily" | "weekly" | "off";
+export const useDigest = () => useStored<{ freq?: DigestFreq; asked?: boolean }>("ce.digest", {});
 export const usePrevSeen = () => useStored<string>("ce.prevSeen", "");
 
 // The student's own date, not UTC (late evening in California is already tomorrow in UTC)

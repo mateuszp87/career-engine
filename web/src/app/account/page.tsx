@@ -1,6 +1,7 @@
 "use client";
 import Link from "next/link";
 import { useEffect, useState } from "react";
+import EmailUpdates from "@/components/EmailUpdates";
 import { useUser } from "@/lib/auth";
 import { chooseStay, signedInUntil, type Stay } from "@/lib/session";
 import { supabase } from "@/lib/supabase";
@@ -81,6 +82,7 @@ export default function Account() {
           </div>
         </div>
       )}
+      {enabled && user && <EmailUpdates />}
 
       {enabled && !user && (
         <div className="panel space-y-4 p-5">
