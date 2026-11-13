@@ -26,27 +26,27 @@ export default function Home({ seasons, info, open, stats, logos, sample }: {
   if (!ready) return null;
   if (!profile)
     return (
-      <div className="space-y-14 pb-6 pt-4 lg:pt-10">
-        <section className="grid items-center gap-10 lg:grid-cols-[minmax(0,1fr)_minmax(0,480px)]">
+      <div className="space-y-14 pb-6">
+        <section className="relative -mt-5 grid items-center gap-10 py-10 text-brand-ink before:absolute before:inset-y-0 before:left-1/2 before:-z-10 before:w-screen before:-translate-x-1/2 before:bg-brand after:absolute after:bottom-0 after:left-1/2 after:-z-10 after:h-1.5 after:w-screen after:-translate-x-1/2 after:bg-pop lg:-mt-6 lg:grid-cols-[minmax(0,1fr)_minmax(0,480px)] lg:py-16">
           <div>
             <h1 className="max-w-[16ch] !text-[clamp(2.1rem,1.4rem+2.6vw,3.25rem)] !leading-[1.05] !tracking-[-0.03em]">Internships and new grad jobs, straight from the source.</h1>
-            <p className="mt-4 max-w-[52ch] text-[17px] leading-relaxed text-muted">
+            <p className="mt-4 max-w-[52ch] text-[17px] leading-relaxed opacity-85">
               {stats.studentRoles.toLocaleString()} internships and early-career roles pulled from {stats.companies.toLocaleString()} company job boards, checked three times a day. For every major. See how gettable each one is, and get your deadlines and networking planned for you.
             </p>
             <form action="/search" className="mt-6 flex max-w-xl gap-2">
-              <input name="q" className="input !py-3 !text-[15px]" aria-label="Search roles" placeholder="Try: marketing internship chicago" />
-              <button className="btn btn-primary !px-6">Search</button>
+              <input name="q" className="input !border-transparent !py-3 !text-[15px]" aria-label="Search roles" placeholder="Try: marketing internship chicago" />
+              <button className="rounded-lg bg-pop px-6 text-[15px] font-bold text-pop-ink hover:brightness-95">Search</button>
             </form>
             <div className="mt-4 flex flex-wrap items-center gap-x-4 gap-y-2 text-sm">
-              <Link href="/onboarding" className="link">Or set up your matches in two minutes</Link>
+              <Link href="/onboarding" className="font-semibold underline underline-offset-4">Or set up your matches in two minutes</Link>
             </div>
-            <p className="mt-6 text-[13px] text-faint">Free. Every role links to the real posting. We don&apos;t write resumes with AI or sell your data.</p>
+            <p className="mt-6 text-[13px] opacity-70">Free. Every role links to the real posting. We don&apos;t write resumes with AI or sell your data.</p>
           </div>
-          <div className="min-w-0">
-            <div className="panel overflow-hidden">
-              <div className="flex items-baseline justify-between bg-brand px-4 py-2.5 text-[13px] text-brand-ink">
+          <div className="min-w-0 text-ink">
+            <div className="panel overflow-hidden shadow-xl">
+              <div className="flex items-baseline justify-between border-b border-line px-4 py-2.5 text-[13px]">
                 <span className="font-semibold">Posted this week</span>
-                <span className="opacity-85"><b className="tabular font-semibold">{stats.studentRoles.toLocaleString()}</b> open now</span>
+                <span className="text-muted"><b className="tabular font-semibold text-ink">{stats.studentRoles.toLocaleString()}</b> open now</span>
               </div>
               <ul className="divide-y divide-line">
                 {sample.map((j) => (

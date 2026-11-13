@@ -5,12 +5,17 @@ import { useState } from "react";
 const initials = (name: string) =>
   name.replace(/\(.*?\)/g, "").split(/[\s&.-]+/).filter((w) => w && !/^(the|of|and|inc|llc|us|u)$/i.test(w)).slice(0, 2).map((w) => w[0]).join("").toUpperCase() || "?";
 
+// No real logo: a monogram in one of eight colors, always the same color for the same company
+const HUES = ["#2450e0", "#b45309", "#14784e", "#7c3aed", "#be123c", "#0e7490", "#8a6100", "#475569"];
+const hue = (name: string) => HUES[[...name].reduce((h, c) => (h * 31 + c.charCodeAt(0)) >>> 0, 7) % HUES.length];
+
 export default function Logo({ name, domain, size = 44 }: { name: string; domain?: string; size?: number }) {
   const [failed, setFailed] = useState(false);
   const box = { width: size, height: size, borderRadius: size >= 56 ? 10 : 8 };
   if (!domain || failed)
     return (
-      <span className="grid shrink-0 place-items-center border border-line bg-sunk font-semibold text-muted" style={{ ...box, fontSize: size * 0.34 }} aria-hidden>
+      <span className="grid shrink-0 place-items-center font-bold" aria-hidden
+        style={{ ...box, fontSize: size * 0.36, letterSpacing: "-0.02em", background: `color-mix(in srgb, ${hue(name)} 14%, var(--card))`, color: `color-mix(in srgb, ${hue(name)} 78%, var(--ink))` }}>
         {initials(name)}
       </span>
     );

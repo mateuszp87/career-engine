@@ -1,6 +1,6 @@
 "use client";
-import { SCHOOL_NAMES, schoolColors } from "@/lib/schools";
-import { useMemo, useState } from "react";
+import { SCHOOL_NAMES, schoolColors, themeCSS } from "@/lib/schools";
+import { useEffect, useMemo, useState } from "react";
 import { MAJORS, MAJOR_NAMES } from "@/lib/majors";
 import { useRouter } from "next/navigation";
 import { CITIES } from "@/lib/score";
@@ -17,14 +17,33 @@ const YEARS = [year, year + 1, year + 2, year + 3, year + 4].map(String);
 
 function Toggle({ on, onClick, children }: { on: boolean; onClick: () => void; children: React.ReactNode }) {
   return (
-    <button type="button" onClick={onClick} className={`chip !px-3 !py-1 !text-sm ${on ? "chip-on" : "hover:text-ink"}`}>
+    <button type="button" onClick={onClick} aria-pressed={on} className={`chip !px-3 !py-1.5 !text-sm ${on ? "chip-on font-semibold" : ""}`}>
       {children}
+    </button>
+  );
+}
+
+// A big, obvious choice: title, one line of help, a check when picked
+function Choice({ on, onClick, title, sub }: { on: boolean; onClick: () => void; title: string; sub?: string }) {
+  return (
+    <button type="button" onClick={onClick} aria-pressed={on}
+      className={`flex items-start gap-3 rounded-xl border p-3.5 text-left transition-colors ${on ? "border-accent bg-accent-soft" : "border-line bg-card hover:border-faint"}`}>
+      <span className={`mt-0.5 grid h-5 w-5 shrink-0 place-items-center rounded-full border ${on ? "border-accent bg-accent text-[var(--accent-ink)]" : "border-faint"}`}>
+        {on && <svg viewBox="0 0 24 24" className="h-3 w-3" fill="none" stroke="currentColor" strokeWidth="3.5" strokeLinecap="round" strokeLinejoin="round"><path d="M5 12.5l4.5 4.5L19 7.5" /></svg>}
+      </span>
+      <span><span className="block font-semibold">{title}</span>{sub && <span className="block text-[13px] text-muted">{sub}</span>}</span>
     </button>
   );
 }
 
 const GOV = new Set(["Government", "Public Sector"]);
 type Props = { paths: Path[]; companyNames: string[]; industries: string[] };
+const STEPS = [
+  ["About you", "School, class year, what you're looking for"],
+  ["What you want to do", "Your major and the career paths you're after"],
+  ["Where", "Cities, remote, work authorization"],
+  ["Sharpen it", "Optional: resume, industries, companies"],
+] as const;
 
 // Wait for the saved profile to load, then start the form from it
 export default function ProfileForm(props: Props) {
@@ -35,10 +54,22 @@ export default function ProfileForm(props: Props) {
 
 function Form({ paths, companyNames, industries, saved, setSaved }: Props & { saved: Profile | null; setSaved: (p: Profile) => void }) {
   const [p, setP] = useState<Profile>(() => ({ ...BLANK, ...(saved ?? {}) }));
+  const [step, setStep] = useState(0);
   const [pathQ, setPathQ] = useState("");
   const [coQ, setCoQ] = useState("");
   const [majorQ, setMajorQ] = useState("");
+  const [openFam, setOpenFam] = useState<string | null>(null);
   const router = useRouter();
+  const colors = schoolColors(p.school);
+
+  // Try the school's colors on as soon as it's picked
+  useEffect(() => {
+    const el = document.getElementById("school-theme");
+    if (!el) return;
+    const before = el.textContent;
+    el.textContent = colors && p.schoolColors !== false ? themeCSS(colors[0], colors[1]) : "";
+    return () => { el.textContent = before; };
+  }, [colors, p.schoolColors]);
 
   const families = useMemo(() => {
     const m = new Map<string, Path[]>();
@@ -63,100 +94,165 @@ function Form({ paths, companyNames, industries, saved, setSaved }: Props & { sa
     setP({ ...p, [k]: arr.includes(v) ? arr.filter((x) => x !== v) : [...arr, v] });
   };
   const coMatches = coQ.length >= 2 ? companyNames.filter((c) => c.toLowerCase().includes(coQ.toLowerCase()) && !p.companies.includes(c)).slice(0, 8) : [];
+  const pathName = (id: string) => paths.find((x) => x.id === id)?.name ?? id;
 
+  const done = [!!p.classYear && p.levels.length > 0, p.paths.length > 0, p.cities.length > 0 || p.remoteOk, !!p.resume || p.industries.length > 0 || p.companies.length > 0];
   const submit = () => {
     setSaved(p);
     router.push("/feed");
   };
+  const last = step === STEPS.length - 1;
 
   return (
-    <div className="mx-auto max-w-3xl space-y-6">
-      <div>
-        <h1 className="text-2xl font-bold">{saved ? "Your setup" : "Set up your search"}</h1>
-        <p className="text-muted">Two minutes. This drives your feed, your fit scores, and when the calendar tells you to network. Saved on this device, and to your account when you sign in.</p>
-      </div>
+    <div className="mx-auto grid max-w-5xl gap-6 lg:grid-cols-[250px_minmax(0,1fr)]">
+      <aside className="lg:sticky lg:top-[80px] lg:self-start">
+        <h1 className="!text-[22px]">{saved ? "Your setup" : "Set up your search"}</h1>
+        <p className="mt-1 text-[13.5px] text-muted">About two minutes. It drives your feed, your fit scores, and your calendar.</p>
+        <ol className="mt-4 flex gap-1.5 lg:flex-col lg:gap-1">
+          {STEPS.map(([t, sub], i) => (
+            <li key={t} className="flex-1">
+              <button type="button" onClick={() => setStep(i)} aria-current={step === i ? "step" : undefined}
+                className={`flex w-full items-start gap-3 rounded-xl p-2 text-left lg:p-2.5 ${step === i ? "bg-card shadow-[var(--shadow)] ring-1 ring-line" : "hover:bg-card/60"}`}>
+                <span className={`grid h-7 w-7 shrink-0 place-items-center rounded-full text-[13px] font-bold ${done[i] ? "bg-accent text-[var(--accent-ink)]" : step === i ? "bg-ink text-card" : "bg-line text-muted"}`}>
+                  {done[i] ? <svg viewBox="0 0 24 24" className="h-3.5 w-3.5" fill="none" stroke="currentColor" strokeWidth="3.5" strokeLinecap="round" strokeLinejoin="round"><path d="M5 12.5l4.5 4.5L19 7.5" /></svg> : i + 1}
+                </span>
+                <span className="hidden min-w-0 lg:block"><span className="block text-[14px] font-semibold">{t}</span><span className="block text-[12.5px] text-muted">{sub}</span></span>
+              </button>
+            </li>
+          ))}
+        </ol>
+        {colors && p.schoolColors !== false && (
+          <div className="mt-4 hidden overflow-hidden rounded-xl lg:block">
+            <div className="bg-brand px-3.5 py-3 text-[13px] font-semibold text-brand-ink">GradRise now wears {p.school} colors.</div>
+            <div className="h-1.5 bg-pop" />
+          </div>
+        )}
+      </aside>
 
-      <section className="card space-y-4 p-5">
-        <div className="grid gap-4 sm:grid-cols-2">
-          <label className="block space-y-1"><span className="label">First name</span>
-            <input className="input" value={p.name} onChange={(e) => setP({ ...p, name: e.target.value })} placeholder="Mateusz" /></label>
-          <label className="block space-y-1"><span className="label">School</span>
-            <input className="input" list="schools" value={p.school} onChange={(e) => setP({ ...p, school: e.target.value })} placeholder="University of Oregon" />
-            <datalist id="schools">{SCHOOL_NAMES.map((n) => <option key={n} value={n} />)}</datalist>
-            {schoolColors(p.school) && (
-              <span className="flex items-center gap-2 pt-1 text-[13px] text-muted">
-                <span className="flex overflow-hidden rounded border border-line">{schoolColors(p.school)!.map((c) => <span key={c} className="h-4 w-4" style={{ background: c }} />)}</span>
-                <input type="checkbox" checked={p.schoolColors !== false} onChange={(e) => setP({ ...p, schoolColors: e.target.checked })} aria-label="Use my school's colors" />
-                Use my school&apos;s colors on GradRise
-              </span>
-            )}</label>
-        </div>
-        <div className="space-y-2"><span className="label">Graduating class</span>
-          <div className="flex flex-wrap gap-2">{YEARS.map((y) => <Toggle key={y} on={p.classYear === y} onClick={() => setP({ ...p, classYear: y })}>{y}</Toggle>)}</div></div>
-        <div className="space-y-2"><span className="label">Looking for</span>
-          <div className="flex flex-wrap gap-2">
-            {([["intern", "Internships"], ["new_grad", "New grad"], ["entry", "Entry level"]] as [Level, string][]).map(([v, l]) =>
-              <Toggle key={v} on={p.levels.includes(v)} onClick={() => flip("levels", v)}>{l}</Toggle>)}
-          </div></div>
-      </section>
+      <div className="min-w-0 space-y-4">
+        <div className="panel p-5 sm:p-7">
+          <p className="text-[13px] font-semibold text-muted">Step {step + 1} of {STEPS.length}</p>
+          <h2 className="!text-[24px]">{STEPS[step][0]}</h2>
 
-      <section className="card space-y-3 p-5">
-        <div><span className="label">Your major</span><p className="text-sm text-muted">Any major works: engineering, nursing, design, history, all of it. We pre-pick the paths people with your major usually start in. Change them below.</p></div>
-        <div className="relative">
-          <input className="input" placeholder="Type your major: mechanical engineering, psychology, finance…" value={majorQ} onChange={(e) => setMajorQ(e.target.value)}
-            onKeyDown={(e) => { if (e.key === "Enter" && majorHits[0]) { e.preventDefault(); addMajor(majorHits[0]); } }} aria-label="Major" />
-          {majorHits.length > 0 && (
-            <ul className="panel absolute z-20 mt-1 w-full p-1 text-sm shadow-lg">
-              {majorHits.map((m) => <li key={m}><button type="button" className="w-full rounded-md px-2.5 py-1.5 text-left hover:bg-accent-soft" onClick={() => addMajor(m)}>{m}</button></li>)}
-            </ul>
+          {step === 0 && (
+            <div className="mt-5 space-y-6">
+              <div className="grid gap-4 sm:grid-cols-2">
+                <label className="block space-y-1.5"><span className="label">First name</span>
+                  <input className="input !py-2.5" value={p.name} onChange={(e) => setP({ ...p, name: e.target.value })} placeholder="Mateusz" /></label>
+                <label className="block space-y-1.5"><span className="label">School</span>
+                  <input className="input !py-2.5" list="schools" value={p.school} onChange={(e) => setP({ ...p, school: e.target.value })} placeholder="Start typing your school" />
+                  <datalist id="schools">{SCHOOL_NAMES.map((n) => <option key={n} value={n} />)}</datalist></label>
+              </div>
+              {colors && (
+                <label className="flex items-center gap-3 rounded-xl border border-line p-3 text-sm">
+                  <span className="flex shrink-0 overflow-hidden rounded-md border border-line">{colors.map((c) => <span key={c} className="h-7 w-7" style={{ background: c }} />)}</span>
+                  <span className="flex-1">Use my school&apos;s colors on GradRise</span>
+                  <input type="checkbox" className="h-4 w-4" checked={p.schoolColors !== false} onChange={(e) => setP({ ...p, schoolColors: e.target.checked })} />
+                </label>
+              )}
+              <div className="space-y-2"><span className="label">When do you graduate?</span>
+                <div className="grid grid-cols-5 gap-2">
+                  {YEARS.map((y) => <button key={y} type="button" aria-pressed={p.classYear === y} onClick={() => setP({ ...p, classYear: y })}
+                    className={`tabular rounded-xl border py-2.5 text-[15px] font-semibold ${p.classYear === y ? "border-accent bg-accent text-[var(--accent-ink)]" : "border-line bg-card hover:border-faint"}`}>{y}</button>)}
+                </div></div>
+              <div className="space-y-2"><span className="label">What are you looking for?</span>
+                <div className="grid gap-2 sm:grid-cols-3">
+                  {([["intern", "Internships", "Summer or during the school year"], ["new_grad", "New grad", "Full-time, starting after you graduate"], ["entry", "Entry level", "Open to 0 to 2 years of experience"]] as [Level, string, string][]).map(([v, l, sub]) =>
+                    <Choice key={v} on={p.levels.includes(v)} onClick={() => flip("levels", v)} title={l} sub={sub} />)}
+                </div></div>
+            </div>
+          )}
+
+          {step === 1 && (
+            <div className="mt-5 space-y-6">
+              <div className="space-y-2">
+                <span className="label">Your major</span>
+                <p className="text-[13.5px] text-muted">Any major works. We pre-pick the paths people with your major usually start in, and you can change them.</p>
+                <div className="relative">
+                  <input className="input !py-2.5" placeholder="Type your major: mechanical engineering, psychology, finance…" value={majorQ} onChange={(e) => setMajorQ(e.target.value)}
+                    onKeyDown={(e) => { if (e.key === "Enter" && majorHits[0]) { e.preventDefault(); addMajor(majorHits[0]); } }} aria-label="Major" />
+                  {majorHits.length > 0 && (
+                    <ul className="panel absolute z-20 mt-1 w-full p-1 text-sm shadow-lg">
+                      {majorHits.map((m) => <li key={m}><button type="button" className="w-full rounded-md px-2.5 py-1.5 text-left hover:bg-accent-soft" onClick={() => addMajor(m)}>{m}</button></li>)}
+                    </ul>
+                  )}
+                </div>
+                {majors.length > 0 && <div className="flex flex-wrap gap-2">{majors.map((m) => <Toggle key={m} on onClick={() => setP({ ...p, majors: majors.filter((x) => x !== m) })}>{m} ✕</Toggle>)}</div>}
+                {majorQ.length >= 2 && !majorHits.length && <p className="text-xs text-muted">Not on our list yet. Pick paths below that match what you want to do.</p>}
+              </div>
+
+              <div className="space-y-3">
+                <div className="flex items-end justify-between gap-3">
+                  <div><span className="label">Career paths</span><p className="text-[13.5px] text-muted">Pick 2 to 8. Open a field to see its paths.</p></div>
+                  <span className="tabular text-sm font-semibold text-accent">{p.paths.length} picked</span>
+                </div>
+                {p.paths.length > 0 && (
+                  <div className="flex flex-wrap gap-2 rounded-xl bg-sunk p-3">{p.paths.map((id) => <Toggle key={id} on onClick={() => flip("paths", id)}>{pathName(id)} ✕</Toggle>)}</div>
+                )}
+                <input className="input" placeholder="Search paths: mechanical, nursing, UX, banking, sales…" value={pathQ} onChange={(e) => setPathQ(e.target.value)} />
+                <div className="divide-y divide-line overflow-hidden rounded-xl border border-line">
+                  {families.map(([fam, list]) => {
+                    const picked = list.filter((x) => p.paths.includes(x.id)).length;
+                    const isOpen = !!pathQ || openFam === fam;
+                    return (
+                      <div key={fam}>
+                        <button type="button" onClick={() => setOpenFam(isOpen ? null : fam)} aria-expanded={isOpen} className="flex w-full items-center justify-between gap-3 px-3.5 py-2.5 text-left hover:bg-sunk">
+                          <span className="font-semibold">{fam} <span className="font-normal text-faint">{list.length}</span></span>
+                          <span className="flex items-center gap-2">
+                            {picked > 0 && <span className="chip chip-on">{picked} picked</span>}
+                            <svg viewBox="0 0 24 24" className={`h-4 w-4 text-faint transition-transform ${isOpen ? "rotate-180" : ""}`} fill="none" stroke="currentColor" strokeWidth="2.2" strokeLinecap="round" strokeLinejoin="round"><path d="M6 9l6 6 6-6" /></svg>
+                          </span>
+                        </button>
+                        {isOpen && <div className="flex flex-wrap gap-2 bg-sunk/60 px-3.5 py-3">{list.map((x) => <Toggle key={x.id} on={p.paths.includes(x.id)} onClick={() => flip("paths", x.id)}>{x.name}</Toggle>)}</div>}
+                      </div>
+                    );
+                  })}
+                  {!families.length && <p className="p-3.5 text-sm text-muted">No paths match that. Try a broader word.</p>}
+                </div>
+                <label className="flex items-center gap-2 text-sm"><input type="checkbox" checked={p.showAdjacent} onChange={(e) => setP({ ...p, showAdjacent: e.target.checked })} /> Also show paths close to mine</label>
+              </div>
+            </div>
+          )}
+
+          {step === 2 && (
+            <div className="mt-5 space-y-6">
+              <div className="space-y-2"><span className="label">Cities you&apos;d work in</span>
+                <div className="grid grid-cols-2 gap-2 sm:grid-cols-3 md:grid-cols-4">
+                  {Object.keys(CITIES).map((c) => <button key={c} type="button" aria-pressed={p.cities.includes(c)} onClick={() => flip("cities", c)}
+                    className={`rounded-xl border px-3 py-2.5 text-left text-[14px] font-medium ${p.cities.includes(c) ? "border-accent bg-accent-soft font-semibold text-accent" : "border-line bg-card hover:border-faint"}`}>{c}</button>)}
+                </div>
+                <p className="text-[13px] text-muted">Somewhere else? You can search any city or state from the Search page.</p></div>
+              <div className="grid gap-2 sm:grid-cols-2">
+                <Choice on={p.remoteOk} onClick={() => setP({ ...p, remoteOk: !p.remoteOk })} title="Remote is fine" sub="Include roles you can do from anywhere" />
+                <Choice on={p.needsSponsorship} onClick={() => setP({ ...p, needsSponsorship: !p.needsSponsorship })} title="I'll need visa sponsorship" sub="F-1, OPT or H-1B. Roles that say no drop in your feed" />
+              </div>
+            </div>
+          )}
+
+          {step === 3 && (
+            <div className="mt-5 space-y-6">
+              <p className="text-[13.5px] text-muted">All optional. Skip it and come back any time.</p>
+              <ResumeCard p={p} setP={setP} paths={paths} />
+              <div className="space-y-2"><span className="label">Industries you like</span>
+                <div className="flex flex-wrap gap-2">{industries.map((c) => <Toggle key={c} on={p.industries.includes(c)} onClick={() => flip("industries", c)}>{c}</Toggle>)}</div></div>
+              <div className="space-y-2"><span className="label">Companies you follow</span>
+                {p.companies.length > 0 && <div className="flex flex-wrap gap-2">{p.companies.map((c) => <Toggle key={c} on onClick={() => flip("companies", c)}>{c} ✕</Toggle>)}</div>}
+                <input className="input" placeholder="Type a company…" value={coQ} onChange={(e) => setCoQ(e.target.value)} />
+                {coMatches.length > 0 && <div className="flex flex-wrap gap-2">{coMatches.map((c) => <Toggle key={c} on={false} onClick={() => { flip("companies", c); setCoQ(""); }}>+ {c}</Toggle>)}</div>}
+              </div>
+            </div>
           )}
         </div>
-        {majors.length > 0 && <div className="flex flex-wrap gap-2">{majors.map((m) => <Toggle key={m} on onClick={() => setP({ ...p, majors: majors.filter((x) => x !== m) })}>{m} ✕</Toggle>)}</div>}
-        {majorQ.length >= 2 && !majorHits.length && <p className="text-xs text-muted">Not on our list yet. Pick paths below that match what you want to do.</p>}
-      </section>
 
-      <section className="card space-y-3 p-5">
-        <div className="flex items-end justify-between gap-3">
-          <div><span className="label">Career paths</span><p className="text-sm text-muted">Pick 2 to 8. We also show the paths next to them unless you turn that off.</p></div>
-          <span className="text-sm font-semibold text-accent">{p.paths.length} picked</span>
+        <div className="flex items-center justify-between gap-2">
+          <button type="button" className="btn" disabled={step === 0} onClick={() => setStep(step - 1)}>Back</button>
+          <div className="flex items-center gap-2">
+            {!last && p.paths.length > 0 && <button type="button" className="btn" onClick={submit}>{saved ? "Save" : "Finish now"}</button>}
+            {last
+              ? <button type="button" className="btn btn-primary !px-6 !py-2.5" disabled={!p.paths.length} onClick={submit}>{p.paths.length ? "Save and see my feed" : "Pick at least one path first"}</button>
+              : <button type="button" className="btn btn-primary !px-6 !py-2.5" onClick={() => setStep(step + 1)}>Continue</button>}
+          </div>
         </div>
-        <input className="input" placeholder="Search paths: mechanical, nursing, UX, banking, sales…" value={pathQ} onChange={(e) => setPathQ(e.target.value)} />
-        <div className="max-h-96 space-y-3 overflow-y-auto pr-1">
-          {families.map(([fam, list]) => (
-            <div key={fam}>
-              <div className="mb-1 text-xs font-semibold text-muted">{fam}</div>
-              <div className="flex flex-wrap gap-2">{list.map((x) => <Toggle key={x.id} on={p.paths.includes(x.id)} onClick={() => flip("paths", x.id)}>{x.name}</Toggle>)}</div>
-            </div>
-          ))}
-        </div>
-        <label className="flex items-center gap-2 text-sm"><input type="checkbox" checked={p.showAdjacent} onChange={(e) => setP({ ...p, showAdjacent: e.target.checked })} /> Show paths next to mine (Worth a look)</label>
-      </section>
-
-      <ResumeCard p={p} setP={setP} paths={paths} />
-
-      <section className="card space-y-3 p-5">
-        <span className="label">Cities</span>
-        <div className="flex flex-wrap gap-2">{Object.keys(CITIES).map((c) => <Toggle key={c} on={p.cities.includes(c)} onClick={() => flip("cities", c)}>{c}</Toggle>)}</div>
-        <label className="flex items-center gap-2 text-sm"><input type="checkbox" checked={p.remoteOk} onChange={(e) => setP({ ...p, remoteOk: e.target.checked })} /> Remote is fine</label>
-      </section>
-
-      <section className="card space-y-3 p-5">
-        <span className="label">Industries you like (optional)</span>
-        <div className="flex flex-wrap gap-2">{industries.map((c) => <Toggle key={c} on={p.industries.includes(c)} onClick={() => flip("industries", c)}>{c}</Toggle>)}</div>
-        <span className="label block pt-2">Companies you follow (optional)</span>
-        <div className="flex flex-wrap gap-2">{p.companies.map((c) => <Toggle key={c} on onClick={() => flip("companies", c)}>{c} ✕</Toggle>)}</div>
-        <input className="input" placeholder="Type a company…" value={coQ} onChange={(e) => setCoQ(e.target.value)} />
-        {coMatches.length > 0 && <div className="flex flex-wrap gap-2">{coMatches.map((c) => <Toggle key={c} on={false} onClick={() => { flip("companies", c); setCoQ(""); }}>+ {c}</Toggle>)}</div>}
-      </section>
-
-      <section className="card space-y-2 p-5">
-        <span className="label">Work authorization</span>
-        <label className="flex items-center gap-2 text-sm"><input type="checkbox" checked={p.needsSponsorship} onChange={(e) => setP({ ...p, needsSponsorship: e.target.checked })} /> I&apos;ll need visa sponsorship (F-1 / OPT / H-1B)</label>
-        <p className="text-xs text-muted">Roles that say they don&apos;t sponsor drop in your fit score, and you can hide them. We only go by what the posting says.</p>
-      </section>
-
-      <div className="flex justify-end gap-2">
-        <button className="btn btn-primary" disabled={!p.paths.length} onClick={submit}>{p.paths.length ? "Save and see my feed" : "Pick at least one path"}</button>
       </div>
     </div>
   );

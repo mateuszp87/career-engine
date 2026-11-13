@@ -34,7 +34,7 @@ export default function ResumeCard({ p, setP, paths }: { p: Profile; setP: (p: P
   };
 
   return (
-    <section className="panel space-y-4 p-5">
+    <section className="space-y-4 rounded-xl border border-line p-4">
       <div className="flex flex-wrap items-start justify-between gap-3">
         <div>
           <span className="label">Resume (optional, makes your fit scores sharper)</span>

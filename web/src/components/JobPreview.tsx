@@ -37,10 +37,11 @@ export default function JobPreview({ job, pathName, pathTerm }: { job: Scored; p
   const who = whoToContact(job.company, pathName, pathTerm, profile?.school ?? "", profile?.resume?.employers ?? []).slice(0, 4);
 
   return (
-    <div className="panel">
-      <div className="border-b border-line p-6">
-        <div className="flex items-start gap-4">
-          <Logo name={job.company} domain={job.domain} size={56} />
+    <div className="panel overflow-hidden">
+      <div className="h-16 bg-brand" />
+      <div className="border-b border-line px-6 pb-6">
+        <div className="-mt-7 w-fit rounded-xl bg-card p-1 shadow-[var(--shadow)]"><Logo name={job.company} domain={job.domain} size={56} /></div>
+        <div className="mt-3 flex items-start gap-4">
           <div className="min-w-0 flex-1">
             <h2 className="!text-[21px] !leading-tight">{job.title}</h2>
             <div className="mt-1 text-[15px]"><Link href={`/companies/${job.companySlug}`} className="font-medium hover:underline">{job.company}</Link></div>
