@@ -68,18 +68,7 @@ export function InboxScan() {
   const [fwd, setFwd] = useState<string | null>(null);
   const [copied, setCopied] = useState(false);
   useEffect(() => { if (enabled) forwardAddress().then(setFwd).catch(() => {}); }, [enabled]);
-  // Check on its own when you open the tracker, at most every 3 hours
-  useEffect(() => {
-    if (!checked || !enabled) return;
-    let last = 0;
-    try { last = Number(localStorage.getItem("ce.inbox.last") || 0); } catch { /* ignore */ }
-    if (Date.now() - last > 3 * 3600000 && (connected.length || fwd)) scan(true);
-    // eslint-disable-next-line react-hooks/exhaustive-deps
-  }, [checked, enabled, fwd]);
-
-  if (!enabled || !checked) return null;
-
-  const scan = async (quiet = false) => {
+  async function scan(quiet = false) {
     try { localStorage.setItem("ce.inbox.last", String(Date.now())); } catch { /* ignore */ }
     setBusy(true);
     setNote("");
@@ -127,7 +116,19 @@ export function InboxScan() {
     } finally {
       setBusy(false);
     }
-  };
+  }
+
+  // Check on its own when you open the tracker, at most every 3 hours
+  useEffect(() => {
+    if (!checked || !enabled) return;
+    let last = 0;
+    try { last = Number(localStorage.getItem("ce.inbox.last") || 0); } catch { /* ignore */ }
+    // eslint-disable-next-line react-hooks/set-state-in-effect -- kicks off a background check on open
+    if (Date.now() - last > 3 * 3600000 && (connected.length || fwd)) scan(true);
+    // eslint-disable-next-line react-hooks/exhaustive-deps
+  }, [checked, enabled, fwd]);
+
+  if (!enabled || !checked) return null;
   const missing = (["google", "microsoft"] as Kind[]).filter((k) => !tokens[k]);
 
   return (

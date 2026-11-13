@@ -11,6 +11,7 @@ export function useInstall() {
   const [ios, setIos] = useState(false);
   useEffect(() => {
     if ("serviceWorker" in navigator) navigator.serviceWorker.register("/sw.js").catch(() => {});
+    // eslint-disable-next-line react-hooks/set-state-in-effect -- browser-only values, read after mount
     setInstalled(window.matchMedia("(display-mode: standalone)").matches || (navigator as Navigator & { standalone?: boolean }).standalone === true);
     setIos(/iphone|ipad|ipod/i.test(navigator.userAgent));
     const on = (e: Event) => { e.preventDefault(); setPrompt(e as Prompt); };

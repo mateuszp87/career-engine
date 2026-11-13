@@ -3,7 +3,7 @@ import Link from "next/link";
 import { useMemo, useState } from "react";
 import Logo from "@/components/Logo";
 import ExperienceMatch from "@/components/ExperienceMatch";
-import { CloseChip, FitRing, ReachBadge, daysLeft, payOf } from "@/components/JobCard";
+import { CloseChip, FitRing, ReachBadge, payOf } from "@/components/JobCard";
 import { connectionsAt, whoToContact } from "@/lib/network";
 import { LEVEL_NAMES, levelOf, makeCtx, score } from "@/lib/score";
 import { calForApplied, calForSaved, isApplyReminder, today, useApps, useCal, useConnections, useContacts, useProfile, type Application } from "@/lib/store";
@@ -48,7 +48,6 @@ export default function JobView({ job, company, description, paths, seasons }: {
   const app = apps.find((a) => a.jobId === job.id);
   const path = paths.find((p) => p.id === job.paths[0]);
   const deadline = job.closes || job.facts?.deadline?.[0] || "";
-  const left = daysLeft(deadline);
   const pay = payOf(job.facts);
   const known = connectionsAt(job.company, conns);
   const who = whoToContact(job.company, path?.name ?? "the team", path?.searchTerms[0] ?? path?.name ?? "", profile?.school ?? "", profile?.resume?.employers ?? []);

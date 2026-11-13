@@ -4,7 +4,7 @@ import Link from "next/link";
 import { useEffect, useState } from "react";
 import Logo from "@/components/Logo";
 import ExperienceMatch from "@/components/ExperienceMatch";
-import { BookmarkIcon, CloseChip, FitRing, ReachBadge, ago, daysLeft, fitLabel, payOf, useSave } from "@/components/JobCard";
+import { BookmarkIcon, CloseChip, FitRing, ReachBadge, ago, fitLabel, payOf, useSave } from "@/components/JobCard";
 import { whoToContact } from "@/lib/network";
 import { LEVEL_NAMES } from "@/lib/score";
 import { useProfile } from "@/lib/store";
@@ -29,7 +29,6 @@ export default function JobPreview({ job, pathName, pathTerm }: { job: Scored; p
     return () => { live = false; };
   }, [job.id]);
   const loaded = extra?.id === job.id ? extra : null;
-  const left = daysLeft(job.closes || job.facts?.deadline?.[0] || "");
   const pay = payOf(job.facts);
   const parts: [string, number, number][] = [
     ["Career path", job.parts.path, 35], ["Experience", job.parts.experience, 15], ["Your search", job.parts.search, 10], ["Location", job.parts.location, 15],

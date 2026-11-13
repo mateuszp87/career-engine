@@ -23,6 +23,7 @@ function Save() {
 
   useEffect(() => {
     if (!ready || state !== "working") return;
+    // eslint-disable-next-line react-hooks/set-state-in-effect -- one-time save on landing
     if (!title || !/^https?:\/\//.test(url)) { setState("bad"); return; }
     const jobId = `ext-${hash(url)}`;
     if (apps.some((a) => a.jobId === jobId || a.url === url)) { setState("already"); return; }
