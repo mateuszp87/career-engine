@@ -90,7 +90,7 @@ export default function Account() {
 
       {enabled && !user && (
         <div className="panel space-y-4 p-5">
-          <p className="text-[14.5px] text-muted">Sign in to keep your setup and tracker the same on your phone and laptop. Anything you already saved on this device comes with you.</p>
+          <p className="text-[15.5px] text-muted">Sign in to keep your setup and tracker the same on your phone and laptop. Anything you already saved on this device comes with you.</p>
           {shown.length > 0 && (
             <div className="space-y-2">
               {shown.map((p) => (

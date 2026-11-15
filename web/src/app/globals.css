@@ -1,10 +1,11 @@
 @import "tailwindcss";
 @import "@fontsource-variable/inter/wght.css";
+@import "@fontsource-variable/plus-jakarta-sans/wght.css";
 
 /* GradRise: deep blue and emerald. A colored top bar, cool blue-tinted paper, white cards.
    --brand (top bar), --accent (buttons, links) and --pop (highlight) get swapped for a student's school colors. */
 :root {
-  --bg: #eff3fa;
+  --bg: #f2f5fb;
   --card: #ffffff;
   --sunk: #edf1f8;
   --ink: #0f1a33;
@@ -14,7 +15,7 @@
   --accent: #2450e0;
   --accent-ink: #ffffff;
   --accent-soft: #e6ecfd;
-  --brand: #14296b;
+  --brand: #101d4d;
   --brand-ink: #ffffff;
   --pop: #22d3a6;
   --pop-ink: #03241b;
@@ -69,7 +70,9 @@
   --color-warn: var(--warn);
   --color-bad: var(--bad);
   --font-sans: "Inter Variable", ui-sans-serif, system-ui, -apple-system, "Segoe UI", sans-serif;
-  --font-display: "Inter Variable", ui-sans-serif, system-ui, -apple-system, "Segoe UI", sans-serif;
+  --font-display: "Plus Jakarta Sans Variable", "Inter Variable", ui-sans-serif, system-ui, -apple-system, "Segoe UI", sans-serif;
+  --text-xs: 0.8125rem;
+  --text-sm: 0.9375rem;
   /* Tighter corners everywhere: this is a tool, not a toy */
   --radius-lg: 8px;
   --radius-xl: 12px;
@@ -81,7 +84,7 @@ html { -webkit-text-size-adjust: 100%; overflow-x: clip; }
 body {
   background: var(--bg);
   color: var(--ink);
-  font-size: 14.5px;
+  font-size: 16px;
   line-height: 1.55;
   font-feature-settings: "cv11", "ss03", "calt";
   -webkit-font-smoothing: antialiased;
@@ -90,11 +93,11 @@ h1, h2, h3, .display {
   font-family: var(--font-display);
   letter-spacing: -0.017em;
   line-height: 1.2;
-  font-weight: 650;
+  font-weight: 700;
 }
-h1 { font-size: clamp(1.4rem, 1.15rem + .8vw, 1.65rem); letter-spacing: -0.024em; font-weight: 700; }
-h2 { font-size: 1.0625rem; }
-h3 { font-size: .9375rem; }
+h1 { font-size: clamp(1.7rem, 1.3rem + 1.2vw, 2.125rem); letter-spacing: -0.03em; font-weight: 800; line-height: 1.12; }
+h2 { font-size: 1.25rem; font-weight: 700; letter-spacing: -0.02em; }
+h3 { font-size: 1.0625rem; font-weight: 700; }
 .tabular { font-variant-numeric: tabular-nums; }
 code { font-size: .92em; background: var(--sunk); padding: 1px 5px; border-radius: 4px; }
 
@@ -102,7 +105,7 @@ code { font-size: .92em; background: var(--sunk); padding: 1px 5px; border-radiu
 
 @layer components {
 /* Surfaces */
-.panel { background: var(--card); border: 1px solid var(--line); border-radius: 16px; box-shadow: var(--shadow); }
+.panel { background: var(--card); border: 1px solid var(--line); border-radius: 18px; box-shadow: var(--shadow); }
 .card { background: var(--card); border: 1px solid var(--line); border-radius: 14px; box-shadow: 0 1px 2px rgba(15, 26, 51, .04); }
 .lift { transition: transform .15s ease, box-shadow .15s ease, border-color .15s ease; }
 .lift:hover { transform: translateY(-2px); box-shadow: 0 2px 4px rgba(15, 26, 51, .06), 0 18px 36px -20px rgba(15, 26, 51, .4); border-color: color-mix(in srgb, var(--accent) 35%, var(--line)); }
@@ -113,26 +116,35 @@ code { font-size: .92em; background: var(--sunk); padding: 1px 5px; border-radiu
 .band::after { content: ""; position: absolute; left: 50%; bottom: 0; width: 100vw; height: 3px; transform: translateX(-50%); background: var(--pop); z-index: -1; }
 .tile { border-radius: 14px; background: color-mix(in srgb, currentColor 9%, transparent); border: 1px solid color-mix(in srgb, currentColor 14%, transparent); }
 .icon-chip { display: grid; place-items: center; flex-shrink: 0; border-radius: 10px; background: var(--accent-soft); color: var(--accent); }
+/* The dark panel on a job card: how well it fits, at a glance */
+.match { color: var(--panel-ink, var(--brand-ink)); background: radial-gradient(120% 90% at 100% 0%, color-mix(in srgb, var(--pop) 26%, transparent), transparent 60%), linear-gradient(160deg, color-mix(in srgb, var(--panel, var(--brand)) 92%, #000), color-mix(in srgb, var(--panel, var(--brand)) 70%, #000)); }
+.navitem { display: flex; align-items: center; gap: 12px; border-radius: 12px; padding: 10px 12px; font-size: 15.5px; font-weight: 600; color: color-mix(in srgb, var(--brand-ink) 72%, transparent); transition: background .12s, color .12s; }
+.navitem:hover { background: color-mix(in srgb, var(--brand-ink) 9%, transparent); color: var(--brand-ink); }
+.navitem[aria-current="page"] { background: color-mix(in srgb, var(--brand-ink) 14%, transparent); color: var(--brand-ink); box-shadow: inset 3px 0 0 var(--pop); }
+.tabbar { display: inline-flex; gap: 4px; padding: 4px; border-radius: 14px; background: var(--card); border: 1px solid var(--line); }
+.tabbar > button { display: inline-flex; align-items: center; gap: 7px; border-radius: 10px; padding: 8px 13px; font-size: 15px; font-weight: 650; color: var(--muted); white-space: nowrap; }
+.tabbar > button:hover { color: var(--ink); }
+.tabbar > button[aria-selected="true"] { background: var(--panel, var(--brand)); color: var(--panel-ink, var(--brand-ink)); }
 .sunk { background: var(--sunk); border-radius: 8px; }
 
 /* Tags: quiet grey labels. Only a tag that means something gets color. */
-.chip { display: inline-flex; align-items: center; gap: 5px; border: 1px solid transparent; border-radius: 4px; padding: 1px 7px; font-size: 12.5px; line-height: 1.45; font-weight: 500; color: var(--muted); background: var(--sunk); white-space: nowrap; }
-button.chip, a.chip { border-color: var(--line); background: var(--card); border-radius: 999px; padding: 3px 11px; transition: border-color .12s, background .12s; }
+.chip { display: inline-flex; align-items: center; gap: 5px; border: 1px solid transparent; border-radius: 4px; padding: 2px 9px; font-size: 13.5px; border-radius: 6px; line-height: 1.45; font-weight: 500; color: var(--muted); background: var(--sunk); white-space: nowrap; }
+button.chip, a.chip { border-color: var(--line); background: var(--card); border-radius: 999px; padding: 5px 13px; transition: border-color .12s, background .12s; }
 button.chip:hover, a.chip:hover { border-color: var(--faint); color: var(--ink); }
 .chip-on { color: var(--accent); background: var(--accent-soft); }
 button.chip-on, a.chip-on, .btn.chip-on { border-color: var(--accent); color: var(--accent); background: var(--accent-soft); }
 button.chip-on:hover { border-color: var(--accent); color: var(--accent); }
 
-.btn { display: inline-flex; align-items: center; justify-content: center; gap: 6px; border-radius: 10px; padding: 7px 14px; font-size: 14px; font-weight: 600; border: 1px solid var(--line); background: var(--card); color: var(--ink); transition: border-color .12s, background .12s; }
+.btn { display: inline-flex; align-items: center; justify-content: center; gap: 6px; border-radius: 12px; padding: 9px 16px; font-size: 15px; font-weight: 650; border: 1px solid var(--line); background: var(--card); color: var(--ink); transition: border-color .12s, background .12s; }
 .btn:hover { border-color: var(--faint); background: var(--sunk); }
 .btn:disabled { opacity: .5; cursor: default; }
 .btn-primary { background: var(--accent); border-color: var(--accent); color: var(--accent-ink); box-shadow: 0 6px 16px -8px var(--accent); }
 .btn-primary:hover { background: color-mix(in srgb, var(--accent) 88%, #000); border-color: transparent; }
-.input { width: 100%; border: 1px solid var(--line); background: var(--card); color: var(--ink); border-radius: 10px; padding: 8px 12px; font-size: 14px; }
+.input { width: 100%; border: 1px solid var(--line); background: var(--card); color: var(--ink); border-radius: 12px; padding: 10px 13px; font-size: 15px; }
 .input:hover { border-color: var(--faint); }
 .input:focus { outline: 2px solid var(--accent); outline-offset: -1px; border-color: transparent; }
 .input::placeholder { color: var(--faint); }
-.label { font-size: 13px; font-weight: 600; color: var(--ink); }
+.label { font-size: 14.5px; font-weight: 600; color: var(--ink); }
 .link { color: var(--accent); font-weight: 550; }
 .link:hover { text-decoration: underline; text-underline-offset: 3px; }
 input[type="checkbox"], input[type="radio"] { accent-color: var(--accent); }

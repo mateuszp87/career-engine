@@ -36,7 +36,7 @@ function SavedChip({ s, profile, onOpen, onDelete }: { s: SavedSearch; profile: 
   return (
     <span className="chip !gap-1.5 !py-1">
       <button onClick={onOpen} className="font-semibold">{s.name}</button>
-      {fresh > 0 && <span className="rounded-full bg-accent px-1.5 text-[11px] text-white" title="New since you last opened it">{fresh} new</span>}
+      {fresh > 0 && <span className="rounded-full bg-accent px-1.5 text-[12px] text-white" title="New since you last opened it">{fresh} new</span>}
       <button onClick={onDelete} aria-label={`Delete saved search ${s.name}`} className="text-faint hover:text-ink">✕</button>
     </span>
   );
@@ -162,7 +162,7 @@ export default function Search({ paths, info, industries, companyNames }: { path
     </div>
   );
 
-  const pill = (onState: boolean) => `chip shrink-0 !px-3 !py-1 !text-[13px] ${onState ? "chip-on" : ""}`;
+  const pill = (onState: boolean) => `chip shrink-0 !px-3 !py-1 !text-[14px] ${onState ? "chip-on" : ""}`;
   const facetRows = fc && res && res.total > 8 ? (
     <div className="space-y-2 border-b border-line pb-4 text-sm">
       <div className="label">Common in these results</div>
@@ -172,7 +172,7 @@ export default function Search({ paths, info, industries, companyNames }: { path
         return (
           <div key={k} className="flex items-center gap-1.5 overflow-x-auto whitespace-nowrap pb-0.5">
             <span className="w-20 shrink-0 text-xs text-muted">{label}</span>
-            {list.map(([v, c]) => <button key={v} className="chip !py-0.5 !text-[12.5px]" onClick={() => flip(fk, v)}>{v} <span className="text-faint">{c}</span></button>)}
+            {list.map(([v, c]) => <button key={v} className="chip !py-0.5 !text-[13.5px]" onClick={() => flip(fk, v)}>{v} <span className="text-faint">{c}</span></button>)}
           </div>
         );
       })}
@@ -181,18 +181,18 @@ export default function Search({ paths, info, industries, companyNames }: { path
 
   return (
     <div className="space-y-3">
-      <div className="-mb-3"><PageHeader title="Search" sub="Every internship, new grad and early-career role we track. Search by title, company, or location.">
+      <div><PageHeader title="Search" sub="Every internship, new grad and early-career role we track. Search by title, company, or location.">
         <form onSubmit={(e) => { e.preventDefault(); go(input); }} className="flex max-w-3xl gap-2 text-ink">
           <div className="relative flex-1">
             <svg viewBox="0 0 24 24" className="pointer-events-none absolute left-3.5 top-1/2 h-[18px] w-[18px] -translate-y-1/2 text-faint" fill="none" stroke="currentColor" strokeWidth="1.8" strokeLinecap="round" aria-hidden><path d="M11 18.5a7.5 7.5 0 1 0 0-15 7.5 7.5 0 0 0 0 15zm9.5 2-4.2-4.2" /></svg>
-            <input className="input !border-transparent !py-3 !pl-11 !text-[15px]" aria-label="Search roles" value={input} onChange={(e) => setInput(e.target.value)} placeholder="Job title, company, city, or just describe it" />
+            <input className="input !py-3 !pl-11 !text-[16px]" aria-label="Search roles" value={input} onChange={(e) => setInput(e.target.value)} placeholder="Job title, company, city, or just describe it" />
           </div>
-          <button className="rounded-[10px] bg-pop px-6 text-[15px] font-bold text-pop-ink hover:brightness-95">Search</button>
+          <button className="btn btn-primary !px-7 !text-[16px]">Search</button>
         </form>
       </PageHeader></div>
       <div className="panel p-3 sm:p-4">
         <div className="flex items-center gap-1.5 overflow-x-auto pb-0.5">
-          <button className={`${pill(open)} font-semibold`} onClick={() => setOpen(!open)} aria-expanded={open}>All filters{activeCount > 0 && <span className="tabular rounded-full bg-accent px-1.5 text-[11px] text-white">{activeCount}</span>}</button>
+          <button className={`${pill(open)} font-semibold`} onClick={() => setOpen(!open)} aria-expanded={open}>All filters{activeCount > 0 && <span className="tabular rounded-full bg-accent px-1.5 text-[12px] text-white">{activeCount}</span>}</button>
           <span className="mx-1 h-5 w-px shrink-0 bg-line" />
           {(Object.keys(LEVEL_NAMES) as Level[]).map((l) => <button key={l} className={pill(f.levels.includes(l))} onClick={() => flip("levels", l)}>{LEVEL_NAMES[l]}</button>)}
           <span className="mx-1 h-5 w-px shrink-0 bg-line" />
@@ -206,7 +206,7 @@ export default function Search({ paths, info, industries, companyNames }: { path
         {open && <div className="mt-4 space-y-4 border-t border-line pt-4">{facetRows}<div className="[&>div]:grid [&>div]:gap-x-8 [&>div]:gap-y-5 sm:[&>div]:grid-cols-2 xl:[&>div]:grid-cols-3">{filters}</div></div>}
       </div>
       {!q && (
-        <p className="text-[13px] text-muted">Try{" "}
+        <p className="text-[14px] text-muted">Try{" "}
           {EXAMPLES.slice(0, 5).map((e, i) => <span key={e}>{i > 0 && ", "}<button className="text-accent hover:underline" onClick={() => go(e)}>{e}</button></span>)}.
           {" "}Quotes match a phrase, <code>title:analyst</code> matches titles only, <code>-sdr</code> leaves a word out.
         </p>

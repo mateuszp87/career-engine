@@ -97,10 +97,10 @@ export default function CompanySearch({ rows, paths, today }: { rows: CoRow[]; p
 
   return (
     <div className="space-y-4">
-      <div className="-mb-2"><PageHeader title="Companies" sub="Who is hiring students right now, where, and for what.">
+      <div><PageHeader title="Companies" sub="Who is hiring students right now, where, and for what.">
         <div className="relative max-w-3xl text-ink">
           <svg viewBox="0 0 24 24" className="pointer-events-none absolute left-3.5 top-1/2 h-[18px] w-[18px] -translate-y-1/2 text-faint" fill="none" stroke="currentColor" strokeWidth="1.8" strokeLinecap="round" aria-hidden><path d="M11 18.5a7.5 7.5 0 1 0 0-15 7.5 7.5 0 0 0 0 15zm9.5 2-4.2-4.2" /></svg>
-          <input className="input !border-transparent !py-3 !pl-11 !text-[15px]" value={q} onChange={(e) => { setQ(e.target.value); setShown(PAGE); }} placeholder="A name, an industry, or a kind of role: Ramp, fintech, rotational program…" aria-label="Search companies" />
+          <input className="input !py-3 !pl-11 !text-[16px]" value={q} onChange={(e) => { setQ(e.target.value); setShown(PAGE); }} placeholder="A name, an industry, or a kind of role: Ramp, fintech, rotational program…" aria-label="Search companies" />
         </div>
       </PageHeader></div>
 
@@ -160,8 +160,8 @@ export default function CompanySearch({ rows, paths, today }: { rows: CoRow[]; p
                     </p>
                     {r.cities.length > 0 && <p className="truncate text-xs text-muted">{r.cities.join(", ")}{r.states.length > 3 ? ` and ${r.states.length} states` : ""}</p>}
                     <div className="mt-2 flex flex-wrap gap-1">
-                      {(overlap.length ? overlap : r.paths).slice(0, 3).map((p) => <span key={p} className={`chip !px-2 !py-0 !text-[11.5px] ${overlap.includes(p) ? "chip-on" : ""}`}>{pathName.get(p) ?? p}</span>)}
-                      {r.salary > 0 && <span className="chip !px-2 !py-0 !text-[11.5px]">entry ~${Math.round(r.salary / 1000)}k</span>}
+                      {(overlap.length ? overlap : r.paths).slice(0, 3).map((p) => <span key={p} className={`chip !px-2 !py-0 !text-[12.5px] ${overlap.includes(p) ? "chip-on" : ""}`}>{pathName.get(p) ?? p}</span>)}
+                      {r.salary > 0 && <span className="chip !px-2 !py-0 !text-[12.5px]">entry ~${Math.round(r.salary / 1000)}k</span>}
                     </div>
                   </div>
                 </li>

@@ -36,7 +36,7 @@ function Fields({ fields }: { fields: Field[] }) {
             <span className="grid h-10 w-10 place-items-center rounded-xl" style={{ color: FIELD_HUE[i % 12], background: `color-mix(in srgb, ${FIELD_HUE[i % 12]} 12%, var(--card))` }}>
               <svg viewBox="0 0 24 24" className="h-5 w-5" fill="none" stroke="currentColor" strokeWidth="1.9" strokeLinecap="round" strokeLinejoin="round" aria-hidden><path d={FIELD_ICON[f.icon]} /></svg>
             </span>
-            <span><span className="block font-semibold leading-snug">{f.name}</span><span className="tabular text-[13px] text-muted">{f.open.toLocaleString()} open roles</span></span>
+            <span><span className="block font-semibold leading-snug">{f.name}</span><span className="tabular text-[14px] text-muted">{f.open.toLocaleString()} open roles</span></span>
           </Link>
         ))}
       </div>
@@ -54,8 +54,8 @@ function HiringNow({ hiring }: { hiring: Hiring[] }) {
         {hiring.map((h) => (
           <Link key={h.slug} href={`/companies/${h.slug}`} className="card lift flex w-[210px] shrink-0 snap-start flex-col gap-3 p-4">
             <Logo name={h.name} domain={h.domain} size={48} />
-            <span className="min-w-0"><span className="block truncate font-semibold">{h.name}</span><span className="block truncate text-[13px] text-muted">{h.industry || "Hiring students"}</span></span>
-            <span className="mt-auto flex items-center justify-between text-[13px]"><span className="chip font-semibold" style={{ color: "var(--good)", background: "color-mix(in srgb, var(--good) 10%, var(--card))" }}>{h.fresh} new</span><span className="tabular text-muted">{h.open} open</span></span>
+            <span className="min-w-0"><span className="block truncate font-semibold">{h.name}</span><span className="block truncate text-[14px] text-muted">{h.industry || "Hiring students"}</span></span>
+            <span className="mt-auto flex items-center justify-between text-[14px]"><span className="chip font-semibold" style={{ color: "var(--good)", background: "color-mix(in srgb, var(--good) 10%, var(--card))" }}>{h.fresh} new</span><span className="tabular text-muted">{h.open} open</span></span>
           </Link>
         ))}
       </div>
@@ -84,17 +84,17 @@ export default function Home({ seasons, info, open, stats, logos, sample, fields
               {stats.studentRoles.toLocaleString()} internships and early-career roles pulled from {stats.companies.toLocaleString()} company job boards, checked three times a day. Built for every major. See how realistic each role is for you, and keep deadlines and outreach on one calendar.
             </p>
             <form action="/search" className="mt-6 flex max-w-xl gap-2">
-              <input name="q" className="input !border-transparent !py-3 !text-[15px]" aria-label="Search roles" placeholder="Try: marketing internship chicago" />
-              <button className="rounded-lg bg-pop px-6 text-[15px] font-bold text-pop-ink hover:brightness-95">Search</button>
+              <input name="q" className="input !border-transparent !py-3 !text-[16px]" aria-label="Search roles" placeholder="Try: marketing internship chicago" />
+              <button className="rounded-lg bg-pop px-6 text-[16px] font-bold text-pop-ink hover:brightness-95">Search</button>
             </form>
             <div className="mt-4 flex flex-wrap items-center gap-x-4 gap-y-2 text-sm">
               <Link href="/onboarding" className="font-semibold underline underline-offset-4">Create your profile for personalized matches</Link>
             </div>
-            <p className="mt-6 text-[13px] opacity-70">Free to use. Every role links to the original posting. We never sell your data.</p>
+            <p className="mt-6 text-[14px] opacity-70">Free to use. Every role links to the original posting. We never sell your data.</p>
           </div>
           <div className="min-w-0 text-ink">
             <div className="panel overflow-hidden shadow-xl">
-              <div className="flex items-baseline justify-between border-b border-line px-4 py-2.5 text-[13px]">
+              <div className="flex items-baseline justify-between border-b border-line px-4 py-2.5 text-[14px]">
                 <span className="font-semibold">Posted this week</span>
                 <span className="text-muted"><b className="tabular font-semibold text-ink">{stats.studentRoles.toLocaleString()}</b> open now</span>
               </div>
@@ -104,10 +104,10 @@ export default function Home({ seasons, info, open, stats, logos, sample, fields
                     <Link href={`/jobs/${j.id}`} className="flex items-start gap-3 px-4 py-3.5 hover:bg-sunk">
                       <Logo name={j.company} domain={j.domain} size={44} />
                       <div className="min-w-0 flex-1">
-                        <div className="truncate text-[15px] font-semibold">{j.title}</div>
-                        <div className="text-[14px]">{j.company}</div>
-                        <div className="text-[13.5px] text-muted">{j.location.split(/[;]/)[0].slice(0, 34) || "Location not listed"}</div>
-                        <div className="mt-1.5 flex items-center gap-2"><ReachBadge reach={j.reach} /><span className="text-[12.5px] text-faint">{ago(j.firstSeen)}</span></div>
+                        <div className="truncate text-[16px] font-semibold">{j.title}</div>
+                        <div className="text-[15px]">{j.company}</div>
+                        <div className="text-[14.5px] text-muted">{j.location.split(/[;]/)[0].slice(0, 34) || "Location not listed"}</div>
+                        <div className="mt-1.5 flex items-center gap-2"><ReachBadge reach={j.reach} /><span className="text-[13.5px] text-faint">{ago(j.firstSeen)}</span></div>
                       </div>
                     </Link>
                   </li>
@@ -122,12 +122,12 @@ export default function Home({ seasons, info, open, stats, logos, sample, fields
         <HiringNow hiring={hiring} />
 
         <section aria-label="Some of the companies we track">
-          <p className="text-[13px] font-semibold text-muted">Straight from the job boards of</p>
+          <p className="text-[14px] font-semibold text-muted">Straight from the job boards of</p>
           <div className="mt-3 flex flex-wrap gap-x-7 gap-y-3">
             {logos.slice(0, 14).map((l) => (
-              <span key={l.name} className="flex items-center gap-2 text-[14.5px] font-medium text-muted"><Logo name={l.name} domain={l.domain} size={24} />{l.name}</span>
+              <span key={l.name} className="flex items-center gap-2 text-[15.5px] font-medium text-muted"><Logo name={l.name} domain={l.domain} size={24} />{l.name}</span>
             ))}
-            <span className="self-center text-[14.5px] text-faint">and {(stats.companies - 14).toLocaleString()} more</span>
+            <span className="self-center text-[15.5px] text-faint">and {(stats.companies - 14).toLocaleString()} more</span>
           </div>
         </section>
 
@@ -139,7 +139,7 @@ export default function Home({ seasons, info, open, stats, logos, sample, fields
           ].map(([t, d]) => (
             <div key={t}>
               <h2 className="!text-[17px]">{t}</h2>
-              <p className="mt-1.5 max-w-[42ch] text-[14.5px] leading-relaxed text-muted">{d}</p>
+              <p className="mt-1.5 max-w-[42ch] text-[15.5px] leading-relaxed text-muted">{d}</p>
             </div>
           ))}
         </section>
@@ -149,7 +149,7 @@ export default function Home({ seasons, info, open, stats, logos, sample, fields
             <h2 className="!text-[22px]">Set up your profile in two minutes.</h2>
             <p className="mt-1 opacity-80">Add your school, major and class year. Your matches, timeline and calendar are built from there.</p>
           </div>
-          <Link href="/onboarding" className="rounded-lg bg-pop px-6 py-2.5 text-[15px] font-bold text-pop-ink hover:brightness-95">Create my profile</Link>
+          <Link href="/onboarding" className="rounded-lg bg-pop px-6 py-2.5 text-[16px] font-bold text-pop-ink hover:brightness-95">Create my profile</Link>
         </section>
       </div>
     );
@@ -173,16 +173,16 @@ export default function Home({ seasons, info, open, stats, logos, sample, fields
         eyebrow={[profile.school, profile.classYear && `Class of ${profile.classYear}`].filter(Boolean).join(", ") || undefined}
         title={<>Welcome back{profile.name ? `, ${profile.name}` : ""}</>}
         sub="Your week at a glance: what to apply to, what is due, and who to follow up with."
-        actions={<span className="text-[13px] text-brand-ink opacity-75">Roles updated {day(stats.asOf)}</span>}>
+        actions={<span className="text-[14.5px] text-muted">Roles updated {day(stats.asOf)}</span>}>
         <div className="grid grid-cols-2 gap-3 lg:grid-cols-4">
           {counts.map(([l, n, h, ic]) => <Stat key={l} icon={ic} n={n} label={l} href={h} />)}
         </div>
       </PageHeader>
 
-      <div className="grid items-start gap-5 lg:grid-cols-[minmax(0,1fr)_360px]">
-        <section className="panel overflow-hidden">
-          <div className="border-b border-line px-4 py-3"><CardTitle icon="star" right={<Link href="/feed" className="link text-sm">See all</Link>}>Top matches</CardTitle></div>
-          <div className="divide-y divide-line">{top.map((j) => <JobCard key={j.id} job={j} />)}</div>
+      <div className="grid items-start gap-5 xl:grid-cols-[minmax(0,1fr)_340px]">
+        <section className="space-y-4">
+          <CardTitle icon="star" right={<Link href="/feed" className="link text-sm">See all</Link>}>Top matches</CardTitle>
+          {top.map((j) => <JobCard key={j.id} job={j} />)}
           {res && !top.length && <p className="p-4 text-sm text-muted">No strong matches yet. Add a city or a path in <Link href="/onboarding" className="link">your setup</Link>.</p>}
           {!res && <div className="space-y-px">{[0, 1, 2].map((i) => <div key={i} className="h-24 animate-pulse bg-sunk" />)}</div>}
         </section>
@@ -192,9 +192,9 @@ export default function Home({ seasons, info, open, stats, logos, sample, fields
             <CardTitle icon="calendar" right={<Link href="/calendar" className="link text-sm">Calendar</Link>}>Next two weeks</CardTitle>
             {upcoming.length || followUps.length ? (
               <ul className="mt-2 divide-y divide-line">
-                {followUps.map((c) => <li key={c.id} className="py-2 text-[14px]">Follow up with <b className="font-semibold">{c.name}</b> at {c.company}</li>)}
+                {followUps.map((c) => <li key={c.id} className="py-2 text-[15px]">Follow up with <b className="font-semibold">{c.name}</b> at {c.company}</li>)}
                 {upcoming.slice(0, 8).map((c) => (
-                  <li key={c.id} className="flex gap-3 py-2 text-[14px]">
+                  <li key={c.id} className="flex gap-3 py-2 text-[15px]">
                     <span className="tabular w-12 shrink-0 text-muted">{day(c.date)}</span>
                     {c.jobId ? <Link className="hover:underline" href={`/jobs/${c.jobId}`}>{c.title}</Link> : c.title}
                   </li>
@@ -208,12 +208,12 @@ export default function Home({ seasons, info, open, stats, logos, sample, fields
             {timing.length ? (
               <ul className="mt-2 divide-y divide-line">
                 {timing.slice(0, 5).map((w) => (
-                  <li key={w.path + w.level} className="py-2.5 text-[14px]">
+                  <li key={w.path + w.level} className="py-2.5 text-[15px]">
                     <div className="flex items-baseline justify-between gap-2">
                       <span><b className="font-semibold">{info[w.path]?.name ?? w.path}</b> <span className="text-muted">{LEVEL_NAMES[w.level].toLowerCase()}</span></span>
                       <span className="chip shrink-0" style={w.status === "open now" ? { color: "var(--good)", background: "color-mix(in srgb, var(--good) 9%, var(--card))" } : undefined}>{w.status === "open now" ? "Open now" : w.status === "network now" ? "Network now" : "Coming up"}</span>
                     </div>
-                    <div className="mt-0.5 text-[13px] text-muted">
+                    <div className="mt-0.5 text-[14px] text-muted">
                       {w.status === "open now" ? `Usually runs through ${mon(w.closes)}. Apply early, many roll.` :
                         w.status === "network now" ? `Usually opens in ${mon(w.opens)}. Reach out to people now.` :
                           `Start networking ${day(w.networkFrom)}. Usually opens in ${mon(w.opens)}.`}
@@ -229,7 +229,7 @@ export default function Home({ seasons, info, open, stats, logos, sample, fields
             <ul className="mt-2 divide-y divide-line">
               {profile.paths.filter((id) => info[id]).slice(0, 8).map((id) => (
                 <li key={id}>
-                  <Link href={`/search?path=${id}`} className="flex items-baseline justify-between gap-3 py-2 text-[14px] hover:underline">
+                  <Link href={`/search?path=${id}`} className="flex items-baseline justify-between gap-3 py-2 text-[15px] hover:underline">
                     <span>{info[id].name}</span><span className="tabular shrink-0 text-muted">{(open[id] ?? 0).toLocaleString()} open</span>
                   </Link>
                 </li>

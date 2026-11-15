@@ -67,10 +67,10 @@ export default function NetworkView({ companies, pathNames }: { companies: Co[];
 
   return (
     <div className="space-y-5">
-      <div className="-mb-1"><PageHeader title="Network" sub="Who you know, who to reach out to, and who you're waiting on. A steady few messages a week beats a burst before deadlines."
-        actions={<select className="input !w-auto !py-1.5 !text-[13px]" value={goal} onChange={(e) => setGoal(Number(e.target.value))} aria-label="Weekly goal">{[3, 5, 8, 10].map((n) => <option key={n} value={n}>Goal: {n} a week</option>)}</select>}>
+      <div><PageHeader title="Network" sub="Who you know, who to reach out to, and who you're waiting on. A steady few messages a week beats a burst before deadlines."
+        actions={<select className="input !w-auto !py-1.5 !text-[14px]" value={goal} onChange={(e) => setGoal(Number(e.target.value))} aria-label="Weekly goal">{[3, 5, 8, 10].map((n) => <option key={n} value={n}>Goal: {n} a week</option>)}</select>}>
         <div className="grid grid-cols-2 gap-3 lg:grid-cols-4">
-          <Stat icon="send" n={<>{sent}<span className="text-[15px] font-semibold opacity-70"> of {goal}</span></>} label="Messages sent this week" />
+          <Stat icon="send" n={<>{sent}<span className="text-[16px] font-semibold opacity-70"> of {goal}</span></>} label="Messages sent this week" />
           <Stat icon="clock" n={due.length} label="Follow-ups due" />
           <Stat icon="people" n={contacts.length} label="People you're tracking" />
           <Stat icon="check" n={conns.length} label="LinkedIn connections loaded" />
@@ -86,7 +86,7 @@ export default function NetworkView({ companies, pathNames }: { companies: Co[];
 
       <div className="flex gap-1 overflow-x-auto border-b border-line" role="tablist">
         {([["people", `Outreach`, contacts.length], ["known", `People you know`, conns.length], ["templates", "Message templates", 0]] as const).map(([k, l, n]) => (
-          <button key={k} role="tab" aria-selected={tab === k} className={`-mb-px shrink-0 border-b-2 px-3 py-2 text-[14px] font-semibold ${tab === k ? "border-accent text-ink" : "border-transparent text-muted hover:text-ink"}`} onClick={() => setTab(k)}>{l}{n > 0 && <span className="ml-1.5 font-normal text-faint">{n}</span>}</button>
+          <button key={k} role="tab" aria-selected={tab === k} className={`-mb-px shrink-0 border-b-2 px-3 py-2 text-[15px] font-semibold ${tab === k ? "border-accent text-ink" : "border-transparent text-muted hover:text-ink"}`} onClick={() => setTab(k)}>{l}{n > 0 && <span className="ml-1.5 font-normal text-faint">{n}</span>}</button>
         ))}
       </div>
 
@@ -108,13 +108,13 @@ export default function NetworkView({ companies, pathNames }: { companies: Co[];
                   <Logo name={c.name} size={40} />
                   <div className="min-w-0 flex-1">
                     {c.link ? <a href={c.link} target="_blank" rel="noopener noreferrer" className="font-semibold hover:underline">{c.name}</a> : <span className="font-semibold">{c.name}</span>}
-                    <div className="truncate text-[13px] text-muted">{c.company}, {c.how.toLowerCase()}</div>
+                    <div className="truncate text-[14px] text-muted">{c.company}, {c.how.toLowerCase()}</div>
                   </div>
                   <button className="text-xs text-faint hover:text-bad" onClick={() => setContacts(contacts.filter((x) => x.id !== c.id))}>Remove</button>
                 </div>
-                <select className="input !py-1.5 !text-[13px] font-medium" value={c.stage} onChange={(e) => update(c, { stage: e.target.value as OutStage })}>{OUT_STAGES.map((s) => <option key={s}>{s}</option>)}</select>
+                <select className="input !py-1.5 !text-[14px] font-medium" value={c.stage} onChange={(e) => update(c, { stage: e.target.value as OutStage })}>{OUT_STAGES.map((s) => <option key={s}>{s}</option>)}</select>
                 <div className="text-xs text-muted">Last touch {new Date(`${c.lastTouch}T12:00`).toLocaleDateString("en-US", { month: "short", day: "numeric" })}{c.jobId ? <>, <Link href={`/jobs/${c.jobId}`} className="link">the role</Link></> : null}</div>
-                <textarea className="input !text-[13px]" rows={2} placeholder="Notes" value={c.notes ?? ""} onChange={(e) => update(c, { notes: e.target.value })} />
+                <textarea className="input !text-[14px]" rows={2} placeholder="Notes" value={c.notes ?? ""} onChange={(e) => update(c, { notes: e.target.value })} />
               </div>
             ))}
           </div>

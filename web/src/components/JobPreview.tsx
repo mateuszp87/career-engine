@@ -44,7 +44,7 @@ export default function JobPreview({ job, pathName, pathTerm }: { job: Scored; p
         <div className="mt-3 flex items-start gap-4">
           <div className="min-w-0 flex-1">
             <h2 className="!text-[21px] !leading-tight">{job.title}</h2>
-            <div className="mt-1 text-[15px]"><Link href={`/companies/${job.companySlug}`} className="font-medium hover:underline">{job.company}</Link></div>
+            <div className="mt-1 text-[16px]"><Link href={`/companies/${job.companySlug}`} className="font-medium hover:underline">{job.company}</Link></div>
             <div className="mt-0.5 flex flex-wrap gap-x-3 text-sm text-muted">
               <span>{job.location || "Location not listed"}</span>
               {job.level && <span>{LEVEL_NAMES[job.level]}</span>}
@@ -74,14 +74,14 @@ export default function JobPreview({ job, pathName, pathTerm }: { job: Scored; p
             <div className="min-w-0 flex-1 space-y-1.5">
               <div className="text-sm font-semibold" style={{ color: fitColor(job.fit) }}>{fitLabel(job.fit)}</div>
               {parts.map(([l, v, m]) => (
-                <div key={l} className="grid grid-cols-[100px_1fr] items-center gap-2 text-[12.5px]">
+                <div key={l} className="grid grid-cols-[100px_1fr] items-center gap-2 text-[13.5px]">
                   <span className="text-muted">{l}</span>
                   <span className="h-1 rounded-full bg-line" title={`${Math.round(v)} of ${m}`}><span className="block h-1 rounded-full bg-ink" style={{ width: `${(v / m) * 100}%` }} /></span>
                 </div>
               ))}
             </div>
           </div>
-          {job.reasons.length > 0 && <p className="mt-2 text-[13px] text-muted">{job.reasons.slice(0, 3).join(", ")}.</p>}
+          {job.reasons.length > 0 && <p className="mt-2 text-[14px] text-muted">{job.reasons.slice(0, 3).join(", ")}.</p>}
         </section>
 
         <section>
@@ -109,7 +109,7 @@ export default function JobPreview({ job, pathName, pathTerm }: { job: Scored; p
         <section className="col-span-2">
           <h3>About the role</h3>
           {!loaded ? <div className="mt-2 h-24 animate-pulse rounded-lg bg-sunk" /> : loaded.description ? (
-            <p className="mt-1.5 line-clamp-[14] max-w-[70ch] whitespace-pre-line text-[14px] leading-relaxed text-muted">{loaded.description}</p>
+            <p className="mt-1.5 line-clamp-[14] max-w-[70ch] whitespace-pre-line text-[15px] leading-relaxed text-muted">{loaded.description}</p>
           ) : <p className="mt-1 text-sm text-muted">Full text is on the company&apos;s site.</p>}
           <Link href={`/jobs/${job.id}`} className="link mt-2 inline-block text-sm">Read the whole posting</Link>
         </section>

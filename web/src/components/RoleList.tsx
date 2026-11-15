@@ -16,14 +16,14 @@ export default function RoleList({ jobs, show = "company" }: { jobs: Job[]; show
           {show === "title" && <Logo name={j.company} domain={j.domain} size={40} />}
           <div className="min-w-0 flex-1">
             <Link href={`/jobs/${j.id}`} className="font-semibold after:absolute after:inset-0 hover:underline">{j.title}</Link>
-            <div className="flex flex-wrap gap-x-3 text-[13.5px] text-muted">
+            <div className="flex flex-wrap gap-x-3 text-[14.5px] text-muted">
               {show === "title" && <span className="text-ink">{j.company}</span>}
               <span>{j.location || "Location not listed"}</span>
               {j.level && <span>{LEVEL_NAMES[j.level]}</span>}
             </div>
           </div>
           <span className="chip hidden sm:inline-flex" style={{ color: TONE[j.reach], background: `color-mix(in srgb, ${TONE[j.reach]} 9%, var(--card))` }}>{REACH[j.reach]?.label}</span>
-          <span className="tabular w-14 shrink-0 text-right text-[12.5px] text-faint">{when(j.firstSeen)}</span>
+          <span className="tabular w-14 shrink-0 text-right text-[13.5px] text-faint">{when(j.firstSeen)}</span>
         </li>
       ))}
     </ul>

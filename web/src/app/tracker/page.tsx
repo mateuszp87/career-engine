@@ -51,7 +51,7 @@ export default function Tracker() {
 
   return (
     <div className="space-y-4">
-      <div className="-mb-2"><PageHeader title="Tracker" sub="Every role you saved or applied to, in one board. Saving a role puts its deadline on your calendar."
+      <div><PageHeader title="Tracker" sub="Every role you saved or applied to, in one board. Saving a role puts its deadline on your calendar."
         actions={<button className="btn" onClick={() => setAdding(!adding)}>+ Add a role from somewhere else</button>}>
         <div className="grid grid-cols-2 gap-3 lg:grid-cols-4">
           <Stat icon="bookmark" n={count("Saved")} label="Saved, not applied yet" />
@@ -84,7 +84,7 @@ export default function Tracker() {
             <div key={st} className="w-[min(84vw,290px)] shrink-0 snap-start space-y-2.5 rounded-2xl border border-line bg-sunk/70 p-2.5">
               <div className="flex items-center gap-2 px-1 pt-0.5">
                 <span className="h-2.5 w-2.5 rounded-full" style={{ background: STAGE_COLOR[st] }} />
-                <span className="text-[14px] font-bold">{st}</span>
+                <span className="text-[15px] font-bold">{st}</span>
                 <span className="tabular ml-auto rounded-full bg-card px-2 text-xs font-semibold text-muted ring-1 ring-line">{list.length}</span>
               </div>
               {!list.length && <div className="rounded-xl border border-dashed border-line px-3 py-7 text-center text-xs text-faint">Nothing here yet</div>}
@@ -98,7 +98,7 @@ export default function Tracker() {
                       <Logo name={a.company} domain={domains[a.company.toLowerCase()]} size={38} />
                       <div className="min-w-0">
                         {/^(manual|mail|ext)-/.test(a.jobId) ? <div className="line-clamp-2 font-semibold leading-snug">{a.title}</div> : <Link href={`/jobs/${a.jobId}`} className="line-clamp-2 font-semibold leading-snug hover:underline">{a.title}</Link>}
-                        <div className="truncate text-[13px] text-muted">{a.company}</div>
+                        <div className="truncate text-[14px] text-muted">{a.company}</div>
                       </div>
                     </div>
                     <div className="flex flex-wrap gap-1.5 empty:hidden">
@@ -107,8 +107,8 @@ export default function Tracker() {
                       {a.appliedOn && st !== "Saved" && <span className="chip">Applied {new Date(`${a.appliedOn}T12:00`).toLocaleDateString("en-US", { month: "short", day: "numeric" })}</span>}
                       {known.length > 0 && st !== "Closed" && <span className="chip chip-on" title={known.slice(0, 5).map((x) => `${x.name}, ${x.position}`).join("\n")}>You know {known.length} here</span>}
                     </div>
-                    <select aria-label="Stage" className="input w-full !py-1.5 !text-[13px] font-medium" value={a.stage} onChange={(e) => move(a, e.target.value as Stage)}>{STAGES.map((s) => <option key={s}>{s}</option>)}</select>
-                    {noting && <textarea aria-label="Notes" className="input w-full resize-y !text-[13px]" rows={2} placeholder="Referral from…, OA due…" value={a.notes ?? ""} onChange={(e) => note(a, e.target.value)} />}
+                    <select aria-label="Stage" className="input w-full !py-1.5 !text-[14px] font-medium" value={a.stage} onChange={(e) => move(a, e.target.value as Stage)}>{STAGES.map((s) => <option key={s}>{s}</option>)}</select>
+                    {noting && <textarea aria-label="Notes" className="input w-full resize-y !text-[14px]" rows={2} placeholder="Referral from…, OA due…" value={a.notes ?? ""} onChange={(e) => note(a, e.target.value)} />}
                     <div className="flex items-center gap-3 text-xs">
                       {a.url && <a href={a.url} target="_blank" rel="noopener noreferrer" className="link">Posting</a>}
                       {!noting && <button className="text-muted hover:text-ink" onClick={() => setOpenNote(a.jobId)}>Add note</button>}

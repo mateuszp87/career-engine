@@ -19,6 +19,13 @@ export const ICONS = {
   bolt: "M13 3 5 13.5h6L10 21l8.5-11H12z",
   pin: "M12 21s6.5-6 6.5-11a6.5 6.5 0 0 0-13 0c0 5 6.5 11 6.5 11zM12 12.5a2.5 2.5 0 1 0 0-5 2.5 2.5 0 0 0 0 5z",
   check: "M5 12.5l4.5 4.5L19 7.5",
+  cash: "M3.5 7h17v10h-17zM12 14.5a2.5 2.5 0 1 0 0-5 2.5 2.5 0 0 0 0 5zM6.5 10v.01M17.5 14v.01",
+  laptop: "M5.5 5.5h13v9.5h-13zM3 18.5h18",
+  cap: "M2.5 9.5 12 5l9.5 4.5L12 14zM6.5 11.5v4.5c1.5 1.5 3.5 2 5.5 2s4-.5 5.5-2v-4.5M21.5 9.5v5",
+  briefcase: "M4 8.5h16v11H4zM9 8.5V6a1 1 0 0 1 1-1h4a1 1 0 0 1 1 1v2.5M4 13.5h16",
+  globe: "M12 21a9 9 0 1 0 0-18 9 9 0 0 0 0 18zM3 12h18M12 3c2.5 2.5 3.5 5.5 3.5 9s-1 6.5-3.5 9c-2.5-2.5-3.5-5.5-3.5-9S9.5 5.5 12 3z",
+  out: "M9 5h10v10M19 5 8 16M5 9v10h10",
+  sliders: "M4 7h9M17 7h3M4 17h3M11 17h9M15 4.5v5M9 14.5v5",
 } as const;
 export type IconName = keyof typeof ICONS;
 
@@ -36,28 +43,28 @@ export function CardTitle({ icon, children, right }: { icon: IconName; children:
   );
 }
 
-// A number with a label and an icon, for the colored header
+// A number with a label and an icon
 export function Stat({ icon, n, label, href }: { icon: IconName; n: ReactNode; label: string; href?: string }) {
   const inner = (
     <>
-      <span className="grid h-9 w-9 shrink-0 place-items-center rounded-xl bg-pop text-pop-ink"><Icon name={icon} className="h-[18px] w-[18px]" /></span>
-      <span className="min-w-0"><span className="tabular block text-[22px] font-bold leading-none">{n}</span><span className="mt-1 block truncate text-[12.5px] opacity-80">{label}</span></span>
+      <span className="icon-chip h-11 w-11 !rounded-xl"><Icon name={icon} className="h-[21px] w-[21px]" /></span>
+      <span className="min-w-0"><span className="display tabular block text-[28px] font-extrabold leading-none tracking-tight">{n}</span><span className="mt-1.5 block truncate text-[14px] font-medium text-muted">{label}</span></span>
     </>
   );
-  return href ? <a href={href} className="tile flex items-center gap-3 p-3 hover:brightness-110">{inner}</a> : <div className="tile flex items-center gap-3 p-3">{inner}</div>;
+  return href ? <a href={href} className="card lift flex items-center gap-3.5 p-4">{inner}</a> : <div className="card flex items-center gap-3.5 p-4">{inner}</div>;
 }
 
-// The colored header every page opens with
+// What every page opens with: a big title, one line under it, and whatever belongs beside or below
 export default function PageHeader({ title, sub, eyebrow, actions, children }: { title: ReactNode; sub?: ReactNode; eyebrow?: ReactNode; actions?: ReactNode; children?: ReactNode }) {
   return (
-    <header className="band -mt-5 mb-6 pb-7 pt-6 lg:-mt-6 lg:pt-8">
-      <div className="flex flex-wrap items-end justify-between gap-3">
+    <header className="mb-6">
+      <div className="flex flex-wrap items-end justify-between gap-x-4 gap-y-3">
         <div className="min-w-0">
-          {eyebrow && <p className="mb-1 text-[13px] font-semibold opacity-80">{eyebrow}</p>}
+          {eyebrow && <p className="mb-1.5 text-[14.5px] font-semibold text-accent">{eyebrow}</p>}
           <h1>{title}</h1>
-          {sub && <p className="mt-1 max-w-2xl text-[14.5px] opacity-80">{sub}</p>}
+          {sub && <p className="mt-2 max-w-2xl text-[16.5px] text-muted">{sub}</p>}
         </div>
-        {actions && <div className="flex flex-wrap items-center gap-2 text-ink">{actions}</div>}
+        {actions && <div className="flex flex-wrap items-center gap-2">{actions}</div>}
       </div>
       {children && <div className="mt-5">{children}</div>}
     </header>

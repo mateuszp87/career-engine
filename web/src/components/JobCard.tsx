@@ -1,6 +1,8 @@
 "use client";
 import Link from "next/link";
 import Logo from "@/components/Logo";
+import { noteApply } from "@/components/ApplyPrompt";
+import { Icon, type IconName } from "@/components/PageHeader";
 import type { PathInfo } from "@/lib/lines";
 import { LEVEL_NAMES } from "@/lib/score";
 import { connectionsAt } from "@/lib/network";
@@ -35,7 +37,7 @@ export function FitRing({ fit, size = 56, label = false }: { fit: number; size?:
         </svg>
         <span className="display tabular absolute inset-0 flex items-center justify-center whitespace-nowrap font-bold" style={{ fontSize: size * 0.27 }}>{fit}<span className="ml-px opacity-70" style={{ fontSize: size * 0.16 }}>%</span></span>
       </div>
-      {label && <span className="text-[10.5px] font-bold" style={{ color }}>{fitLabel(fit)}</span>}
+      {label && <span className="text-[11.5px] font-bold" style={{ color }}>{fitLabel(fit)}</span>}
     </div>
   );
 }
@@ -96,57 +98,96 @@ export function BookmarkIcon({ on }: { on: boolean }) {
   );
 }
 
-export default function JobCard({ job, selected, onSelect }: { job: Scored; info?: PathInfo; selected?: boolean; onSelect?: (j: Scored) => void }) {
+const cap = (t: string) => t.charAt(0).toUpperCase() + t.slice(1);
+const MODE: Record<string, string> = { remote: "Remote", hybrid: "Hybrid", onsite: "On site", "on-site": "On site", in_person: "On site" };
+
+function Info({ icon, children, title }: { icon: IconName; children: React.ReactNode; title?: string }) {
+  return <span className="flex min-w-0 items-center gap-2.5 text-[15.5px]" title={title}><Icon name={icon} className="h-[19px] w-[19px] text-faint" /><span className="truncate">{children}</span></span>;
+}
+
+// The dark panel: the fit score as a ring, a plain label, and the top reasons
+function Match({ fit, reasons }: { fit: number; reasons: string[] }) {
+  const c = 2 * Math.PI * 16;
+  return (
+    <div className="match flex items-center gap-4 px-5 py-3.5 @2xl:w-[216px] @2xl:shrink-0 @2xl:flex-col @2xl:justify-center @2xl:gap-2.5 @2xl:px-4 @2xl:py-5 @2xl:text-center">
+      <div className="relative h-[60px] w-[60px] shrink-0 @2xl:h-[92px] @2xl:w-[92px]" title={`${fit}% fit to your setup`}>
+        <svg viewBox="0 0 40 40" className="h-full w-full -rotate-90">
+          <circle cx="20" cy="20" r="16" fill="none" stroke="currentColor" strokeOpacity=".16" strokeWidth="3.6" />
+          <circle cx="20" cy="20" r="16" fill="none" stroke="var(--pop)" strokeWidth="3.6" strokeDasharray={`${(fit / 100) * c} ${c}`} strokeLinecap="round" />
+        </svg>
+        <span className="display tabular absolute inset-0 grid place-items-center text-[19px] font-extrabold @2xl:text-[28px]">{fit}<span className="sr-only">% fit</span></span>
+      </div>
+      <div className="min-w-0">
+        <div className="display text-[16.5px] font-extrabold tracking-tight @2xl:text-[18px]">{fitLabel(fit)}</div>
+        <ul className="mt-1 space-y-1 text-[13.5px] opacity-85 @2xl:mt-2.5 @2xl:text-left">
+          {reasons.slice(0, 3).map((r, i) => (
+            <li key={r} className={`items-start gap-1.5 ${i ? "hidden @2xl:flex" : "flex"}`}><Icon name="check" className="mt-[3px] h-3.5 w-3.5 text-pop" /><span>{cap(r)}</span></li>
+          ))}
+        </ul>
+      </div>
+    </div>
+  );
+}
+
+// One role, with everything a student decides on: what, where, pay, timing, and how well it fits
+export default function JobCard({ job }: { job: Scored; info?: PathInfo; selected?: boolean; onSelect?: (j: Scored) => void }) {
   const { saved, save } = useSave(job);
   const [conns] = useConnections();
   const known = conns.length ? connectionsAt(job.company, conns).length : 0;
   const deadline = job.closes || job.facts?.deadline?.[0] || "";
   const sponsor = job.facts?.sponsorship?.[0];
   const pay = payOf(job.facts);
-  const where = job.location ? (job.location.length > 40 ? job.location.slice(0, 40) + "…" : job.location) : "";
+  const mode = MODE[(job.facts?.work_mode?.[0] ?? "").toLowerCase()];
+  const where = job.location ? (job.location.length > 44 ? job.location.slice(0, 44) + "…" : job.location) : "";
   const posted = ago(job.firstPosted || (job.posted && job.posted < job.firstSeen ? job.posted : job.firstSeen));
+  const applied = saved && saved.stage !== "Saved";
+  const about = [job.industry, job.size && !/unknown/i.test(job.size) ? job.size : ""].filter(Boolean).join(" · ");
 
-  const open = (e: React.MouseEvent) => {
-    if (!onSelect || e.metaKey || e.ctrlKey || window.matchMedia("(max-width: 1279px)").matches) return;
-    e.preventDefault();
-    onSelect(job);
-  };
-
-  // One row in a list. Click anywhere: preview beside the list on wide screens, the full page elsewhere.
   return (
-    <article className={`group relative flex gap-3 px-4 py-3.5 transition-colors ${selected ? "hover:bg-sunk xl:bg-accent-soft xl:shadow-[inset_3px_0_0_var(--accent)] xl:hover:bg-accent-soft" : "hover:bg-sunk"}`}>
-      <Link href={`/jobs/${job.id}`} onClick={open} aria-label={`${job.title} at ${job.company}`} className="absolute inset-0" />
-      <Logo name={job.company} domain={job.domain} size={44} />
-      <div className="min-w-0 flex-1">
-        <Link href={`/jobs/${job.id}`} onClick={open} className="relative z-[1] block text-[15.5px] font-semibold leading-snug text-ink group-hover:underline group-hover:underline-offset-2">{job.title}</Link>
-        <div className="mt-0.5 text-[14px]">
-          <Link href={`/companies/${job.companySlug}`} className="relative z-[1] hover:underline">{job.company}</Link>
+    <article className="card lift @container overflow-hidden !rounded-[18px]">
+      <div className="flex flex-col @2xl:flex-row">
+        <div className="min-w-0 flex-1 p-5">
+          <div className="flex flex-wrap items-center gap-2">
+            {job.freshness !== "old" && <span className="text-[14px] font-medium text-muted">{posted}</span>}
+            <Freshness job={job} />
+            <ReachBadge reach={job.reach} years={job.years} />
+            <CloseChip deadline={deadline} est={job.closeEst} />
+            {applied && <span className="chip chip-on font-semibold">{saved.stage}</span>}
+          </div>
+
+          <div className="mt-3.5 flex items-start gap-4">
+            <Logo name={job.company} domain={job.domain} size={60} />
+            <div className="min-w-0 flex-1">
+              <Link href={`/jobs/${job.id}`} className="display block text-[21px] font-extrabold leading-tight tracking-tight text-ink hover:text-accent @2xl:text-[23px]">{job.title}</Link>
+              <div className="mt-1 text-[16px]">
+                <Link href={`/companies/${job.companySlug}`} className="font-semibold hover:underline">{job.company}</Link>
+                {about && <span className="text-muted"> · {about}</span>}
+              </div>
+            </div>
+          </div>
+
+          <div className="mt-4 grid grid-cols-1 gap-x-6 gap-y-2.5 @md:grid-cols-2 @4xl:grid-cols-3">
+            {where && <Info icon="pin" title={job.location}>{where}</Info>}
+            {mode && <Info icon="laptop">{mode}</Info>}
+            {job.level && <Info icon="briefcase">{LEVEL_NAMES[job.level]}{job.term ? `, ${job.term}` : ""}</Info>}
+            {pay && <Info icon="cash" title={job.facts.pay_min?.[1]}><b className="font-semibold">{pay}</b></Info>}
+            {job.classYear && <Info icon="cap">Class of {job.classYear}</Info>}
+            {sponsor === "yes" && <Info icon="globe" title={job.facts.sponsorship[1]}>Sponsors visas</Info>}
+            {sponsor === "no" && <Info icon="globe" title={job.facts.sponsorship[1]}>No visa sponsorship</Info>}
+            {known > 0 && <Info icon="people" title="From your LinkedIn connections"><b className="font-semibold text-accent">You know {known} here</b></Info>}
+          </div>
+
+          <div className="mt-5 flex flex-wrap items-center gap-2 border-t border-line pt-4">
+            <button onClick={save} disabled={!!saved} aria-label={saved ? "Saved" : "Save this role"} className={`btn !px-3.5 ${saved ? "!border-transparent !bg-accent-soft !text-accent !opacity-100" : ""}`}>
+              <BookmarkIcon on={!!saved} />{saved ? "Saved" : "Save"}
+            </button>
+            <Link href={`/jobs/${job.id}`} className="btn">Details</Link>
+            {applied
+              ? <Link href="/tracker" className="btn ml-auto">Open in tracker</Link>
+              : <a href={job.url} target="_blank" rel="noopener noreferrer" onClick={() => noteApply(job)} className="btn btn-primary ml-auto !px-5">Apply<Icon name="out" className="h-4 w-4" /></a>}
+          </div>
         </div>
-        <div className="flex flex-wrap gap-x-3 text-[13.5px] text-muted">
-          {where && <span>{where}</span>}
-          {job.level && <span>{LEVEL_NAMES[job.level]}{job.term ? `, ${job.term}` : ""}</span>}
-          {pay && <span className="font-medium text-ink" title={job.facts.pay_min?.[1]}>{pay}</span>}
-        </div>
-        <div className="mt-2 flex flex-wrap items-center gap-1.5">
-          <Freshness job={job} />
-          <ReachBadge reach={job.reach} years={job.years} />
-          <CloseChip deadline={deadline} est={job.closeEst} />
-          {known > 0 && <span className="chip chip-on" title="From your LinkedIn connections">You know {known} here</span>}
-          {job.classYear && <span className="chip">Class of {job.classYear}</span>}
-          {sponsor === "no" && <span className="chip" title={job.facts.sponsorship[1]}>No visa sponsorship</span>}
-          {sponsor === "yes" && <span className="chip" title={job.facts.sponsorship[1]}>Sponsors visas</span>}
-          {job.freshness !== "old" && <span className="text-[12.5px] text-faint">{posted}</span>}
-        </div>
-      </div>
-      <div className="relative z-[1] flex shrink-0 flex-col items-end justify-between">
-        <div className="rounded-lg px-2 py-1 text-center leading-tight" title={`${job.fit}% fit to your setup`} style={{ color: fitColor(job.fit), background: `color-mix(in srgb, ${fitColor(job.fit)} 10%, var(--card))` }}>
-          <div className="tabular text-[15px] font-bold">{job.fit}%</div>
-          <div className="text-[10.5px] font-semibold">{fitLabel(job.fit)}</div>
-        </div>
-        <button onClick={save} aria-label={saved ? "Saved to tracker" : "Save to tracker"} title={saved ? "Saved" : "Save to tracker"}
-          className={`-mb-1 -mr-1.5 grid h-8 w-8 place-items-center rounded-full ${saved ? "text-accent" : "text-faint hover:bg-line hover:text-ink"}`}>
-          <BookmarkIcon on={!!saved} />
-        </button>
+        <Match fit={job.fit} reasons={job.reasons ?? []} />
       </div>
     </article>
   );

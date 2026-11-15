@@ -3,6 +3,8 @@ import Home from "./Home";
 
 const SHOWCASE = ["stripe", "ramp", "coinbase", "notion", "databricks", "anthropic", "robinhood", "blackstone", "jane-street", "figma", "airbnb", "palantir", "plaid", "doordash", "snowflake", "openai", "nvidia", "point72", "brex", "scale-ai", "perplexity", "duolingo", "mercury", "roblox"];
 
+const daysAgo = (n: number) => new Date(Date.now() - n * 86400000).toISOString().slice(0, 10);
+
 export default function Page() {
   const adj = Object.fromEntries(paths().map((p) => [p.id, p.adjacent]));
   const c = companies();
@@ -35,7 +37,7 @@ export default function Page() {
   const fields = FIELDS.map(([name, fams, q, icon]) => ({ name, q, icon, open: all.filter((j) => j.paths.some((x) => fams.includes(fam[x]))).length }))
     .filter((f) => f.open > 0).sort((x, y) => y.open - x.open).slice(0, 12);
   // Hiring this week: companies with the most roles first seen in the last 7 days
-  const weekAgo = new Date(Date.now() - 7 * 86400000).toISOString().slice(0, 10);
+  const weekAgo = daysAgo(7);
   const freshBy = new Map<string, number>(), openBy = new Map<string, number>();
   for (const j of all) {
     openBy.set(j.companySlug, (openBy.get(j.companySlug) ?? 0) + 1);

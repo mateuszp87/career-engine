@@ -1,12 +1,16 @@
 "use client";
-import PageHeader from "@/components/PageHeader";
+import PageHeader, { Icon } from "@/components/PageHeader";
+import Logo from "@/components/Logo";
+import { CloseChip, daysLeft } from "@/components/JobCard";
+import { noteApply, useMarkApplied } from "@/components/ApplyPrompt";
+import { useDomains } from "@/lib/useDomains";
 import EmailUpdates from "@/components/EmailUpdates";
 import Link from "next/link";
 import { useEffect, useState } from "react";
 import SplitList from "@/components/SplitList";
 import { useSearch } from "@/components/useSearch";
 import type { PathInfo } from "@/lib/lines";
-import { today, usePrevSeen, useProfile, useSeen } from "@/lib/store";
+import { today, useApps, usePrevSeen, useProfile, useSeen, type Application } from "@/lib/store";
 import { REACH, type Reach } from "@/lib/types";
 
 const GROUP_HELP: Record<string, string> = {
@@ -15,14 +19,19 @@ const GROUP_HELP: Record<string, string> = {
   "Worth a look": "Paths right next to yours. People move between these all the time.",
   "Your companies": "Companies you follow, outside your paths.",
 };
+type View = "rec" | "saved" | "applied";
 const REACH_COLOR: Record<Reach, string> = { student: "var(--good)", open: "var(--sky)", stretch: "var(--warn)", reach: "var(--bad)" };
 
-export default function Feed({ info, asOf }: { info: PathInfo; asOf: string }) {
+export default function Feed({ asOf }: { info?: PathInfo; asOf: string }) {
   const [profile, , ready] = useProfile();
   const [seen, setSeen] = useSeen();
   const [since, setSince] = usePrevSeen();
   const [reach, setReach] = useState<Reach[]>(["student", "open", "stretch"]);
   const [tab, setTab] = useState(0);
+  const [view, setView] = useState<View>("rec");
+  const [apps] = useApps();
+  const domains = useDomains();
+  const markApplied = useMarkApplied();
   const { res, loading, error } = useSearch(
     { profile, mode: "feed", filters: { levels: profile?.levels ?? [], reach, hideNoSponsor: false } },
     ready && !!profile,
@@ -47,51 +56,146 @@ export default function Feed({ info, asOf }: { info: PathInfo; asOf: string }) {
 
   const groups = res?.groups?.filter((g) => g.rows.length) ?? [];
   const g = groups[Math.min(tab, Math.max(groups.length - 1, 0))];
-  const fresh = since ? (res?.groups ?? []).flatMap((x) => x.rows).filter((j) => j.firstSeen > since).length : 0;
+  const all = (res?.groups ?? []).flatMap((x) => x.rows);
+  const fresh = since ? all.filter((j) => j.firstSeen > since).length : 0;
+  const total = (res?.groups ?? []).reduce((n, x) => n + x.count, 0);
+  const saved = apps.filter((a) => a.stage === "Saved").sort((a, b) => (a.closes || "9").localeCompare(b.closes || "9") || b.savedOn.localeCompare(a.savedOn));
+  const applied = apps.filter((a) => a.stage !== "Saved").sort((a, b) => (b.appliedOn || b.savedOn).localeCompare(a.appliedOn || a.savedOn));
+  const soon = saved.filter((a) => a.closes && a.closes >= today()).slice(0, 4);
+  const TABS: [View, string, number, "star" | "bookmark" | "send"][] = [["rec", "Recommended", total, "star"], ["saved", "Saved", saved.length, "bookmark"], ["applied", "Applied", applied.length, "send"]];
 
   return (
-    <div className="space-y-4">
-      <div className="-mb-4"><PageHeader title="Recommended for you"
-        sub={<>Ranked by fit to your paths, cities, and class. Updated {asOf}.{fresh > 0 && <b className="ml-1 font-semibold">{fresh} new since you last looked.</b>}</>}
-        actions={
+    <div>
+      <PageHeader title="Jobs"
+        sub={<>Ranked by fit to your paths, cities, and class. Updated {/^\d{4}-/.test(asOf) ? new Date(`${asOf.slice(0, 10)}T12:00`).toLocaleDateString("en-US", { month: "short", day: "numeric" }) : asOf}.{fresh > 0 && <b className="ml-1 font-semibold text-ink">{fresh} new since you last looked.</b>}</>} />
+
+      <div className="mb-5 flex flex-wrap items-center justify-between gap-3">
+        <div className="tabbar max-w-full overflow-x-auto" role="tablist" aria-label="Jobs">
+          {TABS.map(([v, label, n, icon]) => (
+            <button key={v} role="tab" aria-selected={view === v} onClick={() => setView(v)}>
+              <Icon name={icon} className="hidden h-[18px] w-[18px] sm:block" />{label}{n > 0 && <span className="tabular text-[13.5px] font-semibold opacity-70">{n.toLocaleString()}</span>}
+            </button>
+          ))}
+        </div>
+        {view === "rec" && (
           <div className="flex flex-wrap gap-1.5" role="group" aria-label="Experience level">
             {(Object.keys(REACH) as Reach[]).map((r) => {
               const on = reach.includes(r);
               return (
                 <button key={r} title={REACH[r].help} aria-pressed={on} onClick={() => setReach(on ? reach.filter((x) => x !== r) : [...reach, r])}
-                  className="chip !border-transparent !px-3 !py-1 !text-[13px]" style={on ? { color: "var(--ink)" } : { opacity: 0.6 }}>
-                  <span className="h-1.5 w-1.5 rounded-full" style={{ background: REACH_COLOR[r] }} />{REACH[r].label}
+                  className={`chip !text-[14px] ${on ? "!border-ink/25 !text-ink" : "opacity-60"}`}>
+                  <span className="h-2 w-2 rounded-full" style={{ background: REACH_COLOR[r] }} />{REACH[r].label}
                 </button>
               );
             })}
           </div>
-        } /></div>
+        )}
+      </div>
 
-      <EmailUpdates compact />
-      {error && <div className="card p-4 text-bad">{error}</div>}
-      {loading && !res && <div className="space-y-3">{[0, 1, 2, 3].map((i) => <div key={i} className="card h-28 animate-pulse" />)}</div>}
-
-      {groups.length > 0 && (
-        <>
-          <nav className="flex gap-1 overflow-x-auto border-b border-line" aria-label="Feed groups">
-            {groups.map((x, i) => (
-              <button key={x.name} onClick={() => setTab(i)}
-                className={`-mb-px shrink-0 border-b-2 px-3 py-2 text-[14px] font-semibold ${g?.name === x.name ? "border-ink text-ink" : "border-transparent text-muted hover:text-ink"}`}>
-                {x.name} <span className="tabular font-normal text-faint">{x.count}</span>
-              </button>
-            ))}
-          </nav>
-          {g && (
-            <section className="space-y-3">
-              <p className="text-sm text-muted">{GROUP_HELP[g.name]}{g.count > g.rows.length && <> Showing the top {g.rows.length}. <Link href="/search" className="link">Search all {g.count}</Link></>}</p>
-              <SplitList key={g.name} rows={g.rows} info={info} />
-            </section>
+      <div className="grid items-start gap-6 xl:grid-cols-[minmax(0,1fr)_320px]">
+        <div className="min-w-0 space-y-4">
+          {view === "rec" && (
+            <>
+              {error && <div className="card p-4 text-bad">{error}</div>}
+              {loading && !res && <div className="space-y-4">{[0, 1, 2].map((i) => <div key={i} className="card h-56 animate-pulse" />)}</div>}
+              {groups.length > 0 && (
+                <>
+                  <nav className="flex gap-2 overflow-x-auto" aria-label="Match groups">
+                    {groups.map((x, i) => (
+                      <button key={x.name} onClick={() => setTab(i)} aria-pressed={g?.name === x.name} className={`chip shrink-0 !px-3.5 !py-1.5 !text-[14.5px] !font-semibold ${g?.name === x.name ? "chip-on" : ""}`}>
+                        {x.name} <span className="tabular font-normal opacity-70">{x.count.toLocaleString()}</span>
+                      </button>
+                    ))}
+                  </nav>
+                  {g && (
+                    <>
+                      <p className="text-[15px] text-muted">{GROUP_HELP[g.name]}{g.count > g.rows.length && <> Showing the top {g.rows.length}. <Link href="/search" className="link">Search all {g.count.toLocaleString()}</Link></>}</p>
+                      <SplitList key={g.name} rows={g.rows} />
+                    </>
+                  )}
+                </>
+              )}
+              {res && !groups.length && (
+                <div className="panel p-8 text-center text-muted">Nothing matches yet. Add a path or a city in <Link className="link" href="/onboarding">your preferences</Link>, or turn on Stretch above.</div>
+              )}
+            </>
           )}
-        </>
-      )}
-      {res && !groups.length && (
-        <div className="panel p-8 text-center text-muted">Nothing matches yet. Add a path or a city in <Link className="link" href="/onboarding">your setup</Link>, or turn on Stretch above.</div>
-      )}
+
+          {view === "saved" && (saved.length ? saved.map((a) => <AppCard key={a.jobId} a={a} domain={domains[a.company]} onApplied={() => markApplied(a.jobId)} />) : (
+            <Empty icon="bookmark" title="Nothing saved yet" text="Save a role and it lands here with its deadline on your calendar. Opening a posting to apply saves it too." action={<button className="btn btn-primary" onClick={() => setView("rec")}>See recommended roles</button>} />
+          ))}
+
+          {view === "applied" && (applied.length ? applied.map((a) => <AppCard key={a.jobId} a={a} domain={domains[a.company]} />) : (
+            <Empty icon="send" title="No applications yet" text="When you come back from a company's site, we ask if you applied. Say yes and the role moves here." action={<button className="btn btn-primary" onClick={() => setView(saved.length ? "saved" : "rec")}>{saved.length ? "Go to saved roles" : "See recommended roles"}</button>} />
+          ))}
+        </div>
+
+        <aside className="hidden space-y-5 xl:block">
+          <section className="panel p-5">
+            <h3 className="flex items-center gap-2.5"><span className="icon-chip h-9 w-9"><Icon name="clock" className="h-[18px] w-[18px]" /></span>Closing soon</h3>
+            {soon.length ? (
+              <ul className="mt-3 space-y-3">
+                {soon.map((a) => (
+                  <li key={a.jobId} className="flex items-center gap-3">
+                    <Logo name={a.company} domain={domains[a.company]} size={40} />
+                    <div className="min-w-0 flex-1"><div className="truncate text-[15px] font-semibold">{a.title}</div><div className="truncate text-[14px] text-muted">{a.company}</div></div>
+                    <span className="tabular shrink-0 text-[14px] font-bold text-bad">{Math.max(0, daysLeft(a.closes) ?? 0)}d</span>
+                  </li>
+                ))}
+              </ul>
+            ) : <p className="mt-2 text-[15px] text-muted">Saved roles with a deadline show up here, soonest first.</p>}
+            {saved.length > 0 && <button className="link mt-3 text-[15px]" onClick={() => setView("saved")}>All {saved.length} saved</button>}
+          </section>
+          <EmailUpdates compact />
+          <section className="panel p-5">
+            <h3 className="flex items-center gap-2.5"><span className="icon-chip h-9 w-9"><Icon name="calendar" className="h-[18px] w-[18px]" /></span>Work blocks</h3>
+            <p className="mt-2 text-[15px] text-muted">Get calendar invites for a few short sessions a week to apply and follow up.</p>
+            <Link href="/calendar#work-blocks" className="btn mt-3 w-full">Set up work blocks</Link>
+          </section>
+        </aside>
+      </div>
     </div>
+  );
+}
+
+function Empty({ icon, title, text, action }: { icon: "bookmark" | "send"; title: string; text: string; action: React.ReactNode }) {
+  return (
+    <div className="panel grid place-items-center gap-3 px-6 py-14 text-center">
+      <span className="icon-chip h-14 w-14 !rounded-2xl"><Icon name={icon} className="h-7 w-7" /></span>
+      <h2>{title}</h2>
+      <p className="max-w-md text-muted">{text}</p>
+      {action}
+    </div>
+  );
+}
+
+const STAGE_COLOR: Record<string, string> = { Saved: "var(--muted)", Applied: "var(--accent)", "Online assessment": "var(--sky)", Interviewing: "var(--warn)", Offer: "var(--good)", Closed: "var(--faint)" };
+const short = (d: string) => new Date(`${d}T12:00`).toLocaleDateString("en-US", { month: "short", day: "numeric" });
+
+// A saved or applied role. We only kept the basics when it was saved, so this card is lighter than a recommended one.
+function AppCard({ a, domain, onApplied }: { a: Application; domain?: string; onApplied?: () => void }) {
+  const ours = !a.jobId.startsWith("ext-") && !a.jobId.startsWith("mail-");
+  const title = <span className="display text-[20px] font-extrabold leading-tight tracking-tight">{a.title}</span>;
+  return (
+    <article className="card lift flex flex-wrap items-center gap-x-4 gap-y-3 !rounded-[18px] p-5">
+      <Logo name={a.company} domain={domain} size={56} />
+      <div className="min-w-0 flex-1 basis-60">
+        {ours ? <Link href={`/jobs/${a.jobId}`} className="hover:text-accent">{title}</Link> : title}
+        <div className="mt-0.5 text-[16px] font-semibold">{a.company}</div>
+        <div className="mt-2 flex flex-wrap items-center gap-2">
+          <span className="chip font-semibold" style={{ color: STAGE_COLOR[a.stage], background: `color-mix(in srgb, ${STAGE_COLOR[a.stage]} 10%, var(--card))` }}>{a.stage}</span>
+          <span className="text-[14px] text-muted">{a.appliedOn ? `Applied ${short(a.appliedOn)}` : `Saved ${short(a.savedOn)}`}</span>
+          {a.stage === "Saved" && <CloseChip deadline={a.closes} est={a.est} />}
+        </div>
+      </div>
+      <div className="flex gap-2">
+        {a.stage === "Saved" ? (
+          <>
+            <button className="btn" onClick={onApplied}><Icon name="check" className="h-4 w-4" />I applied</button>
+            {a.url && <a href={a.url} target="_blank" rel="noopener noreferrer" onClick={() => noteApply({ id: a.jobId, company: a.company, title: a.title, url: a.url, closes: a.closes, domain })} className="btn btn-primary !px-5">Apply<Icon name="out" className="h-4 w-4" /></a>}
+          </>
+        ) : <Link href="/tracker" className="btn">Update in tracker</Link>}
+      </div>
+    </article>
   );
 }

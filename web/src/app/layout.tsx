@@ -6,6 +6,7 @@ import Link from "next/link";
 import { Analytics } from "@vercel/analytics/next";
 import ErrorReporter from "@/components/ErrorReporter";
 import SchoolTheme from "@/components/SchoolTheme";
+import ApplyPrompt from "@/components/ApplyPrompt";
 
 // Applies saved school colors before the page paints, so there is no flash of the default colors
 const THEME_BOOT = `try{var c=localStorage.getItem("ce.themecss");if(c){var s=document.createElement("style");s.id="school-theme";s.textContent=c;document.head.appendChild(s)}}catch(e){}`;
@@ -20,7 +21,7 @@ export const metadata: Metadata = {
   icons: { apple: "/apple-touch-icon.png" },
   appleWebApp: { capable: true, title: "GradRise", statusBarStyle: "default" },
 };
-export const viewport: Viewport = { themeColor: "#14296b", width: "device-width", initialScale: 1 };
+export const viewport: Viewport = { themeColor: "#101d4d", width: "device-width", initialScale: 1 };
 
 export default function RootLayout({ children }: LayoutProps<"/">) {
   return (
@@ -32,15 +33,16 @@ export default function RootLayout({ children }: LayoutProps<"/">) {
         <ErrorReporter />
         <Analytics />
         <Nav />
-        <main className="mx-auto w-full min-w-0 max-w-[1240px] px-4 pb-24 pt-5 sm:px-6 lg:pb-12 lg:pt-6">
+        <ApplyPrompt />
+        <main className="min-w-0 lg:peer-data-[side]:pl-[256px]"><div className="mx-auto w-full min-w-0 max-w-[1240px] px-4 pb-24 pt-5 sm:px-6 lg:px-9 lg:pb-12 lg:pt-8">
           {children}
-          <footer className="mt-16 flex flex-wrap gap-x-5 gap-y-1 border-t border-line pt-5 text-[13px] text-muted">
+          <footer className="mt-16 flex flex-wrap gap-x-5 gap-y-1 border-t border-line pt-5 text-[14px] text-muted">
             <span>GradRise</span>
             <Link href="/privacy" className="hover:text-ink">Privacy</Link>
             <Link href="/terms" className="hover:text-ink">Terms</Link>
             <a href="mailto:hello@gradrise.app" className="hover:text-ink">hello@gradrise.app</a>
           </footer>
-        </main>
+        </div></main>
       </body>
     </html>
   );

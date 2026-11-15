@@ -31,7 +31,7 @@ function Choice({ on, onClick, title, sub }: { on: boolean; onClick: () => void;
       <span className={`mt-0.5 grid h-5 w-5 shrink-0 place-items-center rounded-full border ${on ? "border-accent bg-accent text-[var(--accent-ink)]" : "border-faint"}`}>
         {on && <svg viewBox="0 0 24 24" className="h-3 w-3" fill="none" stroke="currentColor" strokeWidth="3.5" strokeLinecap="round" strokeLinejoin="round"><path d="M5 12.5l4.5 4.5L19 7.5" /></svg>}
       </span>
-      <span><span className="block font-semibold">{title}</span>{sub && <span className="block text-[13px] text-muted">{sub}</span>}</span>
+      <span><span className="block font-semibold">{title}</span>{sub && <span className="block text-[14px] text-muted">{sub}</span>}</span>
     </button>
   );
 }
@@ -107,23 +107,23 @@ function Form({ paths, companyNames, industries, saved, setSaved }: Props & { sa
     <div className="mx-auto grid max-w-5xl gap-6 lg:grid-cols-[250px_minmax(0,1fr)]">
       <aside className="lg:sticky lg:top-[80px] lg:self-start">
         <h1 className="!text-[22px]">{saved ? "Your profile" : "Create your profile"}</h1>
-        <p className="mt-1 text-[13.5px] text-muted">Takes about two minutes. Your matches, fit scores and calendar are based on it.</p>
+        <p className="mt-1 text-[14.5px] text-muted">Takes about two minutes. Your matches, fit scores and calendar are based on it.</p>
         <ol className="mt-4 flex gap-1.5 lg:flex-col lg:gap-1">
           {STEPS.map(([t, sub], i) => (
             <li key={t} className="flex-1">
               <button type="button" onClick={() => setStep(i)} aria-current={step === i ? "step" : undefined}
                 className={`flex w-full items-start gap-3 rounded-xl p-2 text-left lg:p-2.5 ${step === i ? "bg-card shadow-[var(--shadow)] ring-1 ring-line" : "hover:bg-card/60"}`}>
-                <span className={`grid h-7 w-7 shrink-0 place-items-center rounded-full text-[13px] font-bold ${done[i] ? "bg-accent text-[var(--accent-ink)]" : step === i ? "bg-ink text-card" : "bg-line text-muted"}`}>
+                <span className={`grid h-7 w-7 shrink-0 place-items-center rounded-full text-[14px] font-bold ${done[i] ? "bg-accent text-[var(--accent-ink)]" : step === i ? "bg-ink text-card" : "bg-line text-muted"}`}>
                   {done[i] ? <svg viewBox="0 0 24 24" className="h-3.5 w-3.5" fill="none" stroke="currentColor" strokeWidth="3.5" strokeLinecap="round" strokeLinejoin="round"><path d="M5 12.5l4.5 4.5L19 7.5" /></svg> : i + 1}
                 </span>
-                <span className="hidden min-w-0 lg:block"><span className="block text-[14px] font-semibold">{t}</span><span className="block text-[12.5px] text-muted">{sub}</span></span>
+                <span className="hidden min-w-0 lg:block"><span className="block text-[15px] font-semibold">{t}</span><span className="block text-[13.5px] text-muted">{sub}</span></span>
               </button>
             </li>
           ))}
         </ol>
         {colors && p.schoolColors !== false && (
           <div className="mt-4 hidden overflow-hidden rounded-xl lg:block">
-            <div className="bg-brand px-3.5 py-3 text-[13px] font-semibold text-brand-ink">GradRise now wears {p.school} colors.</div>
+            <div className="bg-brand px-3.5 py-3 text-[14px] font-semibold text-brand-ink">GradRise now wears {p.school} colors.</div>
             <div className="h-1.5 bg-pop" />
           </div>
         )}
@@ -131,7 +131,7 @@ function Form({ paths, companyNames, industries, saved, setSaved }: Props & { sa
 
       <div className="min-w-0 space-y-4">
         <div className="panel p-5 sm:p-7">
-          <p className="text-[13px] font-semibold text-muted">Step {step + 1} of {STEPS.length}</p>
+          <p className="text-[14px] font-semibold text-muted">Step {step + 1} of {STEPS.length}</p>
           <h2 className="!text-[24px]">{STEPS[step][0]}</h2>
 
           {step === 0 && (
@@ -153,7 +153,7 @@ function Form({ paths, companyNames, industries, saved, setSaved }: Props & { sa
               <div className="space-y-2"><span className="label">When do you graduate?</span>
                 <div className="grid grid-cols-5 gap-2">
                   {YEARS.map((y) => <button key={y} type="button" aria-pressed={p.classYear === y} onClick={() => setP({ ...p, classYear: y })}
-                    className={`tabular rounded-xl border py-2.5 text-[15px] font-semibold ${p.classYear === y ? "border-accent bg-accent text-[var(--accent-ink)]" : "border-line bg-card hover:border-faint"}`}>{y}</button>)}
+                    className={`tabular rounded-xl border py-2.5 text-[16px] font-semibold ${p.classYear === y ? "border-accent bg-accent text-[var(--accent-ink)]" : "border-line bg-card hover:border-faint"}`}>{y}</button>)}
                 </div></div>
               <div className="space-y-2"><span className="label">What are you looking for?</span>
                 <div className="grid gap-2 sm:grid-cols-3">
@@ -167,7 +167,7 @@ function Form({ paths, companyNames, industries, saved, setSaved }: Props & { sa
             <div className="mt-5 space-y-6">
               <div className="space-y-2">
                 <span className="label">Your major</span>
-                <p className="text-[13.5px] text-muted">Any major works. We pre-pick the paths people with your major usually start in, and you can change them.</p>
+                <p className="text-[14.5px] text-muted">Any major works. We pre-pick the paths people with your major usually start in, and you can change them.</p>
                 <div className="relative">
                   <input className="input !py-2.5" placeholder="Type your major: mechanical engineering, psychology, finance…" value={majorQ} onChange={(e) => setMajorQ(e.target.value)}
                     onKeyDown={(e) => { if (e.key === "Enter" && majorHits[0]) { e.preventDefault(); addMajor(majorHits[0]); } }} aria-label="Major" />
@@ -183,7 +183,7 @@ function Form({ paths, companyNames, industries, saved, setSaved }: Props & { sa
 
               <div className="space-y-3">
                 <div className="flex items-end justify-between gap-3">
-                  <div><span className="label">Career paths</span><p className="text-[13.5px] text-muted">Pick 2 to 8. Open a field to see its paths.</p></div>
+                  <div><span className="label">Career paths</span><p className="text-[14.5px] text-muted">Pick 2 to 8. Open a field to see its paths.</p></div>
                   <span className="tabular text-sm font-semibold text-accent">{p.paths.length} picked</span>
                 </div>
                 {p.paths.length > 0 && (
@@ -219,9 +219,9 @@ function Form({ paths, companyNames, industries, saved, setSaved }: Props & { sa
               <div className="space-y-2"><span className="label">Cities you&apos;d work in</span>
                 <div className="grid grid-cols-2 gap-2 sm:grid-cols-3 md:grid-cols-4">
                   {Object.keys(CITIES).map((c) => <button key={c} type="button" aria-pressed={p.cities.includes(c)} onClick={() => flip("cities", c)}
-                    className={`rounded-xl border px-3 py-2.5 text-left text-[14px] font-medium ${p.cities.includes(c) ? "border-accent bg-accent-soft font-semibold text-accent" : "border-line bg-card hover:border-faint"}`}>{c}</button>)}
+                    className={`rounded-xl border px-3 py-2.5 text-left text-[15px] font-medium ${p.cities.includes(c) ? "border-accent bg-accent-soft font-semibold text-accent" : "border-line bg-card hover:border-faint"}`}>{c}</button>)}
                 </div>
-                <p className="text-[13px] text-muted">Somewhere else? You can search any city or state from the Search page.</p></div>
+                <p className="text-[14px] text-muted">Somewhere else? You can search any city or state from the Search page.</p></div>
               <div className="grid gap-2 sm:grid-cols-2">
                 <Choice on={p.remoteOk} onClick={() => setP({ ...p, remoteOk: !p.remoteOk })} title="Remote is fine" sub="Include roles you can do from anywhere" />
                 <Choice on={p.needsSponsorship} onClick={() => setP({ ...p, needsSponsorship: !p.needsSponsorship })} title="I'll need visa sponsorship" sub="F-1, OPT or H-1B. Roles that say no drop in your feed" />
@@ -231,7 +231,7 @@ function Form({ paths, companyNames, industries, saved, setSaved }: Props & { sa
 
           {step === 3 && (
             <div className="mt-5 space-y-6">
-              <p className="text-[13.5px] text-muted">All optional. Skip it and come back any time.</p>
+              <p className="text-[14.5px] text-muted">All optional. Skip it and come back any time.</p>
               <ResumeCard p={p} setP={setP} paths={paths} />
               <div className="space-y-2"><span className="label">Industries you like</span>
                 <div className="flex flex-wrap gap-2">{industries.map((c) => <Toggle key={c} on={p.industries.includes(c)} onClick={() => flip("industries", c)}>{c}</Toggle>)}</div></div>

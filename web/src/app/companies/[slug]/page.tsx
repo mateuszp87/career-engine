@@ -49,7 +49,7 @@ function Timeline({ name, rows }: { name: string; rows: [string, number, number,
               {r[2] > 0 && <div style={{ flex: r[2], background: "var(--good)" }} />}
               {r[3] > 0 && <div style={{ flex: r[3], background: "var(--warn)" }} />}
             </div>
-            <span className="text-[10.5px] text-muted">{monthName(r[0])}</span>
+            <span className="text-[11.5px] text-muted">{monthName(r[0])}</span>
           </div>
         ))}
       </div>

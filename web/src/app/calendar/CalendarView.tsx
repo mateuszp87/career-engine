@@ -136,11 +136,11 @@ function Month({ items, month, setMonth }: { items: CalItem[]; month: string; se
               <div className={`mb-1 inline-grid h-6 w-6 place-items-center rounded-full text-xs font-semibold ${d === t ? "bg-accent text-white" : ""}`}>{Number(d.slice(8))}</div>
               <div className="space-y-0.5">
                 {list.slice(0, 3).map((i) => (
-                  <div key={i.id} title={i.title} className="truncate rounded px-1.5 py-0.5 text-[11px] font-medium" style={{ background: `color-mix(in srgb, ${KIND[i.kind].color} 14%, var(--card))`, color: KIND[i.kind].color }}>
+                  <div key={i.id} title={i.title} className="truncate rounded px-1.5 py-0.5 text-[12px] font-medium" style={{ background: `color-mix(in srgb, ${KIND[i.kind].color} 14%, var(--card))`, color: KIND[i.kind].color }}>
                     {i.jobId ? <Link href={`/jobs/${i.jobId}`}>{i.title}</Link> : i.title}
                   </div>
                 ))}
-                {list.length > 3 && <div className="px-1 text-[11px] text-muted">+{list.length - 3} more</div>}
+                {list.length > 3 && <div className="px-1 text-[12px] text-muted">+{list.length - 3} more</div>}
               </div>
             </div>
           );
@@ -176,7 +176,7 @@ export default function CalendarView({ seasons, pathNames }: { seasons: Season[]
 
   return (
     <div className="space-y-5">
-      <div className="-mb-5"><PageHeader title="Calendar" sub="Deadlines, apply days, follow-ups, and when to network for your paths, timed to your class."
+      <div><PageHeader title="Calendar" sub="Deadlines, apply days, follow-ups, and when to network for your paths, timed to your class."
         actions={<>
           <div className="flex rounded-xl border border-line bg-card p-0.5">{(["month", "list"] as const).map((v) => <button key={v} onClick={() => setView(v)} className={`rounded-lg px-3 py-1.5 text-sm font-semibold capitalize ${view === v ? "bg-accent-soft text-accent" : "text-muted"}`}>{v}</button>)}</div>
           <button className="btn" onClick={download}>Download .ics</button>

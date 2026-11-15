@@ -160,7 +160,7 @@ export function InboxScan() {
           <div className="font-semibold">Or forward job emails to your GradRise address</div>
           <p className="mt-0.5 text-muted">Works with any email, including school Outlook. Forward an interview invite, assessment link, or decision here and your tracker updates next time you open it.</p>
           <div className="mt-2 flex flex-wrap items-center gap-2">
-            <code className="rounded-lg bg-sunk px-2 py-1 text-[13px]">{fwd}</code>
+            <code className="rounded-lg bg-sunk px-2 py-1 text-[14px]">{fwd}</code>
             <button className="btn !py-1 !text-xs" onClick={() => { navigator.clipboard?.writeText(fwd); setCopied(true); setTimeout(() => setCopied(false), 1500); }}>{copied ? "Copied" : "Copy"}</button>
           </div>
         </div>

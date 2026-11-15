@@ -1,6 +1,7 @@
 "use client";
 import Link from "next/link";
 import { useMemo, useState } from "react";
+import { noteApply } from "@/components/ApplyPrompt";
 import Logo from "@/components/Logo";
 import ExperienceMatch from "@/components/ExperienceMatch";
 import { CloseChip, FitRing, ReachBadge, payOf } from "@/components/JobCard";
@@ -82,7 +83,7 @@ export default function JobView({ job, company, description, paths, seasons }: {
           <div className="mt-3 flex gap-4">
             <div className="min-w-0 flex-1">
               <h1 className="!text-[clamp(1.35rem,1.1rem+1vw,1.75rem)]">{job.title}</h1>
-              <div className="mt-1 flex flex-wrap gap-x-3 text-[15px] text-muted"><Link href={`/companies/${job.companySlug}`} className="font-medium text-ink hover:underline">{job.company}</Link><span>{job.location || "Location not listed"}</span></div>
+              <div className="mt-1 flex flex-wrap gap-x-3 text-[16px] text-muted"><Link href={`/companies/${job.companySlug}`} className="font-medium text-ink hover:underline">{job.company}</Link><span>{job.location || "Location not listed"}</span></div>
               <div className="mt-2 flex flex-wrap gap-1.5">
                 <ReachBadge reach={job.reach} years={job.years} />
                 {job.level && <span className="chip">{LEVEL_NAMES[job.level]}{job.term ? `, ${job.term}` : ""}</span>}
@@ -94,7 +95,7 @@ export default function JobView({ job, company, description, paths, seasons }: {
           </div>
           <div className="mt-4 flex flex-wrap items-center gap-2">
             <span className="order-last ml-auto hidden sm:block"><FitRing fit={s.fit} size={58} label /></span>
-            <a href={job.url} target="_blank" rel="noopener noreferrer" className="btn btn-primary">Apply on {job.company}&apos;s site ↗</a>
+            <a href={job.url} target="_blank" rel="noopener noreferrer" onClick={() => noteApply(job)} className="btn btn-primary">Apply on {job.company}&apos;s site ↗</a>
             <button className="btn" onClick={save} disabled={!!app}>{app ? `In tracker: ${app.stage}` : "Save to tracker"}</button>
             {app?.stage !== "Applied" && <button className="btn" onClick={applied}>I applied</button>}
           </div>
@@ -131,7 +132,7 @@ export default function JobView({ job, company, description, paths, seasons }: {
         <div className="panel p-5">
           <h2>The posting</h2>
           {description ? (
-            <div className="mt-3 max-w-[74ch] whitespace-pre-line text-[14.5px] leading-relaxed">{description}</div>
+            <div className="mt-3 max-w-[74ch] whitespace-pre-line text-[15.5px] leading-relaxed">{description}</div>
           ) : (
             <p className="mt-2 text-sm text-muted">We don&apos;t have the full text for this one. <a className="text-accent" href={job.url} target="_blank" rel="noopener noreferrer">Read it on {job.company}&apos;s site ↗</a></p>
           )}
