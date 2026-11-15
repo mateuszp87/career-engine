@@ -1187,7 +1187,7 @@ Attain,,Startups & Venture-Backed Tech,"software_eng, data_science, legal, corp_
 Capital Technology Group,,Startups & Venture-Backed Tech,"software_eng, people_hr, program_mgmt, bizops",Greenhouse,capitaltg
 Cockroach Labs,,Enterprise Software,"account_exec, revops, fpa, eng_other",Greenhouse,cockroachlabs
 idea.ai,,AI,"social_content, customer_ops, corp_accounting, brand_marketing",Greenhouse,creativefabrica
-31st Union,,Startups & Venture-Backed Tech,"eng_other, product_design",Greenhouse,31stunion
+31st Union,,Gaming,"eng_other, product_design",Greenhouse,31stunion
 ApartmentIQ,,Startups & Venture-Backed Tech,"software_eng, product_mgmt, account_exec, data_science",Greenhouse,apartmentiq
 Bishop Fox,,Cybersecurity,"account_exec, mgmt_consulting, software_eng, brand_marketing",Greenhouse,bishopfox
 Bobbie,,Startups & Venture-Backed Tech,"ops_supply_chain, product_design",Greenhouse,bobbie
@@ -1281,7 +1281,7 @@ Acciona,,Startups & Venture-Backed Tech,"civil_eng, mech_eng, people_hr, program
 Hntb,,Startups & Venture-Backed Tech,"eng_other, civil_eng, program_mgmt, social_content",Workday,hntb.wd5.myworkdayjobs.com/hntb/HNTB_Careers
 Denverhealth,,Healthcare & Life Sciences,"healthcare_clinical, healthcare_admin",Workday,denverhealth.wd1.myworkdayjobs.com/denverhealth/DHHA-Main
 Itw,,Industrials & Manufacturing,"eng_other, chem_eng, manufacturing_eng, brand_marketing",Workday,itw.wd5.myworkdayjobs.com/itw/external
-Fis,,Startups & Venture-Backed Tech,"customer_success, gtm_strategy, eng_other, hr_consulting",Workday,fis.wd5.myworkdayjobs.com/fis/SearchJobs
+Fis,,Fintech & Payments,"customer_success, gtm_strategy, eng_other, hr_consulting",Workday,fis.wd5.myworkdayjobs.com/fis/SearchJobs
 Globusmedical,,Healthcare & Life Sciences,"eng_other, software_eng, manufacturing_eng, product_mgmt",Workday,globusmedical.wd5.myworkdayjobs.com/globusmedical/GMED_Careers
 Humana,,Startups & Venture-Backed Tech,"healthcare_clinical, eng_other, psych_social",Workday,humana.wd5.myworkdayjobs.com/humana/CenterWell_External_Career_Site
 Nvent,,Industrials & Manufacturing,"eng_other, people_hr, solutions_eng, merchandising",Workday,nvent.wd5.myworkdayjobs.com/nvent/nVent
@@ -1802,7 +1802,7 @@ OECD,,Startups & Venture-Backed Tech,"hospitality, audit, gov_statistics, gov_au
 Koro,,Startups & Venture-Backed Tech,"social_content, customer_success, product_mgmt, people_hr",Ashby,koro
 Secfix,,Startups & Venture-Backed Tech,"sales_dev, customer_success, account_exec, customer_ops",Ashby,secfix
 Duvo,,Startups & Venture-Backed Tech,"solutions_eng, software_eng, sales_dev, risk_compliance",Ashby,duvo
-The Allen Institute for Artificial Intelligence,,Startups & Venture-Backed Tech,"data_science, robotics, esg, product_mgmt",Greenhouse,thealleninstitute
+The Allen Institute for Artificial Intelligence,,AI,"data_science, robotics, esg, product_mgmt",Greenhouse,thealleninstitute
 Westair,,Startups & Venture-Backed Tech,"eng_other, aero_eng",Lever,westair
 AXQ Capital,,Startups & Venture-Backed Tech,"quant, fund_ops, manufacturing_eng, investor_relations",Greenhouse,axq
 Miter,,Startups & Venture-Backed Tech,"sales_dev, software_eng, account_exec, customer_success",Ashby,miter
@@ -2987,7 +2987,7 @@ Transgrid Energy,,Energy & Climate,"eng_other, ops_supply_chain, bd_partnerships
 Yondr,,Startups & Venture-Backed Tech,"account_exec, graphic_design, writing_editorial, sales_enablement",Ashby,yondr
 Bauer Hockey/ Cascade Maverik Lacrosse,,Startups & Venture-Backed Tech,"software_eng, social_content, eng_other, audit",Greenhouse,bauerhockeycascademaveriklacrosse
 Sibylline Ltd,,Startups & Venture-Backed Tech,"hardware_eng, intelligence, it_cyber, program_mgmt",SmartRecruiters,SibyllineLtd
-Liberty,,Startups & Venture-Backed Tech,"event_marketing, film_video, education_programs, social_content",Workday,liberty.wd5.myworkdayjobs.com/liberty/lu_job_board_confidential
+Liberty,,Education,"event_marketing, film_video, education_programs, social_content",Workday,liberty.wd5.myworkdayjobs.com/liberty/lu_job_board_confidential
 Access,,Startups & Venture-Backed Tech,"event_marketing, social_content, account_exec, bd_partnerships",Ashby,access
 David Ai,,Startups & Venture-Backed Tech,"data_science, software_eng, product_mgmt, people_hr",Ashby,david-ai
 Finout,,Startups & Venture-Backed Tech,"account_exec, software_eng, solutions_eng, eng_other",Ashby,finout
@@ -3248,7 +3248,7 @@ Pre-Doctoral in Economics Program (PREP),,Startups & Venture-Backed Tech,eng_oth
 Brandon J. Broderick,,Legal,"legal, customer_success, corp_accounting",Greenhouse,brandonjbroderick
 CLEAR - Field ,,Startups & Venture-Backed Tech,,Greenhouse,clearfield
 ecoATM | Gazelle,,Startups & Venture-Backed Tech,"ops_supply_chain, customer_ops, tax, people_hr",Greenhouse,ecoatmgazelle
-Whalar Group,,Startups & Venture-Backed Tech,"growth_marketing, corp_strategy",Greenhouse,whalarinc
+Whalar Group,,Advertising & Marketing Services,"growth_marketing, corp_strategy",Greenhouse,whalarinc
 Clearer,,Startups & Venture-Backed Tech,"customer_success, social_content, account_exec, data_science",Lever,Clearer
 ScaleMicrogridSolutions,,Energy & Climate,"eng_other, legal, robotics, ops_supply_chain",Lever,ScaleMicrogridSolutions
 Applydigital,,Startups & Venture-Backed Tech,"product_design, mgmt_consulting, eng_other, sports_business",Lever,applydigital
@@ -3280,7 +3280,7 @@ Neuralink,,Startups & Venture-Backed Tech,"hardware_eng, eng_other, mech_eng, so
 Muon Space,,Startups & Venture-Backed Tech,"eng_other, hardware_eng, manufacturing_eng, software_eng",Greenhouse,muonspace
 Acelero,,Startups & Venture-Backed Tech,"education_programs, growth_marketing, eng_other",Workday,acelero.wd1.myworkdayjobs.com/acelero/AceleroLearningCareers
 Scalable GmbH,,Startups & Venture-Backed Tech,"product_mgmt, software_eng, audit, quant",SmartRecruiters,ScalableGmbH
-"Morgan & Morgan, P.A.",,Startups & Venture-Backed Tech,"psych_social, legal, corp_accounting, mgmt_consulting",Greenhouse,morganmorganjobsapplynow
+"Morgan & Morgan, P.A.",,Legal,"psych_social, legal, corp_accounting, mgmt_consulting",Greenhouse,morganmorganjobsapplynow
 Metropolis,,Startups & Venture-Backed Tech,"account_exec, bd_partnerships, data_eng",Greenhouse,metropolis
 Crestwood Behavioral Health,,Healthcare & Life Sciences,"healthcare_clinical, psych_social, corp_accounting",Greenhouse,crestwoodcareers
 Inter Carreiras,,Startups & Venture-Backed Tech,"data_eng, data_science, data_analytics, commercial_banking",Greenhouse,inter
@@ -3334,7 +3334,7 @@ Path Robotics,,Startups & Venture-Backed Tech,"eng_other, account_exec, customer
 Recorded Future,,Startups & Venture-Backed Tech,"sales_dev, customer_success, it_cyber, eng_other",Greenhouse,recordedfuture
 Catawiki,,Startups & Venture-Backed Tech,"software_eng, procurement, social_content, growth_marketing",Greenhouse,catawiki
 IntelliChoice Home Care,,Healthcare & Life Sciences,"healthcare_clinical, people_hr",Greenhouse,choosebettercare
-TOPdesk,,Startups & Venture-Backed Tech,"gov_contracting, account_exec, sales_enablement, corp_accounting",SmartRecruiters,TOPdesk
+TOPdesk,,Enterprise Software,"gov_contracting, account_exec, sales_enablement, corp_accounting",SmartRecruiters,TOPdesk
 Raft Company Website,,Startups & Venture-Backed Tech,"eng_other, software_eng, data_science, data_eng",Greenhouse,raft
 Marvel Fusion,,Startups & Venture-Backed Tech,"eng_other, mech_eng, hardware_eng, legal",Greenhouse,marvelfusion
 BlockDeliver,,Startups & Venture-Backed Tech,"software_eng, corp_strategy, people_hr",SmartRecruiters,BlockDeliver
@@ -3376,7 +3376,7 @@ Myriad360,,Startups & Venture-Backed Tech,"brand_marketing, customer_success, pr
 NETZSCH Group,,Industrials & Manufacturing,"eng_other, sales_dev, tech_consulting, account_exec",SmartRecruiters,NETZSCHGroup
 Oklo,,Energy & Climate,"eng_other, robotics, mech_eng, real_estate",Greenhouse,oklo
 Caylent,,Startups & Venture-Backed Tech,"solutions_eng, program_mgmt, ops_supply_chain, sales_dev",Greenhouse,caylent
-UTAC,,Startups & Venture-Backed Tech,"eng_other, risk_compliance, it_cyber, hospitality",SmartRecruiters,UTAC
+UTAC,,Automotive & Mobility,"eng_other, risk_compliance, it_cyber, hospitality",SmartRecruiters,UTAC
 Kodiak,,Startups & Venture-Backed Tech,"software_eng, eng_other, ops_supply_chain, hardware_eng",Greenhouse,kodiak
 "Pathward, N.A. ",,Startups & Venture-Backed Tech,"risk_compliance, sales_trading, tax, fin_crimes",Greenhouse,pathward
 Huntress Labs,,Startups & Venture-Backed Tech,"customer_success, ops_supply_chain, product_marketing, it_cyber",Greenhouse,huntress
@@ -3392,7 +3392,7 @@ Revalize,,Startups & Venture-Backed Tech,"account_exec, product_marketing, sales
 "MetOx International, Inc.",,Startups & Venture-Backed Tech,"mech_eng, chem_eng, eng_other, robotics",Greenhouse,metoxinternationalinc
 Netcraft,,Cybersecurity,"sales_dev, it_cyber, account_exec, customer_success",Greenhouse,netcraft
 ProKidney,,Healthcare & Life Sciences,"audit, life_sci_research",Greenhouse,prokidney
-Human Rights Watch,,Startups & Venture-Backed Tech,"people_hr, corp_accounting",Greenhouse,humanrightswatch
+Human Rights Watch,,Nonprofit & Education,"people_hr, corp_accounting",Greenhouse,humanrightswatch
 Kiva.org,,Startups & Venture-Backed Tech,"growth_marketing, corp_accounting, asset_mgmt, bd_partnerships",Greenhouse,kivaorg
 D3,,Startups & Venture-Backed Tech,"software_eng, crypto, ops_supply_chain, brand_marketing",Greenhouse,d3
 UPROSPECT,,Startups & Venture-Backed Tech,"sales_dev, eng_other, product_marketing, advertising",SmartRecruiters,UPROSPECT
@@ -3429,7 +3429,7 @@ Mark43,,Startups & Venture-Backed Tech,"software_eng, eng_other, program_mgmt, a
 Acadia Pharmaceuticals Inc.,,Healthcare & Life Sciences,"account_exec, clinical_research, risk_compliance, data_science",Greenhouse,acadiapharmaceuticals
 Red Cell Partners,,Startups & Venture-Backed Tech,"account_exec, legal, software_eng, solutions_eng",Greenhouse,redcellpartners
 Ivalua,,Enterprise Software,"bd_partnerships, it_cyber, eng_other, account_exec",Greenhouse,ivalua
-Jukebox Health,,Startups & Venture-Backed Tech,"healthcare_clinical, ops_supply_chain",Greenhouse,jukeboxhealth
+Jukebox Health,,Healthcare & Life Sciences,"healthcare_clinical, ops_supply_chain",Greenhouse,jukeboxhealth
 iFIT,,Startups & Venture-Backed Tech,"fpa, product_mgmt, data_science, software_eng",Greenhouse,ifit
 General Assembly,,Education,"software_eng, data_analytics, account_exec, customer_success",Greenhouse,generalassembly
 Nozomi Networks,,Cybersecurity,"customer_success, software_eng, solutions_eng, sales_dev",Greenhouse,nozominetworks
@@ -3456,7 +3456,7 @@ Jitterbit,,Enterprise Software,software_eng,SmartRecruiters,jitterbit
 Liberate,,Startups & Venture-Backed Tech,"eng_other, product_mgmt, solutions_eng, sales_dev",Greenhouse,liberate
 "MX Technologies, Inc.",,Startups & Venture-Backed Tech,"sales_dev, corp_accounting, account_exec, wealth_mgmt",Greenhouse,mxtechnologiesinc
 Parachute Health,,Healthcare & Life Sciences,"account_exec, eng_other, product_mgmt, software_eng",Greenhouse,parachutehealth
-Dvorak LLC,,Startups & Venture-Backed Tech,"eng_other, program_mgmt, corp_accounting, civil_eng",Greenhouse,dvorakllc
+Dvorak LLC,,Construction & Real Estate,"eng_other, program_mgmt, corp_accounting, civil_eng",Greenhouse,dvorakllc
 Gelber Group,,Startups & Venture-Backed Tech,"sales_trading, software_eng, it_cyber",Greenhouse,gelbergroup
 NMI,,Fintech & Payments,"product_mgmt, account_exec, customer_success, software_eng",Greenhouse,nmi
 Orca Security,,Cybersecurity,"solutions_eng, software_eng, customer_success, sales_dev",Greenhouse,orcasecurity
@@ -3492,7 +3492,7 @@ MaestroQA,,Startups & Venture-Backed Tech,brand_marketing,SmartRecruiters,Maestr
 Boxlunch,,Retail & E-commerce,,Lever,boxlunch
 Sunsrce,,Startups & Venture-Backed Tech,"customer_success, sales_dev, commercial_banking, eng_other",Lever,sunsrce
 K2 Space ,,Startups & Venture-Backed Tech,"aero_eng, eng_other, corp_accounting, bizops",Greenhouse,k2spacecorporation
-Quince,,Startups & Venture-Backed Tech,"customer_ops, eng_other, ops_supply_chain, account_exec",Greenhouse,quince
+Quince,,Retail & E-commerce,"customer_ops, eng_other, ops_supply_chain, account_exec",Greenhouse,quince
 DigitalOcean,,Enterprise Software,"data_science, account_exec, event_marketing, eng_other",Greenhouse,digitalocean98
 LUX Infusion,,Healthcare & Life Sciences,"healthcare_clinical, ops_supply_chain",Greenhouse,luxinfusion
 Neros Technologies,,Startups & Venture-Backed Tech,"eng_other, hardware_eng, corp_accounting, mech_eng",Greenhouse,nerostechnologies
@@ -3639,7 +3639,7 @@ Groupe Montoni,,Construction & Real Estate,,SmartRecruiters,GroupeMontoni
 "ARS Pharmaceuticals Operations, Inc.",,Healthcare & Life Sciences,"account_exec, audit, clinical_research, people_hr",Greenhouse,arspharmaceuticalsoperationsinc
 Insurify,,Insurance,"software_eng, data_science, bd_partnerships, data_analytics",Greenhouse,insurify
 Nadia Care,,Healthcare & Life Sciences,"healthcare_clinical, data_analytics, people_hr, software_eng",Greenhouse,nadiacare
-Obsidian Security,,Startups & Venture-Backed Tech,"account_exec, eng_other, it_cyber, ops_supply_chain",Greenhouse,obsidiansecurity
+Obsidian Security,,Cybersecurity,"account_exec, eng_other, it_cyber, ops_supply_chain",Greenhouse,obsidiansecurity
 Onbe,,Startups & Venture-Backed Tech,"account_exec, product_mgmt, program_mgmt",Greenhouse,onbe
 Parabilis Medicines,,Healthcare & Life Sciences,"eng_other, life_sci_research, fpa, risk_compliance",Greenhouse,parabilismed
 PathAI,,Startups & Venture-Backed Tech,"software_eng, eng_other, product_mgmt, customer_success",Greenhouse,pathai
@@ -3654,7 +3654,7 @@ Koalafi,,Startups & Venture-Backed Tech,"account_exec, strat_fin, fraud_trust_sa
 Layer Health,,Startups & Venture-Backed Tech,"data_science, solutions_eng, customer_success, eng_other",Greenhouse,layerhealth
 Ownwell,,Startups & Venture-Backed Tech,"mgmt_consulting, bd_partnerships, customer_success, product_mgmt",Greenhouse,ownwell
 "Point Digital Finance, Inc.",,Startups & Venture-Backed Tech,"eng_other, ops_supply_chain, legal, product_marketing",Greenhouse,pointdigitalfinance
-Rebag,,Startups & Venture-Backed Tech,"account_exec, fashion, media_business",Greenhouse,rebag
+Rebag,,Retail & E-commerce,"account_exec, fashion, media_business",Greenhouse,rebag
 refurbed,,Startups & Venture-Backed Tech,"software_eng, bd_partnerships, procurement, sports_business",Greenhouse,refurbed
 Princeton10,,Startups & Venture-Backed Tech,"social_content, growth_marketing",Lever,princeton10
 Concert Health,,Healthcare & Life Sciences,"psych_social, product_mgmt",Greenhouse,concerthealth
@@ -3663,7 +3663,7 @@ GumGum,,Startups & Venture-Backed Tech,"customer_success, advertising, revops, e
 InStride Health,,Healthcare & Life Sciences,healthcare_admin,Greenhouse,instridehealth
 Karat,,Startups & Venture-Backed Tech,"eng_other, product_marketing, product_mgmt, data_eng",Greenhouse,karat
 Mission Lane,,Startups & Venture-Backed Tech,"legal, data_science, corp_accounting, fraud_trust_safety",Greenhouse,missionlane
-MyFitnessPal,,Startups & Venture-Backed Tech,"software_eng, eng_other, customer_success, brand_marketing",Greenhouse,myfitnesspal
+MyFitnessPal,,Consumer Tech,"software_eng, eng_other, customer_success, brand_marketing",Greenhouse,myfitnesspal
 Nift,,Startups & Venture-Backed Tech,"account_exec, data_science, data_analytics, strat_fin",Greenhouse,nift
 Nimble Gravity,,Startups & Venture-Backed Tech,"solutions_eng, data_eng, architecture, data_analytics",Greenhouse,nimblegravity
 Peregrine Health ,,Healthcare & Life Sciences,"psych_social, healthcare_clinical, legal",Greenhouse,peregrinehealth
@@ -3686,7 +3686,7 @@ Cogent Biosciences,,Healthcare & Life Sciences,"corp_accounting, clinical_resear
 "Coras, An AtkinsRéalis Company",,Startups & Venture-Backed Tech,"eng_other, program_mgmt, software_eng, writing_editorial",Greenhouse,corasps
 COTE Vegas ,,Hospitality & Food Service,hospitality,Greenhouse,cotevegas
 Fulfil Solutions,,Startups & Venture-Backed Tech,"risk_compliance, robotics, mech_eng, hardware_eng",Greenhouse,fulfil
-GREY ,,Startups & Venture-Backed Tech,"account_exec, program_mgmt, graphic_design, customer_success",Greenhouse,grey
+GREY ,,Advertising & Marketing Services,"account_exec, program_mgmt, graphic_design, customer_success",Greenhouse,grey
 Kalles Group,,Startups & Venture-Backed Tech,"mgmt_consulting, asset_mgmt",Greenhouse,kallesgroup
 Kunai,,Startups & Venture-Backed Tech,"software_eng, data_eng, eng_other",Greenhouse,kunai
 "Obra Capital, Inc",,Startups & Venture-Backed Tech,"fund_ops, corp_accounting, pricing, valuation_advisory",Greenhouse,obracapitalinc
@@ -3716,12 +3716,12 @@ Reolink,,Startups & Venture-Backed Tech,"corp_accounting, eng_other, data_scienc
 Schonfeld ,,Startups & Venture-Backed Tech,"quant, data_science, software_eng, risk_compliance",Greenhouse,schonfeld
 Aaaie,,Insurance,"insurance_actuarial, legal, eng_other, data_science",Workday,aaaie.wd1.myworkdayjobs.com/aaaie/CSAACareers
 Kensington,,Startups & Venture-Backed Tech,"data_analytics, ops_supply_chain, social_content, marketing_analytics",Greenhouse,kensingtontours
-Scout Motors,,Startups & Venture-Backed Tech,"eng_other, ops_supply_chain, software_eng, audit",Greenhouse,scoutmotors
+Scout Motors,,Automotive & Mobility,"eng_other, ops_supply_chain, software_eng, audit",Greenhouse,scoutmotors
 Texas AirSystems,,Startups & Venture-Backed Tech,"mech_eng, program_mgmt, eng_other, solutions_eng",Greenhouse,texasairsystems
 NISC,,Startups & Venture-Backed Tech,"software_eng, program_mgmt, media_business, it_cyber",Greenhouse,testnisc
 Jensen Hughes,,Startups & Venture-Backed Tech,"eng_other, bd_partnerships, mgmt_consulting, program_mgmt",Greenhouse,jensenhughes
 Tenstorrent University Jobs,,Startups & Venture-Backed Tech,"bizops, gtm_strategy, ops_supply_chain, eng_other",Greenhouse,tenstorrentuniversity
-Helping Hands Family,,Startups & Venture-Backed Tech,psych_social,Greenhouse,helpinghandsfamily
+Helping Hands Family,,Healthcare & Life Sciences,psych_social,Greenhouse,helpinghandsfamily
 ParetoHealth,,Healthcare & Life Sciences,"product_mgmt, account_exec, customer_success, insurance_actuarial",Greenhouse,paretocaptiveservicesllc
 LG AI Research,,AI,"data_science, eng_other, ml_eng, mgmt_consulting",Greenhouse,lgairesearch
 SageSure,,Insurance,"insurance_actuarial, data_science, ops_supply_chain, product_mgmt",Greenhouse,sagesure
@@ -3759,7 +3759,7 @@ Landor,,Startups & Venture-Backed Tech,hospitality,Greenhouse,landor
 Zynga ,,Gaming,"software_eng, graphic_design, data_analytics, bizops",Greenhouse,zyngacareers
 Kyowa Kirin North America,,Healthcare & Life Sciences,"eng_other, risk_compliance, architecture, data_science",Greenhouse,kyowakirinusa90
 Reflect Orbital,,Startups & Venture-Backed Tech,"eng_other, aero_eng, software_eng, mech_eng",Ashby,reflect-orbital
-Southern Poverty Law Center,,Startups & Venture-Backed Tech,"social_content, film_video",Greenhouse,southernpovertylawcenter
+Southern Poverty Law Center,,Nonprofit & Education,"social_content, film_video",Greenhouse,southernpovertylawcenter
 STR,,Startups & Venture-Backed Tech,"hardware_eng, eng_other, it_cyber, data_science",Greenhouse,systemstechnologyresearch
 Stoke Space ,,Startups & Venture-Backed Tech,"eng_other, manufacturing_eng, aero_eng, it_cyber",Greenhouse,stokespacetechnologies
 Similarweb,,Startups & Venture-Backed Tech,"customer_success, account_exec, data_analytics, product_mgmt",Greenhouse,similarweb
@@ -3772,10 +3772,10 @@ Sumo Logic,,Startups & Venture-Backed Tech,"sales_dev, software_eng, product_mgm
 Omnicom Media,,Advertising & Marketing Services,"social_content, bd_partnerships, strat_fin, account_exec",Greenhouse,mediabrands
 PMG,,Startups & Venture-Backed Tech,"software_eng, sports_business, bd_partnerships",Greenhouse,pmg
 McAdams,,Startups & Venture-Backed Tech,"program_mgmt, architecture, people_hr",Greenhouse,mcadams
-R.E. Mason,,Startups & Venture-Backed Tech,"eng_other, robotics, hardware_eng, corp_accounting",Greenhouse,remason
+R.E. Mason,,Industrials & Manufacturing,"eng_other, robotics, hardware_eng, corp_accounting",Greenhouse,remason
 Hut 8,,Startups & Venture-Backed Tech,"it_cyber, real_estate, civil_eng, hardware_eng",Greenhouse,hut8
 SES,,Startups & Venture-Backed Tech,"eng_other, software_eng, chem_eng, data_science",Greenhouse,sesai
-Prompt,,Startups & Venture-Backed Tech,"software_eng, sales_dev, customer_success, data_science",Ashby,prompt
+Prompt,,Healthcare & Life Sciences,"software_eng, sales_dev, customer_success, data_science",Ashby,prompt
 Aptura,,Startups & Venture-Backed Tech,"healthcare_clinical, eng_other, ib, pe",Ashby,aptura
 Per Scholas,,Startups & Venture-Backed Tech,"it_cyber, data_analytics, eng_other, chief_of_staff",Greenhouse,perscholashires
 Lumbermen's,,Startups & Venture-Backed Tech,"eng_other, manufacturing_eng, mgmt_consulting, software_eng",Greenhouse,lumbermens
@@ -3789,7 +3789,7 @@ Prophet,,Startups & Venture-Backed Tech,"bd_partnerships, advertising, growth_ma
 HPR,,Startups & Venture-Backed Tech,"hardware_eng, software_eng, eng_other, people_hr",Greenhouse,hyannisportresearch
 Quantiq,,Startups & Venture-Backed Tech,"software_eng, ops_supply_chain, eng_other, it_cyber",Greenhouse,quantiq
 Shift Technology,,Startups & Venture-Backed Tech,"data_science, eng_other",Greenhouse,shifttechnology
-Smartling,,Startups & Venture-Backed Tech,"sales_dev, customer_success, account_exec, program_mgmt",Greenhouse,smartling
+Smartling,,Enterprise Software,"sales_dev, customer_success, account_exec, program_mgmt",Greenhouse,smartling
 Rise8,,Startups & Venture-Backed Tech,"software_eng, product_mgmt, customer_success",Greenhouse,rise8
 Strand Therapeutics,,Healthcare & Life Sciences,"eng_other, life_sci_research, risk_compliance",Greenhouse,strandtherapeutics
 Roompricegenie,,Startups & Venture-Backed Tech,"sales_dev, product_mgmt, bd_partnerships",Ashby,roompricegenie
@@ -3831,11 +3831,11 @@ Scandit,,Startups & Venture-Backed Tech,"eng_other, corp_accounting, software_en
 Red Gate,,Startups & Venture-Backed Tech,"sales_dev, software_eng, product_marketing, bd_partnerships",Ashby,red-gate
 Prophet Security,,Startups & Venture-Backed Tech,"software_eng, product_mgmt",Ashby,prophet-security
 Rectangle Health,,Startups & Venture-Backed Tech,"data_analytics, customer_success, robotics, sales_dev",Greenhouse,rectanglehealth
-Select Management Group,,Startups & Venture-Backed Tech,bd_partnerships,Greenhouse,selectmanagementgroup
+Select Management Group,,Media & Entertainment,bd_partnerships,Greenhouse,selectmanagementgroup
 Scout & Co. Engineering,,Startups & Venture-Backed Tech,"eng_other, civil_eng",Greenhouse,scoutandco
 Cleveland Guardians - Baseball Operations,,Sports,data_science,Greenhouse,clevelandguardiansbops
 RCLCO,,Startups & Venture-Backed Tech,"asset_mgmt, real_estate",Greenhouse,rclco
-Sightline Media Group,,Startups & Venture-Backed Tech,social_content,Greenhouse,sightlinemediagroup
+Sightline Media Group,,Media & Entertainment,social_content,Greenhouse,sightlinemediagroup
 Klaviyo Campus,,Startups & Venture-Backed Tech,"account_exec, software_eng",Greenhouse,klaviyocampus
 RoadRunner Recycling Inc.,,Startups & Venture-Backed Tech,sales_dev,Greenhouse,roadrunner
 Pulse Healthcare,,Healthcare & Life Sciences,"healthcare_clinical, mgmt_consulting",Greenhouse,pulse
@@ -3867,7 +3867,7 @@ SEO (Sponsors for Educational Opportunity),,Startups & Venture-Backed Tech,"prog
 "Celero Communications, Inc.",,Startups & Venture-Backed Tech,"mech_eng, eng_other, hardware_eng",Greenhouse,celerocommunicationsinc
 Rwazi,,Startups & Venture-Backed Tech,"product_design, bd_partnerships, product_mgmt, data_science",Ashby,rwazi
 JRC Careers,,Startups & Venture-Backed Tech,"eng_other, fed_program_analysis, media_business, public_affairs",Greenhouse,jrc
-SupplyHouse.com,,Startups & Venture-Backed Tech,"software_eng, ops_supply_chain, eng_other, corp_accounting",Greenhouse,supplyhouse
+SupplyHouse.com,,Retail & E-commerce,"software_eng, ops_supply_chain, eng_other, corp_accounting",Greenhouse,supplyhouse
 LAPORTE USA,,Startups & Venture-Backed Tech,"robotics, mech_eng, hardware_eng, bizops",Greenhouse,laporteusa
 Supporting Strategies,,Startups & Venture-Backed Tech,"corp_accounting, bd_partnerships, sales_dev",Greenhouse,supportingstrategies
 "Integrated Specialty Coverages, LLC",,Insurance,"insurance_actuarial, corp_accounting, audit, mgmt_consulting",Greenhouse,isccareers
@@ -3878,7 +3878,7 @@ Sprout Social,,Enterprise Software,"account_exec, software_eng, data_science, mg
 Sprout General Referrals,,Startups & Venture-Backed Tech,"account_exec, software_eng, data_science, mgmt_consulting",Greenhouse,ssreferrals
 Sustainable Talent,,Startups & Venture-Backed Tech,"people_hr, eng_other, software_eng, robotics",Greenhouse,sustainabletalent
 Outtake,,Startups & Venture-Backed Tech,"software_eng, account_exec, brand_marketing, solutions_eng",Ashby,outtake
-Mammoth Brands,,Startups & Venture-Backed Tech,"social_content, brand_marketing, ops_supply_chain, growth_marketing",Greenhouse,mammothbrands
+Mammoth Brands,,Consumer Goods (CPG),"social_content, brand_marketing, ops_supply_chain, growth_marketing",Greenhouse,mammothbrands
 Riverside Natural Foods Ltd.,,Agriculture & Food,"eng_other, fpa, growth_marketing, chem_eng",Greenhouse,riversidenaturalfoodsltd
 Kalepa,,Startups & Venture-Backed Tech,"software_eng, brand_marketing, revops, sales_dev",Greenhouse,kalepa
 Senra Systems,,Startups & Venture-Backed Tech,"manufacturing_eng, eng_other, robotics, program_mgmt",Greenhouse,senrasystems
@@ -3901,7 +3901,7 @@ Proton,,Startups & Venture-Backed Tech,"eng_other, product_mgmt, account_exec, c
 SirenOpt,,Startups & Venture-Backed Tech,"eng_other, software_eng, data_science, product_mgmt",Greenhouse,sirenopt
 Patlytics,,Startups & Venture-Backed Tech,"gtm_strategy, data_science, legal, product_design",Ashby,patlytics
 Prosper Ai,,Startups & Venture-Backed Tech,"product_mgmt, people_hr, gtm_strategy, sales_dev",Ashby,prosper-ai
-Keller Postman,,Startups & Venture-Backed Tech,"legal, ops_supply_chain, audit",Greenhouse,kellerpostman
+Keller Postman,,Legal,"legal, ops_supply_chain, audit",Greenhouse,kellerpostman
 "Loka, Inc",,Startups & Venture-Backed Tech,"software_eng, data_science, bd_partnerships, data_eng",Greenhouse,lokainc
 Martell Ventures,,Startups & Venture-Backed Tech,"growth_marketing, software_eng, sales_dev, social_content",Greenhouse,martellgrowthsolutions
 Osano,,Startups & Venture-Backed Tech,"account_exec, growth_marketing, sales_dev, data_science",Greenhouse,osano
@@ -3961,7 +3961,7 @@ Iris North America,,Startups & Venture-Backed Tech,"event_marketing, graphic_des
 Piston Technologies,,Startups & Venture-Backed Tech,"account_exec, software_eng, product_design, customer_success",Greenhouse,pistontechnologies
 Runwise,,Startups & Venture-Backed Tech,"eng_other, sales_dev",Greenhouse,runwise
 ShipHawk,,Startups & Venture-Backed Tech,"program_mgmt, product_mgmt, eng_other",Greenhouse,shiphawk
-Small Girls PR,,Startups & Venture-Backed Tech,"account_exec, social_content",Greenhouse,smallgirlspr2
+Small Girls PR,,Advertising & Marketing Services,"account_exec, social_content",Greenhouse,smallgirlspr2
 2Ndwave,,Startups & Venture-Backed Tech,"corp_accounting, data_analytics, program_mgmt",Ashby,2ndwave
 Resq,,Startups & Venture-Backed Tech,"customer_success, sales_dev, bd_partnerships",Ashby,resq
 Saris Ai,,AI,"product_mgmt, product_design, data_science, sales_dev",Ashby,saris-ai
@@ -3969,7 +3969,7 @@ Documo,,Startups & Venture-Backed Tech,"growth_marketing, sales_dev, software_en
 "Kernal Biologics, Inc.",,Healthcare & Life Sciences,"life_sci_research, eng_other",Greenhouse,kernalbio
 Mashura LLC,,Startups & Venture-Backed Tech,"sales_dev, software_eng, corp_accounting",Greenhouse,mashurallc
 The Predictive Index,,Startups & Venture-Backed Tech,"account_exec, customer_success, eng_other, data_science",Greenhouse,predictiveindex
-Quadrature Capital,,Startups & Venture-Backed Tech,"software_eng, quant",Greenhouse,quadraturecapital
+Quadrature Capital,,Investment Management,"software_eng, quant",Greenhouse,quadraturecapital
 Route,,Startups & Venture-Backed Tech,"account_exec, sales_dev, product_design, product_mgmt",Greenhouse,route
 INGENIOUS.BUILD,,Startups & Venture-Backed Tech,"customer_success, software_eng, sales_dev",Greenhouse,ingenious
 "Lakefront Biotherapeutics, Inc.",,Healthcare & Life Sciences,valuation_advisory,Greenhouse,lakefrontbiotherapeuticsinc
@@ -4010,12 +4010,12 @@ Innodata Inc.,,AI,"valuation_advisory, solutions_eng, ml_eng, software_eng",Gree
 Specialty1 Partners,,Healthcare & Life Sciences,"healthcare_clinical, corp_accounting",Greenhouse,specialty1
 TerraPower LLC.,,Startups & Venture-Backed Tech,"eng_other, corp_accounting, bd_partnerships, product_mgmt",Greenhouse,terrapowerllc
 Real Chemistry,,Startups & Venture-Backed Tech,"social_content, product_design, account_exec, graphic_design",Greenhouse,realchemistry
-Rohlik,,Startups & Venture-Backed Tech,eng_other,Ashby,rohlik
+Rohlik,,Retail & E-commerce,eng_other,Ashby,rohlik
 Pediatrics Plus,,Healthcare & Life Sciences,psych_social,Greenhouse,indeedbtrbt
 HP Hood,,Consumer Goods (CPG),"eng_other, env_eng, legal",Greenhouse,hoodhp
 PayPay,,Fintech & Payments,"software_eng, eng_other, data_analytics",Greenhouse,paypay
 Hawthorne Residential Partners,,Startups & Venture-Backed Tech,customer_ops,Greenhouse,hrpliving
-Taboola,,Startups & Venture-Backed Tech,"advertising, customer_success, eng_other, account_exec",Greenhouse,taboola
+Taboola,,Advertising & Marketing Services,"advertising, customer_success, eng_other, account_exec",Greenhouse,taboola
 Propio Language Services,,Startups & Venture-Backed Tech,,Greenhouse,propiolanguageservices
 Shields Health Solutions,,Healthcare & Life Sciences,"healthcare_clinical, corp_strategy, healthcare_admin",Greenhouse,shieldshealthsolutions
 InMobi ,,Startups & Venture-Backed Tech,"customer_success, data_science, growth_marketing, graphic_design",Greenhouse,inmobi
@@ -4030,7 +4030,7 @@ Sono Bello,,Healthcare & Life Sciences,"healthcare_clinical, mgmt_consulting, ho
 IVX Health,,Healthcare & Life Sciences,"hospitality, bd_partnerships, healthcare_clinical, people_hr",Greenhouse,ivxhealth
 Machinify,,Startups & Venture-Backed Tech,"data_science, customer_ops, corp_accounting, mgmt_consulting",Greenhouse,machinifyinc
 Strategic HR Client Job Openings,,Startups & Venture-Backed Tech,"eng_other, audit, fed_program_analysis, corp_accounting",Greenhouse,strategichr
-Skin Clique,,Startups & Venture-Backed Tech,healthcare_clinical,Greenhouse,skinclique
+Skin Clique,,Healthcare & Life Sciences,healthcare_clinical,Greenhouse,skinclique
 Integrity Rehab Group,,Healthcare & Life Sciences,"healthcare_clinical, sports_business",Greenhouse,integrityrehabgroup
 Science 37,,Healthcare & Life Sciences,"clinical_research, healthcare_clinical, it_cyber, mgmt_consulting",Greenhouse,science37
 SOL Mental Health,,Healthcare & Life Sciences,,Greenhouse,solmentalhealth
@@ -4055,7 +4055,7 @@ Redstone Residential,,Startups & Venture-Backed Tech,"real_estate, customer_ops"
 Rewards Network,,Startups & Venture-Backed Tech,"account_exec, product_mgmt, customer_success, data_analytics",Greenhouse,rewardsnetwork
 Heart + Paw,,Healthcare & Life Sciences,agriculture_food,Greenhouse,heartpaw
 Saildrone,,Startups & Venture-Backed Tech,"eng_other, corp_accounting, civil_eng, customer_success",Greenhouse,saildroneinc
-"SMCP NORTH AMERICA (US, CANADA)",,Startups & Venture-Backed Tech,"account_exec, ops_supply_chain, fashion, brand_marketing",Greenhouse,smcp
+"SMCP NORTH AMERICA (US, CANADA)",,Retail & E-commerce,"account_exec, ops_supply_chain, fashion, brand_marketing",Greenhouse,smcp
 Sunnyside*,,Retail & E-commerce,account_exec,Greenhouse,sunnyside
 Lewis County General Hospital,,Healthcare & Life Sciences,"healthcare_clinical, eng_other, healthcare_admin, psych_social",Greenhouse,lewiscountygeneralhospital
 SK hynix America,,Startups & Venture-Backed Tech,"eng_other, mech_eng, solutions_eng, architecture",Greenhouse,skhynixamerica
@@ -4117,7 +4117,7 @@ Sporty Group,,Startups & Venture-Backed Tech,"software_eng, customer_success, te
 IronMountain Solutions,,Startups & Venture-Backed Tech,"eng_other, program_mgmt, legal, hardware_eng",Greenhouse,ironmountainsolutions
 Katalyst Space Technologies,,Startups & Venture-Backed Tech,"aero_eng, hardware_eng, software_eng, eng_other",Greenhouse,katalyst
 Hillpointe,,Startups & Venture-Backed Tech,"real_estate, customer_ops, eng_other, corp_accounting",Greenhouse,hillpointe
-Kapitus,,Startups & Venture-Backed Tech,"account_exec, robotics, legal, data_eng",Greenhouse,kapitus
+Kapitus,,Fintech & Payments,"account_exec, robotics, legal, data_eng",Greenhouse,kapitus
 Perry Ellis International,,Startups & Venture-Backed Tech,"fashion, merchandising, people_hr, ops_supply_chain",Greenhouse,perryellisinternational
 "Texas Car Title & Payday Loan Services, Inc",,Startups & Venture-Backed Tech,account_exec,Greenhouse,texascartitleandpaydayloanservicesinc
 Rivermont Schools,,Education,"psych_social, education_programs, legal, healthcare_clinical",Ashby,rivermont-schools
@@ -4170,7 +4170,7 @@ Steadfast Health,,Healthcare & Life Sciences,"healthcare_clinical, legal, progra
 Terran Orbital Corporation,,Startups & Venture-Backed Tech,"eng_other, software_eng, aero_eng, manufacturing_eng",Greenhouse,terranorbitalcorporation
 Prior Labs,,Startups & Venture-Backed Tech,"data_science, account_exec, gtm_strategy, eng_other",Ashby,prior-labs
 DistantJob,,Startups & Venture-Backed Tech,"software_eng, eng_other, data_science, mgmt_consulting",Greenhouse,distantjob
-IDBNY,,Startups & Venture-Backed Tech,"risk_compliance, customer_success, ops_supply_chain, wealth_mgmt",Greenhouse,idbny
+IDBNY,,Commercial & Retail Banking,"risk_compliance, customer_success, ops_supply_chain, wealth_mgmt",Greenhouse,idbny
 PayPay Securities,,Startups & Venture-Backed Tech,"software_eng, eng_other, product_design, product_mgmt",Greenhouse,paypaysec
 "RapidFort, Inc.",,Startups & Venture-Backed Tech,"brand_marketing, software_eng, it_cyber, eng_other",Greenhouse,rapidfortinc
 Quindar,,Startups & Venture-Backed Tech,"software_eng, solutions_eng, eng_other, product_mgmt",Ashby,quindar
@@ -4184,7 +4184,7 @@ Plative,,Startups & Venture-Backed Tech,"customer_success, program_mgmt, tech_co
 RUE GILT GROUPE,,Startups & Venture-Backed Tech,"ops_supply_chain, corp_accounting, graphic_design, fpa",Greenhouse,ruelala
 "SixGen, Inc.",,Startups & Venture-Backed Tech,"software_eng, eng_other, data_science, civil_eng",Greenhouse,sixgeninc
 Sparksoft Corporation,,Startups & Venture-Backed Tech,"software_eng, bd_partnerships, program_mgmt, solutions_eng",Greenhouse,sparksoftcorporation
-Startale Group,,Startups & Venture-Backed Tech,"software_eng, gtm_strategy, growth_marketing, it_cyber",Greenhouse,startale
+Startale Group,,Crypto & Web3,"software_eng, gtm_strategy, growth_marketing, it_cyber",Greenhouse,startale
 Testlio,,Startups & Venture-Backed Tech,"eng_other, account_exec, brand_marketing, sports_business",Greenhouse,testlio
 Intelligent Technical Solutions,,Startups & Venture-Backed Tech,"it_cyber, eng_other, customer_success, account_exec",Greenhouse,its
 Polyphony Digital,,Gaming,,Greenhouse,pdi
@@ -4204,7 +4204,7 @@ Reacher,,Startups & Venture-Backed Tech,"software_eng, account_exec, customer_su
 "Illumia, LLC",,Startups & Venture-Backed Tech,"program_mgmt, tech_consulting, solutions_eng, product_mgmt",Greenhouse,illumiallc
 Infinitum,,Startups & Venture-Backed Tech,"bd_partnerships, hardware_eng, corp_accounting, ops_supply_chain",Greenhouse,infinitumelectric
 Jumio,,Startups & Venture-Backed Tech,"data_science, customer_success, account_exec, mgmt_consulting",Greenhouse,jumio
-"Patronus AI, Inc.",,Startups & Venture-Backed Tech,"software_eng, legal, mech_eng, valuation_advisory",Greenhouse,patronusaiinc
+"Patronus AI, Inc.",,AI,"software_eng, legal, mech_eng, valuation_advisory",Greenhouse,patronusaiinc
 Roo,,Startups & Venture-Backed Tech,"growth_marketing, agriculture_food, brand_marketing, product_design",Greenhouse,roo
 InnoPhase IoT,,Startups & Venture-Backed Tech,"eng_other, hardware_eng, software_eng, manufacturing_eng",Greenhouse,innophaseiot
 Loft Federal,,Startups & Venture-Backed Tech,"software_eng, program_mgmt, eng_other, manufacturing_eng",Greenhouse,loftfederal
@@ -4230,12 +4230,12 @@ Kokua Education - LinkedIn,,Education,education_programs,Greenhouse,kokualinkedi
 Learning Network,,Education,"education_programs, program_mgmt",Greenhouse,learningnetwork
 Lincoln Property Company through LinkedIn,,Startups & Venture-Backed Tech,"ops_supply_chain, real_estate, program_mgmt, eng_other",Greenhouse,lincoln
 Maven Clinic 1099 Provider Network ,,Healthcare & Life Sciences,"psych_social, healthcare_clinical, mgmt_consulting, eng_other",Greenhouse,mavenclinicproviders
-Rocky Mountain Spine and Sport,,Startups & Venture-Backed Tech,healthcare_clinical,Greenhouse,rockymountain
+Rocky Mountain Spine and Sport,,Healthcare & Life Sciences,healthcare_clinical,Greenhouse,rockymountain
 RVi Planning + Landscape Architecture ,,Startups & Venture-Backed Tech,program_mgmt,Greenhouse,rvi
 Salsify,,Enterprise Software,"account_exec, eng_other, product_mgmt, bd_partnerships",Greenhouse,salsify
 SoundCloud,,Startups & Venture-Backed Tech,"software_eng, data_science, social_content, eng_other",Greenhouse,soundcloud71
 Arca,,Startups & Venture-Backed Tech,"brand_marketing, ib, wealth_mgmt, eng_other",Ashby,arca
-Creation Kingdom,,Startups & Venture-Backed Tech,education_programs,Greenhouse,creationkingdom
+Creation Kingdom,,Education,education_programs,Greenhouse,creationkingdom
 In Field Strategies,,Startups & Venture-Backed Tech,,Greenhouse,infieldstrategies
 LearnLux,,Startups & Venture-Backed Tech,"wealth_mgmt, product_mgmt, software_eng, tax_enforcement",Greenhouse,learnlux
 Lighthouse Behavioral Health Solutions,,Healthcare & Life Sciences,"psych_social, customer_ops, healthcare_clinical",Greenhouse,lighthousebehavioralhealthsolutions
@@ -4286,19 +4286,687 @@ Hometap,,Startups & Venture-Backed Tech,"account_exec, corp_strategy, data_analy
 "Inca Digital, Inc.",,Startups & Venture-Backed Tech,"crypto, data_eng, social_content, chief_of_staff",Greenhouse,incadigitalinc
 InCharge Energy,,Energy & Climate,"account_exec, mech_eng, program_mgmt",Greenhouse,inchargeenergy
 Insurity ,,Startups & Venture-Backed Tech,"customer_success, software_eng, account_exec",Greenhouse,insurityllc
-Intown Golf Club,,Startups & Venture-Backed Tech,hospitality,Greenhouse,intowngolfclub
-JOSKO Services,,Startups & Venture-Backed Tech,"mech_eng, eng_other",Greenhouse,joskoasp
+Intown Golf Club,,Hospitality & Food Service,hospitality,Greenhouse,intowngolfclub
+JOSKO Services,,Construction & Real Estate,"mech_eng, eng_other",Greenhouse,joskoasp
 Journey,,Startups & Venture-Backed Tech,"architecture, ops_supply_chain",Greenhouse,journey
 LTS,,Startups & Venture-Backed Tech,"software_eng, eng_other, it_cyber, risk_compliance",Greenhouse,lts
 Mattermost,,Startups & Venture-Backed Tech,"software_eng, customer_success, account_exec, solutions_eng",Greenhouse,mattermost
-PandaDoc,,Startups & Venture-Backed Tech,"product_mgmt, product_marketing, customer_success",Greenhouse,pandadoc
+PandaDoc,,Enterprise Software,"product_mgmt, product_marketing, customer_success",Greenhouse,pandadoc
 Private Health Management,,Healthcare & Life Sciences,"account_exec, fpa, healthcare_clinical",Greenhouse,privatehealthmanagement
 Profit Recovery Partners,,Startups & Venture-Backed Tech,"audit, customer_success, mgmt_consulting, fpa",Greenhouse,profitrecoverypartners
 Sauce Labs Inc.,,Startups & Venture-Backed Tech,"software_eng, account_exec, eng_other, gtm_strategy",Greenhouse,saucelabs
 SecurityScorecard,,Cybersecurity,"gtm_strategy, software_eng, account_exec, program_mgmt",Greenhouse,securityscorecard
 Sirona Medical,,Startups & Venture-Backed Tech,"customer_ops, product_mgmt, product_design, account_exec",Greenhouse,sironamedical
-Speechmatics,,Startups & Venture-Backed Tech,"data_science, software_eng, solutions_eng, eng_other",Greenhouse,speechmatics
+Speechmatics,,AI,"data_science, software_eng, solutions_eng, eng_other",Greenhouse,speechmatics
 Splitero,,Startups & Venture-Backed Tech,"insurance_actuarial, eng_other, software_eng, people_hr",Greenhouse,splitero
 SRS Acquiom,,Startups & Venture-Backed Tech,"product_mgmt, risk_compliance, it_cyber",Greenhouse,srsacquiom
 Strata Information Group,,Startups & Venture-Backed Tech,"mgmt_consulting, program_mgmt, tech_consulting",Greenhouse,stratainformationgroup
 TaxRise,,Startups & Venture-Backed Tech,"account_exec, tax, sales_dev, people_hr",Greenhouse,taxrise
+Hitachi,,Startups & Venture-Backed Tech,"eng_other, brand_marketing, bizops, customer_success",Workday,hitachi.wd1.myworkdayjobs.com/hitachi/hitachi
+Tapestry,,Startups & Venture-Backed Tech,"customer_ops, account_exec",Workday,tapestry.wd108.myworkdayjobs.com/tapestry/Tapestry_Careers
+Jll,,Startups & Venture-Backed Tech,"eng_other, program_mgmt, corp_strategy, env_eng",Workday,jll.wd1.myworkdayjobs.com/jll/JLLCareers
+Labcorp,,Healthcare & Life Sciences,"eng_other, life_sci_research, robotics, healthcare_clinical",Workday,labcorp.wd1.myworkdayjobs.com/labcorp/External
+Global,,Startups & Venture-Backed Tech,"product_mgmt, tax",Workday,global.wd1.myworkdayjobs.com/global/globalpartnerscareers
+Ghr,,Startups & Venture-Backed Tech,"wealth_mgmt, commercial_banking, fraud_trust_safety, program_mgmt",Workday,ghr.wd1.myworkdayjobs.com/ghr/us-emplsv
+Jcrew,,Retail & E-commerce,"account_exec, it_cyber",Workday,jcrew.wd1.myworkdayjobs.com/jcrew/JCrewCareers
+Circlek,,Startups & Venture-Backed Tech,,Workday,circlek.wd3.myworkdayjobs.com/circlek/CircleKStoreJobs
+Iqvia,,Healthcare & Life Sciences,"eng_other, audit, account_exec, life_sci_research",Workday,iqvia.wd1.myworkdayjobs.com/iqvia/IQVIA
+Genpact,,Startups & Venture-Backed Tech,"fpa, software_eng, treasury, data_science",Workday,genpact.wd108.myworkdayjobs.com/genpact/External_Careers
+Freseniusmedicalcare,,Healthcare & Life Sciences,"healthcare_clinical, account_exec, ops_supply_chain, eng_other",Workday,freseniusmedicalcare.wd3.myworkdayjobs.com/freseniusmedicalcare/fme
+Richemont,,Startups & Venture-Backed Tech,"corp_accounting, merchandising, software_eng, bd_partnerships",Workday,richemont.wd3.myworkdayjobs.com/richemont/Richemont
+Tranetechnologies,,Startups & Venture-Backed Tech,"eng_other, mech_eng, software_eng, manufacturing_eng",Workday,tranetechnologies.wd12.myworkdayjobs.com/tranetechnologies/Trane_Technologies_Careers
+Greystar,,Startups & Venture-Backed Tech,"eng_other, real_estate, customer_ops, it_cyber",Workday,greystar.wd1.myworkdayjobs.com/greystar/External
+Sanofi,,Healthcare & Life Sciences,"product_mgmt, clinical_research, life_sci_research",Workday,sanofi.wd3.myworkdayjobs.com/sanofi/SanofiCareers
+Leonardocompany,,Startups & Venture-Backed Tech,"eng_other, gov_audit, it_cyber, program_mgmt",Workday,leonardocompany.wd3.myworkdayjobs.com/leonardocompany/LeonardoCareerSite
+Adventhealth,,Healthcare & Life Sciences,"healthcare_clinical, event_marketing, people_hr, eng_other",Workday,adventhealth.wd12.myworkdayjobs.com/adventhealth/AH_External_Career_Site
+Cc,,Startups & Venture-Backed Tech,"fashion, merchandising, hospitality, legal",Workday,cc.wd3.myworkdayjobs.com/cc/ChanelCareers
+Heinz,,Consumer Goods (CPG),"internal_audit, env_eng, eng_other, gov_audit",Workday,heinz.wd1.myworkdayjobs.com/heinz/KraftHeinz_Careers
+Maersk,,Transportation & Logistics,"customer_ops, software_eng, product_mgmt, account_exec",Workday,maersk.wd3.myworkdayjobs.com/maersk/Maersk_Careers
+Manulife,,Insurance,"software_eng, risk_compliance, data_analytics, mgmt_consulting",Workday,manulife.wd3.myworkdayjobs.com/manulife/MFCJH_Jobs
+Hubinternational,,Insurance,"customer_success, data_science, wealth_mgmt, eng_other",Workday,hubinternational.wd1.myworkdayjobs.com/hubinternational/HUBInternational
+Massgeneralbrigham,,Healthcare & Life Sciences,"healthcare_clinical, eng_other, hospitality",Workday,massgeneralbrigham.wd1.myworkdayjobs.com/massgeneralbrigham/MGBExternal
+Nc,,Startups & Venture-Backed Tech,"eng_other, psych_social, corp_accounting, mgmt_consulting",Workday,nc.wd108.myworkdayjobs.com/nc/NC_Careers
+Philips,,Healthcare & Life Sciences,"customer_success, eng_other, product_mgmt, risk_compliance",Workday,philips.wd3.myworkdayjobs.com/philips/jobs-and-careers
+Novartis,,Healthcare & Life Sciences,"ops_supply_chain, eng_other, sales_enablement, life_sci_research",Workday,novartis.wd3.myworkdayjobs.com/novartis/Novartis_Careers
+Dentsuaegis,,Advertising & Marketing Services,"growth_marketing, event_marketing, software_eng, customer_success",Workday,dentsuaegis.wd3.myworkdayjobs.com/dentsuaegis/DAN_GLOBAL
+Asml,,Industrials & Manufacturing,"eng_other, physical_sci, software_eng, manufacturing_eng",Workday,asml.wd3.myworkdayjobs.com/asml/asmlext1
+Santander,,Commercial & Retail Banking,"asset_mgmt, ib, insurance_actuarial, commercial_banking",Workday,santander.wd3.myworkdayjobs.com/santander/SantanderCareers
+Onehealthineers,,Healthcare & Life Sciences,"brand_marketing, eng_other, tech_consulting, hardware_eng",Workday,onehealthineers.wd3.myworkdayjobs.com/onehealthineers/SHSJB
+Ing,,Startups & Venture-Backed Tech,"risk_compliance, eng_other, software_eng, ib",Workday,ing.wd3.myworkdayjobs.com/ing/ICSGBLCOR
+Globalfoundries,,Industrials & Manufacturing,"eng_other, customer_success, account_exec, bd_partnerships",Workday,globalfoundries.wd1.myworkdayjobs.com/globalfoundries/External
+Mufgub,,Startups & Venture-Backed Tech,"fpa, ib, sales_trading, data_science",Workday,mufgub.wd3.myworkdayjobs.com/mufgub/MUFG-Careers
+Kiongroup,,Startups & Venture-Backed Tech,"eng_other, manufacturing_eng, software_eng, ops_supply_chain",Workday,kiongroup.wd3.myworkdayjobs.com/kiongroup/KIONGroup
+Lvhn,,Healthcare & Life Sciences,"healthcare_clinical, eng_other, psych_social",Workday,lvhn.wd1.myworkdayjobs.com/lvhn/LVHN
+Gilead,,Healthcare & Life Sciences,"bizops, chem_eng, audit, eng_other",Workday,gilead.wd1.myworkdayjobs.com/gilead/gileadcareers
+Highmarkhealth,,Healthcare & Life Sciences,"healthcare_clinical, software_eng, insurance_actuarial",Workday,highmarkhealth.wd1.myworkdayjobs.com/highmarkhealth/highmark
+Mars,,Consumer Goods (CPG),"ops_supply_chain, manufacturing_eng, brand_marketing, corp_strategy",Workday,mars.wd3.myworkdayjobs.com/mars/External
+Relx,,Startups & Venture-Backed Tech,"product_mgmt, software_eng, account_exec, sales_dev",Workday,relx.wd3.myworkdayjobs.com/relx/relx
+Nttlimited,,Startups & Venture-Backed Tech,"eng_other, account_exec, program_mgmt, tech_consulting",Workday,nttlimited.wd3.myworkdayjobs.com/nttlimited/NTT_Careers
+Nyuhs,,Healthcare & Life Sciences,"eng_other, healthcare_clinical",Workday,nyuhs.wd12.myworkdayjobs.com/nyuhs/nyuhscareers1
+Flir,,Startups & Venture-Backed Tech,"eng_other, software_eng, mech_eng, corp_accounting",Workday,flir.wd1.myworkdayjobs.com/flir/flircareers
+Huntington,,Commercial & Retail Banking,"customer_ops, commercial_banking, social_content, software_eng",Workday,huntington.wd12.myworkdayjobs.com/huntington/HNBcareers
+Lilly,,Healthcare & Life Sciences,"ops_supply_chain, data_science, gov_statistics, clinical_research",Workday,lilly.wd115.myworkdayjobs.com/lilly/LLY
+Syneoshealth,,Healthcare & Life Sciences,"clinical_research, fpa, media_business, program_mgmt",Workday,syneoshealth.wd12.myworkdayjobs.com/syneoshealth/Syneos_Health_External_Site
+Internationalschools,,Education,"education_programs, legal",Workday,internationalschools.wd3.myworkdayjobs.com/internationalschools/ISPCareers
+Son,,Startups & Venture-Backed Tech,"risk_compliance, eng_other, mgmt_consulting, people_hr",Workday,son.wd108.myworkdayjobs.com/son/NebraskaStateCareers
+Optioncare,,Healthcare & Life Sciences,"healthcare_clinical, healthcare_admin",Workday,optioncare.wd1.myworkdayjobs.com/optioncare/OptionCare
+Freudenberg,,Industrials & Manufacturing,"eng_other, manufacturing_eng, bd_partnerships, merchandising",Workday,freudenberg.wd3.myworkdayjobs.com/freudenberg/freudenberg-group
+Erm,,Startups & Venture-Backed Tech,"mgmt_consulting, tech_consulting, env_eng, esg",Workday,erm.wd3.myworkdayjobs.com/erm/ERM_Careers
+Ochsner,,Healthcare & Life Sciences,"healthcare_clinical, eng_other, merchandising, life_sci_research",Workday,ochsner.wd1.myworkdayjobs.com/ochsner/Ochsner
+Parexel,,Healthcare & Life Sciences,"mgmt_consulting, risk_compliance, clinical_research, media_business",Workday,parexel.wd1.myworkdayjobs.com/parexel/Parexel_External_Careers
+Mckesson,,Healthcare & Life Sciences,"mgmt_consulting, account_exec, fpa, it_cyber",Workday,mckesson.wd3.myworkdayjobs.com/mckesson/External_Careers
+Rollsroyce,,Startups & Venture-Backed Tech,"eng_other, program_mgmt, manufacturing_eng, account_exec",Workday,rollsroyce.wd3.myworkdayjobs.com/rollsroyce/Professional
+Shi,,Startups & Venture-Backed Tech,"account_exec, solutions_eng, product_mgmt, eng_other",Workday,shi.wd12.myworkdayjobs.com/shi/shicareers
+Marvell,,Startups & Venture-Backed Tech,"eng_other, hardware_eng, architecture, ops_supply_chain",Workday,marvell.wd1.myworkdayjobs.com/marvell/MarvellCareers
+Pierrefabre,,Healthcare & Life Sciences,"brand_marketing, eng_other, gov_statistics, hospitality",Workday,pierrefabre.wd3.myworkdayjobs.com/pierrefabre/External_Career_Site
+Shrinerschildrens,,Startups & Venture-Backed Tech,"healthcare_clinical, healthcare_admin, social_content, corp_accounting",Workday,shrinerschildrens.wd12.myworkdayjobs.com/shrinerschildrens/Shriners
+Cae,,Startups & Venture-Backed Tech,"eng_other, bd_partnerships, ops_supply_chain, it_cyber",Workday,cae.wd3.myworkdayjobs.com/cae/career
+Gea,,Startups & Venture-Backed Tech,"eng_other, ops_supply_chain, corp_accounting, manufacturing_eng",Workday,gea.wd3.myworkdayjobs.com/gea/GEACareers
+Sandvik,,Industrials & Manufacturing,"eng_other, corp_accounting, customer_success, account_exec",Workday,sandvik.wd3.myworkdayjobs.com/sandvik/sandvik-jobs
+Salvationarmyca,,Nonprofit & Education,"legal, eng_other",Workday,salvationarmyca.wd3.myworkdayjobs.com/salvationarmyca/tsacb
+Fortrea,,Healthcare & Life Sciences,"clinical_research, audit, bd_partnerships, program_mgmt",Workday,fortrea.wd1.myworkdayjobs.com/fortrea/Fortrea
+Gi,,Startups & Venture-Backed Tech,"eng_other, civil_eng, esg, mech_eng",Workday,gi.wd1.myworkdayjobs.com/gi/Global_Infrastructure
+Biibhr,,Healthcare & Life Sciences,"people_hr, manufacturing_eng, eng_other, ops_supply_chain",Workday,biibhr.wd3.myworkdayjobs.com/biibhr/external
+Fox,,Media & Entertainment,"sports_business, social_content, media_business, people_hr",Workday,fox.wd1.myworkdayjobs.com/fox/Domestic
+Bernergroup,,Startups & Venture-Backed Tech,customer_success,Workday,bernergroup.wd3.myworkdayjobs.com/bernergroup/Careers_Berner_Group
+Lonza,,Healthcare & Life Sciences,"eng_other, mech_eng, audit, ops_supply_chain",Workday,lonza.wd3.myworkdayjobs.com/lonza/Lonza_Careers
+Pernodricard,,Consumer Goods (CPG),"account_exec, ops_supply_chain, robotics, customer_success",Workday,pernodricard.wd3.myworkdayjobs.com/pernodricard/pernod-ricard
+Novoco,,Startups & Venture-Backed Tech,"risk_compliance, corp_accounting, audit, ops_supply_chain",Workday,novoco.wd108.myworkdayjobs.com/novoco/Novogradac
+Comcast,,Startups & Venture-Backed Tech,"eng_other, account_exec, mgmt_consulting, bd_partnerships",Workday,comcast.wd115.myworkdayjobs.com/comcast/Comcast_Careers
+Iberdrola,,Energy & Climate,"eng_other, data_analytics, corp_accounting, program_mgmt",Workday,iberdrola.wd3.myworkdayjobs.com/iberdrola/Iberdrola
+Saabgroup,,Startups & Venture-Backed Tech,"eng_other, aero_eng, mgmt_consulting, tech_consulting",Workday,saabgroup.wd116.myworkdayjobs.com/saabgroup/Saab_careers
+Hdsupply,,Startups & Venture-Backed Tech,"customer_success, ops_supply_chain, program_mgmt",Workday,hdsupply.wd1.myworkdayjobs.com/hdsupply/external
+Genmills,,Startups & Venture-Backed Tech,"eng_other, brand_marketing, fpa, chief_of_staff",Workday,genmills.wd1.myworkdayjobs.com/genmills/GMI_External_Careers
+Jbtm,,Startups & Venture-Backed Tech,"eng_other, ops_supply_chain, people_analytics, program_mgmt",Workday,jbtm.wd108.myworkdayjobs.com/jbtm/JBT_Marel_Career_Site
+Mattressfirm,,Retail & E-commerce,real_estate,Workday,mattressfirm.wd1.myworkdayjobs.com/mattressfirm/MattressFirmCareers
+Michelinhr,,Startups & Venture-Backed Tech,"eng_other, account_exec, ops_supply_chain",Workday,michelinhr.wd3.myworkdayjobs.com/michelinhr/Michelin
+Ayvens,,Startups & Venture-Backed Tech,"risk_compliance, corp_accounting, ops_supply_chain, legal",Workday,ayvens.wd3.myworkdayjobs.com/ayvens/AyvensCareers
+Evonik,,Industrials & Manufacturing,"bd_partnerships, esg, robotics",Workday,evonik.wd3.myworkdayjobs.com/evonik/External_Careers
+Fticonsulting,,Professional Services (Big 4 & Advisory),"mgmt_consulting, restructuring, real_estate, legal",Workday,fticonsulting.wd108.myworkdayjobs.com/fticonsulting/FTIConsultingCareers
+Intervarsity,,Startups & Venture-Backed Tech,social_content,Workday,intervarsity.wd1.myworkdayjobs.com/intervarsity/intervarsitychristianfellowshipcareers
+Kla,,Startups & Venture-Backed Tech,"eng_other, hardware_eng, software_eng, customer_ops",Workday,kla.wd1.myworkdayjobs.com/kla/UR
+Nshs,,Healthcare & Life Sciences,"healthcare_clinical, eng_other",Workday,nshs.wd1.myworkdayjobs.com/nshs/ns-eeh
+Gaig,,Insurance,"insurance_actuarial, ib, mgmt_consulting, software_eng",Workday,gaig.wd1.myworkdayjobs.com/gaig/GAIG_External
+Heidelbergmaterials,,Startups & Venture-Backed Tech,"env_eng, hospitality, software_eng, account_exec",Workday,heidelbergmaterials.wd3.myworkdayjobs.com/heidelbergmaterials/Global_HM_Career_Site
+Frgi,,Startups & Venture-Backed Tech,,Workday,frgi.wd1.myworkdayjobs.com/frgi/PolloTropical
+Lplfinancial,,Startups & Venture-Backed Tech,"wealth_mgmt, fund_ops, product_mgmt, program_mgmt",Workday,lplfinancial.wd1.myworkdayjobs.com/lplfinancial/External
+Cmu,,Startups & Venture-Backed Tech,"eng_other, mech_eng, it_cyber, life_sci_research",Workday,cmu.wd115.myworkdayjobs.com/cmu/CMU
+Serviceexperts,,Startups & Venture-Backed Tech,"mgmt_consulting, eng_other, people_hr, mech_eng",Workday,serviceexperts.wd108.myworkdayjobs.com/serviceexperts/SE
+Linklaters,,Legal,"legal, ib, tax, bd_partnerships",Workday,linklaters.wd3.myworkdayjobs.com/linklaters/Linklaters
+Alliance,,Startups & Venture-Backed Tech,"eng_other, treasury, fpa, tax",Workday,alliance.wd3.myworkdayjobs.com/alliance/nissanjobs
+Cgm,,Startups & Venture-Backed Tech,"eng_other, manufacturing_eng, procurement, corp_accounting",Workday,cgm.wd3.myworkdayjobs.com/cgm/cgm
+Henryschein,,Healthcare & Life Sciences,"healthcare_clinical, eng_other, account_exec, customer_success",Workday,henryschein.wd1.myworkdayjobs.com/henryschein/External_Careers
+Ingredion,,Startups & Venture-Backed Tech,"eng_other, chem_eng, customer_success, ops_supply_chain",Workday,ingredion.wd1.myworkdayjobs.com/ingredion/IngredionCareers
+Belron,,Startups & Venture-Backed Tech,"eng_other, ops_supply_chain, corp_accounting, data_analytics",Workday,belron.wd3.myworkdayjobs.com/belron/Safelite_Careers
+Brenntag,,Startups & Venture-Backed Tech,"customer_success, eng_other, program_mgmt, ops_supply_chain",Workday,brenntag.wd3.myworkdayjobs.com/brenntag/brenntag_jobs
+Infobip,,Startups & Venture-Backed Tech,"software_eng, product_mgmt, account_exec, customer_success",Workday,infobip.wd3.myworkdayjobs.com/infobip/InfobipCareers
+Freshfields,,Legal,"ib, risk_compliance, real_estate, people_hr",Workday,freshfields.wd3.myworkdayjobs.com/freshfields/FBD_101
+Knitwellgroup,,Startups & Venture-Backed Tech,"account_exec, fashion",Workday,knitwellgroup.wd1.myworkdayjobs.com/knitwellgroup/US_Retail_Jobs
+Bbva,,Startups & Venture-Backed Tech,"data_science, eng_other",Workday,bbva.wd3.myworkdayjobs.com/bbva/BBVA
+Intactfc,,Insurance,"software_eng, legal, insurance_actuarial, social_content",Workday,intactfc.wd3.myworkdayjobs.com/intactfc/intactfc
+Masco,,Startups & Venture-Backed Tech,"eng_other, account_exec",Workday,masco.wd1.myworkdayjobs.com/masco/masco
+Luriechildrens,,Healthcare & Life Sciences,"healthcare_clinical, psych_social, aero_eng, clinical_research",Workday,luriechildrens.wd1.myworkdayjobs.com/luriechildrens/externalportal
+Copart,,Startups & Venture-Backed Tech,"ops_supply_chain, product_mgmt, eng_other, software_eng",Workday,copart.wd12.myworkdayjobs.com/copart/Copart
+Gsknch,,Startups & Venture-Backed Tech,"eng_other, account_exec, people_hr, data_analytics",Workday,gsknch.wd3.myworkdayjobs.com/gsknch/GSKCareers
+Bupa,,Startups & Venture-Backed Tech,"healthcare_clinical, arts_culture, legal, it_cyber",Workday,bupa.wd3.myworkdayjobs.com/bupa/EXT_CAREER
+Lennar,,Construction & Real Estate,"mgmt_consulting, ops_supply_chain, civil_eng, fpa",Workday,lennar.wd1.myworkdayjobs.com/lennar/Lennar_Jobs
+Invesco,,Investment Management,"wealth_mgmt, bd_partnerships, ops_supply_chain, customer_success",Workday,invesco.wd1.myworkdayjobs.com/invesco/IVZ
+Gtlaw,,Legal,"legal, real_estate, it_cyber, people_hr",Workday,gtlaw.wd1.myworkdayjobs.com/gtlaw/GTLAW
+Abercrombie,,Retail & E-commerce,"merchandising, ops_supply_chain, corp_accounting, legal",Workday,abercrombie.wd108.myworkdayjobs.com/abercrombie/anf
+Cbh,,Professional Services (Big 4 & Advisory),"tax, corp_accounting, big4_advisory, it_cyber",Workday,cbh.wd12.myworkdayjobs.com/cbh/CherryBekaert
+Roche,,Healthcare & Life Sciences,"eng_other, data_science, legal, manufacturing_eng",Workday,roche.wd3.myworkdayjobs.com/roche/ROG-A2O-GENE
+Essity,,Startups & Venture-Backed Tech,"eng_other, customer_success, account_exec, merchandising",Workday,essity.wd3.myworkdayjobs.com/essity/Job_opportunities
+Illumina,,Healthcare & Life Sciences,"eng_other, risk_compliance, product_mgmt, chem_eng",Workday,illumina.wd1.myworkdayjobs.com/illumina/illumina-careers
+Rbi,,Hospitality & Food Service,"ops_supply_chain, marketing_analytics, brand_marketing, data_analytics",Workday,rbi.wd3.myworkdayjobs.com/rbi/RBI_External_Career_Site
+Firstam,,Startups & Venture-Backed Tech,"insurance_actuarial, gov_audit, account_exec, tax",Workday,firstam.wd1.myworkdayjobs.com/firstam/firstamericancareers
+Lifeworks,,Startups & Venture-Backed Tech,"legal, account_exec, psych_social",Workday,lifeworks.wd3.myworkdayjobs.com/lifeworks/External
+Harriscomputer,,Startups & Venture-Backed Tech,"eng_other, program_mgmt, customer_success, healthcare_clinical",Workday,harriscomputer.wd3.myworkdayjobs.com/harriscomputer/1
+Myhr,,Industrials & Manufacturing,"eng_other, env_eng, mech_eng, ops_supply_chain",Workday,myhr.wd3.myworkdayjobs.com/myhr/PlanseeGroup_Career
+Lazboy,,Startups & Venture-Backed Tech,"mgmt_consulting, account_exec, corp_accounting, architecture",Workday,lazboy.wd1.myworkdayjobs.com/lazboy/LZBCareers
+Damen,,Industrials & Manufacturing,"eng_other, program_mgmt, legal, architecture",Workday,damen.wd3.myworkdayjobs.com/damen/Damen_Careers
+Roquette,,Startups & Venture-Backed Tech,"eng_other, corp_accounting, chem_eng, ops_supply_chain",Workday,roquette.wd3.myworkdayjobs.com/roquette/External
+Resmed,,Healthcare & Life Sciences,"eng_other, software_eng, product_mgmt, corp_accounting",Workday,resmed.wd3.myworkdayjobs.com/resmed/ResMed_External_Careers
+Bpinternational,,Startups & Venture-Backed Tech,"eng_other, solutions_eng, manufacturing_eng, sales_trading",Workday,bpinternational.wd3.myworkdayjobs.com/bpinternational/bpCareers
+Canadiantirecorporation,,Startups & Venture-Backed Tech,"risk_compliance, eng_other, product_mgmt, bizops",Workday,canadiantirecorporation.wd3.myworkdayjobs.com/canadiantirecorporation/Enterprise_External_Careers_Site
+Jas,,Transportation & Logistics,"ops_supply_chain, bd_partnerships, customer_success, sales_dev",Workday,jas.wd1.myworkdayjobs.com/jas/jascareers
+Mdtkangaroo,,Startups & Venture-Backed Tech,"tax, manufacturing_eng, software_eng, eng_other",Workday,mdtkangaroo.wd108.myworkdayjobs.com/mdtkangaroo/MiniMedCareers
+Seamar,,Healthcare & Life Sciences,"eng_other, healthcare_clinical, psych_social, legal",Workday,seamar.wd12.myworkdayjobs.com/seamar/sea_mar
+Flextronics,,Industrials & Manufacturing,"eng_other, manufacturing_eng, ops_supply_chain, bd_partnerships",Workday,flextronics.wd1.myworkdayjobs.com/flextronics/crown_careers
+Csusystem,,Startups & Venture-Backed Tech,"eng_other, social_content, healthcare_clinical, legal",Workday,csusystem.wd12.myworkdayjobs.com/csusystem/fortcollins_careers
+Genesys,,Enterprise Software,"software_eng, customer_success, account_exec, product_mgmt",Workday,genesys.wd1.myworkdayjobs.com/genesys/Genesys
+Firstquantum,,Startups & Venture-Backed Tech,"ops_supply_chain, eng_other, risk_compliance, corp_accounting",Workday,firstquantum.wd3.myworkdayjobs.com/firstquantum/First_Quantum_Careers
+Mbda,,Startups & Venture-Backed Tech,"eng_other, it_cyber, customer_ops, software_eng",Workday,mbda.wd3.myworkdayjobs.com/mbda/MBDA-UK
+Ksb,,Startups & Venture-Backed Tech,"people_hr, eng_other, account_exec",Workday,ksb.wd3.myworkdayjobs.com/ksb/KSB_ExternalCareerSite
+Lambweston,,Startups & Venture-Backed Tech,"eng_other, fpa, ops_supply_chain, account_exec",Workday,lambweston.wd1.myworkdayjobs.com/lambweston/Lamb_External
+Rockwoolgroup,,Industrials & Manufacturing,"eng_other, brand_marketing, corp_accounting, bd_partnerships",Workday,rockwoolgroup.wd3.myworkdayjobs.com/rockwoolgroup/ROCKWOOL
+Fronius,,Industrials & Manufacturing,"it_cyber, hardware_eng, people_hr, customer_ops",Workday,fronius.wd3.myworkdayjobs.com/fronius/Job_Board
+Hcsc,,Healthcare & Life Sciences,"insurance_actuarial, customer_ops, legal, public_policy",Workday,hcsc.wd1.myworkdayjobs.com/hcsc/HCSC_External
+Mitsubishichemicalgroup,,Industrials & Manufacturing,"eng_other, risk_compliance, env_eng, life_sci_research",Workday,mitsubishichemicalgroup.wd3.myworkdayjobs.com/mitsubishichemicalgroup/MCCGroupCareers
+Hrhub,,Startups & Venture-Backed Tech,"product_mgmt, event_marketing, eng_other, software_eng",Workday,hrhub.wd3.myworkdayjobs.com/hrhub/Euronext_Career_Page
+Monolithicpower,,Startups & Venture-Backed Tech,"mech_eng, eng_other, product_marketing, solutions_eng",Workday,monolithicpower.wd12.myworkdayjobs.com/monolithicpower/MPS_Careers
+Hyvee,,Startups & Venture-Backed Tech,healthcare_clinical,Workday,hyvee.wd1.myworkdayjobs.com/hyvee/HyVeeCareers
+Aveva,,Startups & Venture-Backed Tech,"eng_other, software_eng, product_mgmt, gov_audit",Workday,aveva.wd3.myworkdayjobs.com/aveva/AVEVA_careers
+Nrf,,Startups & Venture-Backed Tech,"ops_supply_chain, risk_compliance, revops, program_mgmt",Workday,nrf.wd3.myworkdayjobs.com/nrf/External
+Crowe,,Professional Services (Big 4 & Advisory),"mgmt_consulting, tax, audit, software_eng",Workday,crowe.wd12.myworkdayjobs.com/crowe/External_Careers
+Uhyus,,Professional Services (Big 4 & Advisory),"audit, tax, wealth_mgmt, valuation_advisory",Workday,uhyus.wd12.myworkdayjobs.com/uhyus/uhy
+Rehlko,,Startups & Venture-Backed Tech,"eng_other, manufacturing_eng, mech_eng, ops_supply_chain",Workday,rehlko.wd12.myworkdayjobs.com/rehlko/Reh
+Rfcuny,,Startups & Venture-Backed Tech,"education_programs, corp_accounting, people_hr, social_content",Workday,rfcuny.wd108.myworkdayjobs.com/rfcuny/RFCUNY
+Csagroup,,Startups & Venture-Backed Tech,"eng_other, valuation_advisory, people_hr, customer_success",Workday,csagroup.wd3.myworkdayjobs.com/csagroup/csagroup
+Miele,,Industrials & Manufacturing,"eng_other, corp_accounting, merchandising, mgmt_consulting",Workday,miele.wd3.myworkdayjobs.com/miele/miele-jobs
+Kissusa,,Startups & Venture-Backed Tech,"product_mgmt, ops_supply_chain, merchandising, graphic_design",Workday,kissusa.wd12.myworkdayjobs.com/kissusa/KISS_Careers_External
+Diageo,,Consumer Goods (CPG),"account_exec, people_hr, eng_other, corp_strategy",Workday,diageo.wd3.myworkdayjobs.com/diageo/Diageo_Careers
+Halma,,Industrials & Manufacturing,"eng_other, bd_partnerships, it_cyber, account_exec",Workday,halma.wd3.myworkdayjobs.com/halma/Halma
+Covestro,,Industrials & Manufacturing,"eng_other, social_content, marketing_ops, people_hr",Workday,covestro.wd3.myworkdayjobs.com/covestro/cov_external
+Scripps,,Media & Entertainment,"social_content, graphic_design, bd_partnerships, writing_editorial",Workday,scripps.wd115.myworkdayjobs.com/scripps/Scripps_Careers
+Ferguson,,Startups & Venture-Backed Tech,"sales_dev, gov_audit, account_exec, eng_other",Workday,ferguson.wd1.myworkdayjobs.com/ferguson/Ferguson_Experienced
+Condenast,,Media & Entertainment,"software_eng, social_content, event_marketing, account_exec",Workday,condenast.wd115.myworkdayjobs.com/condenast/CondeCareers
+Gap,,Retail & E-commerce,"eng_other, merchandising, architecture",Workday,gapinc.wd1.myworkdayjobs.com/gapinc/GAPINC
+Formfactor,,Startups & Venture-Backed Tech,"eng_other, hardware_eng, ops_supply_chain, software_eng",Workday,formfactor.wd1.myworkdayjobs.com/formfactor/FFI-Careers
+Minnstate,,Startups & Venture-Backed Tech,"healthcare_clinical, people_hr, ops_supply_chain, corp_accounting",Workday,minnstate.wd115.myworkdayjobs.com/minnstate/Minnesota_State_Careers
+Richardson,,Startups & Venture-Backed Tech,"agriculture_food, eng_other",Workday,richardson.wd3.myworkdayjobs.com/richardson/Richardson_Our_Careers
+Finastra,,Startups & Venture-Backed Tech,"mgmt_consulting, sales_dev, software_eng, commercial_banking",Workday,finastra.wd3.myworkdayjobs.com/finastra/FINC
+Ia,,Startups & Venture-Backed Tech,"insurance_actuarial, mgmt_consulting, customer_ops, program_mgmt",Workday,ia.wd3.myworkdayjobs.com/ia/Professional
+Repligen,,Startups & Venture-Backed Tech,"eng_other, account_exec, corp_accounting, env_eng",Workday,repligen.wd108.myworkdayjobs.com/repligen/Repligen_Careers
+Kcura,,Startups & Venture-Backed Tech,"it_cyber, risk_compliance, gov_audit, software_eng",Workday,kcura.wd1.myworkdayjobs.com/kcura/External_Career_Site
+Mgpru,,Startups & Venture-Backed Tech,"corp_accounting, legal, program_mgmt, data_eng",Workday,mgpru.wd3.myworkdayjobs.com/mgpru/mandgprudential
+Oldmutual,,Startups & Venture-Backed Tech,"mgmt_consulting, wealth_mgmt, corp_accounting, data_analytics",Workday,oldmutual.wd3.myworkdayjobs.com/oldmutual/Old_Mutual_Careers
+Horizonmedia,,Advertising & Marketing Services,"growth_marketing, event_marketing, people_hr, data_analytics",Workday,horizonmedia.wd1.myworkdayjobs.com/horizonmedia/CareerOpportunities
+Nbtbancorp,,Commercial & Retail Banking,"ops_supply_chain, corp_accounting, bd_partnerships, commercial_banking",Workday,nbtbancorp.wd12.myworkdayjobs.com/nbtbancorp/NBT-B
+Geico,,Insurance,"legal, pricing, sales_dev, bd_partnerships",Workday,geico.wd1.myworkdayjobs.com/geico/External
+Haier,,Industrials & Manufacturing,"eng_other, robotics, pricing, manufacturing_eng",Workday,haier.wd3.myworkdayjobs.com/haier/GE_Appliances
+Axis,,Startups & Venture-Backed Tech,"eng_other, sales_dev, product_mgmt, people_hr",Workday,axis.wd3.myworkdayjobs.com/axis/External_Career_Site
+Fvtc,,Startups & Venture-Backed Tech,"mech_eng, healthcare_admin, eng_other, life_sci_research",Workday,fvtc.wd1.myworkdayjobs.com/fvtc/FVTC
+Cochlear,,Healthcare & Life Sciences,"eng_other, legal, account_exec, risk_compliance",Workday,cochlear.wd3.myworkdayjobs.com/cochlear/Cochlear_Careers
+Globe,,Startups & Venture-Backed Tech,"risk_compliance, corp_accounting, product_mgmt, social_content",Workday,globe.wd3.myworkdayjobs.com/globe/Mynt
+Huntsman,,Startups & Venture-Backed Tech,"eng_other, ops_supply_chain, corp_accounting, data_science",Workday,huntsman.wd1.myworkdayjobs.com/huntsman/Huntsman
+Lombardodier,,Investment Management,"risk_compliance, it_cyber, treasury, tax",Workday,lombardodier.wd3.myworkdayjobs.com/lombardodier/Lombard_Odier_Careers
+Db,,Startups & Venture-Backed Tech,"risk_compliance, gov_audit, fund_ops, program_mgmt",Workday,db.wd3.myworkdayjobs.com/db/DWSWebsite
+Noerr,,Startups & Venture-Backed Tech,"risk_compliance, re_finance, wealth_mgmt",Workday,noerr.wd3.myworkdayjobs.com/noerr/Careers_Legal_Tax_Advisory
+Ratp,,Automotive & Mobility,"eng_other, hospitality",Workday,ratp.wd3.myworkdayjobs.com/ratp/RATP_Externe
+Massmutual,,Insurance,"bizops, mgmt_consulting, insurance_actuarial, pricing",Workday,massmutual.wd1.myworkdayjobs.com/massmutual/MMCareers
+Hargroveepc,,Startups & Venture-Backed Tech,"eng_other, civil_eng, hardware_eng, mech_eng",Workday,hargroveepc.wd12.myworkdayjobs.com/hargroveepc/Hargrove_Careers
+Papedawson,,Startups & Venture-Backed Tech,"civil_eng, eng_other, ops_supply_chain, program_mgmt",Workday,papedawson.wd12.myworkdayjobs.com/papedawson/PDE
+Newrez,,Startups & Venture-Backed Tech,"risk_compliance, software_eng, corp_accounting, data_analytics",Workday,newrez.wd1.myworkdayjobs.com/newrez/NRZ
+Imerys,,Startups & Venture-Backed Tech,"eng_other, esg, people_hr, life_sci_research",Workday,imerys.wd3.myworkdayjobs.com/imerys/IMERYS-Careers
+Ivytech,,Startups & Venture-Backed Tech,"mech_eng, corp_accounting, people_hr, corp_strategy",Workday,ivytech.wd1.myworkdayjobs.com/ivytech/Ivy_Tech_Careers
+Clio,,Startups & Venture-Backed Tech,"program_mgmt, account_exec, sales_dev, software_eng",Workday,clio.wd3.myworkdayjobs.com/clio/ClioCareerSite
+Reed,,Startups & Venture-Backed Tech,,Workday,reed.wd3.myworkdayjobs.com/reed/reed_in_partnership_careers
+Kimberlyclark,,Consumer Goods (CPG),"eng_other, program_mgmt, corp_accounting, manufacturing_eng",Workday,kimberlyclark.wd1.myworkdayjobs.com/kimberlyclark/GLOBAL
+Clarivate,,Startups & Venture-Backed Tech,"software_eng, customer_success, corp_accounting, mgmt_consulting",Workday,clarivate.wd3.myworkdayjobs.com/clarivate/Clarivate_Careers
+Husqvarnagroup,,Industrials & Manufacturing,"eng_other, software_eng, product_mgmt, mech_eng",Workday,husqvarnagroup.wd3.myworkdayjobs.com/husqvarnagroup/External_Career_Site
+Flsmidth,,Startups & Venture-Backed Tech,"eng_other, ops_supply_chain, manufacturing_eng, program_mgmt",Workday,flsmidth.wd3.myworkdayjobs.com/flsmidth/FLS_Global
+Georgetown,,Startups & Venture-Backed Tech,"program_mgmt, clinical_research, legal, social_content",Workday,georgetown.wd1.myworkdayjobs.com/georgetown/Georgetown_Admin_Careers
+A1Group,,Telecom,"eng_other, software_eng, data_science, solutions_eng",Workday,a1group.wd3.myworkdayjobs.com/a1group/A1_Jobs_bg
+Hrone,,Startups & Venture-Backed Tech,"tax, eng_other",Workday,hrone.wd1.myworkdayjobs.com/hrone/central_transport
+Cba,,Commercial & Retail Banking,"software_eng, eng_other, product_mgmt, sales_trading",Workday,cba.wd3.myworkdayjobs.com/cba/CommBank_Careers
+Nclh,,Startups & Venture-Backed Tech,"tax, social_content, ops_supply_chain, hospitality",Workday,nclh.wd108.myworkdayjobs.com/nclh/NCL_Shoreside_Careers
+Ksbe,,Startups & Venture-Backed Tech,"healthcare_clinical, corp_accounting, program_mgmt, bd_partnerships",Workday,ksbe.wd1.myworkdayjobs.com/ksbe/External
+Lbg,,Commercial & Retail Banking,"bd_partnerships, risk_compliance, mgmt_consulting, quant",Workday,lbg.wd3.myworkdayjobs.com/lbg/LBG_Careers
+Nbn,,Telecom,"eng_other, legal, bizops, data_analytics",Workday,nbn.wd3.myworkdayjobs.com/nbn/nbncareers
+Nghs,,Healthcare & Life Sciences,"healthcare_clinical, eng_other, people_hr",Workday,nghs.wd1.myworkdayjobs.com/nghs/External
+Cbcrc,,Media & Entertainment,"writing_editorial, software_eng, social_content, real_estate",Workday,cbcrc.wd3.myworkdayjobs.com/cbcrc/CBC_Radio-Canada_Jobs
+Logicalis,,Startups & Venture-Backed Tech,"it_cyber, account_exec, eng_other, architecture",Workday,logicalis.wd3.myworkdayjobs.com/logicalis/LogicalisCareers
+Enbridge,,Energy & Climate,"eng_other, risk_compliance, social_content, robotics",Workday,enbridge.wd3.myworkdayjobs.com/enbridge/enbridge_careers
+Ceritypartners,,Startups & Venture-Backed Tech,"wealth_mgmt, tax, asset_mgmt, software_eng",Workday,ceritypartners.wd12.myworkdayjobs.com/ceritypartners/ceritypartnerscareers
+Corelab,,Startups & Venture-Backed Tech,"civil_eng, life_sci_research, merchandising, eng_other",Workday,corelab.wd12.myworkdayjobs.com/corelab/CLB
+Blackline,,Enterprise Software,"software_eng, tech_consulting, account_exec, eng_other",Workday,blackline.wd108.myworkdayjobs.com/blackline/BlackLineCareers
+Oneok,,Energy & Climate,"eng_other, program_mgmt, real_estate, corp_accounting",Workday,oneok.wd1.myworkdayjobs.com/oneok/ONEOK
+Grpr,,Startups & Venture-Backed Tech,"pricing, ops_supply_chain",Workday,grpr.wd3.myworkdayjobs.com/grpr/parques_reunidos
+Freseniusglobal,,Healthcare & Life Sciences,"asset_mgmt, legal, bd_partnerships, people_hr",Workday,freseniusglobal.wd3.myworkdayjobs.com/freseniusglobal/LinkedIn
+Maxar,,Startups & Venture-Backed Tech,"eng_other, account_exec, software_eng, data_science",Workday,maxar.wd1.myworkdayjobs.com/maxar/Vantor
+Lifung,,Startups & Venture-Backed Tech,"merchandising, program_mgmt, corp_accounting, account_exec",Workday,lifung.wd3.myworkdayjobs.com/lifung/FungGroup
+Mosscm,,Startups & Venture-Backed Tech,"people_hr, eng_other, civil_eng, risk_compliance",Workday,mosscm.wd1.myworkdayjobs.com/mosscm/Moss_Careers
+Nb,,Startups & Venture-Backed Tech,"legal, private_credit, software_eng, wealth_mgmt",Workday,nb.wd1.myworkdayjobs.com/nb/NBCareers
+Issgovernance,,Startups & Venture-Backed Tech,"esg, people_hr, chief_of_staff, data_analytics",Workday,issgovernance.wd1.myworkdayjobs.com/issgovernance/ISScareers
+Charlottenc,,Startups & Venture-Backed Tech,"eng_other, program_mgmt, it_cyber, ops_supply_chain",Workday,charlottenc.wd12.myworkdayjobs.com/charlottenc/citgov
+Fhcsd,,Healthcare & Life Sciences,"healthcare_clinical, legal, psych_social, it_cyber",Workday,fhcsd.wd1.myworkdayjobs.com/fhcsd/MAIN
+Williammary,,Startups & Venture-Backed Tech,"eng_other, program_mgmt, event_marketing, esg",Workday,williammary.wd12.myworkdayjobs.com/williammary/WM
+Fico,,Startups & Venture-Backed Tech,"mgmt_consulting, eng_other, commercial_banking, software_eng",Workday,fico.wd1.myworkdayjobs.com/fico/External
+Shift4Payments,,Fintech & Payments,"public_policy, bd_partnerships, gov_audit, program_mgmt",Workday,shift4payments.wd108.myworkdayjobs.com/shift4payments/shift4_external_careersite
+Intapp,,Startups & Venture-Backed Tech,"customer_success, mgmt_consulting, data_analytics, ops_supply_chain",Workday,intapp.wd1.myworkdayjobs.com/intapp/Intapp
+Hhmi,,Startups & Venture-Backed Tech,"eng_other, life_sci_research, agriculture_food",Workday,hhmi.wd1.myworkdayjobs.com/hhmi/External
+Fastretailing,,Retail & E-commerce,"account_exec, merchandising, people_hr",Workday,fastretailing.wd3.myworkdayjobs.com/fastretailing/retail_us_Uniqlo
+Agropur,,Startups & Venture-Backed Tech,"eng_other, ops_supply_chain, robotics, program_mgmt",Workday,agropur.wd3.myworkdayjobs.com/agropur/Agropur_Careers
+Darktrace,,Cybersecurity,"solutions_eng, software_eng, tax, customer_success",Workday,darktrace.wd3.myworkdayjobs.com/darktrace/darktaceexternal
+Carilionclinic,,Healthcare & Life Sciences,"healthcare_clinical, healthcare_admin, eng_other",Workday,carilionclinic.wd12.myworkdayjobs.com/carilionclinic/External_Careers
+Averis,,Startups & Venture-Backed Tech,"ops_supply_chain, eng_other, mech_eng",Workday,averis.wd3.myworkdayjobs.com/averis/RGE
+Nature,,Startups & Venture-Backed Tech,"corp_accounting, program_mgmt, env_eng, writing_editorial",Workday,nature.wd108.myworkdayjobs.com/nature/ExternalCareers
+Acushnetgolf,,Startups & Venture-Backed Tech,"ops_supply_chain, fpa, corp_accounting, brand_marketing",Workday,acushnetgolf.wd12.myworkdayjobs.com/acushnetgolf/ACU
+Montclair,,Startups & Venture-Backed Tech,"corp_accounting, eng_other, it_cyber, event_marketing",Workday,montclair.wd1.myworkdayjobs.com/montclair/JobOpportunities
+Seattleu,,Education,"legal, healthcare_clinical, arts_culture, it_cyber",Workday,seattleu.wd108.myworkdayjobs.com/seattleu/SeattleUJobs
+Bmo,,Commercial & Retail Banking,"ib, wealth_mgmt, treasury, quant",Workday,bmo.wd3.myworkdayjobs.com/bmo/Campus
+Evotecgroup,,Healthcare & Life Sciences,"eng_other, people_hr, bd_partnerships, life_sci_research",Workday,evotecgroup.wd3.myworkdayjobs.com/evotecgroup/Evotec_Career_Site
+Hshs,,Healthcare & Life Sciences,"healthcare_clinical, life_sci_research",Workday,hshs.wd1.myworkdayjobs.com/hshs/hshscareers
+Eset,,Cybersecurity,"customer_success, it_cyber, software_eng, marketing_ops",Workday,eset.wd3.myworkdayjobs.com/eset/ESET_External
+Diconium,,Startups & Venture-Backed Tech,"data_eng, tech_consulting, ops_supply_chain, data_science",Workday,diconium.wd3.myworkdayjobs.com/diconium/diconium
+Firststudent,,Startups & Venture-Backed Tech,"eng_other, fpa, people_hr",Workday,firststudent.wd1.myworkdayjobs.com/firststudent/firststudent
+Msk,,Healthcare & Life Sciences,"healthcare_clinical, eng_other, hospitality, fraud_trust_safety",Workday,msk.wd108.myworkdayjobs.com/msk/MSKCC_Careers_Primary
+Scanhealthplan,,Startups & Venture-Backed Tech,"healthcare_clinical, product_mgmt, psych_social, sales_enablement",Workday,scanhealthplan.wd108.myworkdayjobs.com/scanhealthplan/scancareers
+Turo,,Automotive & Mobility,"pricing, legal, tax, data_analytics",Workday,turo.wd12.myworkdayjobs.com/turo/Turo_CAREERS
+Sciensbuildingsolutions,,Startups & Venture-Backed Tech,"eng_other, ops_supply_chain, account_exec, corp_accounting",Workday,sciensbuildingsolutions.wd108.myworkdayjobs.com/sciensbuildingsolutions/sciens_external_careers
+Cibc,,Commercial & Retail Banking,"real_estate, ib, sales_trading, data_science",Workday,cibc.wd3.myworkdayjobs.com/cibc/campus
+Odfl,,Startups & Venture-Backed Tech,eng_other,Workday,odfl.wd1.myworkdayjobs.com/odfl/ODFL_Careers
+Northwest,,Commercial & Retail Banking,"commercial_banking, wealth_mgmt",Workday,northwest.wd1.myworkdayjobs.com/northwest/Northwest_Careers
+Isu,,Startups & Venture-Backed Tech,"agriculture_food, eng_other, fed_program_analysis, life_sci_research",Workday,isu.wd1.myworkdayjobs.com/isu/IowaStateJobs
+Norconsult,,Startups & Venture-Backed Tech,"data_eng, env_eng",Workday,norconsult.wd3.myworkdayjobs.com/norconsult/Norconsult_Career_Site
+Fhi,,Startups & Venture-Backed Tech,"ops_supply_chain, valuation_advisory, program_mgmt, eng_other",Workday,fhi.wd1.myworkdayjobs.com/fhi/FHI_360_External_Career_Portal
+Jupitermed,,Healthcare & Life Sciences,"healthcare_clinical, eng_other, ops_supply_chain, gov_audit",Workday,jupitermed.wd1.myworkdayjobs.com/jupitermed/External
+Recar,,Startups & Venture-Backed Tech,"manufacturing_eng, eng_other, chem_eng, it_cyber",Workday,recar.wd108.myworkdayjobs.com/recar/SLATEcareers
+Lendingclub,,Startups & Venture-Backed Tech,"risk_compliance, commercial_banking, data_analytics, software_eng",Workday,lendingclub.wd1.myworkdayjobs.com/lendingclub/External
+Rbc,,Startups & Venture-Backed Tech,"sales_trading, ib, data_analytics, software_eng",Workday,rbc.wd3.myworkdayjobs.com/rbc/RBCEARLYTALENT1
+Lfb,,Startups & Venture-Backed Tech,"eng_other, life_sci_research, hospitality, audit",Workday,lfb.wd3.myworkdayjobs.com/lfb/LFB_External_Careers
+Lifefitness,,Industrials & Manufacturing,"people_hr, eng_other, robotics, it_cyber",Workday,lifefitness.wd1.myworkdayjobs.com/lifefitness/searchLFN
+Proceptbiorobotics,,Startups & Venture-Backed Tech,"account_exec, brand_marketing, risk_compliance, customer_success",Workday,proceptbiorobotics.wd108.myworkdayjobs.com/proceptbiorobotics/PROCEPT
+Moneris,,Fintech & Payments,"software_eng, eng_other, people_hr, mgmt_consulting",Workday,moneris.wd3.myworkdayjobs.com/moneris/Moneris
+Capita,,Startups & Venture-Backed Tech,"solutions_eng, program_mgmt, education_programs, software_eng",Workday,capita.wd3.myworkdayjobs.com/capita/CapitaGlobal
+Selfhelp,,Startups & Venture-Backed Tech,"customer_ops, program_mgmt, legal, nonprofit",Workday,selfhelp.wd108.myworkdayjobs.com/selfhelp/SELF_HELP_CAREERS
+Rehmann,,Professional Services (Big 4 & Advisory),"tax, audit, big4_advisory, asset_mgmt",Workday,rehmann.wd108.myworkdayjobs.com/rehmann/Rehmann_External_Career_Site
+Cancerresearchuk,,Startups & Venture-Backed Tech,"event_marketing, social_content, bd_partnerships, healthcare_clinical",Workday,cancerresearchuk.wd3.myworkdayjobs.com/cancerresearchuk/External_Careers
+Eosgroup,,Startups & Venture-Backed Tech,"eng_other, ops_supply_chain, software_eng, product_mgmt",Workday,eosgroup.wd3.myworkdayjobs.com/eosgroup/eos
+Acu,,Startups & Venture-Backed Tech,"eng_other, healthcare_admin, social_content, life_sci_research",Workday,acu.wd108.myworkdayjobs.com/acu/ACUCareers
+Jacksonhealthcare,,Healthcare & Life Sciences,"people_hr, corp_accounting, brand_marketing, mgmt_consulting",Workday,jacksonhealthcare.wd1.myworkdayjobs.com/jacksonhealthcare/careers-jacksonhealthcare
+Macfound,,Startups & Venture-Backed Tech,"social_content, nonprofit, valuation_advisory, corp_accounting",Workday,macfound.wd1.myworkdayjobs.com/macfound/MAC_FOUND_EXT_CAREERS
+Oneoncology,,Healthcare & Life Sciences,"corp_accounting, fpa, eng_other, software_eng",Workday,oneoncology.wd1.myworkdayjobs.com/oneoncology/OneOncology
+Repsol,,Energy & Climate,"civil_eng, ops_supply_chain, sales_trading, ib",Workday,repsol.wd3.myworkdayjobs.com/repsol/Repsol
+Accelentertainment,,Startups & Venture-Backed Tech,"eng_other, fed_law_enforcement, people_hr, people_analytics",Workday,accelentertainment.wd12.myworkdayjobs.com/accelentertainment/AccelEntertainment_Careers
+WPP Media,,Advertising & Marketing Services,"customer_success, growth_marketing, account_exec",Greenhouse,wppmedia
+Matthey,,Startups & Venture-Backed Tech,"eng_other, people_hr, chem_eng, env_eng",Workday,matthey.wd3.myworkdayjobs.com/matthey/Ext_Career_Site
+Altusgroup,,Startups & Venture-Backed Tech,"valuation_advisory, customer_success, fpa, product_mgmt",Workday,altusgroup.wd3.myworkdayjobs.com/altusgroup/AltusGroup
+Fenwick,,Startups & Venture-Backed Tech,"corp_accounting, risk_compliance, tax, data_science",Workday,fenwick.wd1.myworkdayjobs.com/fenwick/fenwick_hidden_external_site
+Finning,,Startups & Venture-Backed Tech,"eng_other, people_hr, customer_success, account_exec",Workday,finning.wd3.myworkdayjobs.com/finning/External
+Llbean,,Retail & E-commerce,"ops_supply_chain, eng_other, treasury, merchandising",Workday,llbean.wd1.myworkdayjobs.com/llbean/LLBean_Careers
+Dedalus,,Startups & Venture-Backed Tech,"software_eng, eng_other, account_exec, mgmt_consulting",Workday,dedalus.wd3.myworkdayjobs.com/dedalus/External
+Gatesfoundation,,Startups & Venture-Backed Tech,"social_content, tech_consulting, legal, it_cyber",Workday,gatesfoundation.wd1.myworkdayjobs.com/gatesfoundation/Gates
+Gbmc,,Healthcare & Life Sciences,"healthcare_clinical, eng_other",Workday,gbmc.wd1.myworkdayjobs.com/gbmc/GBMC
+Woven Care,,Healthcare & Life Sciences,"psych_social, healthcare_clinical",Greenhouse,wovencare
+Gadventures,,Startups & Venture-Backed Tech,"ops_supply_chain, software_eng, mgmt_consulting, social_content",Workday,gadventures.wd3.myworkdayjobs.com/gadventures/GAdventures
+Promutuel,,Insurance,"audit, insurance_actuarial",Workday,promutuel.wd3.myworkdayjobs.com/promutuel/promutuel_carrieres
+Fedex,,Transportation & Logistics,"account_exec, social_content, gov_audit, data_science",Workday,fedex.wd1.myworkdayjobs.com/fedex/FXE_APAC_External
+Fluenceenergy,,Energy & Climate,"eng_other, it_cyber, solutions_eng, risk_compliance",Workday,fluenceenergy.wd12.myworkdayjobs.com/fluenceenergy/fluenceenergy-jobs
+memoryBlue,,Startups & Venture-Backed Tech,"sales_dev, data_analytics",Greenhouse,memoryblue
+Lseg,,Startups & Venture-Backed Tech,"eng_other, quant, software_eng, data_analytics",Workday,lseg.wd3.myworkdayjobs.com/lseg/Graduate_Careers
+Aoncology,,Healthcare & Life Sciences,"healthcare_clinical, legal, eng_other, healthcare_admin",Workday,aoncology.wd12.myworkdayjobs.com/aoncology/Aoncology_Careers
+Bsu,,Startups & Venture-Backed Tech,"social_content, arts_culture, eng_other, healthcare_clinical",Workday,bsu.wd12.myworkdayjobs.com/bsu/External
+Autostore,,Startups & Venture-Backed Tech,"mech_eng, mgmt_consulting, product_mgmt, eng_other",Workday,autostore.wd3.myworkdayjobs.com/autostore/autostore
+Kaishaservice,,Startups & Venture-Backed Tech,"ops_supply_chain, corp_accounting, risk_compliance, customer_success",Workday,kaishaservice.wd1.myworkdayjobs.com/kaishaservice/ToyotaTsushoAmerica
+Fujifilm,,Industrials & Manufacturing,"eng_other, ops_supply_chain, strat_fin, manufacturing_eng",Workday,fujifilm.wd3.myworkdayjobs.com/fujifilm/FLB_CS
+Pfg,,Startups & Venture-Backed Tech,"healthcare_clinical, hospitality",Workday,pfg.wd3.myworkdayjobs.com/pfg/SaveonfoodsCareers
+Ewe,,Startups & Venture-Backed Tech,"solutions_eng, software_eng",Workday,ewe.wd116.myworkdayjobs.com/ewe/EWE
+Hklaw,,Startups & Venture-Backed Tech,"data_analytics, bd_partnerships, solutions_eng, program_mgmt",Workday,hklaw.wd1.myworkdayjobs.com/hklaw/Holland_Knight
+Ghc,,Startups & Venture-Backed Tech,"education_programs, civil_eng, real_estate",Workday,ghc.wd1.myworkdayjobs.com/ghc/Kaplan_Teach
+Inalfa,,Startups & Venture-Backed Tech,"eng_other, audit, treasury, manufacturing_eng",Workday,inalfa.wd3.myworkdayjobs.com/inalfa/InalfaCareers
+Alkami,,Startups & Venture-Backed Tech,"software_eng, eng_other, mgmt_consulting, account_exec",Workday,alkami.wd12.myworkdayjobs.com/alkami/Alkami
+Fhlb,,Startups & Venture-Backed Tech,"corp_accounting, tech_consulting, audit, risk_compliance",Workday,fhlb.wd1.myworkdayjobs.com/fhlb/FHLB_Careers
+Valleyhealth,,Healthcare & Life Sciences,"healthcare_clinical, chief_of_staff, healthcare_admin, corp_accounting",Workday,valleyhealth.wd12.myworkdayjobs.com/valleyhealth/Valley_Health_System_Careers_
+National Life Insurance Company,,Insurance,"insurance_actuarial, valuation_advisory, pricing, brand_marketing",Greenhouse,nationallifeinsurancecompany
+Valleychildrens,,Healthcare & Life Sciences,"healthcare_clinical, program_mgmt, legal, life_sci_research",Workday,valleychildrens.wd12.myworkdayjobs.com/valleychildrens/VCH_External
+Edsi,,Startups & Venture-Backed Tech,"legal, software_eng",Workday,edsi.wd108.myworkdayjobs.com/edsi/EDSI
+Ioaging,,Healthcare & Life Sciences,"healthcare_clinical, psych_social, healthcare_admin, mgmt_consulting",Workday,ioaging.wd12.myworkdayjobs.com/ioaging/IOA
+Bb,,Startups & Venture-Backed Tech,"software_eng, bd_partnerships, hardware_eng, corp_accounting",Workday,bb.wd3.myworkdayjobs.com/bb/BlackBerry
+VML,,Advertising & Marketing Services,"customer_success, account_exec, program_mgmt",Greenhouse,wundermanthompson
+Onvo,,Startups & Venture-Backed Tech,"procurement, hospitality",Workday,onvo.wd108.myworkdayjobs.com/onvo/onvocareers
+Cascadia,,Startups & Venture-Backed Tech,"psych_social, legal, program_mgmt, fed_program_analysis",Workday,cascadia.wd12.myworkdayjobs.com/cascadia/cascadiahealth
+Genesiscare,,Healthcare & Life Sciences,"healthcare_clinical, healthcare_admin, clinical_research, physical_sci",Workday,genesiscare.wd1.myworkdayjobs.com/genesiscare/Genesiscare_Careers
+Litera,,Startups & Venture-Backed Tech,"software_eng, product_mgmt, mgmt_consulting, corp_accounting",Workday,litera.wd12.myworkdayjobs.com/litera/Litera_Careers
+Scm,,Startups & Venture-Backed Tech,"fin_regulation, program_mgmt, fpa, insurance_actuarial",Workday,scm.wd3.myworkdayjobs.com/scm/DaviesNorthAmerica
+Spscommerce,,Startups & Venture-Backed Tech,"eng_other, customer_success, corp_accounting, solutions_eng",Workday,spscommerce.wd108.myworkdayjobs.com/spscommerce/SPS
+Cisive,,Startups & Venture-Backed Tech,"it_cyber, software_eng, risk_compliance, customer_ops",Workday,cisive.wd108.myworkdayjobs.com/cisive/Cisive
+Newchartertech,,Startups & Venture-Backed Tech,"eng_other, it_cyber, risk_compliance, software_eng",Workday,newchartertech.wd12.myworkdayjobs.com/newchartertech/NewCharterTechnologies
+Cryoport,,Startups & Venture-Backed Tech,"corp_accounting, ops_supply_chain, program_mgmt, growth_marketing",Workday,cryoport.wd12.myworkdayjobs.com/cryoport/external
+Kantar,,Startups & Venture-Backed Tech,"customer_success, people_hr, mgmt_consulting, product_mgmt",Workday,kantar.wd3.myworkdayjobs.com/kantar/KANTAR
+Sunriseseniorliving,,Healthcare & Life Sciences,"hospitality, eng_other, healthcare_clinical, treasury",Workday,sunriseseniorliving.wd12.myworkdayjobs.com/sunriseseniorliving/SUNRISE_EXT_CAREERS
+Pointquestgroup,,Startups & Venture-Backed Tech,"education_programs, healthcare_clinical, psych_social, people_analytics",Workday,pointquestgroup.wd108.myworkdayjobs.com/pointquestgroup/careerspointquestgroup
+Bexar,,Startups & Venture-Backed Tech,"eng_other, writing_editorial, legal, corp_accounting",Workday,bexar.wd12.myworkdayjobs.com/bexar/BexarCountyExternalCareerSite
+Kith,,Retail & E-commerce,"ops_supply_chain, customer_ops, event_marketing, graphic_design",Workday,kith.wd1.myworkdayjobs.com/kith/Kith_External_Careers
+Morrison-Maierle,,Startups & Venture-Backed Tech,"civil_eng, program_mgmt, hardware_eng, people_hr",Greenhouse,morrisonmaierle
+Browserstack,,Enterprise Software,"customer_success, sales_dev, eng_other, program_mgmt",Workday,browserstack.wd3.myworkdayjobs.com/browserstack/External
+Athenago,,Startups & Venture-Backed Tech,"corp_accounting, ops_supply_chain, eng_other, bd_partnerships",Workday,athenago.wd108.myworkdayjobs.com/athenago/athena
+Pauliggroup,,Startups & Venture-Backed Tech,"people_hr, software_eng, corp_accounting, robotics",Workday,pauliggroup.wd3.myworkdayjobs.com/pauliggroup/paulig
+Americanglobal,,Startups & Venture-Backed Tech,"customer_success, account_exec, risk_compliance, bd_partnerships",Workday,americanglobal.wd108.myworkdayjobs.com/americanglobal/American_Global_Careers
+Fca,,Startups & Venture-Backed Tech,"it_cyber, crypto, internal_audit, product_mgmt",Workday,fca.wd3.myworkdayjobs.com/fca/FCA_Careers
+Kengarff,,Automotive & Mobility,"eng_other, mgmt_consulting, solutions_eng, people_hr",Workday,kengarff.wd1.myworkdayjobs.com/kengarff/External_Site
+Portlandcc,,Startups & Venture-Backed Tech,"healthcare_clinical, aviation_ops, treasury, life_sci_research",Workday,portlandcc.wd12.myworkdayjobs.com/portlandcc/External
+Weber,,Startups & Venture-Backed Tech,"ops_supply_chain, brand_marketing, account_exec, eng_other",Workday,weber.wd115.myworkdayjobs.com/weber/WB
+Gnw,,Startups & Venture-Backed Tech,"corp_accounting, software_eng, it_cyber, insurance_actuarial",Workday,gnw.wd1.myworkdayjobs.com/gnw/GNW
+Optiva,,Startups & Venture-Backed Tech,"eng_other, software_eng, solutions_eng, product_marketing",Workday,optiva.wd3.myworkdayjobs.com/optiva/Qvantel_external_career_site
+Christies,,Startups & Venture-Backed Tech,"social_content, tax, arts_culture",Workday,christies.wd3.myworkdayjobs.com/christies/Christies_Careers
+Bigcommerce,,Startups & Venture-Backed Tech,"software_eng, social_content, customer_ops, bd_partnerships",Workday,bigcommerce.wd12.myworkdayjobs.com/bigcommerce/Commerce
+Posti,,Startups & Venture-Backed Tech,,Workday,posti.wd3.myworkdayjobs.com/posti/external
+Greendotcorp,,Startups & Venture-Backed Tech,"software_eng, eng_other, data_science, product_mgmt",Workday,greendotcorp.wd1.myworkdayjobs.com/greendotcorp/GDC
+Gcaa,,Startups & Venture-Backed Tech,"eng_other, audit, civil_eng, env_eng",Workday,gcaa.wd3.myworkdayjobs.com/gcaa/GCAA_Careers
+Gn,,Startups & Venture-Backed Tech,"program_mgmt, eng_other, people_hr, corp_accounting",Workday,gn.wd3.myworkdayjobs.com/gn/GN-Careers
+Quilter,,Startups & Venture-Backed Tech,"data_eng, customer_ops, product_mgmt, wealth_mgmt",Workday,quilter.wd3.myworkdayjobs.com/quilter/External-Career-Site
+Gtt,,Startups & Venture-Backed Tech,"audit, ops_supply_chain, program_mgmt, it_cyber",Workday,gtt.wd3.myworkdayjobs.com/gtt/external
+Equinor,,Energy & Climate,"eng_other, env_eng, data_science, it_cyber",Workday,equinor.wd3.myworkdayjobs.com/equinor/EQNR
+Nreca,,Startups & Venture-Backed Tech,"ops_supply_chain, corp_accounting, education_programs, mgmt_consulting",Workday,nreca.wd1.myworkdayjobs.com/nreca/External
+Mysrhs,,Healthcare & Life Sciences,"healthcare_clinical, eng_other, life_sci_research",Workday,mysrhs.wd108.myworkdayjobs.com/mysrhs/SRHS
+Gcu,,Startups & Venture-Backed Tech,"healthcare_clinical, eng_other",Workday,gcu.wd1.myworkdayjobs.com/gcu/GCU
+Recoveryfocus,,Startups & Venture-Backed Tech,tax_enforcement,Workday,recoveryfocus.wd3.myworkdayjobs.com/recoveryfocus/Recovery_Focus_Careers
+Awg,,Startups & Venture-Backed Tech,"eng_other, corp_strategy, data_science, program_mgmt",Workday,awg.wd3.myworkdayjobs.com/awg/AW
+Optima Medical,,Healthcare & Life Sciences,"healthcare_clinical, hospitality, corp_accounting, healthcare_admin",Greenhouse,optimamedical
+Olemiss,,Startups & Venture-Backed Tech,"legal, program_mgmt, sports_business, social_content",Workday,olemiss.wd12.myworkdayjobs.com/olemiss/External__Staff
+Alteryx,,Enterprise Software,"customer_success, account_exec, brand_marketing, solutions_eng",Workday,alteryx.wd108.myworkdayjobs.com/alteryx/AlteryxCareers
+Ezcorp,,Startups & Venture-Backed Tech,"account_exec, gov_audit",Workday,ezcorp.wd12.myworkdayjobs.com/ezcorp/ezcorp
+Cotality,,Startups & Venture-Backed Tech,"corp_accounting, software_eng, product_mgmt, tax",Workday,cotality.wd115.myworkdayjobs.com/cotality/Global
+Reagroup,,Startups & Venture-Backed Tech,"legal, data_science, product_mgmt, bd_partnerships",Workday,reagroup.wd3.myworkdayjobs.com/reagroup/reacareers
+Fivebelow,,Retail & E-commerce,"account_exec, merchandising, ops_supply_chain, customer_ops",Workday,fivebelow.wd1.myworkdayjobs.com/fivebelow/fivebelowcareers
+Hcfl,,Startups & Venture-Backed Tech,"customer_ops, eng_other, life_sci_research, startup_generalist",Workday,hcfl.wd1.myworkdayjobs.com/hcfl/hcjobs
+Nex,,Startups & Venture-Backed Tech,"software_eng, eng_other, program_mgmt, graphic_design",Greenhouse,nex
+Boliden,,Startups & Venture-Backed Tech,"ops_supply_chain, merchandising, people_hr, eng_other",Workday,boliden.wd3.myworkdayjobs.com/boliden/BolidenJobs
+Politico,,Media & Entertainment,"social_content, people_hr, corp_accounting, writing_editorial",Workday,politico.wd108.myworkdayjobs.com/politico/POLITICO
+Bullish,,Startups & Venture-Backed Tech,"crypto, eng_other, software_eng, program_mgmt",Workday,bullish.wd3.myworkdayjobs.com/bullish/Bullish
+Pacbio,,Healthcare & Life Sciences,"life_sci_research, it_cyber, fpa, product_mgmt",Workday,pacbio.wd12.myworkdayjobs.com/pacbio/PacBio-
+Integralads,,Startups & Venture-Backed Tech,"customer_success, growth_marketing, solutions_eng, social_content",Workday,integralads.wd1.myworkdayjobs.com/integralads/IAScareers
+Golimitless,,Startups & Venture-Backed Tech,"eng_other, mgmt_consulting, it_cyber",Workday,golimitless.wd1.myworkdayjobs.com/golimitless/Staff_External_career_site
+Gobeacon,,Startups & Venture-Backed Tech,"eng_other, risk_compliance, sales_dev, program_mgmt",Workday,gobeacon.wd1.myworkdayjobs.com/gobeacon/beaconmobilitycareers
+Hhs,,Startups & Venture-Backed Tech,"hospitality, healthcare_clinical",Workday,hhs.wd12.myworkdayjobs.com/hhs/HHS1Jobs
+Kpluss,,Startups & Venture-Backed Tech,"env_eng, people_hr, customer_success, brand_marketing",Workday,kpluss.wd3.myworkdayjobs.com/kpluss/Career-KplusS
+NewsBreak,,Startups & Venture-Backed Tech,"data_science, customer_success, bd_partnerships, advertising",Greenhouse,newsbreak
+Webcotube,,Industrials & Manufacturing,"eng_other, corp_accounting, esg, mech_eng",Workday,webcotube.wd12.myworkdayjobs.com/webcotube/Webco
+Cars,,Automotive & Mobility,"account_exec, customer_ops, product_mgmt, sales_enablement",Workday,cars.wd12.myworkdayjobs.com/cars/cars
+Merative,,Startups & Venture-Backed Tech,"account_exec, tech_consulting, software_eng, risk_compliance",Workday,merative.wd12.myworkdayjobs.com/merative/External_Career_Site
+Nox Group,,Startups & Venture-Backed Tech,"people_hr, civil_eng, corp_accounting",Greenhouse,noxgroup
+Owens,,Startups & Venture-Backed Tech,"healthcare_clinical, eng_other, nonprofit, people_hr",Workday,owens.wd1.myworkdayjobs.com/owens/OCC
+MGAC,,Startups & Venture-Backed Tech,program_mgmt,Greenhouse,mgac
+Biomarpeople,,Startups & Venture-Backed Tech,"eng_other, tech_consulting, account_exec, risk_compliance",Workday,biomarpeople.wd3.myworkdayjobs.com/biomarpeople/BioMar
+Thgrp,,Startups & Venture-Backed Tech,"program_mgmt, eng_other, ops_supply_chain, civil_eng",Workday,thgrp.wd12.myworkdayjobs.com/thgrp/HeritageConstructionMaterials
+Mirakl,,Startups & Venture-Backed Tech,"account_exec, sales_dev, mgmt_consulting, legal",Greenhouse,mirakl
+Teamapellis,,Healthcare & Life Sciences,"customer_success, data_analytics, product_mgmt",Workday,teamapellis.wd108.myworkdayjobs.com/teamapellis/ApellisCareers
+Awc,,Startups & Venture-Backed Tech,"hospitality, advertising, gtm_strategy, asset_mgmt",Workday,awc.wd3.myworkdayjobs.com/awc/AWC_Career_Site
+NetEase Games,,Gaming,"graphic_design, legal, software_eng, customer_ops",Greenhouse,neteasegames
+Dataminr,,Startups & Venture-Backed Tech,"account_exec, customer_success, product_mgmt, solutions_eng",Workday,dataminr.wd12.myworkdayjobs.com/dataminr/Dataminr
+Tbc,,Startups & Venture-Backed Tech,"software_eng, mgmt_consulting, people_hr, audit",Workday,tbc.wd12.myworkdayjobs.com/tbc/LyricCareers
+Neighborlybrands,,Startups & Venture-Backed Tech,"bd_partnerships, customer_ops, it_cyber, corp_accounting",Workday,neighborlybrands.wd1.myworkdayjobs.com/neighborlybrands/neighborly
+Myview,,Startups & Venture-Backed Tech,"real_estate, program_mgmt, it_cyber, corp_accounting",Workday,myview.wd3.myworkdayjobs.com/myview/Choice_Properties_REIT
+Velco,,Startups & Venture-Backed Tech,"eng_other, program_mgmt, it_cyber",Workday,velco.wd12.myworkdayjobs.com/velco/VELCO
+"The United Firm | La Liga Defensora, APC",,Legal,"legal, account_exec",Greenhouse,unitedfirm
+Mypath,,Startups & Venture-Backed Tech,"healthcare_clinical, psych_social, education_programs, customer_ops",Workday,mypath.wd115.myworkdayjobs.com/mypath/mypathcareers
+The Brattle Group,,Startups & Venture-Backed Tech,"eng_other, legal, data_science",Greenhouse,thebrattlegroup
+Neiu,,Startups & Venture-Backed Tech,"education_programs, psych_social, arts_culture, physical_sci",Workday,neiu.wd1.myworkdayjobs.com/neiu/NEIU
+Mavenir,,Startups & Venture-Backed Tech,"eng_other, program_mgmt, software_eng, manufacturing_eng",Workday,mavenir.wd1.myworkdayjobs.com/mavenir/Mavenir_Careers
+Usertesting,,Startups & Venture-Backed Tech,"it_cyber, account_exec, mgmt_consulting, bd_partnerships",Workday,usertesting.wd12.myworkdayjobs.com/usertesting/UserTesting
+Fccfac,,Startups & Venture-Backed Tech,"agriculture_food, customer_success, mgmt_consulting, software_eng",Workday,fccfac.wd3.myworkdayjobs.com/fccfac/careers-carrieres
+Lumeris,,Healthcare & Life Sciences,"software_eng, hospitality, insurance_actuarial, bd_partnerships",Workday,lumeris.wd1.myworkdayjobs.com/lumeris/LC
+Sanoma,,Startups & Venture-Backed Tech,"corp_accounting, ops_supply_chain, legal, customer_success",Workday,sanoma.wd3.myworkdayjobs.com/sanoma/Sanoma_Learning
+Integra FEC - Internships,,Startups & Venture-Backed Tech,"bd_partnerships, data_analytics, data_science",Greenhouse,integrainterns
+Jdgroupnam,,Startups & Venture-Backed Tech,"treasury, corp_accounting, it_cyber, ops_supply_chain",Workday,jdgroupnam.wd1.myworkdayjobs.com/jdgroupnam/JD_Careers
+Monks,,Advertising & Marketing Services,"customer_success, data_analytics, social_content, product_mgmt",Greenhouse,monks
+Phcgroup,,Startups & Venture-Backed Tech,"eng_other, customer_ops, sales_dev, account_exec",Workday,phcgroup.wd3.myworkdayjobs.com/phcgroup/Epredia_Careers
+TransMarket Group,,Startups & Venture-Backed Tech,"sales_trading, software_eng, eng_other, it_cyber",Greenhouse,transmarketgroup
+Ultragenyx Pharmaceutical,,Healthcare & Life Sciences,"eng_other, env_eng, chem_eng, customer_success",Greenhouse,ultragenyxpharmaceutical
+Co-Ops at New York ISO,,Startups & Venture-Backed Tech,software_eng,Greenhouse,nyisocoops
+Redaptive,,Startups & Venture-Backed Tech,"eng_other, corp_accounting, account_exec, bd_partnerships",Workday,redaptive.wd12.myworkdayjobs.com/redaptive/Redaptive-Careers
+Bestbuycanada,,Retail & E-commerce,"account_exec, corp_accounting, merchandising",Workday,bestbuycanada.wd3.myworkdayjobs.com/bestbuycanada/BestBuyCA_Career
+"Northpoint Recovery Holdings, LLC",,Healthcare & Life Sciences,"healthcare_clinical, legal, people_hr, bd_partnerships",Greenhouse,northpointrecoveryholdingsllc
+Flexerasoftware,,Enterprise Software,"eng_other, software_eng, customer_success, product_mgmt",Workday,flexerasoftware.wd1.myworkdayjobs.com/flexerasoftware/FlexeraSoftware
+Oxfordcorp,,Startups & Venture-Backed Tech,"bd_partnerships, account_exec, customer_success, sales_dev",Workday,oxfordcorp.wd108.myworkdayjobs.com/oxfordcorp/Oxford_Careers
+Aqa,,Startups & Venture-Backed Tech,"fpa, sales_dev, data_analytics, corp_accounting",Workday,aqa.wd3.myworkdayjobs.com/aqa/AQA
+Robeco,,Investment Management,"quant, it_cyber, social_content, product_marketing",Workday,robeco.wd3.myworkdayjobs.com/robeco/robecoexternalcareers
+Marshall Wace Internship Programmes ,,Startups & Venture-Backed Tech,quant,Greenhouse,mwinternshipprogram
+Ich,,Healthcare & Life Sciences,"eng_other, healthcare_clinical",Workday,ich.wd1.myworkdayjobs.com/ich/ICS_Providers
+Kapsch,,Startups & Venture-Backed Tech,"it_cyber, eng_other, pricing",Workday,kapsch.wd3.myworkdayjobs.com/kapsch/onestepahead_NAM
+Ofcom,,Startups & Venture-Backed Tech,"risk_compliance, eng_other, corp_comms, data_analytics",Workday,ofcom.wd3.myworkdayjobs.com/ofcom/Ofcom_Careers
+Brookshires,,Retail & E-commerce,"ops_supply_chain, software_eng, legal",Workday,brookshires.wd108.myworkdayjobs.com/brookshires/BGC
+Arcis,,Startups & Venture-Backed Tech,"corp_accounting, event_marketing, account_exec",Workday,arcis.wd12.myworkdayjobs.com/arcis/extNa
+Peets,,Startups & Venture-Backed Tech,"eng_other, env_eng, life_sci_research, program_mgmt",Workday,peets.wd12.myworkdayjobs.com/peets/Peets
+Triumvirate Environmental,,Startups & Venture-Backed Tech,"eng_other, customer_success, mgmt_consulting, bd_partnerships",Greenhouse,triumvirateenvironmental
+New Era Technology,,Startups & Venture-Backed Tech,"eng_other, software_eng, customer_ops, it_cyber",Greenhouse,neweratech
+Major League Baseball,,Sports,"event_marketing, legal, film_video, customer_ops",Greenhouse,majorleaguebaseball
+YipitData (Alternative),,Startups & Venture-Backed Tech,"account_exec, customer_success, bd_partnerships, sales_dev",Greenhouse,yipitdatajobs
+Townsquare Interactive,,Startups & Venture-Backed Tech,"sales_dev, account_exec, mgmt_consulting, people_hr",Greenhouse,townsquareinteractive
+Minitab ,,Enterprise Software,"account_exec, manufacturing_eng, bd_partnerships, legal",Greenhouse,minitab
+Northmarq,,Startups & Venture-Backed Tech,"real_estate, re_finance, corp_accounting, asset_mgmt",Greenhouse,northmarq
+Seven Research,,Startups & Venture-Backed Tech,"software_eng, ml_eng, people_hr, quant",Greenhouse,sevenresearch
+Calpolycorporation,,Startups & Venture-Backed Tech,"grants_mgmt, aviation_ops",Workday,calpolycorporation.wd12.myworkdayjobs.com/calpolycorporation/CalPolyPartner_External_Careers
+Fordfoundation,,Nonprofit & Education,"social_content, grants_mgmt",Workday,fordfoundation.wd1.myworkdayjobs.com/fordfoundation/FordFoundationCareerPage
+Think Academy US,,Education,"education_programs, ops_supply_chain, bizops",Greenhouse,thinkacademyus
+Methodisthealthsystem,,Healthcare & Life Sciences,"eng_other, healthcare_clinical",Workday,methodisthealthsystem.wd1.myworkdayjobs.com/methodisthealthsystem/MHS_Careers_Physicians
+Northmark,,Startups & Venture-Backed Tech,"eng_other, bd_partnerships, mech_eng, hardware_eng",Workday,northmark.wd108.myworkdayjobs.com/northmark/Salamander
+Omnicom Health,,Startups & Venture-Backed Tech,"clinical_research, account_exec, program_mgmt, fpa",Greenhouse,omnicomhealth
+Boden,,Retail & E-commerce,"merchandising, growth_marketing, social_content",Workday,boden.wd3.myworkdayjobs.com/boden/jpboden
+Ponsse,,Industrials & Manufacturing,"eng_other, corp_accounting",Workday,ponsse.wd3.myworkdayjobs.com/ponsse/PonsseCareers
+Nrpgroup,,Startups & Venture-Backed Tech,"real_estate, civil_eng",Workday,nrpgroup.wd1.myworkdayjobs.com/nrpgroup/INT
+SumUp,,Fintech & Payments,"account_exec, customer_success",Greenhouse,sumup
+Convive,,Startups & Venture-Backed Tech,event_marketing,Workday,convive.wd12.myworkdayjobs.com/convive/Lepainquotidien
+Mccoys,,Startups & Venture-Backed Tech,"account_exec, eng_other",Workday,mccoys.wd1.myworkdayjobs.com/mccoys/Mccoys_External_Careers
+Maschmeyer,,Startups & Venture-Backed Tech,"corp_accounting, social_content, risk_compliance, eng_other",Workday,maschmeyer.wd12.myworkdayjobs.com/maschmeyer/MCC
+Orchestra,,Startups & Venture-Backed Tech,"social_content, account_exec, real_estate, customer_success",Greenhouse,orchestra
+Chfs,,Startups & Venture-Backed Tech,"healthcare_clinical, psych_social",Workday,chfs.wd12.myworkdayjobs.com/chfs/CHFS
+Tines,,Startups & Venture-Backed Tech,"sales_dev, account_exec, customer_success, brand_marketing",Greenhouse,tines
+Mesh Optical Technologies,,Startups & Venture-Backed Tech,"hardware_eng, mech_eng, manufacturing_eng, eng_other",Greenhouse,meshopticaltechnologies
+Mintel,,Startups & Venture-Backed Tech,"customer_success, mgmt_consulting, bd_partnerships, sales_dev",Greenhouse,mintel
+Alexander Shunnarah Trial Attorneys,,Legal,legal,Greenhouse,shunnarahcareers
+Orkes,,Startups & Venture-Backed Tech,"software_eng, solutions_eng, sales_dev, account_exec",Greenhouse,orkes
+Jencap,,Insurance,"insurance_actuarial, eng_other, risk_compliance, advertising",Greenhouse,jencapinc
+Truckstop,,Startups & Venture-Backed Tech,"account_exec, software_eng, corp_accounting, customer_success",Greenhouse,truckstop
+Moxxi Digital,,Startups & Venture-Backed Tech,"data_analytics, bd_partnerships, ops_supply_chain",Greenhouse,moxxidigital
+Namb,,Startups & Venture-Backed Tech,"hr_consulting, hospitality, social_content, it_cyber",Workday,namb.wd1.myworkdayjobs.com/namb/NAMB
+Askbio,,Healthcare & Life Sciences,"eng_other, chem_eng, healthcare_admin",Workday,askbio.wd12.myworkdayjobs.com/askbio/AskBio
+Luminegrp,,Startups & Venture-Backed Tech,"people_hr, corp_accounting",Workday,luminegrp.wd3.myworkdayjobs.com/luminegrp/Quortex
+Hummingbird,,Healthcare & Life Sciences,"healthcare_clinical, healthcare_admin",Workday,hummingbird.wd1.myworkdayjobs.com/hummingbird/hummingbird
+Skyzone,,Startups & Venture-Backed Tech,,Workday,skyzone.wd12.myworkdayjobs.com/skyzone/skyzone
+Marketech International Corporation USA,,Startups & Venture-Backed Tech,"eng_other, hardware_eng, civil_eng, software_eng",Greenhouse,marketechinternationalcorporationusa
+Icc,,Startups & Venture-Backed Tech,"agriculture_food, fed_law_enforcement, mech_eng, eng_other",Workday,icc.wd12.myworkdayjobs.com/icc/External
+Monumental Sports & Entertainment,,Startups & Venture-Backed Tech,"event_marketing, film_video, hospitality, sales_dev",Greenhouse,monumentalsports
+Verve,,Startups & Venture-Backed Tech,"corp_accounting, product_mgmt, bd_partnerships, customer_success",Greenhouse,verve
+WhiteWater Midstream,,Energy & Climate,"eng_other, ops_supply_chain, data_science, it_cyber",Greenhouse,whitewatermidstream
+NetSage,,Startups & Venture-Backed Tech,"software_eng, eng_other, intelligence",Greenhouse,netsage
+SOCi,,Startups & Venture-Backed Tech,"customer_success, account_exec, corp_accounting, sales_dev",Greenhouse,soci
+Pump.co,,Startups & Venture-Backed Tech,"software_eng, sales_dev, growth_marketing, graphic_design",Greenhouse,pumpcareers
+The MJ Companies,,Startups & Venture-Backed Tech,"mgmt_consulting, bd_partnerships, hr_consulting, customer_success",Greenhouse,themjcos
+Nashville Zoo,,Startups & Venture-Backed Tech,"eng_other, agriculture_food",Greenhouse,nashvillezoo
+O'Brien Veterinary Group,,Healthcare & Life Sciences,agriculture_food,Greenhouse,obrienveterinarygroup
+Wight & Company,,Startups & Venture-Backed Tech,"civil_eng, architecture, program_mgmt, hardware_eng",Greenhouse,wight
+Muck Rack,,Startups & Venture-Backed Tech,"account_exec, sales_dev, architecture, growth_marketing",Greenhouse,muckrack
+OTR Solutions ,,Startups & Venture-Backed Tech,"sales_dev, growth_marketing, product_mgmt, manufacturing_eng",Greenhouse,otrcapital1
+Uare.ai,,AI,"account_exec, solutions_eng, social_content, sales_dev",Greenhouse,uareai
+Numa,,Startups & Venture-Backed Tech,"customer_success, architecture, product_marketing, sales_dev",Greenhouse,numa
+Orennia,,Startups & Venture-Backed Tech,"customer_success, data_analytics",Greenhouse,orennia
+Naic,,Startups & Venture-Backed Tech,"valuation_advisory, risk_compliance, sales_enablement, eng_other",Workday,naic.wd115.myworkdayjobs.com/naic/NAIC
+Faef,,Startups & Venture-Backed Tech,,Workday,faef.wd12.myworkdayjobs.com/faef/FAEF_External_Careers
+Medifast,,Healthcare & Life Sciences,"ops_supply_chain, eng_other",Workday,medifastinc.wd108.myworkdayjobs.com/medifastinc/Medifast
+Vestmark Internship Program,,Enterprise Software,"eng_other, software_eng",Greenhouse,internrecruiting
+OneEthos,,Startups & Venture-Backed Tech,product_mgmt,Greenhouse,oneethos
+Toro TMS,,Startups & Venture-Backed Tech,sales_dev,Greenhouse,torotms
+Dabella,,Startups & Venture-Backed Tech,"account_exec, people_hr, corp_accounting",Workday,dabella.wd108.myworkdayjobs.com/dabella/DaBella_Exteriors_Careers
+VetEvolve,,Startups & Venture-Backed Tech,agriculture_food,Greenhouse,vetevolve
+Walden Security,,Startups & Venture-Backed Tech,"customer_success, bd_partnerships",Greenhouse,waldensecurity
+North Point Technology,,Startups & Venture-Backed Tech,"robotics, eng_other, software_eng, data_analytics",Greenhouse,northpointtechnology
+Veritas Veterinary Partners ,,Healthcare & Life Sciences,"agriculture_food, eng_other",Greenhouse,veritasvetpartners
+Zone 5 Technologies,,Startups & Venture-Backed Tech,"hardware_eng, eng_other, bd_partnerships, software_eng",Greenhouse,zone5technologies
+Zeta Charter Schools,,Startups & Venture-Backed Tech,"education_programs, mgmt_consulting, chief_of_staff",Greenhouse,zetacharterschools
+"Jane Pauley Community Health Center, Inc.",,Healthcare & Life Sciences,"healthcare_clinical, eng_other, psych_social, risk_compliance",Greenhouse,thejanepauleycommunityhealthcenterinc
+WellPower - All Jobs,,Healthcare & Life Sciences,"psych_social, big4_advisory, healthcare_clinical",Greenhouse,mentalhealthcenterofdenver
+YipitData,,Startups & Venture-Backed Tech,"product_mgmt, data_science, growth_marketing, software_eng",Greenhouse,yipitdata
+WorldStrides,,Startups & Venture-Backed Tech,"hospitality, mgmt_consulting, sales_dev, event_marketing",Greenhouse,world4822stri986des
+The Weather Company,,Startups & Venture-Backed Tech,"social_content, ops_supply_chain, aviation_ops, product_mgmt",Greenhouse,theweathercompany
+West Cancer Center,,Healthcare & Life Sciences,"healthcare_clinical, physical_sci, eng_other, healthcare_admin",Greenhouse,westcancercenter
+Nortal,,Startups & Venture-Backed Tech,"eng_other, software_eng, data_science, mgmt_consulting",Greenhouse,nortal
+Zinnov,,Startups & Venture-Backed Tech,"people_hr, mgmt_consulting, ib, data_science",Greenhouse,zinnov
+"O2EPCM, Inc. dba O2 Engineering, Projects & Construction Management",,Startups & Venture-Backed Tech,"eng_other, program_mgmt, hardware_eng, esg",Greenhouse,o2epcminc
+VEGA Americas,,Startups & Venture-Backed Tech,"account_exec, eng_other, manufacturing_eng, corp_accounting",Greenhouse,vegaamericas
+Viant Technology,,Startups & Venture-Backed Tech,"customer_success, data_science, software_eng, account_exec",Greenhouse,vianttechnology
+Optima Dermatology,,Healthcare & Life Sciences,"healthcare_clinical, corp_accounting, eng_other",Greenhouse,optimadermatologycareers
+"Waverly Advisors, LLC",,Investment Management,"wealth_mgmt, bd_partnerships, risk_compliance, ib",Greenhouse,waverlyadvisorsllc
+NetDocuments,,Startups & Venture-Backed Tech,"software_eng, account_exec, sales_dev, social_content",Greenhouse,netdocuments
+TribalScale,,Startups & Venture-Backed Tech,"solutions_eng, product_mgmt, eng_other, software_eng",Greenhouse,tribalscale
+Ultima Genomics,,Startups & Venture-Backed Tech,"eng_other, life_sci_research, hardware_eng",Greenhouse,ultimagenomics
+Moneco Advisors,,Startups & Venture-Backed Tech,"tax, wealth_mgmt, corp_accounting, risk_compliance",Greenhouse,monecoadvisors
+ProSkill,,Startups & Venture-Backed Tech,"mech_eng, eng_other",Greenhouse,proskill
+Yes Energy,,Startups & Venture-Backed Tech,"software_eng, energy_commodities, data_eng, data_science",Greenhouse,yesenergy
+Procare Solutions,,Startups & Venture-Backed Tech,"customer_ops, revops, ops_supply_chain, sales_dev",Greenhouse,procaresolutions
+Rheo Engineering,,Industrials & Manufacturing,"eng_other, mech_eng, robotics, program_mgmt",Greenhouse,rheoengineering
+SPARETECH,,Startups & Venture-Backed Tech,"customer_success, bd_partnerships, account_exec, sales_dev",Greenhouse,sparetech
+Unanet,,Startups & Venture-Backed Tech,"mgmt_consulting, sales_dev, robotics, product_mgmt",Greenhouse,unanet
+Wiehler Mechanical,,Industrials & Manufacturing,"mech_eng, program_mgmt, eng_other",Greenhouse,wiehlermechanical
+The Health Management Academy,,Education,"customer_success, bd_partnerships, event_marketing, social_content",Greenhouse,thehealthmanagementacademy
+Careers at Libra Group,,Startups & Venture-Backed Tech,"aero_eng, hospitality, nonprofit, real_estate",Greenhouse,thelibragroup
+ThriveCart,,Startups & Venture-Backed Tech,"product_mgmt, audit, brand_marketing, sales_dev",Greenhouse,thrivecart
+Viam,,Startups & Venture-Backed Tech,"software_eng, solutions_eng, product_mgmt",Greenhouse,viamrobotics
+VSA Partners,,Startups & Venture-Backed Tech,"program_mgmt, corp_accounting",Greenhouse,vsapartners
+Healthresearch,,Healthcare & Life Sciences,"data_science, software_eng",Workday,healthresearch.wd1.myworkdayjobs.com/healthresearch/HRI_Careers
+Medical Informatics Engineering/Enterprise Health,,Startups & Venture-Backed Tech,"customer_ops, product_mgmt, program_mgmt",Greenhouse,medicalinformaticsengineering
+MEMX,,Startups & Venture-Backed Tech,"software_eng, legal, it_cyber, risk_compliance",Greenhouse,memx
+Nuance Labs,,Startups & Venture-Backed Tech,"bizops, eng_other, growth_marketing, legal",Greenhouse,nuancelabs
+Vibes,,Startups & Venture-Backed Tech,"account_exec, sales_dev, risk_compliance, ops_supply_chain",Greenhouse,vibesllc
+Mars & Co - New York City Area,,Startups & Venture-Backed Tech,mgmt_consulting,Greenhouse,marscousg
+Medecins Sans Frontieres (Doctors Without Borders) - United States,,Startups & Venture-Backed Tech,,Greenhouse,msfcareers
+Sprocket Security,,Cybersecurity,"account_exec, sales_dev, solutions_eng",Greenhouse,sprocketsecurity
+Tellius,,Startups & Venture-Backed Tech,"account_exec, ml_eng, sales_dev, solutions_eng",Greenhouse,tellius
+TTC Global,,Startups & Venture-Backed Tech,"bd_partnerships, sales_dev, architecture",Greenhouse,ttcglobal
+Tudor Group,,Startups & Venture-Backed Tech,quant,Greenhouse,tudorgroup
+Scorability,,Startups & Venture-Backed Tech,"account_exec, customer_success, people_hr",Greenhouse,scorability
+SWAN Denver,,Startups & Venture-Backed Tech,"eng_other, mech_eng",Greenhouse,swandenver
+"WithMe, Inc.",,Startups & Venture-Backed Tech,"account_exec, sales_dev",Greenhouse,withmeinc
+Pandvil,,Startups & Venture-Backed Tech,"software_eng, graphic_design",Greenhouse,pandvil
+Seatown,,Startups & Venture-Backed Tech,mech_eng,Greenhouse,seatown
+TenBerke,,Startups & Venture-Backed Tech,,Greenhouse,tenberke
+Weiss Asset Management,,Investment Management,risk_compliance,Greenhouse,weissassetmanagement
+Pressable,,Startups & Venture-Backed Tech,"sales_dev, brand_marketing",Greenhouse,pressable
+TurbineOne,,Startups & Venture-Backed Tech,software_eng,Greenhouse,turbineone
+StackCommerce,,Startups & Venture-Backed Tech,advertising,Greenhouse,stackcommerce
+Walleye Capital Internships,,Startups & Venture-Backed Tech,quant,Greenhouse,walleyecapital-external-students
+"ZeroDrift, Inc.",,Startups & Venture-Backed Tech,,Greenhouse,zerodriftinc
+Immatics,,Healthcare & Life Sciences,,Workday,immatics.wd3.myworkdayjobs.com/immatics/Immatics_External
+OOS Management Corp.,,Startups & Venture-Backed Tech,"psych_social, people_hr",Greenhouse,oosmanagementcorp
+VitalCaring Group,,Healthcare & Life Sciences,customer_success,Greenhouse,vitalcaringgroup
+The Scion Group,,Startups & Venture-Backed Tech,"customer_ops, eng_other, brand_marketing",Greenhouse,thesciongroupllc
+The N2 Company,,Startups & Venture-Backed Tech,account_exec,Greenhouse,n2publishingglassdoor
+The Specialty Alliance,,Healthcare & Life Sciences,eng_other,Greenhouse,thegialliancemanagementllccompany
+Mejuri,,Retail & E-commerce,social_content,Greenhouse,mejuri
+Wolt - English,,Startups & Venture-Backed Tech,"customer_success, account_exec, customer_ops, corp_accounting",Greenhouse,wolt
+The Periscope Group,,Startups & Venture-Backed Tech,mgmt_consulting,Greenhouse,theperiscopegroup
+Valtech,,Startups & Venture-Backed Tech,"customer_success, software_eng, bd_partnerships, account_exec",Greenhouse,valtech
+Mission Healthcare,,Healthcare & Life Sciences,"healthcare_clinical, customer_success",Greenhouse,missionhealthcare
+Titan Security Group,,Cybersecurity,"eng_other, program_mgmt, bd_partnerships, event_marketing",Greenhouse,tsg
+Vail Health Hospital,,Healthcare & Life Sciences,"healthcare_clinical, healthcare_admin, eng_other, fed_program_analysis",Greenhouse,vailclinicincdbavailhealthhospital
+The Trade Desk,,Startups & Venture-Backed Tech,"legal, bd_partnerships, customer_success, advertising",Greenhouse,thetradedesk
+Weight Watchers,,Startups & Venture-Backed Tech,"software_eng, customer_ops, product_mgmt, it_cyber",Greenhouse,ww
+Mercer Advisors,,Startups & Venture-Backed Tech,"wealth_mgmt, customer_success, ops_supply_chain, asset_mgmt",Greenhouse,merceradvisors
+MrBeast,,Startups & Venture-Backed Tech,"social_content, customer_success, advertising, account_exec",Greenhouse,mrbeastyoutube
+"US Conec, Ltd.",,Startups & Venture-Backed Tech,"eng_other, robotics, gov_audit, product_mgmt",Greenhouse,usconec
+Method Co.,,Hospitality & Food Service,"hospitality, event_marketing",Greenhouse,methodco
+Tyson & Mendes LLP,,Startups & Venture-Backed Tech,legal,Greenhouse,tysonmendesllp
+"NeuraFlash, Part of Accenture",,Startups & Venture-Backed Tech,"solutions_eng, mgmt_consulting, program_mgmt, product_mgmt",Greenhouse,neuraflash
+Saxbys,,Hospitality & Food Service,"architecture, media_business, people_hr, customer_success",Greenhouse,saxbys
+Viral Nation Inc.,,Advertising & Marketing Services,"customer_success, growth_marketing",Greenhouse,viralnation
+Moniepoint,,Fintech & Payments,"customer_success, commercial_banking, data_analytics, eng_other",Greenhouse,moniepoint
+Theoria Medical,,Healthcare & Life Sciences,eng_other,Greenhouse,theoriamedical
+Mark Spain Real Estate,,Startups & Venture-Backed Tech,real_estate,Greenhouse,markspainrealestate
+The Emily Program,,Healthcare & Life Sciences,"psych_social, hospitality",Greenhouse,the858emily123program
+LG Energy Solution Arizona,,Startups & Venture-Backed Tech,"eng_other, robotics, audit, manufacturing_eng",Greenhouse,lgenergyaz
+National Lutheran Communities & Services,,Startups & Venture-Backed Tech,"healthcare_clinical, hospitality",Greenhouse,nationallutheraninc
+Perry Ellis International - Retail ,,Startups & Venture-Backed Tech,account_exec,Greenhouse,perryellisinternationalretail
+Trexon,,Startups & Venture-Backed Tech,"eng_other, bd_partnerships, sales_dev, chem_eng",Greenhouse,tpcengineeringholdingsllc
+MiQ Digital,,Advertising & Marketing Services,"customer_success, product_mgmt, sales_trading, bd_partnerships",Greenhouse,miqdigital
+Olympus Property,,Startups & Venture-Backed Tech,"eng_other, mgmt_consulting, real_estate",Greenhouse,olympusproperty
+Oral Surgery Partners,,Healthcare & Life Sciences,"healthcare_clinical, eng_other, event_marketing",Greenhouse,oralsurgerypartners
+VSC Fire & Security,,Startups & Venture-Backed Tech,eng_other,Greenhouse,vscfiresecurityinc
+Optimal Care,,Healthcare & Life Sciences,"healthcare_clinical, psych_social",Greenhouse,optimalcare
+MG Properties,,Startups & Venture-Backed Tech,"eng_other, mgmt_consulting, customer_ops, corp_accounting",Greenhouse,mgproperties
+MidPen Housing,,Startups & Venture-Backed Tech,"customer_ops, psych_social, risk_compliance, people_analytics",Greenhouse,midpenhousing
+UMI Stone,,Startups & Venture-Backed Tech,"architecture, customer_success, account_exec, sales_dev",Greenhouse,umistone
+Mitsogo Inc,,Startups & Venture-Backed Tech,"bd_partnerships, eng_other, customer_success, corp_accounting",Greenhouse,mitsogoinc
+Weinstein Properties,,Startups & Venture-Backed Tech,"eng_other, mgmt_consulting, real_estate",Greenhouse,weinsteinproperties
+The Place for Children with Autism,,Startups & Venture-Backed Tech,psych_social,Greenhouse,theplaceforchildrenwithautism
+Stronghouse,,Startups & Venture-Backed Tech,"corp_accounting, account_exec",Greenhouse,stronghouse
+ON.energy,,Energy & Climate,"eng_other, corp_dev, manufacturing_eng, hardware_eng",Greenhouse,onenergy
+UnitedMasters | Translation,,Startups & Venture-Backed Tech,"program_mgmt, brand_marketing, legal, people_hr",Greenhouse,unitedmasterstranslation
+Pronto,,Startups & Venture-Backed Tech,"eng_other, robotics, hardware_eng, ops_supply_chain",Greenhouse,pronto
+The Florida Panthers,,Sports,"event_marketing, account_exec, eng_other, bd_partnerships",Greenhouse,thefloridapanthers
+Trove Brands,,Startups & Venture-Backed Tech,"ops_supply_chain, brand_marketing, corp_accounting, graphic_design",Greenhouse,trovebrands
+VTEX,,Startups & Venture-Backed Tech,"account_exec, eng_other, data_analytics, legal",Greenhouse,vtex
+Maxcess International,,Industrials & Manufacturing,"eng_other, hardware_eng, sales_dev, chem_eng",Greenhouse,maxcessinternational
+onX,,Startups & Venture-Backed Tech,"software_eng, brand_marketing, eng_other, ops_supply_chain",Greenhouse,onxmaps
+"TextNow, Inc.",,Startups & Venture-Backed Tech,"software_eng, risk_compliance, data_science, eng_other",Greenhouse,textnowinc
+unybrands,,Startups & Venture-Backed Tech,"ops_supply_chain, corp_accounting, graphic_design, program_mgmt",Greenhouse,unybrands
+Uprite Construction,,Construction & Real Estate,"program_mgmt, eng_other",Greenhouse,upriteconstruction
+Lumos,,Startups & Venture-Backed Tech,"civil_eng, eng_other, account_exec",Greenhouse,lumosfiber
+Zenni Optical,,Startups & Venture-Backed Tech,"eng_other, ops_supply_chain, merchandising, software_eng",Greenhouse,zennioptical
+The Orchard,,Startups & Venture-Backed Tech,"bd_partnerships, corp_accounting, customer_success, legal",Greenhouse,theorchard
+Inizio Evoke,,Startups & Venture-Backed Tech,"program_mgmt, corp_comms, customer_success, account_exec",Greenhouse,inizioevoke
+Nurix,,Healthcare & Life Sciences,"eng_other, risk_compliance, audit, hr_consulting",Greenhouse,nurix
+Live Parallel,,Startups & Venture-Backed Tech,"account_exec, eng_other, event_marketing",Greenhouse,liveparalleljobs
+Nordic Naturals,,Startups & Venture-Backed Tech,"eng_other, audit, chem_eng, fpa",Greenhouse,nordicnaturals
+Northbeam,,Startups & Venture-Backed Tech,"software_eng, data_science, customer_success, product_mgmt",Greenhouse,northbeam
+RIDE Mobility ,,Automotive & Mobility,"eng_other, solutions_eng, it_cyber, legal",Greenhouse,ridemobilityllc
+"Volantis Semiconductor, Inc.",,Startups & Venture-Backed Tech,"eng_other, architecture, mech_eng, hardware_eng",Greenhouse,volantissemiconductorinc
+Home Market Foods,,Startups & Venture-Backed Tech,"eng_other, corp_accounting, ops_supply_chain, people_hr",Greenhouse,homemarketfoods
+Nucleus Global,,Startups & Venture-Backed Tech,"clinical_research, customer_success, account_exec",Greenhouse,nucleus
+Particle41,,Startups & Venture-Backed Tech,"software_eng, data_eng, data_science, tech_consulting",Greenhouse,particle41llc
+Riboli Family Wines,,Startups & Venture-Backed Tech,"event_marketing, social_content, hospitality, people_hr",Greenhouse,ribolifamilywines
+Movers+Shakers,,Advertising & Marketing Services,"social_content, customer_success, graphic_design, brand_marketing",Greenhouse,moversshakers
+Magnolia,,Startups & Venture-Backed Tech,"eng_other, corp_accounting, it_cyber, account_exec",Greenhouse,magnolia
+NVE Experience Agency,,Startups & Venture-Backed Tech,"event_marketing, legal, bd_partnerships, ops_supply_chain",Greenhouse,nve
+ProShares,,Investment Management,"asset_mgmt, people_hr, risk_compliance, corp_strategy",Greenhouse,proshares
+UASI,,Healthcare & Life Sciences,"gov_audit, corp_accounting, fraud_trust_safety",Greenhouse,uasi
+WIN Home Inspection,,Construction & Real Estate,"program_mgmt, growth_marketing, brand_marketing, data_eng",Greenhouse,winhomeinspection
+Enhsa,,Startups & Venture-Backed Tech,"healthcare_clinical, psych_social",Workday,enhsa.wd115.myworkdayjobs.com/enhsa/Duet1
+Metron,,Startups & Venture-Backed Tech,"software_eng, eng_other, data_analytics, it_cyber",Greenhouse,metron
+On Board Experiential,,Advertising & Marketing Services,"event_marketing, ops_supply_chain, marketing_ops, customer_success",Greenhouse,obexp
+Peak Credit Union ,,Commercial & Retail Banking,"commercial_banking, architecture, insurance_actuarial, mgmt_consulting",Greenhouse,peakcreditunion
+Wedgewood Pharmacy,,Healthcare & Life Sciences,"healthcare_clinical, eng_other, ops_supply_chain, agriculture_food",Greenhouse,wedgewoodpharmacy
+Wise Worksite Field Sales ,,Startups & Venture-Backed Tech,,Greenhouse,wise
+Work Right NW,,Startups & Venture-Backed Tech,healthcare_clinical,Greenhouse,workrightnw
+Orenda,,Startups & Venture-Backed Tech,"eng_other, hardware_eng, people_hr, asset_mgmt",Greenhouse,orenda
+The Farmer's Dog,,Startups & Venture-Backed Tech,"ops_supply_chain, software_eng, agriculture_food, corp_accounting",Greenhouse,thefarmersdog
+Topstep,,Startups & Venture-Backed Tech,"software_eng, sales_trading, growth_marketing, eng_other",Greenhouse,topsteptrader
+NT Concepts,,Startups & Venture-Backed Tech,"software_eng, data_science, eng_other, manufacturing_eng",Greenhouse,ntconcepts
+Unlock Health,,Startups & Venture-Backed Tech,"social_content, data_eng, fpa, people_hr",Greenhouse,unlockhealth
+Vital Farms - Current Crew Members,,Startups & Venture-Backed Tech,"ops_supply_chain, agriculture_food, audit, startup_generalist",Greenhouse,vitalfarmsinternalcrew
+Neon Aerospace,,Startups & Venture-Backed Tech,"eng_other, hardware_eng, manufacturing_eng, software_eng",Greenhouse,neonaerospace
+NinjaTrader,,Startups & Venture-Backed Tech,"software_eng, valuation_advisory, social_content, data_eng",Greenhouse,ninjatrader
+New York ISO,,Energy & Climate,"eng_other, solutions_eng, legal, program_mgmt",Greenhouse,nyiso
+PlayOn! Sports,,Startups & Venture-Backed Tech,"customer_ops, eng_other, product_mgmt, corp_dev",Greenhouse,playonsports
+Tuesday Health,,Healthcare & Life Sciences,healthcare_clinical,Greenhouse,tuesdayhealth
+Vay,,Startups & Venture-Backed Tech,"customer_ops, eng_other, data_analytics, software_eng",Greenhouse,vay
+Verisign,,Startups & Venture-Backed Tech,"software_eng, eng_other, it_cyber, sales_enablement",Greenhouse,verisign
+Wheel Pros,,Startups & Venture-Backed Tech,"account_exec, sales_dev",Greenhouse,wheelpros
+Nametag,,Startups & Venture-Backed Tech,"customer_success, eng_other, software_eng, program_mgmt",Greenhouse,nametag
+"New Engen, Inc.",,Startups & Venture-Backed Tech,"people_hr, corp_strategy, marketing_analytics, social_content",Greenhouse,newengeninc
+OrangeTwist,,Startups & Venture-Backed Tech,healthcare_clinical,Greenhouse,orangetwist
+The Vita Coco Company,,Consumer Goods (CPG),"social_content, brand_marketing, hr_consulting, program_mgmt",Greenhouse,thevitacococompany
+Kid's Country,,Education,education_programs,Greenhouse,kidscountry
+Lantern,,Startups & Venture-Backed Tech,"mgmt_consulting, eng_other, bd_partnerships, software_eng",Greenhouse,lanternstudiosinc
+LettrLabs,,Startups & Venture-Backed Tech,"customer_success, account_exec, bd_partnerships, growth_marketing",Greenhouse,lettrlabs
+Myers-Holum,,Startups & Venture-Backed Tech,"mgmt_consulting, solutions_eng",Greenhouse,mhi
+Naughty Dog,,Gaming,"graphic_design, data_analytics, social_content",Greenhouse,naughtydog
+Ogilvy Health US,,Startups & Venture-Backed Tech,"program_mgmt, account_exec, marketing_analytics, social_content",Greenhouse,ogilvyhealthusa
+Ophelia,,Healthcare & Life Sciences,"healthcare_clinical, eng_other, product_mgmt, strat_fin",Greenhouse,ophelia
+Rosebud Hotel Organization,,Hospitality & Food Service,"customer_success, brand_marketing, software_eng, bd_partnerships",Greenhouse,rosebud
+Tressler LLP,,Startups & Venture-Backed Tech,legal,Greenhouse,tresslerllp
+We Care Daily Clinics,,Healthcare & Life Sciences,"customer_ops, healthcare_clinical",Greenhouse,wecaredailyclinicscareers
+Moss New York LLC,,Hospitality & Food Service,eng_other,Greenhouse,mossnewyorkllc
+Noctrix Health,,Healthcare & Life Sciences,"healthcare_admin, ops_supply_chain, risk_compliance, customer_ops",Greenhouse,noctrixhealth
+Olema Oncology,,Healthcare & Life Sciences,"data_science, eng_other, clinical_research",Greenhouse,olema
+OLIVER - North America,,Startups & Venture-Backed Tech,"social_content, film_video, program_mgmt, customer_success",Greenhouse,oliverusa
+OpenEye,,Startups & Venture-Backed Tech,"software_eng, eng_other, sales_dev, people_hr",Greenhouse,openeye
+Orion Group,,Startups & Venture-Backed Tech,"corp_accounting, ib, eng_other, people_hr",Greenhouse,oriongroup
+Prevail,,Startups & Venture-Backed Tech,"writing_editorial, software_eng, legal, social_content",Greenhouse,prevail
+Verilife,,Startups & Venture-Backed Tech,account_exec,Greenhouse,verilife
+Inizio Ignite | Vynamic,,Startups & Venture-Backed Tech,mgmt_consulting,Greenhouse,vynamic
+Wall Street Prep,,Startups & Venture-Backed Tech,"bd_partnerships, corp_banking, customer_success, people_hr",Greenhouse,wallstreetprep
+Mixtiles,,Startups & Venture-Backed Tech,"data_analytics, data_eng, eng_other, legal",Greenhouse,mixtiles
+Oruka Therapeutics,,Healthcare & Life Sciences,"clinical_research, eng_other, life_sci_research, media_business",Greenhouse,oruka
+Pulse Biosciences,,Healthcare & Life Sciences,"manufacturing_eng, biomed_eng, eng_other, risk_compliance",Greenhouse,pulsebiosciences
+Respire Homecare Services,,Healthcare & Life Sciences,"healthcare_clinical, eng_other",Greenhouse,respirehomecareservices
+The Mather in Evanston,,Startups & Venture-Backed Tech,"healthcare_clinical, hospitality",Greenhouse,thematherevanston
+Tidewater Tech,,Startups & Venture-Backed Tech,"mech_eng, eng_other",Greenhouse,tidewatertech
+"Vera Therapeutics, Inc.",,Healthcare & Life Sciences,"eng_other, risk_compliance, audit, marketing_analytics",Greenhouse,veratherapeuticsinc
+Verstela,,Startups & Venture-Backed Tech,"people_hr, bd_partnerships",Greenhouse,verstela
+Wasabi Technologies,,Startups & Venture-Backed Tech,"eng_other, customer_success, account_exec, corp_accounting",Greenhouse,wasabi
+McNees Wallace & Nurick LLC,,Legal,"eng_other, real_estate, legal, data_eng",Greenhouse,mcneeswallacenurickllc
+Motus,,Startups & Venture-Backed Tech,"customer_success, account_exec, customer_ops, growth_marketing",Greenhouse,motus
+Rise Association Management Group,,Startups & Venture-Backed Tech,"hospitality, bd_partnerships, corp_accounting, eng_other",Greenhouse,riseamg
+Storyblok,,Enterprise Software,"account_exec, software_eng, marketing_ops, manufacturing_eng",Greenhouse,storyblok
+ThirdLove,,Startups & Venture-Backed Tech,account_exec,Greenhouse,thirdlove
+Total Recon Auto Center,,Automotive & Mobility,eng_other,Greenhouse,totalrecon
+Unchained Labs,,Startups & Venture-Backed Tech,"customer_success, eng_other, product_mgmt",Greenhouse,unchainedlabs
+Noctua Technology,,Startups & Venture-Backed Tech,"software_eng, eng_other, mgmt_consulting, data_science",Greenhouse,noctuatechnology
+Plumbing Systems Inc (PSI),,Startups & Venture-Backed Tech,mech_eng,Greenhouse,psivail
+The Michael J. Fox Foundation for Parkinson's Research,,Startups & Venture-Backed Tech,"bd_partnerships, eng_other, solutions_eng, customer_success",Greenhouse,themichaeljfoxfoundation
+Think of Us,,Startups & Venture-Backed Tech,"product_design, product_mgmt",Greenhouse,thinkofus
+Trase Systems,,Startups & Venture-Backed Tech,"software_eng, product_mgmt, solutions_eng, account_exec",Greenhouse,trase
+Tutor.com,,Education,education_programs,Greenhouse,tutor_com
+Vertex Service Partners,,Startups & Venture-Backed Tech,"people_hr, sales_enablement",Greenhouse,vertexservicepartners
+Workleap,,Startups & Venture-Backed Tech,"software_eng, it_cyber, customer_success, gtm_strategy",Greenhouse,workleap
