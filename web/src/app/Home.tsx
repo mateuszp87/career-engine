@@ -15,7 +15,56 @@ type Stats = { asOf: string; openRoles: number; studentRoles: number; companies:
 const mon = (d: string) => new Date(`${d.slice(0, 7)}-15`).toLocaleDateString("en-US", { month: "long" });
 const day = (d: string) => new Date(`${d}T12:00`).toLocaleDateString("en-US", { month: "short", day: "numeric" });
 
-export default function Home({ seasons, info, open, stats, logos, sample }: {
+type Field = { name: string; q: string; icon: string; open: number };
+type Hiring = { slug: string; name: string; domain: string; industry: string; fresh: number; open: number };
+const FIELD_ICON: Record<string, string> = {
+  chart: "M4 17l5-5 4 4 7-8M15 8h5v5", code: "M8 8l-4 4 4 4M16 8l4 4-4 4M13.5 5l-3 14", megaphone: "M4 10v4l3 1v4h3v-3l8 3V5L4 10z",
+  chat: "M4 5h16v11H9l-5 4z", bolt: "M13 3 5 13.5h6L10 21l8.5-11H12z", send: "M4 12l16-8-6 16-2.5-6.5z", bars: "M5 20V10M12 20V4M19 20v-7",
+  box: "M4 8l8-4 8 4v8l-8 4-8-4zM4 8l8 4 8-4M12 12v8", pen: "M4 20l4-1L19 8l-3-3L5 16z", flask: "M9 3h6M10 3v6l-5 10.5h14L14 9V3",
+  calc: "M6 3h12v18H6zM9 7h6M9 12h.01M12 12h.01M15 12h.01M9 16h.01M12 16h.01M15 16h.01", plus: "M12 5v14M5 12h14",
+};
+const FIELD_HUE = ["#2450e0", "#0e7490", "#be123c", "#7c3aed", "#b45309", "#14784e", "#1c69ad", "#a21caf", "#c2410c", "#0f766e", "#475569", "#b91c1c"];
+
+// Browse by field: colored tiles with how many roles are open in each
+function Fields({ fields }: { fields: Field[] }) {
+  return (
+    <section>
+      <div className="flex items-baseline justify-between"><h2 className="!text-[20px]">Browse by field</h2><Link href="/search" className="link text-sm">All roles</Link></div>
+      <div className="mt-4 grid grid-cols-2 gap-3 sm:grid-cols-3 lg:grid-cols-4 xl:grid-cols-6">
+        {fields.map((f, i) => (
+          <Link key={f.name} href={`/search?q=${encodeURIComponent(f.q)}`} className="card lift flex flex-col gap-3 p-4">
+            <span className="grid h-10 w-10 place-items-center rounded-xl" style={{ color: FIELD_HUE[i % 12], background: `color-mix(in srgb, ${FIELD_HUE[i % 12]} 12%, var(--card))` }}>
+              <svg viewBox="0 0 24 24" className="h-5 w-5" fill="none" stroke="currentColor" strokeWidth="1.9" strokeLinecap="round" strokeLinejoin="round" aria-hidden><path d={FIELD_ICON[f.icon]} /></svg>
+            </span>
+            <span><span className="block font-semibold leading-snug">{f.name}</span><span className="tabular text-[13px] text-muted">{f.open.toLocaleString()} open roles</span></span>
+          </Link>
+        ))}
+      </div>
+    </section>
+  );
+}
+
+// Hiring this week: a row of companies you can scroll sideways
+function HiringNow({ hiring }: { hiring: Hiring[] }) {
+  if (!hiring.length) return null;
+  return (
+    <section>
+      <div className="flex items-baseline justify-between"><h2 className="!text-[20px]">Hiring this week</h2><Link href="/companies" className="link text-sm">All companies</Link></div>
+      <div className="-mx-4 mt-4 flex snap-x gap-3 overflow-x-auto px-4 pb-3 sm:mx-0 sm:px-0">
+        {hiring.map((h) => (
+          <Link key={h.slug} href={`/companies/${h.slug}`} className="card lift flex w-[210px] shrink-0 snap-start flex-col gap-3 p-4">
+            <Logo name={h.name} domain={h.domain} size={48} />
+            <span className="min-w-0"><span className="block truncate font-semibold">{h.name}</span><span className="block truncate text-[13px] text-muted">{h.industry || "Hiring students"}</span></span>
+            <span className="mt-auto flex items-center justify-between text-[13px]"><span className="chip font-semibold" style={{ color: "var(--good)", background: "color-mix(in srgb, var(--good) 10%, var(--card))" }}>{h.fresh} new</span><span className="tabular text-muted">{h.open} open</span></span>
+          </Link>
+        ))}
+      </div>
+    </section>
+  );
+}
+
+export default function Home({ seasons, info, open, stats, logos, sample, fields, hiring }: {
+  fields: Field[]; hiring: Hiring[];
   seasons: Season[]; info: PathInfo; adjacent?: Record<string, string[]>; open: Record<string, number>; stats: Stats;
   logos: { name: string; domain: string }[]; sample: Job[];
 }) {
@@ -68,6 +117,9 @@ export default function Home({ seasons, info, open, stats, logos, sample }: {
             </div>
           </div>
         </section>
+
+        <Fields fields={fields} />
+        <HiringNow hiring={hiring} />
 
         <section aria-label="Some of the companies we track">
           <p className="text-[13px] font-semibold text-muted">Straight from the job boards of</p>
@@ -186,6 +238,7 @@ export default function Home({ seasons, info, open, stats, logos, sample }: {
           </section>
         </aside>
       </div>
+      <div className="mt-8 space-y-8"><HiringNow hiring={hiring} /><Fields fields={fields} /></div>
     </div>
   );
 }

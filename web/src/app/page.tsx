@@ -22,5 +22,26 @@ export default function Page() {
   const b = pick((f) => ENGINEERING.has(f), [a?.companySlug ?? ""]);
   const d = pick((f) => !!f && !BUSINESS.has(f) && !ENGINEERING.has(f) && !GOV.has(f), [a?.companySlug ?? "", b?.companySlug ?? ""]);
   const sample = [a, b, d].filter((x): x is NonNullable<typeof x> => !!x);
-  return <Home seasons={seasons()} info={pathInfo()} adjacent={adj} open={openByPath()} stats={stats()} logos={logos} sample={sample} />;
+  // Browse by field: the biggest families by open roles (government left out of the default view)
+  const FIELDS: [string, string[], string, string][] = [
+    ["Finance", ["Finance"], "finance", "chart"], ["Engineering", ["Engineering", "Engineering & Tech"], "engineering", "code"],
+    ["Marketing", ["Marketing"], "marketing", "megaphone"], ["Consulting", ["Consulting"], "consulting", "chat"],
+    ["Strategy & Operations", ["Strategy & Ops", "Operations"], "operations", "bolt"], ["Sales", ["Sales & BD"], "sales", "send"],
+    ["Data", ["Data"], "data analyst", "bars"], ["Product", ["Product"], "product manager", "box"],
+    ["Design", ["Design & Creative"], "design", "pen"], ["Science & Research", ["Science & Research"], "research", "flask"],
+    ["Accounting", ["Accounting & Tax"], "accounting", "calc"], ["Healthcare", ["Healthcare"], "healthcare", "plus"],
+  ];
+  const all = jobs();
+  const fields = FIELDS.map(([name, fams, q, icon]) => ({ name, q, icon, open: all.filter((j) => j.paths.some((x) => fams.includes(fam[x]))).length }))
+    .filter((f) => f.open > 0).sort((x, y) => y.open - x.open).slice(0, 12);
+  // Hiring this week: companies with the most roles first seen in the last 7 days
+  const weekAgo = new Date(Date.now() - 7 * 86400000).toISOString().slice(0, 10);
+  const freshBy = new Map<string, number>(), openBy = new Map<string, number>();
+  for (const j of all) {
+    openBy.set(j.companySlug, (openBy.get(j.companySlug) ?? 0) + 1);
+    if (j.firstSeen >= weekAgo && j.reach !== "reach") freshBy.set(j.companySlug, (freshBy.get(j.companySlug) ?? 0) + 1);
+  }
+  const hiring = [...freshBy.entries()].filter(([sl]) => c[sl]?.domain && c[sl].industry !== "Federal Government").sort((x, y) => y[1] - x[1]).slice(0, 14)
+    .map(([sl, fresh]) => ({ slug: sl, name: c[sl].name.trim(), domain: c[sl].domain!, industry: c[sl].industry, fresh, open: openBy.get(sl) ?? 0 }));
+  return <Home fields={fields} hiring={hiring} seasons={seasons()} info={pathInfo()} adjacent={adj} open={openByPath()} stats={stats()} logos={logos} sample={sample} />;
 }
