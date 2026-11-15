@@ -15,6 +15,7 @@ const LINKS = [
   { href: "/calendar", label: "Calendar", icon: "M4 5.5h16v14.5H4zM4 10h16M8.5 3v4M15.5 3v4" },
 ];
 const SLIDERS = "M4 7h9M17 7h3M4 17h3M11 17h9M15 4.5v5M9 14.5v5";
+const DOWNLOAD = "M12 4v11M7.5 11 12 15.5 16.5 11M5 19.5h14";
 const USER = "M12 12a4 4 0 1 0 0-8 4 4 0 0 0 0 8zM4.5 20.5a7.5 7.5 0 0 1 15 0";
 // Phone tab bar: the five things you do daily. Companies and Network sit in the top bar.
 const TABS = ["/", "/feed", "/search", "/tracker", "/calendar"];
@@ -65,6 +66,7 @@ export default function Nav() {
               <>
                 <Link href="/search" className="hidden px-2 text-[15.5px] font-semibold opacity-80 hover:opacity-100 sm:block">Browse roles</Link>
                 <Link href="/companies" className="hidden px-2 text-[15.5px] font-semibold opacity-80 hover:opacity-100 sm:block">Companies</Link>
+                <Link href="/app" className="hidden px-2 text-[15.5px] font-semibold opacity-80 hover:opacity-100 md:block">Get the app</Link>
                 {enabled && ready && !user && <Link href="/account" className="rounded-xl border border-current/30 px-3.5 py-2 text-[15px] font-semibold hover:bg-white/10">Sign in</Link>}
                 <Link href="/onboarding" className="rounded-xl bg-pop px-4 py-2 text-[15px] font-bold text-pop-ink hover:brightness-95">Get started</Link>
               </>
@@ -107,6 +109,7 @@ export default function Nav() {
               <div className="mt-2.5 h-2 overflow-hidden rounded-full bg-current/15"><div className="h-full rounded-full bg-pop" style={{ width: `${Math.min(100, Math.round((sent / Math.max(goal, 1)) * 100))}%` }} /></div>
             </Link>
             <div className="flex flex-col gap-1 border-t border-current/12 pt-3">
+              <Link href="/app" aria-current={on("/app") ? "page" : undefined} className="navitem"><Icon d={DOWNLOAD} /><span>Get the app</span></Link>
               <Link href="/onboarding" aria-current={on("/onboarding") ? "page" : undefined} className="navitem"><Icon d={SLIDERS} /><span>Preferences</span></Link>
               <Link href="/account" aria-current={on("/account") ? "page" : undefined} className="navitem">
                 {user ? <span className="grid h-[26px] w-[26px] shrink-0 place-items-center rounded-full bg-pop text-[13px] font-bold text-pop-ink">{initial}</span> : <Icon d={USER} />}
