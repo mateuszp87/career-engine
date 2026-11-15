@@ -16,6 +16,11 @@ BATCH = 500
 
 
 def load(name):
+    gz = os.path.join(WEB, f"{name}.json.gz")
+    if os.path.exists(gz):
+        import gzip
+        with gzip.open(gz, "rt", encoding="utf-8") as f:
+            return json.load(f)
     with open(os.path.join(WEB, f"{name}.json"), encoding="utf-8") as f:
         return json.load(f)
 

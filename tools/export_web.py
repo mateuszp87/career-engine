@@ -254,6 +254,14 @@ def main():
 
     for name, obj in [("jobs", out_jobs), ("paths", paths), ("seasons", seasons), ("companies", companies),
                       ("descriptions", descs), ("stats", stats)]:
+        # Posting text is big (GitHub refuses files over 100 MB), so it ships gzipped
+        if name == "descriptions":
+            with gzip.open(os.path.join(OUT, "descriptions.json.gz"), "wt", encoding="utf-8", compresslevel=6) as f:
+                json.dump(obj, f, ensure_ascii=False, separators=(",", ":"))
+            old = os.path.join(OUT, "descriptions.json")
+            if os.path.exists(old):
+                os.remove(old)
+            continue
         with open(os.path.join(OUT, f"{name}.json"), "w", encoding="utf-8") as f:
             json.dump(obj, f, ensure_ascii=False, separators=(",", ":"))
     print(f"{len(out_jobs)} roles ({sum(1 for j in out_jobs if j['reach'] in ('open', 'stretch') and not j['level'])} without a student label), {len(descs)} with descriptions, {len(companies)} companies, "

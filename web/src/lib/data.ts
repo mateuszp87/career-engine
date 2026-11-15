@@ -1,6 +1,7 @@
 import "server-only";
 import fs from "node:fs";
 import path from "node:path";
+import zlib from "node:zlib";
 import type { Company, Job, Path, Season } from "./types";
 
 // Data exported nightly by tools/export_web.py. Read once per server process.
@@ -9,7 +10,10 @@ const cache = new Map<string, unknown>();
 
 function load<T>(name: string): T {
   if (!cache.has(name)) {
-    cache.set(name, JSON.parse(fs.readFileSync(path.join(DIR, `${name}.json`), "utf8")));
+    // Posting text ships gzipped: the plain file is over GitHub's 100 MB limit
+    const gz = path.join(DIR, `${name}.json.gz`);
+    const text = fs.existsSync(gz) ? zlib.gunzipSync(fs.readFileSync(gz)).toString("utf8") : fs.readFileSync(path.join(DIR, `${name}.json`), "utf8");
+    cache.set(name, JSON.parse(text));
   }
   return cache.get(name) as T;
 }

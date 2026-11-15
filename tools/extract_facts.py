@@ -11,7 +11,7 @@ Flow (runs nightly, needs ANTHROPIC_API_KEY):
 Output: data/job_facts.csv (key, field, value, source_sentence, extracted_on)
         data/facts_state.json (which roles are done, pending batch id)
 """
-import csv, hashlib, json, os, re, sys, datetime
+import csv, gzip, hashlib, json, os, re, sys, datetime
 import requests
 
 ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
@@ -302,7 +302,7 @@ def submit(api_key, state, jobs, texts):
 
 def main():
     jobs = json.load(open(os.path.join(WEB, "jobs.json"), encoding="utf-8"))
-    texts = json.load(open(os.path.join(WEB, "descriptions.json"), encoding="utf-8"))
+    texts = json.load(gzip.open(os.path.join(WEB, "descriptions.json.gz"), "rt", encoding="utf-8"))
     # Newest US roles first, since that's what students see
     jobs.sort(key=lambda j: (j.get("region") not in ("US", "Remote", "US + Non-US"), j.get("firstSeen", "")), reverse=False)
     jobs.sort(key=lambda j: j.get("firstSeen", ""), reverse=True)
