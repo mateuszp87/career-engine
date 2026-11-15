@@ -1,4 +1,52 @@
 company,path,level,year,first_seen_by
+ACLU - Internships,(untagged),intern,2023,2023-01-23
+ACLU - Internships,(untagged),intern,2024,2024-04-21
+ACLU - Internships,(untagged),intern,2025,2025-01-12
+ACLU - Internships,(untagged),intern,2026,2026-02-13
+ACLU - Internships,bizops,intern,2025,2025-04-04
+ACLU - Internships,bizops,intern,2026,2026-03-09
+ACLU - Internships,corp_comms,intern,2024,2024-04-21
+ACLU - Internships,film_video,intern,2024,2024-07-08
+ACLU - Internships,graphic_design,intern,2025,2025-04-04
+ACLU - Internships,graphic_design,intern,2026,2026-03-09
+ACLU - Internships,legal,intern,2023,2023-01-23
+ACLU - Internships,legal,intern,2024,2024-04-21
+ACLU - Internships,legal,intern,2025,2025-01-12
+ACLU - Internships,legal,intern,2026,2026-02-13
+ACLU - Internships,legal,new_grad,2023,2023-01-23
+ACLU - Internships,nonprofit,intern,2025,2025-11-05
+ACLU - Internships,product_design,intern,2025,2025-12-04
+ACLU - Internships,product_design,intern,2026,2026-02-13
+ACLU - Internships,product_mgmt,intern,2024,2024-07-08
+ACLU - Internships,product_mgmt,intern,2025,2025-04-04
+ACLU - Internships,public_policy,intern,2024,2024-04-21
+ACLU - Internships,public_policy,intern,2025,2025-06-26
+ACLU - Internships,public_policy,intern,2026,2026-07-10
+ACLU - Internships,social_content,intern,2024,2024-04-21
+ACLU - Internships,social_content,intern,2025,2025-04-04
+ACLU - Internships,social_content,intern,2026,2026-03-09
+Agoda,(untagged),intern,2025,2025-11-18
+Agoda,(untagged),intern,2026,2026-01-09
+Agoda,corp_strategy,intern,2025,2025-12-08
+Agoda,corp_strategy,intern,2026,2026-01-09
+Agoda,data_analytics,intern,2025,2025-11-18
+Agoda,data_analytics,intern,2026,2026-01-09
+Agoda,fpa,intern,2025,2025-12-08
+Agoda,program_mgmt,new_grad,2026,2026-04-20
+Airapps,social_content,entry,2025,2025-09-08
+Airapps,social_content,entry,2026,2026-01-09
+"Aircall.io, Inc.",(untagged),intern,2026,2026-08-03
+"Aircall.io, Inc.",account_exec,intern,2026,2026-08-03
+"Aircall.io, Inc.",bd_partnerships,intern,2026,2026-08-03
+"Aircall.io, Inc.",bizops,intern,2026,2026-08-03
+"Aircall.io, Inc.",brand_marketing,intern,2026,2026-08-03
+"Aircall.io, Inc.",customer_success,intern,2026,2026-10-13
+"Aircall.io, Inc.",gtm_strategy,intern,2026,2026-08-03
+"Aircall.io, Inc.",ops_supply_chain,intern,2026,2026-08-03
+"Aircall.io, Inc.",product_marketing,intern,2026,2026-10-13
+"Aircall.io, Inc.",product_mgmt,intern,2026,2026-08-03
+"Aircall.io, Inc.",sales_dev,entry,2026,2026-09-04
+"Aircall.io, Inc.",sales_enablement,intern,2026,2026-08-03
 Airwallex,account_exec,entry,2024,2024-12-17
 Airwallex,account_exec,entry,2025,2025-03-05
 Airwallex,account_exec,entry,2026,2026-01-29
@@ -11,14 +59,155 @@ Airwallex,sales_dev,entry,2026,2026-01-29
 Airwallex,software_eng,intern,2026,2026-04-08
 Airwallex,software_eng,new_grad,2024,2024-12-17
 Airwallex,startup_generalist,entry,2026,2026-01-29
+Ally Behavior Centers,(untagged),new_grad,2026,2026-05-17
+Ally Behavior Centers,psych_social,new_grad,2026,2026-05-17
+Artefact,(untagged),entry,2024,2024-09-14
+Artefact,(untagged),intern,2024,2024-09-14
 Artefact,(untagged),intern,2025,2025-04-18
+Artefact,(untagged),new_grad,2024,2024-11-03
+Artefact,corp_accounting,entry,2024,2024-09-14
 Artefact,data_analytics,entry,2025,2025-04-18
 Artefact,data_analytics,intern,2025,2025-12-02
+Artefact,data_eng,entry,2024,2024-09-14
+Artefact,data_eng,intern,2024,2024-09-14
+Artefact,data_science,entry,2024,2024-09-14
 Artefact,eng_other,entry,2025,2025-04-18
 Artefact,eng_other,intern,2025,2025-04-18
+Artefact,mgmt_consulting,entry,2024,2024-09-14
 Artefact,mgmt_consulting,entry,2025,2025-04-18
+Artefact,mgmt_consulting,intern,2024,2024-09-14
 Artefact,mgmt_consulting,intern,2025,2025-12-02
+Artefact,ml_eng,intern,2024,2024-12-18
+Artefact,software_eng,entry,2024,2024-09-14
+Artefact,software_eng,intern,2024,2024-09-14
+BAYADA Home Health Care,(untagged),intern,2023,2023-01-27
+BAYADA Home Health Care,(untagged),new_grad,2023,2023-01-27
+BAYADA Home Health Care,corp_accounting,entry,2023,2023-10-03
+BAYADA Home Health Care,eng_other,intern,2023,2023-01-27
+BAYADA Home Health Care,event_marketing,new_grad,2023,2023-05-28
+BAYADA Home Health Care,healthcare_admin,intern,2023,2023-05-28
+BAYADA Home Health Care,healthcare_clinical,intern,2023,2023-01-27
+BAYADA Home Health Care,healthcare_clinical,new_grad,2023,2023-01-27
+BAYADA Home Health Care,people_hr,intern,2023,2023-05-28
+BAYADA Home Health Care,people_hr,new_grad,2023,2023-09-23
+BAYADA Home Health Care,psych_social,new_grad,2023,2023-01-27
+Boxlunch,(untagged),entry,2023,2023-01-28
+Boxlunch,(untagged),entry,2025,2025-05-30
+Boxlunch,(untagged),entry,2026,2026-02-08
+Boxlunch,fashion,entry,2025,2025-05-30
+Boxlunch,fashion,entry,2026,2026-02-08
 Braze,sales_dev,entry,2026,2026-08-26
+Canonical,corp_accounting,new_grad,2023,2023-01-29
+Canonical,corp_accounting,new_grad,2024,2024-02-05
+Canonical,corp_comms,new_grad,2024,2024-09-07
+Canonical,eng_other,entry,2023,2023-09-18
+Canonical,eng_other,entry,2024,2024-06-12
+Canonical,eng_other,new_grad,2023,2023-09-18
+Canonical,eng_other,new_grad,2024,2024-02-05
+Canonical,people_hr,entry,2023,2023-09-18
+Canonical,people_hr,entry,2024,2024-02-05
+Canonical,people_hr,new_grad,2023,2023-09-18
+Canonical,people_hr,new_grad,2024,2024-06-12
+Canonical,product_design,entry,2023,2023-11-28
+Canonical,product_design,entry,2024,2024-02-05
+Canonical,product_design,entry,2025,2025-01-13
+Canonical,sales_dev,entry,2023,2023-01-29
+Canonical,sales_dev,entry,2024,2024-02-05
+Canonical,social_content,new_grad,2024,2024-09-07
+Canonical,software_eng,entry,2023,2023-03-21
+Canonical,software_eng,entry,2025,2025-03-05
+Canonical,software_eng,entry,2026,2026-01-30
+Canonical,solutions_eng,new_grad,2024,2024-07-14
+Canonical,startup_generalist,entry,2023,2023-09-18
+Canonical,startup_generalist,entry,2024,2024-02-05
+Canonical,startup_generalist,new_grad,2023,2023-09-18
+Canonical,startup_generalist,new_grad,2024,2024-06-12
+Celonis,(untagged),entry,2024,2024-10-03
+Celonis,(untagged),intern,2023,2023-01-27
+Celonis,(untagged),intern,2024,2024-01-31
+Celonis,(untagged),new_grad,2023,2023-01-27
+Celonis,account_exec,intern,2024,2024-01-31
+Celonis,bd_partnerships,intern,2023,2023-01-27
+Celonis,bd_partnerships,intern,2024,2024-01-31
+Celonis,bizops,intern,2023,2023-01-27
+Celonis,bizops,intern,2024,2024-01-31
+Celonis,brand_marketing,intern,2024,2024-07-07
+Celonis,customer_ops,entry,2023,2023-01-27
+Celonis,customer_ops,entry,2024,2024-04-14
+Celonis,customer_ops,intern,2023,2023-11-28
+Celonis,data_science,intern,2023,2023-01-27
+Celonis,data_science,intern,2024,2024-01-31
+Celonis,eng_other,intern,2023,2023-01-27
+Celonis,eng_other,intern,2024,2024-05-18
+Celonis,eng_other,new_grad,2023,2023-05-28
+Celonis,eng_other,new_grad,2024,2024-01-31
+Celonis,esg,intern,2024,2024-10-03
+Celonis,event_marketing,intern,2023,2023-05-28
+Celonis,event_marketing,intern,2024,2024-01-31
+Celonis,film_video,intern,2023,2023-02-01
+Celonis,fpa,intern,2023,2023-03-20
+Celonis,graphic_design,intern,2023,2023-05-28
+Celonis,graphic_design,intern,2024,2024-05-18
+Celonis,growth_marketing,intern,2023,2023-01-27
+Celonis,growth_marketing,new_grad,2024,2024-04-14
+Celonis,gtm_strategy,intern,2023,2023-01-27
+Celonis,gtm_strategy,intern,2024,2024-10-03
+Celonis,legal,intern,2023,2023-03-20
+Celonis,legal,intern,2024,2024-07-07
+Celonis,marketing_ops,intern,2023,2023-09-22
+Celonis,marketing_ops,intern,2024,2024-10-03
+Celonis,media_business,intern,2023,2023-02-01
+Celonis,mgmt_consulting,intern,2023,2023-02-01
+Celonis,mgmt_consulting,intern,2024,2024-01-31
+Celonis,mgmt_consulting,new_grad,2023,2023-01-27
+Celonis,mgmt_consulting,new_grad,2024,2024-01-31
+Celonis,ml_eng,intern,2024,2024-05-18
+Celonis,ops_supply_chain,intern,2024,2024-08-02
+Celonis,people_hr,intern,2023,2023-01-27
+Celonis,people_hr,intern,2024,2024-01-31
+Celonis,product_design,intern,2023,2023-01-27
+Celonis,product_design,intern,2024,2024-05-18
+Celonis,product_marketing,intern,2024,2024-07-07
+Celonis,product_mgmt,intern,2023,2023-01-27
+Celonis,product_mgmt,intern,2024,2024-04-14
+Celonis,product_ops,intern,2024,2024-04-14
+Celonis,revops,intern,2024,2024-08-02
+Celonis,risk_compliance,intern,2023,2023-03-20
+Celonis,rotational_program,intern,2023,2023-01-27
+Celonis,sales_dev,entry,2023,2023-01-27
+Celonis,sales_dev,entry,2024,2024-05-18
+Celonis,sales_dev,intern,2024,2024-08-02
+Celonis,sales_dev,new_grad,2023,2023-01-27
+Celonis,sales_enablement,intern,2023,2023-03-20
+Celonis,sales_enablement,intern,2024,2024-06-11
+Celonis,social_content,intern,2023,2023-01-27
+Celonis,social_content,intern,2024,2024-04-14
+Celonis,software_eng,intern,2023,2023-09-22
+Celonis,solutions_eng,intern,2023,2023-02-01
+Celonis,solutions_eng,new_grad,2023,2023-01-27
+Celonis,startup_generalist,intern,2023,2023-09-22
+Celonis,tech_consulting,intern,2023,2023-11-28
+Celonis,tech_consulting,intern,2024,2024-06-11
+Celonis,tech_consulting,new_grad,2024,2024-05-18
+Celonis,writing_editorial,intern,2023,2023-01-27
+Checkout Com,(untagged),entry,2026,2026-04-24
+Checkout Com,(untagged),new_grad,2026,2026-04-24
+Checkout Com,audit,entry,2026,2026-04-24
+Checkout Com,data_analytics,entry,2026,2026-04-24
+Checkout Com,eng_other,intern,2026,2026-10-27
+Checkout Com,fraud_trust_safety,entry,2026,2026-04-24
+Checkout Com,it_cyber,entry,2026,2026-04-24
+Checkout Com,sales_dev,entry,2026,2026-04-24
+Checkout Com,software_eng,entry,2026,2026-10-27
+Checkout Com,solutions_eng,entry,2026,2026-10-27
+Checkout Com,valuation_advisory,entry,2026,2026-10-27
+Clera,(untagged),intern,2026,2026-07-19
+Clera,account_exec,entry,2026,2026-07-19
+Clera,brand_marketing,intern,2026,2026-07-19
+Clera,chief_of_staff,intern,2026,2026-07-19
+Clera,eng_other,intern,2026,2026-07-19
+Clera,people_hr,intern,2026,2026-07-19
+Clera,sales_dev,entry,2026,2026-07-19
 Commure,(untagged),intern,2026,2026-04-22
 Commure,(untagged),new_grad,2026,2026-09-14
 Commure,brand_marketing,intern,2026,2026-04-22
@@ -28,7 +217,71 @@ Commure,people_hr,intern,2026,2026-06-22
 Commure,sales_dev,entry,2026,2026-04-22
 Commure,software_eng,intern,2026,2026-09-14
 Commure,software_eng,new_grad,2026,2026-09-14
-DoorDash,(untagged),new_grad,2024,2024-11-03
+DV Trading,energy_commodities,entry,2025,2025-01-14
+DV Trading,quant,entry,2023,2023-09-27
+DV Trading,quant,entry,2024,2024-08-11
+DV Trading,quant,intern,2023,2023-09-27
+DV Trading,risk_compliance,intern,2023,2023-12-01
+DV Trading,risk_compliance,intern,2024,2024-11-04
+DV Trading,risk_compliance,intern,2025,2025-01-14
+DV Trading,sales_trading,entry,2023,2023-09-27
+DV Trading,sales_trading,entry,2024,2024-08-11
+DV Trading,sales_trading,entry,2025,2025-01-14
+DV Trading,sales_trading,intern,2023,2023-09-27
+DV Trading,sales_trading,intern,2024,2024-09-09
+DV Trading,sales_trading,intern,2025,2025-01-14
+DV Trading,software_eng,entry,2024,2024-10-09
+DV Trading,software_eng,intern,2023,2023-09-27
+DV Trading,software_eng,intern,2024,2024-09-09
+DV Trading,software_eng,intern,2025,2025-01-14
+Dandy,(untagged),new_grad,2024,2024-10-03
+Dandy,(untagged),new_grad,2025,2025-12-01
+Dandy,customer_ops,entry,2025,2025-07-08
+Dandy,customer_ops,new_grad,2024,2024-10-03
+Dandy,data_science,intern,2025,2025-12-01
+Dandy,eng_other,intern,2025,2025-12-01
+Dandy,eng_other,new_grad,2024,2024-10-03
+Dandy,eng_other,new_grad,2025,2025-04-09
+Dandy,sales_dev,entry,2024,2024-10-03
+Dandy,sales_dev,entry,2025,2025-02-16
+Dandy,software_eng,intern,2025,2025-12-01
+David Zwirner,(untagged),intern,2023,2023-06-30
+David Zwirner,(untagged),intern,2024,2024-03-29
+David Zwirner,(untagged),intern,2025,2025-07-17
+David Zwirner,(untagged),intern,2026,2026-01-13
+David Zwirner,account_exec,intern,2023,2023-06-30
+David Zwirner,account_exec,intern,2024,2024-04-29
+David Zwirner,account_exec,intern,2025,2025-05-22
+David Zwirner,account_exec,intern,2026,2026-07-21
+David Zwirner,arts_culture,intern,2024,2024-04-29
+David Zwirner,arts_culture,intern,2025,2025-12-31
+David Zwirner,arts_culture,intern,2026,2026-07-21
+David Zwirner,bd_partnerships,intern,2024,2024-04-29
+David Zwirner,bd_partnerships,intern,2026,2026-07-21
+David Zwirner,brand_marketing,intern,2023,2023-08-01
+David Zwirner,brand_marketing,intern,2024,2024-12-10
+David Zwirner,brand_marketing,intern,2025,2025-08-18
+David Zwirner,brand_marketing,intern,2026,2026-01-13
+David Zwirner,corp_accounting,intern,2024,2024-12-10
+David Zwirner,corp_comms,intern,2023,2023-08-01
+David Zwirner,corp_comms,intern,2024,2024-04-29
+David Zwirner,corp_comms,intern,2025,2025-08-18
+David Zwirner,eng_other,entry,2024,2024-12-10
+David Zwirner,event_marketing,intern,2024,2024-03-29
+David Zwirner,event_marketing,intern,2025,2025-07-17
+David Zwirner,event_marketing,intern,2026,2026-07-21
+David Zwirner,film_video,intern,2023,2023-08-01
+David Zwirner,ops_supply_chain,intern,2024,2024-09-09
+David Zwirner,ops_supply_chain,intern,2025,2025-08-18
+David Zwirner,ops_supply_chain,intern,2026,2026-04-18
+David Zwirner,social_content,intern,2023,2023-08-01
+David Zwirner,social_content,intern,2024,2024-03-29
+David Zwirner,social_content,intern,2025,2025-08-18
+David Zwirner,social_content,intern,2026,2026-01-13
+David Zwirner,writing_editorial,intern,2023,2023-08-01
+David Zwirner,writing_editorial,intern,2024,2024-03-29
+David Zwirner,writing_editorial,intern,2026,2026-07-21
+DoorDash,(untagged),new_grad,2024,2024-10-08
 DoorDash,(untagged),new_grad,2025,2025-01-13
 DoorDash,advertising,entry,2025,2025-03-06
 DoorDash,customer_success,entry,2025,2025-03-06
@@ -38,8 +291,10 @@ DoorDash,eng_other,intern,2024,2024-12-05
 DoorDash,eng_other,intern,2025,2025-01-13
 DoorDash,eng_other,new_grad,2024,2024-11-03
 DoorDash,eng_other,new_grad,2025,2025-01-13
+DoorDash,people_hr,intern,2024,2024-10-08
 DoorDash,sales_dev,entry,2024,2024-12-05
 DoorDash,sales_dev,entry,2025,2025-01-13
+DoorDash,software_eng,intern,2024,2024-10-08
 DoorDash,software_eng,new_grad,2024,2024-11-03
 DoorDash,software_eng,new_grad,2025,2025-01-13
 Epic Games,(untagged),intern,2023,2023-01-24
@@ -65,6 +320,17 @@ GenScript,(untagged),new_grad,2024,2024-01-09
 GenScript,data_science,intern,2024,2024-06-13
 GenScript,people_hr,intern,2023,2023-11-22
 GenScript,people_hr,intern,2024,2024-01-09
+Getwingapp,(untagged),entry,2025,2025-10-14
+Getwingapp,(untagged),new_grad,2025,2025-07-12
+Getwingapp,(untagged),new_grad,2026,2026-05-18
+Getwingapp,advertising,entry,2026,2026-05-18
+Getwingapp,bd_partnerships,new_grad,2025,2025-07-12
+Getwingapp,healthcare_clinical,entry,2025,2025-07-12
+Getwingapp,it_cyber,entry,2026,2026-05-18
+Getwingapp,ops_supply_chain,entry,2026,2026-05-18
+Getwingapp,real_estate,entry,2026,2026-05-18
+Getwingapp,sales_dev,entry,2025,2025-07-12
+Getwingapp,sales_dev,entry,2026,2026-05-18
 GitLab,sales_dev,entry,2024,2024-07-25
 GitLab,sales_dev,entry,2025,2025-01-13
 Guidepoint,(untagged),intern,2025,2025-05-12
@@ -89,14 +355,56 @@ Harvey,sales_dev,entry,2026,2026-01-07
 Harvey,software_eng,intern,2026,2026-10-02
 Harvey,software_eng,new_grad,2025,2025-09-19
 Harvey,software_eng,new_grad,2026,2026-10-02
-IMC Trading,(untagged),intern,2025,2025-07-08
+Hirehangar,corp_accounting,entry,2026,2026-01-18
+Hirehangar,it_cyber,entry,2026,2026-01-18
+Hirehangar,sales_dev,entry,2026,2026-01-18
+Hirehangar,sales_enablement,entry,2026,2026-01-18
+IMC Trading,(untagged),intern,2025,2025-01-14
+IMC Trading,corp_accounting,entry,2024,2024-11-02
+IMC Trading,crypto,entry,2024,2024-11-02
+IMC Trading,data_science,intern,2024,2024-11-02
+IMC Trading,data_science,intern,2025,2025-01-14
 IMC Trading,eng_other,entry,2025,2025-04-16
 IMC Trading,eng_other,intern,2025,2025-04-16
 IMC Trading,eng_other,new_grad,2025,2025-11-14
+IMC Trading,event_marketing,new_grad,2024,2024-11-02
+IMC Trading,hardware_eng,intern,2024,2024-11-02
 IMC Trading,it_cyber,entry,2025,2025-04-16
-IMC Trading,quant,intern,2025,2025-09-05
-IMC Trading,sales_trading,intern,2025,2025-09-05
-IMC Trading,software_eng,intern,2025,2025-04-16
+IMC Trading,ml_eng,intern,2024,2024-11-02
+IMC Trading,ml_eng,intern,2025,2025-01-14
+IMC Trading,quant,intern,2024,2024-11-02
+IMC Trading,quant,intern,2025,2025-01-14
+IMC Trading,sales_trading,intern,2024,2024-11-02
+IMC Trading,sales_trading,intern,2025,2025-01-14
+IMC Trading,software_eng,intern,2024,2024-11-02
+IMC Trading,software_eng,intern,2025,2025-01-14
+Jobgether,(untagged),entry,2026,2026-02-07
+Jobgether,(untagged),intern,2026,2026-04-22
+Jobgether,(untagged),new_grad,2026,2026-04-22
+Jobgether,account_exec,entry,2026,2026-07-11
+Jobgether,customer_ops,entry,2026,2026-08-14
+Jobgether,customer_success,entry,2026,2026-06-05
+Jobgether,data_analytics,entry,2026,2026-08-14
+Jobgether,data_science,new_grad,2026,2026-07-11
+Jobgether,eng_other,entry,2026,2026-08-14
+Jobgether,graphic_design,intern,2026,2026-04-22
+Jobgether,ib,intern,2026,2026-07-11
+Jobgether,it_cyber,entry,2026,2026-06-05
+Jobgether,mgmt_consulting,entry,2026,2026-06-05
+Jobgether,ml_eng,intern,2026,2026-07-11
+Jobgether,ml_eng,new_grad,2026,2026-07-11
+Jobgether,people_analytics,entry,2026,2026-08-14
+Jobgether,real_estate,new_grad,2026,2026-08-14
+Jobgether,sales_dev,entry,2026,2026-02-07
+Jobgether,software_eng,entry,2026,2026-08-14
+Jobgether,software_eng,intern,2026,2026-08-14
+Kensington,(untagged),entry,2024,2024-11-10
+Kensington,(untagged),intern,2026,2026-04-16
+Kensington,brand_marketing,intern,2024,2024-11-10
+Kensington,business_analyst,intern,2024,2024-11-10
+Kensington,data_analytics,intern,2024,2024-11-10
+Kensington,social_content,entry,2024,2024-11-10
+Kensington,writing_editorial,entry,2024,2024-11-10
 KnowBe4,(untagged),entry,2024,2024-05-22
 KnowBe4,(untagged),entry,2025,2025-01-14
 KnowBe4,(untagged),intern,2023,2023-09-21
@@ -124,6 +432,36 @@ KnowBe4,sales_dev,intern,2024,2024-10-06
 KnowBe4,sales_dev,intern,2025,2025-01-14
 KnowBe4,sales_dev,intern,2026,2026-10-17
 KnowBe4,software_eng,entry,2024,2024-09-07
+Langan Engineering & Environmental Services,civil_eng,intern,2026,2026-10-05
+Langan Engineering & Environmental Services,civil_eng,new_grad,2026,2026-10-05
+Langan Engineering & Environmental Services,eng_other,intern,2026,2026-10-05
+LinkedIn Job Wrapping,brand_marketing,entry,2025,2025-12-21
+LinkedIn Job Wrapping,brand_marketing,entry,2026,2026-05-12
+LinkedIn Job Wrapping,data_analytics,entry,2025,2025-08-30
+LinkedIn Job Wrapping,data_analytics,new_grad,2024,2024-09-14
+LinkedIn Job Wrapping,data_analytics,new_grad,2025,2025-03-02
+LinkedIn Job Wrapping,data_eng,entry,2024,2024-09-14
+LinkedIn Job Wrapping,data_eng,entry,2025,2025-04-15
+LinkedIn Job Wrapping,data_eng,entry,2026,2026-05-12
+LinkedIn Job Wrapping,data_science,entry,2024,2024-09-14
+LinkedIn Job Wrapping,data_science,intern,2024,2024-09-14
+LinkedIn Job Wrapping,eng_other,entry,2026,2026-05-12
+LinkedIn Job Wrapping,event_marketing,intern,2024,2024-09-14
+LinkedIn Job Wrapping,mgmt_consulting,entry,2024,2024-09-14
+LinkedIn Job Wrapping,mgmt_consulting,entry,2025,2025-03-02
+LinkedIn Job Wrapping,mgmt_consulting,entry,2026,2026-05-12
+LinkedIn Job Wrapping,mgmt_consulting,intern,2025,2025-07-18
+LinkedIn Job Wrapping,software_eng,entry,2024,2024-09-14
+LinkedIn Job Wrapping,software_eng,intern,2024,2024-09-14
+Metropolis,(untagged),intern,2025,2025-05-14
+Metropolis,(untagged),new_grad,2023,2023-04-08
+Metropolis,data_science,intern,2023,2023-04-08
+Metropolis,hardware_eng,intern,2023,2023-04-08
+Metropolis,ml_eng,intern,2023,2023-04-08
+Metropolis,risk_compliance,intern,2024,2024-11-03
+Metropolis,risk_compliance,intern,2026,2026-10-08
+Metropolis,software_eng,entry,2025,2025-03-15
+Metropolis,software_eng,intern,2023,2023-04-08
 Notion,bizops,new_grad,2026,2026-06-08
 Notion,data_science,intern,2026,2026-09-06
 Notion,eng_other,intern,2025,2025-12-04
@@ -162,6 +500,7 @@ Palantir,eng_other,new_grad,2026,2026-02-06
 Palantir,it_cyber,intern,2023,2023-01-16
 Palantir,it_cyber,intern,2025,2025-08-09
 Palantir,it_cyber,intern,2026,2026-09-18
+Palantir,manufacturing_eng,intern,2023,2023-03-20
 Palantir,ops_supply_chain,intern,2023,2023-06-05
 Palantir,people_hr,new_grad,2024,2024-06-11
 Palantir,product_design,intern,2023,2023-01-16
@@ -190,6 +529,12 @@ Palantir,solutions_eng,new_grad,2023,2023-01-16
 Palantir,solutions_eng,new_grad,2024,2024-04-16
 Palantir,solutions_eng,new_grad,2025,2025-01-01
 Palantir,solutions_eng,new_grad,2026,2026-02-06
+Pediatrics Plus,agriculture_food,new_grad,2025,2025-07-30
+Pediatrics Plus,psych_social,new_grad,2025,2025-07-30
+Perk,(untagged),new_grad,2026,2026-10-21
+Perk,customer_success,entry,2026,2026-10-21
+Perk,growth_marketing,entry,2026,2026-10-21
+Perk,sales_dev,entry,2026,2026-10-21
 Pigment,(untagged),intern,2023,2023-09-28
 Pigment,(untagged),intern,2024,2024-10-15
 Pigment,(untagged),intern,2026,2026-01-12
@@ -223,38 +568,52 @@ Pigment,software_eng,entry,2026,2026-10-26
 Pigment,software_eng,intern,2023,2023-09-28
 Pigment,software_eng,intern,2024,2024-10-15
 Point72,(untagged),intern,2023,2023-03-10
+Point72,(untagged),intern,2024,2024-02-28
 Point72,(untagged),intern,2025,2025-01-19
 Point72,(untagged),new_grad,2023,2023-05-19
-Point72,asset_mgmt,intern,2024,2024-04-23
+Point72,asset_mgmt,intern,2024,2024-02-28
 Point72,asset_mgmt,intern,2025,2025-01-19
 Point72,asset_mgmt,new_grad,2024,2024-04-23
+Point72,corp_accounting,intern,2023,2023-12-04
+Point72,corp_accounting,intern,2024,2024-02-28
 Point72,corp_accounting,intern,2025,2025-01-19
+Point72,corp_strategy,intern,2023,2023-12-04
+Point72,customer_ops,entry,2023,2023-12-04
 Point72,data_analytics,intern,2023,2023-03-10
 Point72,data_analytics,intern,2024,2024-11-11
 Point72,data_science,intern,2023,2023-09-22
 Point72,data_science,intern,2024,2024-08-13
 Point72,data_science,intern,2025,2025-01-19
 Point72,eng_other,intern,2023,2023-03-10
-Point72,eng_other,intern,2024,2024-08-13
+Point72,eng_other,intern,2024,2024-02-28
 Point72,eng_other,intern,2025,2025-01-19
 Point72,equity_research,intern,2023,2023-09-22
-Point72,equity_research,intern,2024,2024-04-23
+Point72,equity_research,intern,2024,2024-02-28
 Point72,equity_research,intern,2025,2025-01-19
+Point72,esg,intern,2024,2024-02-28
 Point72,esg,intern,2025,2025-03-10
+Point72,fpa,intern,2024,2024-02-28
 Point72,fpa,new_grad,2023,2023-09-22
 Point72,hedge_fund,intern,2023,2023-09-22
-Point72,hedge_fund,intern,2024,2024-04-23
+Point72,hedge_fund,intern,2024,2024-02-28
 Point72,hedge_fund,intern,2025,2025-01-19
+Point72,ops_supply_chain,intern,2024,2024-02-28
 Point72,people_hr,intern,2023,2023-09-22
+Point72,people_hr,intern,2024,2024-02-28
 Point72,quant,entry,2023,2023-03-10
+Point72,real_estate,intern,2023,2023-12-04
 Point72,risk_compliance,intern,2023,2023-03-10
-Point72,risk_compliance,intern,2024,2024-04-23
+Point72,risk_compliance,intern,2024,2024-02-28
 Point72,risk_compliance,intern,2025,2025-01-19
 Point72,sales_trading,intern,2023,2023-09-22
 Point72,sales_trading,intern,2025,2025-01-19
-Point72,social_content,intern,2024,2024-09-14
+Point72,social_content,intern,2023,2023-12-04
+Point72,social_content,intern,2024,2024-02-28
+Point72,tax,intern,2024,2024-02-28
 Point72,treasury,entry,2023,2023-03-10
 Point72,treasury,intern,2023,2023-09-22
+Power Digital,brand_marketing,intern,2026,2026-05-29
+Power Digital,social_content,entry,2024,2024-09-13
 Ramp,(untagged),intern,2023,2023-12-25
 Ramp,customer_ops,new_grad,2024,2024-10-08
 Ramp,customer_ops,new_grad,2025,2025-01-19
@@ -294,6 +653,52 @@ Ramp,software_eng,new_grad,2024,2024-03-09
 Ramp,software_eng,new_grad,2025,2025-01-19
 Ramp,software_eng,new_grad,2026,2026-02-08
 Ramp,solutions_eng,intern,2025,2025-11-11
+Renuity,(untagged),entry,2025,2025-04-20
+Renuity,(untagged),new_grad,2025,2025-03-19
+Renuity,(untagged),new_grad,2026,2026-01-13
+Renuity,account_exec,entry,2025,2025-04-20
+Renuity,account_exec,entry,2026,2026-01-13
+Renuity,account_exec,new_grad,2025,2025-03-19
+Renuity,account_exec,new_grad,2026,2026-01-13
+Renuity,sales_dev,entry,2025,2025-12-06
+Renuity,sales_dev,entry,2026,2026-01-13
+Reolink,(untagged),new_grad,2026,2026-04-28
+Reolink,corp_accounting,new_grad,2026,2026-04-28
+Reolink,eng_other,new_grad,2026,2026-04-28
+Reolink,manufacturing_eng,new_grad,2026,2026-04-28
+Reolink,software_eng,new_grad,2026,2026-04-28
+Rocket Lab,(untagged),entry,2023,2023-01-30
+Rocket Lab,(untagged),entry,2024,2024-05-23
+Rocket Lab,(untagged),intern,2023,2023-01-30
+Rocket Lab,(untagged),intern,2024,2024-05-23
+Rocket Lab,(untagged),intern,2025,2025-01-18
+Rocket Lab,(untagged),intern,2026,2026-03-01
+Rocket Lab,aero_eng,entry,2023,2023-05-17
+Rocket Lab,aero_eng,entry,2024,2024-06-08
+Rocket Lab,aero_eng,intern,2023,2023-01-30
+Rocket Lab,aero_eng,intern,2024,2024-05-23
+Rocket Lab,aero_eng,intern,2025,2025-01-18
+Rocket Lab,aero_eng,intern,2026,2026-06-21
+Rocket Lab,bd_partnerships,intern,2023,2023-03-07
+Rocket Lab,bd_partnerships,intern,2025,2025-05-12
+Rocket Lab,bd_partnerships,intern,2026,2026-02-17
+Rocket Lab,eng_other,entry,2023,2023-01-30
+Rocket Lab,eng_other,entry,2024,2024-05-23
+Rocket Lab,eng_other,entry,2025,2025-12-23
+Rocket Lab,eng_other,entry,2026,2026-03-01
+Rocket Lab,eng_other,intern,2023,2023-01-30
+Rocket Lab,eng_other,intern,2024,2024-05-23
+Rocket Lab,eng_other,intern,2025,2025-07-08
+Rocket Lab,eng_other,intern,2026,2026-09-14
+Rocket Lab,manufacturing_eng,intern,2024,2024-05-23
+Rocket Lab,manufacturing_eng,intern,2025,2025-05-12
+Rocket Lab,mech_eng,intern,2025,2025-07-08
+Rocket Lab,mech_eng,intern,2026,2026-04-11
+Rocket Lab,ops_supply_chain,intern,2023,2023-03-07
+Rocket Lab,ops_supply_chain,intern,2024,2024-10-10
+Rocket Lab,ops_supply_chain,intern,2025,2025-01-18
+Rocket Lab,ops_supply_chain,intern,2026,2026-06-21
+Rocket Lab,risk_compliance,intern,2026,2026-01-29
 Sezzle,(untagged),intern,2023,2023-03-23
 Sezzle,(untagged),intern,2025,2025-06-13
 Sezzle,(untagged),intern,2026,2026-03-16
@@ -303,6 +708,7 @@ Sezzle,corp_accounting,entry,2024,2024-09-15
 Sezzle,corp_accounting,entry,2025,2025-03-22
 Sezzle,corp_accounting,entry,2026,2026-01-30
 Sezzle,corp_accounting,intern,2023,2023-04-04
+Sezzle,corp_comms,intern,2025,2025-10-06
 Sezzle,data_science,intern,2023,2023-10-03
 Sezzle,eng_other,entry,2023,2023-10-03
 Sezzle,eng_other,entry,2024,2024-05-17
@@ -314,7 +720,9 @@ Sezzle,eng_other,intern,2025,2025-04-15
 Sezzle,eng_other,intern,2026,2026-03-16
 Sezzle,esg,intern,2023,2023-04-04
 Sezzle,fpa,intern,2023,2023-04-04
+Sezzle,fraud_trust_safety,intern,2025,2025-10-06
 Sezzle,ops_supply_chain,intern,2023,2023-10-03
+Sezzle,ops_supply_chain,intern,2025,2025-10-06
 Sezzle,ops_supply_chain,intern,2026,2026-01-30
 Sezzle,people_hr,intern,2025,2025-05-14
 Sezzle,product_mgmt,intern,2023,2023-03-23
@@ -331,11 +739,43 @@ Sezzle,software_eng,entry,2026,2026-01-30
 Sezzle,software_eng,intern,2023,2023-10-03
 Sezzle,software_eng,intern,2025,2025-04-15
 Sezzle,treasury,intern,2023,2023-04-04
+SharkNinja,(untagged),intern,2025,2025-04-16
+SharkNinja,(untagged),intern,2026,2026-01-08
+SharkNinja,biomed_eng,intern,2026,2026-02-05
+SharkNinja,brand_marketing,intern,2025,2025-04-16
+SharkNinja,customer_ops,intern,2025,2025-04-16
+SharkNinja,eng_other,intern,2025,2025-04-16
+SharkNinja,eng_other,intern,2026,2026-01-08
+SharkNinja,hardware_eng,intern,2025,2025-04-16
+SharkNinja,hardware_eng,intern,2026,2026-02-05
+SharkNinja,mech_eng,intern,2025,2025-04-16
+SharkNinja,mech_eng,intern,2026,2026-01-08
+SharkNinja,product_design,intern,2025,2025-04-16
+SharkNinja,product_design,intern,2026,2026-01-08
+SharkNinja,program_mgmt,intern,2025,2025-09-09
+SharkNinja,program_mgmt,intern,2026,2026-01-08
+SharkNinja,social_content,entry,2026,2026-07-16
+SharkNinja,software_eng,intern,2025,2025-04-16
+SharkNinja,software_eng,intern,2026,2026-02-05
+SharkNinja,writing_editorial,entry,2026,2026-07-16
+Skydio,(untagged),intern,2026,2026-05-28
+Skydio,aero_eng,intern,2026,2026-09-14
+Skydio,data_eng,intern,2026,2026-05-28
+Skydio,eng_other,intern,2026,2026-05-28
+Skydio,gtm_strategy,intern,2026,2026-05-28
+Skydio,hardware_eng,intern,2026,2026-09-14
+Skydio,mech_eng,intern,2026,2026-09-14
+Skydio,ml_eng,intern,2026,2026-05-28
+Skydio,ops_supply_chain,intern,2026,2026-05-28
+Skydio,product_design,intern,2026,2026-09-14
+Skydio,robotics,intern,2026,2026-05-28
+Skydio,software_eng,intern,2026,2026-05-28
 Snowflake,(untagged),intern,2025,2025-08-15
 Snowflake,(untagged),intern,2026,2026-01-01
 Snowflake,bd_partnerships,intern,2025,2025-04-07
 Snowflake,brand_marketing,intern,2025,2025-04-07
 Snowflake,brand_marketing,intern,2026,2026-02-25
+Snowflake,corp_comms,intern,2026,2026-06-07
 Snowflake,data_analytics,intern,2026,2026-01-01
 Snowflake,data_science,intern,2025,2025-04-07
 Snowflake,data_science,intern,2026,2026-01-01
@@ -352,11 +792,59 @@ Snowflake,sales_dev,entry,2026,2026-01-01
 Snowflake,sales_dev,intern,2026,2026-02-25
 Snowflake,sales_enablement,intern,2025,2025-05-22
 Snowflake,social_content,intern,2025,2025-04-07
-Snowflake,social_content,intern,2026,2026-08-01
+Snowflake,social_content,intern,2026,2026-06-07
 Snowflake,software_eng,intern,2025,2025-04-07
 Snowflake,software_eng,intern,2026,2026-01-01
 Snowflake,software_eng,new_grad,2026,2026-04-29
 Snowflake,solutions_eng,intern,2025,2025-04-07
+Sunsrce,(untagged),entry,2023,2023-01-06
+Sunsrce,(untagged),entry,2025,2025-05-28
+Sunsrce,(untagged),intern,2024,2024-03-01
+Sunsrce,(untagged),intern,2025,2025-05-28
+Sunsrce,account_exec,new_grad,2023,2023-01-06
+Sunsrce,account_exec,new_grad,2025,2025-09-07
+Sunsrce,account_exec,new_grad,2026,2026-02-17
+Sunsrce,customer_success,new_grad,2023,2023-01-06
+Sunsrce,customer_success,new_grad,2024,2024-03-01
+Sunsrce,customer_success,new_grad,2025,2025-03-27
+Sunsrce,customer_success,new_grad,2026,2026-02-17
+Sunsrce,eng_other,entry,2024,2024-03-01
+Sunsrce,eng_other,intern,2023,2023-06-02
+Sunsrce,eng_other,intern,2024,2024-08-05
+Sunsrce,eng_other,new_grad,2023,2023-01-06
+Sunsrce,ops_supply_chain,new_grad,2023,2023-01-06
+Sunsrce,rotational_program,new_grad,2023,2023-01-06
+Sunsrce,rotational_program,new_grad,2024,2024-03-01
+Sunsrce,rotational_program,new_grad,2025,2025-03-27
+Sunsrce,sales_dev,entry,2023,2023-02-01
+Sunsrce,sales_dev,entry,2024,2024-03-01
+Sunsrce,sales_dev,entry,2025,2025-03-27
+Sunsrce,sales_dev,new_grad,2023,2023-06-02
+Sunsrce,sales_dev,new_grad,2024,2024-09-08
+Sunsrce,sales_dev,new_grad,2025,2025-03-27
+The New York Times,(untagged),entry,2026,2026-01-12
+The New York Times,(untagged),intern,2025,2025-07-01
+The New York Times,(untagged),intern,2026,2026-01-12
+The New York Times,(untagged),new_grad,2026,2026-01-12
+The New York Times,advertising,intern,2025,2025-11-12
+The New York Times,bizops,intern,2025,2025-11-12
+The New York Times,data_science,intern,2025,2025-09-04
+The New York Times,ops_supply_chain,intern,2025,2025-11-12
+The New York Times,pricing,intern,2025,2025-11-12
+The New York Times,writing_editorial,intern,2025,2025-09-04
+Veeam Software,account_exec,entry,2026,2026-07-20
+Veeam Software,customer_success,intern,2024,2024-09-19
+Veeam Software,customer_success,intern,2025,2025-01-23
+Veeam Software,customer_success,intern,2026,2026-02-04
+Veeam Software,customer_success,new_grad,2024,2024-09-19
+Veeam Software,eng_other,new_grad,2024,2024-09-19
+Veeam Software,eng_other,new_grad,2025,2025-01-23
+Veeam Software,ml_eng,intern,2026,2026-02-04
+Veeam Software,sales_dev,entry,2024,2024-09-19
+Veeam Software,sales_dev,entry,2025,2025-01-23
+Veeam Software,sales_dev,entry,2026,2026-07-20
+Veeam Software,solutions_eng,intern,2024,2024-09-19
+Veeam Software,solutions_eng,intern,2025,2025-01-23
 Veeva Systems,(untagged),intern,2023,2023-03-02
 Veeva Systems,(untagged),new_grad,2023,2023-03-02
 Veeva Systems,brand_marketing,entry,2024,2024-04-19
