@@ -20,13 +20,14 @@ const USER = "M12 12a4 4 0 1 0 0-8 4 4 0 0 0 0 8zM4.5 20.5a7.5 7.5 0 0 1 15 0";
 // Phone tab bar: the five things you do daily. Companies and Network sit in the top bar.
 const TABS = ["/", "/feed", "/search", "/tracker", "/calendar"];
 
-// The mark: steps going up, and the dot that lands at the top
+// The mark: sharp steps going up, and the spark at the top
 export function Mark({ className = "h-8 w-8" }: { className?: string }) {
   return (
     <svg viewBox="0 0 32 32" className={className} aria-hidden>
       <rect width="32" height="32" rx="8" fill="var(--pop)" />
-      <path d="M6.5 24.5h6.2v-6.2h6.2v-6.2h3.6" stroke="var(--pop-ink)" strokeWidth="3.4" fill="none" strokeLinecap="round" strokeLinejoin="round" />
-      <circle cx="24.6" cy="8.2" r="2.7" fill="var(--pop-ink)" />
+      <path d="M0 8a8 8 0 0 1 8-8h14L0 15z" fill="#fff" fillOpacity=".18" />
+      <path d="M5 24.6H12V18.2H18.4V11.8H22.6" stroke="var(--pop-ink)" strokeWidth="4.2" fill="none" />
+      <path d="M25.2 2.4l1.15 3.45 3.45 1.15-3.45 1.15-1.15 3.45-1.15-3.45-3.45-1.15 3.45-1.15z" fill="var(--pop-ink)" />
     </svg>
   );
 }
