@@ -557,8 +557,17 @@ def main():
         feeds = [f for f in feeds if f["ats"] != "USAJOBS"]
 
     known = {r["key"]: r for r in read_jobs()}
-    with cf.ThreadPoolExecutor(32) as ex:
-        results = list(ex.map(pull, feeds))
+    # Workday boards wait their turn per cluster. They get their own workers so they can never hold up
+    # the thousands of Greenhouse, Ashby and Lever boards, which finish in about 20 minutes on their own.
+    results = [None] * len(feeds)
+    wd = [i for i, f in enumerate(feeds) if f["ats"] == "Workday"]
+    rest = [i for i, f in enumerate(feeds) if f["ats"] != "Workday"]
+    with cf.ThreadPoolExecutor(24) as fast, cf.ThreadPoolExecutor(36) as slow:
+        futs = {fast.submit(pull, feeds[i]): i for i in rest}
+        futs.update({slow.submit(pull, feeds[i]): i for i in wd})
+        for fu in cf.as_completed(futs):
+            results[futs[fu]] = fu.result()
+    print(f"fetched {len(feeds)} feeds in {round((time.time() - START) / 60)} min")
     # Second chance for anything that failed (mostly sites that said "slow down"): wait, then go gently
     again = [i for i, (_, jobs, _) in enumerate(results) if jobs is None]
     if again and len(again) < len(feeds) * 0.5 and not over_budget(600):
