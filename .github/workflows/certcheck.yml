@@ -1,0 +1,23 @@
+name: Certificate check
+
+# Shows which certificate each of the site's servers hands out for gradrise.app. Run by hand when a browser reports a certificate error.
+
+on:
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+jobs:
+  check:
+    runs-on: ubuntu-latest
+    steps:
+      - run: |
+          for host in gradrise.app www.gradrise.app; do
+            echo "=== DNS for $host"; dig +short $host A; dig +short $host AAAA
+            for ip in $(dig +short $host A | grep -E '^[0-9.]+$') 64.29.17.1 216.198.79.1 64.29.17.65 216.198.79.65 76.76.21.21; do
+              echo "--- $host at $ip"
+              echo | timeout 10 openssl s_client -connect $ip:443 -servername $host 2>/dev/null | openssl x509 -noout -subject -issuer -enddate -ext subjectAltName 2>&1 | tr '\n' ' '; echo
+              curl -s -m 10 -o /dev/null -w "http %{http_code} verify %{ssl_verify_result}\n" --resolve $host:443:$ip https://$host/sw.js || echo "curl failed: $?"
+            done
+          done
