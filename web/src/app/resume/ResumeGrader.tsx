@@ -195,7 +195,7 @@ export default function ResumeGrader({ paths }: { paths: Path[] }) {
               <h3>Check it against a role</h3>
               <p className="mt-1.5 text-[15px] text-muted">Every job page shows what the posting asks for next to the line on your resume that covers it, and what&apos;s missing.</p>
               {toScan.length > 0 ? (
-                <ul className="mt-3 space-y-1.5">{toScan.map((a) => <li key={a.jobId}><Link href={`/jobs/${a.jobId}#resume-match`} className="flex items-center gap-2 rounded-lg px-2 py-1.5 text-[15px] hover:bg-sunk"><span className="min-w-0 flex-1 truncate"><b className="font-semibold">{a.title}</b> <span className="text-muted">{a.company}</span></span><Icon name="chevron" className="h-4 w-4 text-faint" /></Link></li>)}</ul>
+                <ul className="mt-3 space-y-1.5">{toScan.map((a) => <li key={a.jobId}><Link href={`/jobs/${a.jobId}#fit`} className="flex items-center gap-2 rounded-lg px-2 py-1.5 text-[15px] hover:bg-sunk"><span className="min-w-0 flex-1 truncate"><b className="font-semibold">{a.title}</b> <span className="text-muted">{a.company}</span></span><Icon name="chevron" className="h-4 w-4 text-faint" /></Link></li>)}</ul>
               ) : <Link href="/feed" className="btn mt-3 w-full">Pick a role</Link>}
             </section>
             <button className="text-[14.5px] text-muted underline" onClick={() => { setSaved(null); if (profile) setProfile({ ...profile, resume: undefined }); }}>Remove my resume from this device</button>

@@ -8,7 +8,7 @@ import type { Job, Profile } from "@/lib/types";
 
 function postingLine(text: string, skill: string) {
   const rx = new RegExp((SKILLS as Record<string, string>)[skill] ?? "$^", "i");
-  return text.split(/(?<=[.!?])\s+|\n+/).find((s) => rx.test(s))?.trim().slice(0, 220) ?? "";
+  return text.split(/(?<=[.!?])\s+|\n+/).find((s) => rx.test(s))?.trim().replace(/^[-•*·]\s*/, "").slice(0, 220) ?? "";
 }
 
 export default function ExperienceMatch({ job, profile, description }: { job: Job; profile: Profile | null; description: string }) {

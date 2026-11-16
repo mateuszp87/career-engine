@@ -3,9 +3,10 @@ import Link from "next/link";
 import { useMemo, useState } from "react";
 import { noteApply } from "@/components/ApplyPrompt";
 import Logo from "@/components/Logo";
+import JobDetails from "@/components/JobDetails";
 import ExperienceMatch from "@/components/ExperienceMatch";
 import { BookmarkIcon, CloseChip, ReachBadge, fitLabel, payOf } from "@/components/JobCard";
-import { CardTitle, Icon, type IconName } from "@/components/PageHeader";
+import { Icon, type IconName } from "@/components/PageHeader";
 import { connectionsAt, whoToContact } from "@/lib/network";
 import { LEVEL_NAMES, levelOf, makeCtx, score } from "@/lib/score";
 import { calForApplied, calForSaved, isApplyReminder, today, useApps, useCal, useConnections, useContacts, useProfile, type Application } from "@/lib/store";
@@ -161,19 +162,8 @@ export default function JobView({ job, company, description, paths, seasons }: {
           </div>
         </div>
 
-        <div className="panel scroll-mt-6 p-6" id="resume-match">
-          <CardTitle icon="doc" right={<Link href="/resume" className="link text-[15px]">Resume grader</Link>}>Your resume vs this role</CardTitle>
-          <div className="mt-4"><ExperienceMatch job={job} profile={profile} description={description} /></div>
-        </div>
-
-        <div className="panel p-6">
-          <CardTitle icon="briefcase">The posting</CardTitle>
-          {description ? (
-            <div className="mt-4 max-w-[72ch] whitespace-pre-line text-[16.5px] leading-[1.7]">{description}</div>
-          ) : (
-            <p className="mt-2 text-sm text-muted">We don&apos;t have the full text for this one. <a className="text-accent" href={job.url} target="_blank" rel="noopener noreferrer">Read it on {job.company}&apos;s site ↗</a></p>
-          )}
-        </div>
+        <JobDetails job={job} company={company} description={description} profile={profile}
+          fit={<ExperienceMatch job={job} profile={profile} description={description} />} />
       </div>
 
       <aside className="space-y-5 [&_.text-xs]:text-[14px] [&_.text-sm]:text-[15.5px]">
