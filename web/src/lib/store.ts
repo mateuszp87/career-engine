@@ -125,7 +125,17 @@ export const useProfile = () => {
   const v = useMemo(() => (p ? { ...PROFILE_DEFAULTS, ...p } : null), [p]);
   return [v, set, ready] as const;
 };
-export const useApps = () => useStored<Application[]>("ce.apps", []);
+// Roles saved by older versions of the app, the inbox, or the extension can be missing fields.
+// Fill them in here so no page has to guard against a half-empty role.
+const cleanApp = (a: Application): Application => ({
+  ...a, jobId: String(a.jobId), company: a.company || "Unknown company", title: a.title || "Role", url: a.url || "", closes: a.closes || "",
+  stage: STAGES.includes(a.stage) ? a.stage : "Saved", savedOn: a.savedOn || a.appliedOn || today(),
+});
+export function useApps() {
+  const [raw, set, ready] = useStored<Application[]>("ce.apps", []);
+  const apps = useMemo(() => (Array.isArray(raw) ? raw.filter((a) => a && a.jobId).map(cleanApp) : []), [raw]);
+  return [apps, set, ready] as const;
+}
 export const useCal = () => useStored<CalItem[]>("ce.cal", []);
 export const useContacts = () => useStored<Contact[]>("ce.contacts", []);
 export const useConnections = () => useStored<Connection[]>("ce.conn", []);

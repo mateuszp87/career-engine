@@ -3,7 +3,9 @@
 //   SHOTS=dir   also save a screenshot of every page, light and dark, desktop and phone
 // Fails (exit 1) on: a page that errors or 500s, a missing title, sideways scrolling on a phone,
 // or a broken save -> apply -> "Yes, I applied" flow.
-const { chromium } = require("playwright");
+const pw = require("playwright");
+const ENGINE = process.env.BROWSER || "chromium"; // chromium, or webkit for Safari and iPhones
+const chromium = pw[ENGINE];
 const fs = require("fs");
 const path = require("path");
 
@@ -130,9 +132,15 @@ async function visit(ctx, url, label) {
     // Search returns something
     const s = await visit(ctx, "/search?q=analyst", "flow-search");
     if (!(await s.locator("article").count())) note("flow", "search for 'analyst' shows no roles");
-    // Resume grader gives a score
+    // Resume grader: a real PDF and a real Word file both get read and scored
     const r = await visit(ctx, "/resume", "flow-resume");
     if (!(await r.locator("[data-score]").count())) note("flow", "resume page shows no score");
+    for (const file of ["sample.pdf", "sample.docx"]) {
+      await r.locator("input[type=file]").first().setInputFiles(path.join(__dirname, file));
+      const ok = await r.getByText(`${file}, graded`).waitFor({ timeout: 20000 }).then(() => true).catch(() => false);
+      if (!ok) note("flow", `uploading ${file} did not produce a score: ${(await r.locator("main").innerText()).match(/Couldn't[^.]*\./)?.[0] ?? "no message"}`);
+      else if (!(await r.getByText(/bullets? open weak/).count())) note("flow", `${file} was read but its weak bullets were not found`);
+    }
     await ctx.close();
   }
 

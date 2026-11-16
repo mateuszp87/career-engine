@@ -1,6 +1,6 @@
 // GradRise service worker: makes the site installable and keeps the last pages you opened readable offline.
 // Pages and data always come fresh from the network first; the cache is only a fallback.
-const CACHE = "gradrise-v1";
+const CACHE = "gradrise-v3";
 const SHELL = ["/feed", "/tracker", "/calendar", "/icon-192.png"];
 
 self.addEventListener("install", (e) => {
@@ -16,14 +16,18 @@ self.addEventListener("fetch", (e) => {
   // Only our own pages and static files; never API calls, sign-in, or other sites
   if (req.method !== "GET" || url.origin !== location.origin || url.pathname.startsWith("/api/") || url.search.includes("code=")) return;
   const isPage = req.mode === "navigate";
-  const isStatic = url.pathname.startsWith("/_next/static/") || /\.(png|svg|woff2?)$/.test(url.pathname);
-  if (!isPage && !isStatic) return;
-  if (isStatic) {
-    e.respondWith(caches.match(req).then((hit) => hit || fetch(req).then((res) => { const copy = res.clone(); caches.open(CACHE).then((c) => c.put(req, copy)); return res; })));
+  // Only files whose name changes when their content does are safe to serve from the cache first
+  const isHashed = url.pathname.startsWith("/_next/static/");
+  const isAsset = /\.(png|svg|woff2?)$/.test(url.pathname);
+  if (!isPage && !isHashed && !isAsset) return;
+  // Keep a copy only of good responses. A saved 404 or error page would stay broken until the cache is cleared.
+  const keep = (res) => { if (res.ok && res.type === "basic") { const copy = res.clone(); caches.open(CACHE).then((c) => c.put(req, copy)); } return res; };
+  if (isHashed) {
+    e.respondWith(caches.match(req).then((hit) => hit || fetch(req).then(keep)));
     return;
   }
-  e.respondWith(fetch(req).then((res) => { const copy = res.clone(); caches.open(CACHE).then((c) => c.put(req, copy)); return res; })
-    .catch(() => caches.match(req).then((hit) => hit || caches.match("/tracker"))));
+  // Pages, icons and logos: the network first, the saved copy only when offline
+  e.respondWith(fetch(req).then(keep).catch(() => caches.match(req).then((hit) => hit || (isPage ? caches.match("/tracker") : Response.error()))));
 });
 
 // Reminders from the app (closing soon, interview tomorrow) show as notifications

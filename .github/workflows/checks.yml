@@ -36,12 +36,14 @@ jobs:
       - run: npx tsx tests/grade.test.ts
       - run: npm run build
       - name: Install the test browser
-        run: npm i --no-save playwright && npx playwright install --with-deps chromium
+        run: npm i --no-save playwright && npx playwright install --with-deps chromium webkit
       - name: Click through every page
         run: |
           npx next start -p 3100 > /tmp/site.log 2>&1 &
           for i in $(seq 1 30); do curl -sf http://localhost:3100/privacy > /dev/null && break; sleep 2; done
           SHOTS=/tmp/shots node tests/smoke.cjs
+      - name: Same again in Safari's engine (iPhones and Macs)
+        run: BROWSER=webkit SHOTS=/tmp/shots-safari node tests/smoke.cjs
       - uses: actions/upload-artifact@v4
         if: always()
         with:
@@ -62,9 +64,11 @@ jobs:
         with:
           node-version: 22
       - name: Install the test browser
-        run: npm i --no-save playwright && npx playwright install --with-deps chromium
+        run: npm i --no-save playwright && npx playwright install --with-deps chromium webkit
       - name: Click through gradrise.app
         run: BASE=https://gradrise.app SHOTS=/tmp/shots node tests/smoke.cjs
+      - name: Same again in Safari's engine (iPhones and Macs)
+        run: BASE=https://gradrise.app BROWSER=webkit node tests/smoke.cjs
       - uses: actions/upload-artifact@v4
         if: always()
         with:

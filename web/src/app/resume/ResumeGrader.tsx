@@ -5,7 +5,8 @@ import Link from "next/link";
 import { useMemo, useState } from "react";
 import PageHeader, { Icon, type IconName } from "@/components/PageHeader";
 import { gradeResume, type Cat, type Finding } from "@/lib/grade";
-import { parseResume, pdfRead } from "@/lib/resume";
+import { report } from "@/lib/report";
+import { parseResume, readResumeFile } from "@/lib/resume";
 import { PROFILE_DEFAULTS, today, useApps, useProfile, useResumeText } from "@/lib/store";
 import type { Path } from "@/lib/types";
 
@@ -70,7 +71,7 @@ export default function ResumeGrader({ paths }: { paths: Path[] }) {
   const grade = useMemo(() => (saved && data ? gradeResume(saved.text, data, saved.pages) : null), [saved, data]);
 
   const take = (text: string, pages: number, name: string) => {
-    if (text.replace(/\s/g, "").length < 200) { setErr("Couldn't read enough text from that. If it's a scanned image, paste the text instead."); return; }
+    if (text.replace(/\s/g, "").length < 200) { setErr("Couldn't read enough text from that. If it's a scanned image or a photo, use Paste text instead."); setPaste(true); return; }
     setErr("");
     setSaved({ text, pages, name, on: today() });
     // The same read feeds your fit scores and the per-role check on each job page
@@ -83,9 +84,14 @@ export default function ResumeGrader({ paths }: { paths: Path[] }) {
     if (!f) return;
     setBusy(true);
     try {
-      if (f.type === "application/pdf" || f.name.toLowerCase().endsWith(".pdf")) { const r = await pdfRead(f); take(r.text, r.pages, f.name); }
-      else take(await f.text(), 0, f.name);
-    } catch { setErr("Couldn't open that file. Use a PDF, or paste the text."); } finally { setBusy(false); }
+      const r = await readResumeFile(f);
+      take(r.text, r.pages, f.name);
+    } catch (e) {
+      const why = e instanceof Error ? e.message : String(e);
+      setErr(why === "old-format" ? "That file type can't be read here. Save it as a PDF or .docx and upload that, or paste the text." : "Couldn't open that file. Try saving it as a PDF again, or use Paste text.");
+      if (why !== "old-format") report(`resume read failed: ${why}`, `${f.type || "no type"} ${f.name.split(".").pop()} ${f.size}b`);
+      setPaste(true);
+    } finally { setBusy(false); }
   };
   const gain = grade ? grade.findings.reduce((s, f) => s + f.points, 0) : 0;
   const top3 = grade ? grade.findings.slice(0, 3).reduce((s, f) => s + f.points, 0) : 0;
@@ -93,8 +99,8 @@ export default function ResumeGrader({ paths }: { paths: Path[] }) {
 
   const upload = (
     <div className="flex flex-wrap gap-2">
-      <label className="btn btn-primary cursor-pointer">{busy ? "Reading…" : saved ? "Upload a new version" : "Upload PDF"}
-        <input type="file" accept=".pdf,.txt" className="hidden" onChange={(e) => { onFile(e.target.files?.[0]); e.target.value = ""; }} /></label>
+      <label className="btn btn-primary cursor-pointer">{busy ? "Reading…" : saved ? "Upload a new version" : "Upload resume"}
+        <input type="file" accept=".pdf,.docx,.txt,application/pdf,application/vnd.openxmlformats-officedocument.wordprocessingml.document,text/plain" className="hidden" onChange={(e) => { onFile(e.target.files?.[0]); e.target.value = ""; }} /></label>
       <button className="btn" onClick={() => setPaste(!paste)}>Paste text</button>
     </div>
   );
@@ -115,10 +121,10 @@ export default function ResumeGrader({ paths }: { paths: Path[] }) {
         <div className="grid gap-5 lg:grid-cols-[minmax(0,1fr)_minmax(0,1fr)]">
           <section className="match flex flex-col items-start justify-center gap-4 rounded-[20px] p-8">
             <h2 className="!text-[26px]">Find out what a recruiter sees in six seconds</h2>
-            <p className="max-w-md text-[16.5px] opacity-85">Upload your resume as a PDF. You get a score, a breakdown, and a fix list ranked by how many points each fix is worth.</p>
+            <p className="max-w-md text-[16.5px] opacity-85">Upload your resume as a PDF or Word file. You get a score, a breakdown, and a fix list ranked by how many points each fix is worth.</p>
             <div className="flex flex-wrap gap-2">
-              <label className="cursor-pointer rounded-xl bg-pop px-6 py-3 text-[16.5px] font-bold text-pop-ink hover:brightness-95">{busy ? "Reading…" : "Upload PDF"}
-                <input type="file" accept=".pdf,.txt" className="hidden" onChange={(e) => { onFile(e.target.files?.[0]); e.target.value = ""; }} /></label>
+              <label className="cursor-pointer rounded-xl bg-pop px-6 py-3 text-[16.5px] font-bold text-pop-ink hover:brightness-95">{busy ? "Reading…" : "Upload resume"}
+                <input type="file" accept=".pdf,.docx,.txt,application/pdf,application/vnd.openxmlformats-officedocument.wordprocessingml.document,text/plain" className="hidden" onChange={(e) => { onFile(e.target.files?.[0]); e.target.value = ""; }} /></label>
               <button className="rounded-xl border border-current/30 px-5 py-3 text-[16px] font-semibold hover:bg-white/10" onClick={() => setPaste(true)}>Paste text</button>
             </div>
           </section>

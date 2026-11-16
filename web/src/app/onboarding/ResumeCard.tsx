@@ -1,7 +1,7 @@
 "use client";
 import { useState } from "react";
 import Link from "next/link";
-import { parseResume, pdfRead, type ResumeData } from "@/lib/resume";
+import { parseResume, readResumeFile, type ResumeData } from "@/lib/resume";
 import { today, useResumeText } from "@/lib/store";
 import type { Path, Profile } from "@/lib/types";
 
@@ -28,7 +28,7 @@ export default function ResumeCard({ p, setP, paths }: { p: Profile; setP: (p: P
     if (!f) return;
     setBusy(true);
     try {
-      const r = f.type === "application/pdf" || f.name.endsWith(".pdf") ? await pdfRead(f) : { text: await f.text(), pages: 0 };
+      const r = await readResumeFile(f);
       apply(parseResume(r.text, paths), r.text, r.pages, f.name);
     } catch {
       setErr("Couldn't open that file. Try a PDF, or paste the text.");
@@ -45,8 +45,8 @@ export default function ResumeCard({ p, setP, paths }: { p: Profile; setP: (p: P
           <p className="max-w-xl text-sm text-muted">Read on this device. Only your own titles and bullets count, never company names or clients you worked with. Your picks above always come first; the resume only suggests.</p>
         </div>
         <div className="flex gap-2">
-          <label className="btn btn-primary cursor-pointer">{busy ? "Reading…" : r ? "Replace PDF" : "Upload PDF"}
-            <input type="file" accept=".pdf,.txt" className="hidden" onChange={(e) => onFile(e.target.files?.[0])} /></label>
+          <label className="btn btn-primary cursor-pointer">{busy ? "Reading…" : r ? "Replace resume" : "Upload resume"}
+            <input type="file" accept=".pdf,.docx,.txt,application/pdf,application/vnd.openxmlformats-officedocument.wordprocessingml.document,text/plain" className="hidden" onChange={(e) => onFile(e.target.files?.[0])} /></label>
           <button className="btn" onClick={() => setPaste(!paste)}>Paste text</button>
         </div>
       </div>

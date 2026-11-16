@@ -170,8 +170,9 @@ export async function pdfText(file: File): Promise<string> {
   return (await pdfRead(file)).text;
 }
 export async function pdfRead(file: File): Promise<{ text: string; pages: number }> {
-  const pdfjs = await import("pdfjs-dist");
-  pdfjs.GlobalWorkerOptions.workerSrc = "/pdf.worker.min.mjs";
+  // The "legacy" build runs on older Safari and iPhones; the standard one needs very recent browsers
+  const pdfjs = await import("pdfjs-dist/legacy/build/pdf.mjs");
+  pdfjs.GlobalWorkerOptions.workerSrc = "/pdf.worker.legacy.min.mjs";
   const doc = await pdfjs.getDocument({ data: new Uint8Array(await file.arrayBuffer()) }).promise;
   const pages: string[] = [];
   for (let i = 1; i <= doc.numPages; i++) {
@@ -190,4 +191,45 @@ export async function pdfRead(file: File): Promise<{ text: string; pages: number
     pages.push(out.join("\n"));
   }
   return { text: pages.join("\n"), pages: doc.numPages };
+}
+
+// Pull text from a Word file (.docx) in the browser. A .docx is a zip; the text lives in word/document.xml.
+export async function docxText(file: File): Promise<string> {
+  const buf = new Uint8Array(await file.arrayBuffer());
+  const dv = new DataView(buf.buffer);
+  // Find the end-of-central-directory record, then walk the file list
+  let eocd = -1;
+  for (let i = buf.length - 22; i >= Math.max(0, buf.length - 66000); i--) if (dv.getUint32(i, true) === 0x06054b50) { eocd = i; break; }
+  if (eocd < 0) throw new Error("not a Word file");
+  let at = dv.getUint32(eocd + 16, true);
+  const count = dv.getUint16(eocd + 10, true);
+  const dec = new TextDecoder();
+  for (let n = 0; n < count && dv.getUint32(at, true) === 0x02014b50; n++) {
+    const method = dv.getUint16(at + 10, true), size = dv.getUint32(at + 20, true);
+    const nameLen = dv.getUint16(at + 28, true), extraLen = dv.getUint16(at + 30, true), commentLen = dv.getUint16(at + 32, true);
+    const local = dv.getUint32(at + 42, true);
+    const name = dec.decode(buf.subarray(at + 46, at + 46 + nameLen));
+    if (name === "word/document.xml") {
+      const start = local + 30 + dv.getUint16(local + 26, true) + dv.getUint16(local + 28, true);
+      const raw = buf.subarray(start, start + size);
+      const xml = method === 0 ? dec.decode(raw)
+        : await new Response(new Blob([raw]).stream().pipeThrough(new DecompressionStream("deflate-raw"))).text();
+      return xml
+        .replace(/<w:numPr>[\s\S]*?<\/w:numPr>/g, "\u0001")           // a numbered or bulleted paragraph
+        .replace(/<w:p[ >][\s\S]*?<\/w:p>/g, (p) => `${p.includes("\u0001") ? "• " : ""}${p.replace(/<w:tab\/>/g, "  ").replace(/<w:br\/>/g, "\n").replace(/<[^>]+>|\u0001/g, "")}\n`)
+        .replace(/<[^>]+>/g, "")
+        .replace(/&amp;/g, "&").replace(/&lt;/g, "<").replace(/&gt;/g, ">").replace(/&quot;/g, '"').replace(/&apos;/g, "'");
+    }
+    at += 46 + nameLen + extraLen + commentLen;
+  }
+  throw new Error("no text found in that Word file");
+}
+
+// Any resume file a student is likely to have: PDF, Word (.docx), or plain text
+export async function readResumeFile(f: File): Promise<{ text: string; pages: number }> {
+  const name = f.name.toLowerCase();
+  if (f.type === "application/pdf" || name.endsWith(".pdf")) return pdfRead(f);
+  if (name.endsWith(".docx") || f.type.includes("wordprocessingml")) return { text: await docxText(f), pages: 0 };
+  if (name.endsWith(".doc") || name.endsWith(".pages")) throw new Error("old-format");
+  return { text: await f.text(), pages: 0 };
 }
