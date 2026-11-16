@@ -12,7 +12,7 @@ on:
         description: "Most companies to add this run"
         default: "2500"
   schedule:
-    - cron: "17 9 * * *"   # daily: each run reads further into the web archive
+    - cron: "17 9 * * 3"   # Wednesdays: each run reads further into the web archive (runs are long, so weekly)
 
 permissions:
   contents: write

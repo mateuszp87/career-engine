@@ -29,6 +29,12 @@ JOB_FIELDS = ["key", "company", "ats", "job_id", "title", "location", "departmen
               "url", "posted", "first_seen", "closed_on", "reopened", "closes"]
 
 S = requests.Session()
+# The whole fetch gets a fixed amount of time. A Workday board not reached in time keeps yesterday's roles
+# (it counts as failed for this run) instead of the run being killed and nothing being saved.
+START = time.time()
+BUDGET = float(os.environ.get("FETCH_BUDGET_MIN", "50")) * 60
+def over_budget(spare=0):
+    return time.time() - START > BUDGET - spare
 S.headers["User-Agent"] = "career-engine/0.1 (student project; reads public job boards once a day)"
 _workable_lock = threading.Lock()
 
@@ -253,7 +259,7 @@ def _wd_cluster(b):
 
 def _wd_pace(cluster):
     with _wd_lock:
-        gap = _wd_gap.get(cluster, 0.25)
+        gap = _wd_gap.get(cluster, 0.15)
         now = time.time()
         at = max(now, _wd_next.get(cluster, 0))
         _wd_next[cluster] = at + gap
@@ -266,9 +272,9 @@ def _wd_slow_down(cluster, r, attempt):
         wait = float(r.headers.get("Retry-After", ""))
     except ValueError:
         wait = (5, 15, 30, 60)[attempt]
-    wait = min(max(wait, 3), 90)
+    wait = min(max(wait, 3), 30)
     with _wd_lock:
-        _wd_gap[cluster] = min(_wd_gap.get(cluster, 0.25) * 1.6, 1.0)
+        _wd_gap[cluster] = min(_wd_gap.get(cluster, 0.15) * 1.3, 0.5)
         _wd_next[cluster] = max(_wd_next.get(cluster, 0), time.time() + wait)
 
 
@@ -282,7 +288,11 @@ def workday(b):
 
 def _workday(api, page, cluster):
     out, seen, off, total = JobList(), set(), 0, None
+    if over_budget():
+        raise TimeoutError("out of time this run; keeping its roles from last time")
     while off < WD_CAP:
+        if over_budget(-300):
+            raise TimeoutError("ran out of time mid-board; keeping its roles from last time")
         for attempt in range(5):
             _wd_pace(cluster)
             r = S.post(f"{api}/jobs", headers=_wd_headers, timeout=45,
@@ -551,9 +561,9 @@ def main():
         results = list(ex.map(pull, feeds))
     # Second chance for anything that failed (mostly sites that said "slow down"): wait, then go gently
     again = [i for i, (_, jobs, _) in enumerate(results) if jobs is None]
-    if again and len(again) < len(feeds) * 0.5:
+    if again and len(again) < len(feeds) * 0.5 and not over_budget(600):
         print(f"{len(again)} feeds failed on the first pass; retrying them slowly")
-        time.sleep(45)
+        time.sleep(20)
         with cf.ThreadPoolExecutor(4) as ex:
             for i, res in zip(again, ex.map(pull, [feeds[i] for i in again])):
                 if res[1] is not None:
@@ -654,7 +664,8 @@ def main():
     # Workday lists don't include the posting text, so fetch it for new student roles (capped per run).
     need = [d for d in new_student if d["detail"] and not d["description"]][:2500]
     if need:
-        with cf.ThreadPoolExecutor(4) as ex:
+        need = need if not over_budget(300) else []  # out of time: their text gets caught up next run
+        with cf.ThreadPoolExecutor(6) as ex:
             for d, raw in zip(need, ex.map(workday_description, [d["detail"] for d in need])):
                 d["description"] = text_of(raw)[:12000]
     for d in new_student:
