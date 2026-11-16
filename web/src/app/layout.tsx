@@ -7,6 +7,7 @@ import { Analytics } from "@vercel/analytics/next";
 import ErrorReporter from "@/components/ErrorReporter";
 import SchoolTheme from "@/components/SchoolTheme";
 import ApplyPrompt from "@/components/ApplyPrompt";
+import ConnectionCheck from "@/components/ConnectionCheck";
 
 // Applies saved school colors before the page paints, so there is no flash of the default colors
 const THEME_BOOT = `try{var c=localStorage.getItem("ce.themecss");if(c){var s=document.createElement("style");s.id="school-theme";s.textContent=c;document.head.appendChild(s)}}catch(e){}`;
@@ -33,6 +34,7 @@ export default function RootLayout({ children }: LayoutProps<"/">) {
         <ErrorReporter />
         <Analytics />
         <Nav />
+        <ConnectionCheck />
         <ApplyPrompt />
         <main className="min-w-0 lg:peer-data-[side]:pl-[256px]"><div className="mx-auto w-full min-w-0 max-w-[1240px] px-4 pb-24 pt-5 sm:px-6 lg:px-9 lg:pb-12 lg:pt-8">
           {children}
