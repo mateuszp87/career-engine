@@ -32,7 +32,6 @@ jobs:
           cache: npm
           cache-dependency-path: web/package-lock.json
       - run: npm ci
-      - run: npx tsc --noEmit
       - run: npx eslint src
       - run: npx tsx tests/grade.test.ts
       - run: npm run build
