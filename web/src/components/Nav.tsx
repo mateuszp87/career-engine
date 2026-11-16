@@ -3,7 +3,7 @@ import Link from "next/link";
 import { usePathname, useRouter } from "next/navigation";
 import { useState } from "react";
 import { useUser } from "@/lib/auth";
-import { useApps, useGoal, useProfile } from "@/lib/store";
+import { addDays, today, useApps, useGoal, useProfile } from "@/lib/store";
 
 const LINKS = [
   { href: "/", label: "Home", icon: "M3.5 11 12 4l8.5 7v8.5a1 1 0 0 1-1 1H15v-6H9v6H4.5a1 1 0 0 1-1-1z" },
@@ -37,7 +37,8 @@ const Icon = ({ d, className = "h-[21px] w-[21px]" }: { d: string; className?: s
   <svg viewBox="0 0 24 24" className={`${className} shrink-0`} fill="none" stroke="currentColor" strokeWidth="1.8" strokeLinecap="round" strokeLinejoin="round" aria-hidden><path d={d} /></svg>
 );
 
-const daysAgo = (n: number) => new Date(Date.now() - n * 86400000).toISOString().slice(0, 10);
+// Calendar days in the student's own time zone, not UTC
+const daysAgo = (n: number) => addDays(today(), -n);
 
 export default function Nav() {
   const p = usePathname();

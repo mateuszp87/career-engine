@@ -50,11 +50,11 @@ export function CardTitle({ icon, children, right }: { icon: IconName; children:
 export function Stat({ icon, n, label, href }: { icon: IconName; n: ReactNode; label: string; href?: string }) {
   const inner = (
     <>
-      <span className="icon-chip h-11 w-11 !rounded-xl"><Icon name={icon} className="h-[21px] w-[21px]" /></span>
-      <span className="min-w-0"><span className="display tabular block text-[28px] font-extrabold leading-none tracking-tight">{n}</span><span className="mt-1.5 block truncate text-[14px] font-medium text-muted">{label}</span></span>
+      <span className="icon-chip h-9 w-9 !rounded-xl sm:h-11 sm:w-11"><Icon name={icon} className="h-[19px] w-[19px] sm:h-[21px] sm:w-[21px]" /></span>
+      <span className="min-w-0"><span className="display tabular block text-[28px] font-extrabold leading-none tracking-tight">{n}</span><span className="mt-1.5 block text-[14px] font-medium leading-snug text-muted">{label}</span></span>
     </>
   );
-  return href ? <a href={href} className="card lift flex items-center gap-3.5 p-4">{inner}</a> : <div className="card flex items-center gap-3.5 p-4">{inner}</div>;
+  return href ? <a href={href} className="card lift flex items-start gap-3 p-3.5 sm:items-center sm:gap-3.5 sm:p-4">{inner}</a> : <div className="card flex items-start gap-3 p-3.5 sm:items-center sm:gap-3.5 sm:p-4">{inner}</div>;
 }
 
 // What every page opens with: a big title, one line under it, and whatever belongs beside or below

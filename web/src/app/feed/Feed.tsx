@@ -121,11 +121,11 @@ export default function Feed({ asOf }: { info?: PathInfo; asOf: string }) {
             </>
           )}
 
-          {view === "saved" && (saved.length ? saved.map((a) => <AppCard key={a.jobId} a={a} domain={domains[a.company]} onApplied={() => markApplied(a.jobId)} />) : (
+          {view === "saved" && (saved.length ? saved.map((a) => <AppCard key={a.jobId} a={a} domain={domains[a.company.toLowerCase()]} onApplied={() => markApplied(a.jobId)} />) : (
             <Empty icon="bookmark" title="Nothing saved yet" text="Save a role and it lands here with its deadline on your calendar. Opening a posting to apply saves it too." action={<button className="btn btn-primary" onClick={() => setView("rec")}>See recommended roles</button>} />
           ))}
 
-          {view === "applied" && (applied.length ? applied.map((a) => <AppCard key={a.jobId} a={a} domain={domains[a.company]} />) : (
+          {view === "applied" && (applied.length ? applied.map((a) => <AppCard key={a.jobId} a={a} domain={domains[a.company.toLowerCase()]} />) : (
             <Empty icon="send" title="No applications yet" text="When you come back from a company's site, we ask if you applied. Say yes and the role moves here." action={<button className="btn btn-primary" onClick={() => setView(saved.length ? "saved" : "rec")}>{saved.length ? "Go to saved roles" : "See recommended roles"}</button>} />
           ))}
         </div>
@@ -137,7 +137,7 @@ export default function Feed({ asOf }: { info?: PathInfo; asOf: string }) {
               <ul className="mt-3 space-y-3">
                 {soon.map((a) => (
                   <li key={a.jobId} className="flex items-center gap-3">
-                    <Logo name={a.company} domain={domains[a.company]} size={40} />
+                    <Logo name={a.company} domain={domains[a.company.toLowerCase()]} size={40} />
                     <div className="min-w-0 flex-1"><div className="truncate text-[15px] font-semibold">{a.title}</div><div className="truncate text-[14px] text-muted">{a.company}</div></div>
                     <span className="tabular shrink-0 text-[14px] font-bold text-bad">{Math.max(0, daysLeft(a.closes) ?? 0)}d</span>
                   </li>

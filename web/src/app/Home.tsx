@@ -1,5 +1,6 @@
 "use client";
 import Link from "next/link";
+import GetStarted from "@/components/GetStarted";
 import JobCard from "@/components/JobCard";
 import { useSearch } from "@/components/useSearch";
 import type { PathInfo } from "@/lib/lines";
@@ -77,7 +78,7 @@ export default function Home({ seasons, info, open, stats, logos, sample, fields
   if (!profile)
     return (
       <div className="space-y-14 pb-6">
-        <section className="relative -mt-5 grid items-center gap-10 py-10 text-brand-ink before:absolute before:inset-y-0 before:left-1/2 before:-z-10 before:w-screen before:-translate-x-1/2 before:bg-brand after:absolute after:bottom-0 after:left-1/2 after:-z-10 after:h-[3px] after:w-screen after:-translate-x-1/2 after:bg-pop lg:-mt-6 lg:grid-cols-[minmax(0,1fr)_minmax(0,480px)] lg:py-16">
+        <section className="relative -mt-5 grid lg:-mt-8 items-center gap-10 py-10 text-brand-ink before:absolute before:inset-y-0 before:left-1/2 before:-z-10 before:w-screen before:-translate-x-1/2 before:bg-brand after:absolute after:bottom-0 after:left-1/2 after:-z-10 after:h-[3px] after:w-screen after:-translate-x-1/2 after:bg-pop lg:-mt-6 lg:grid-cols-[minmax(0,1fr)_minmax(0,480px)] lg:py-16">
           <div>
             <h1 className="max-w-[16ch] !text-[clamp(2.1rem,1.4rem+2.6vw,3.25rem)] !leading-[1.05] !tracking-[-0.03em]">Internships and new grad jobs, straight from the source.</h1>
             <p className="mt-4 max-w-[52ch] text-[17px] leading-relaxed opacity-85">
@@ -163,8 +164,8 @@ export default function Home({ seasons, info, open, stats, logos, sample, fields
   const counts: [string, number, string, IconName][] = [
     ["Saved", apps.filter((a) => a.stage === "Saved").length, "/tracker", "bookmark"],
     ["In progress", apps.filter((a) => !["Saved", "Closed"].includes(a.stage)).length, "/tracker", "send"],
-    ["Due in two weeks", upcoming.length, "/calendar", "clock"],
-    ["Follow-ups due", followUps.length, "/network", "chat"],
+    ["Due soon", upcoming.length, "/calendar", "clock"],
+    ["Follow-ups", followUps.length, "/network", "chat"],
   ];
 
   return (
@@ -178,6 +179,8 @@ export default function Home({ seasons, info, open, stats, logos, sample, fields
           {counts.map(([l, n, h, ic]) => <Stat key={l} icon={ic} n={n} label={l} href={h} />)}
         </div>
       </PageHeader>
+
+      <GetStarted />
 
       <div className="grid items-start gap-5 xl:grid-cols-[minmax(0,1fr)_340px]">
         <section className="space-y-4">

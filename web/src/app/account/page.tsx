@@ -71,7 +71,8 @@ export default function Account() {
   return (
     <div>
       <PageHeader title={user ? "Your account" : "Sign in to GradRise"} sub={user ? "Sync, morning email, and the phone app." : "Keep your setup, tracker and calendar the same on your phone and laptop."} />
-      <div className="mx-auto max-w-md space-y-5">
+      <div className="grid items-start gap-6 lg:grid-cols-[minmax(0,480px)_minmax(0,1fr)]">
+      <div className="space-y-5">
       {!enabled && <div className="panel p-5 text-sm text-muted">Accounts aren&apos;t switched on for this copy of the site yet. Everything you do is saved on this device.</div>}
 
       {enabled && user && (
@@ -112,6 +113,22 @@ export default function Account() {
           {state === "sent" && <p className="text-sm text-good">Check your inbox for a link from GradRise. Open it on this device.</p>}
           {state === "error" && <p className="text-sm text-bad">{msg}</p>}
         </div>
+      )}
+      </div>
+      {!user && (
+        <aside className="match rounded-[20px] p-7">
+          <h2 className="!text-[24px]">What an account adds</h2>
+          <ul className="mt-5 space-y-4">
+            {[["Same search everywhere", "Your matches, tracker and calendar on your phone and your laptop."],
+              ["Calendar invites that keep you moving", "Short work blocks for applying and following up, sent as invites you can accept or decline."],
+              ["A morning email worth opening", "New matches, what closes this week, and who to follow up with."],
+              ["Applications tracked for you", "Forward a confirmation email and the role updates itself."]].map(([t, d]) => (
+              <li key={t} className="flex gap-3"><span className="mt-0.5 grid h-6 w-6 shrink-0 place-items-center rounded-full bg-pop text-pop-ink"><svg viewBox="0 0 24 24" className="h-3.5 w-3.5" fill="none" stroke="currentColor" strokeWidth="3" strokeLinecap="round" strokeLinejoin="round" aria-hidden><path d="M5 12.5l4.5 4.5L19 7.5" /></svg></span>
+                <div><div className="text-[16.5px] font-bold">{t}</div><p className="text-[15px] opacity-80">{d}</p></div></li>
+            ))}
+          </ul>
+          <p className="mt-6 border-t border-current/15 pt-4 text-[14.5px] opacity-75">Free. No password to remember. GradRise works without an account too: everything is saved on this device.</p>
+        </aside>
       )}
       </div>
     </div>

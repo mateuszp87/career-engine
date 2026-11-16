@@ -161,7 +161,7 @@ export function parseResume(text: string, paths: Path[]): ResumeData {
   return {
     school, gradYear, major, gpa, roles: rs, skills, paths: pathHits,
     employers: [...new Set(rs.filter((r) => r.section === "experience" && r.company).map((r) => r.company))],
-    readOn: new Date().toISOString().slice(0, 10),
+    readOn: new Date().toLocaleDateString("en-CA"),
   };
 }
 

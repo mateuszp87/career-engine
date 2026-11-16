@@ -102,7 +102,7 @@ const cap = (t: string) => t.charAt(0).toUpperCase() + t.slice(1);
 const MODE: Record<string, string> = { remote: "Remote", hybrid: "Hybrid", onsite: "On site", "on-site": "On site", in_person: "On site" };
 
 function Info({ icon, children, title }: { icon: IconName; children: React.ReactNode; title?: string }) {
-  return <span className="flex min-w-0 items-center gap-2.5 text-[15.5px]" title={title}><Icon name={icon} className="h-[19px] w-[19px] text-faint" /><span className="truncate">{children}</span></span>;
+  return <span className="flex min-w-0 items-start gap-2.5 text-[15.5px]" title={title}><Icon name={icon} className="mt-[2px] h-[19px] w-[19px] text-faint" /><span className="min-w-0 break-words leading-snug">{children}</span></span>;
 }
 
 // The dark panel: the fit score as a ring, a plain label, and the top reasons
@@ -138,7 +138,8 @@ export default function JobCard({ job }: { job: Scored; info?: PathInfo; selecte
   const sponsor = job.facts?.sponsorship?.[0];
   const pay = payOf(job.facts);
   const mode = MODE[(job.facts?.work_mode?.[0] ?? "").toLowerCase()];
-  const where = job.location ? (job.location.length > 44 ? job.location.slice(0, 44) + "…" : job.location) : "";
+  const loc = (job.location || "").replace(/,?\s*(United States( of America)?|USA|US)$/i, "").replace(/^(US|USA),\s*/i, "").trim();
+  const where = loc.length > 48 ? loc.slice(0, 48) + "…" : loc;
   const posted = ago(job.firstPosted || (job.posted && job.posted < job.firstSeen ? job.posted : job.firstSeen));
   const applied = saved && saved.stage !== "Saved";
   const about = [job.industry, job.size && !/unknown/i.test(job.size) ? job.size : ""].filter(Boolean).join(" · ");

@@ -2,6 +2,7 @@
 import Link from "next/link";
 import { useEffect, useState } from "react";
 import { InboxScan } from "@/components/GooglePanel";
+import { noteApply } from "@/components/ApplyPrompt";
 import Logo from "@/components/Logo";
 import PageHeader, { Icon, Stat } from "@/components/PageHeader";
 import { daysLeft } from "@/components/JobCard";
@@ -81,24 +82,24 @@ export default function Tracker() {
         {STAGES.map((st) => {
           const list = apps.filter((a) => a.stage === st);
           return (
-            <div key={st} className="w-[min(84vw,290px)] shrink-0 snap-start space-y-2.5 rounded-2xl border border-line bg-sunk/70 p-2.5">
+            <div key={st} className="w-[min(86vw,330px)] shrink-0 snap-start space-y-3 rounded-[18px] border border-line bg-sunk/70 p-3">
               <div className="flex items-center gap-2 px-1 pt-0.5">
                 <span className="h-2.5 w-2.5 rounded-full" style={{ background: STAGE_COLOR[st] }} />
-                <span className="text-[15px] font-bold">{st}</span>
+                <span className="display text-[17px] font-bold">{st}</span>
                 <span className="tabular ml-auto rounded-full bg-card px-2 text-xs font-semibold text-muted ring-1 ring-line">{list.length}</span>
               </div>
-              {!list.length && <div className="rounded-xl border border-dashed border-line px-3 py-7 text-center text-xs text-faint">Nothing here yet</div>}
+              {!list.length && <div className="rounded-xl border border-dashed border-line px-3 py-7 text-center text-[14px] text-faint">Nothing here yet</div>}
               {list.map((a) => {
                 const left = daysLeft(a.closes);
                 const known = connectionsAt(a.company, conns);
                 const noting = openNote === a.jobId || !!a.notes;
                 return (
-                  <div key={a.jobId} className="card lift min-w-0 space-y-2.5 p-3 text-sm" style={{ borderTop: `3px solid ${STAGE_COLOR[st]}` }}>
-                    <div className="flex min-w-0 gap-2.5">
-                      <Logo name={a.company} domain={domains[a.company.toLowerCase()]} size={38} />
+                  <div key={a.jobId} className="card lift min-w-0 space-y-3 p-4 text-[15px]" style={{ borderTop: `3px solid ${STAGE_COLOR[st]}` }}>
+                    <div className="flex min-w-0 gap-3">
+                      <Logo name={a.company} domain={domains[a.company.toLowerCase()]} size={46} />
                       <div className="min-w-0">
-                        {/^(manual|mail|ext)-/.test(a.jobId) ? <div className="line-clamp-2 font-semibold leading-snug">{a.title}</div> : <Link href={`/jobs/${a.jobId}`} className="line-clamp-2 font-semibold leading-snug hover:underline">{a.title}</Link>}
-                        <div className="truncate text-[14px] text-muted">{a.company}</div>
+                        {/^(manual|mail|ext)-/.test(a.jobId) ? <div className="display line-clamp-2 text-[16.5px] font-bold leading-snug">{a.title}</div> : <Link href={`/jobs/${a.jobId}`} className="display line-clamp-2 text-[16.5px] font-bold leading-snug hover:text-accent">{a.title}</Link>}
+                        <div className="truncate text-[15px] text-muted">{a.company}</div>
                       </div>
                     </div>
                     <div className="flex flex-wrap gap-1.5 empty:hidden">
@@ -109,9 +110,10 @@ export default function Tracker() {
                     </div>
                     <select aria-label="Stage" className="input w-full !py-1.5 !text-[14px] font-medium" value={a.stage} onChange={(e) => move(a, e.target.value as Stage)}>{STAGES.map((s) => <option key={s}>{s}</option>)}</select>
                     {noting && <textarea aria-label="Notes" className="input w-full resize-y !text-[14px]" rows={2} placeholder="Referral from…, OA due…" value={a.notes ?? ""} onChange={(e) => note(a, e.target.value)} />}
-                    <div className="flex items-center gap-3 text-xs">
-                      {a.url && <a href={a.url} target="_blank" rel="noopener noreferrer" className="link">Posting</a>}
-                      {!noting && <button className="text-muted hover:text-ink" onClick={() => setOpenNote(a.jobId)}>Add note</button>}
+                    {st === "Saved" && a.url && <a href={a.url} target="_blank" rel="noopener noreferrer" onClick={() => noteApply({ id: a.jobId, company: a.company, title: a.title, url: a.url, closes: a.closes, domain: domains[a.company.toLowerCase()] })} className="btn btn-primary w-full">Apply<Icon name="out" className="h-4 w-4" /></a>}
+                    <div className="flex items-center gap-3.5 text-[14px]">
+                      {a.url && st !== "Saved" && <a href={a.url} target="_blank" rel="noopener noreferrer" className="link">Posting</a>}
+                      {!noting && <button className="font-medium text-muted hover:text-ink" onClick={() => setOpenNote(a.jobId)}>Add note</button>}
                       <button className="ml-auto text-faint hover:text-bad" onClick={() => remove(a)}>Remove</button>
                     </div>
                   </div>

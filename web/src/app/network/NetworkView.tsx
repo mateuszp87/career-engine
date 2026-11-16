@@ -4,7 +4,7 @@ import PageHeader, { Icon, Stat } from "@/components/PageHeader";
 import Link from "next/link";
 import { useMemo, useState } from "react";
 import { TEMPLATES, normCompany, parseConnections } from "@/lib/network";
-import { OUT_STAGES, addDays, today, useConnections, useContacts, useGoal, useProfile, type Contact, type OutStage } from "@/lib/store";
+import { OUT_STAGES, addDays, today, useApps, useConnections, useContacts, useGoal, useProfile, type Contact, type OutStage } from "@/lib/store";
 
 type Co = { name: string; slug: string; open: number; paths: string[]; domain?: string };
 
@@ -12,6 +12,8 @@ export default function NetworkView({ companies, pathNames }: { companies: Co[];
   const [profile] = useProfile();
   const [conns, setConns] = useConnections();
   const [contacts, setContacts] = useContacts();
+  const [apps] = useApps();
+  const savedRoles = apps.filter((a) => !/^(manual|mail|ext)-/.test(a.jobId) && a.stage !== "Closed").slice(0, 4);
   const [err, setErr] = useState("");
   const [tab, setTab] = useState<"people" | "known" | "templates">("people");
   const [draft, setDraft] = useState({ name: "", company: "", how: "Alum" });
@@ -70,10 +72,10 @@ export default function NetworkView({ companies, pathNames }: { companies: Co[];
       <div><PageHeader title="Network" sub="Who you know, who to reach out to, and who you're waiting on. A steady few messages a week beats a burst before deadlines."
         actions={<select className="input !w-auto !py-1.5 !text-[14px]" value={goal} onChange={(e) => setGoal(Number(e.target.value))} aria-label="Weekly goal">{[3, 5, 8, 10].map((n) => <option key={n} value={n}>Goal: {n} a week</option>)}</select>}>
         <div className="grid grid-cols-2 gap-3 lg:grid-cols-4">
-          <Stat icon="send" n={<>{sent}<span className="text-[16px] font-semibold opacity-70"> of {goal}</span></>} label="Messages sent this week" />
+          <Stat icon="send" n={<>{sent}<span className="text-[16px] font-semibold opacity-70"> of {goal}</span></>} label="Sent this week" />
           <Stat icon="clock" n={due.length} label="Follow-ups due" />
-          <Stat icon="people" n={contacts.length} label="People you're tracking" />
-          <Stat icon="check" n={conns.length} label="LinkedIn connections loaded" />
+          <Stat icon="people" n={contacts.length} label="People tracked" />
+          <Stat icon="check" n={conns.length} label="Connections loaded" />
         </div>
         <div className="mt-4 h-2 overflow-hidden rounded-full bg-current/15" role="progressbar" aria-valuenow={sent} aria-valuemax={goal} aria-label="Weekly outreach goal"><div className="h-full rounded-full bg-pop transition-[width]" style={{ width: `${Math.min(100, (sent / Math.max(goal, 1)) * 100)}%` }} /></div>
       </PageHeader></div>
@@ -100,7 +102,32 @@ export default function NetworkView({ companies, pathNames }: { companies: Co[];
             </select>
             <button className="btn btn-primary" onClick={() => { add(draft.name, draft.company, draft.how); setDraft({ name: "", company: "", how: draft.how }); }}>Add</button>
           </div>
-          {!contacts.length && <p className="text-sm text-muted">Add people as you find them, or hit Track on a job page. Each role&apos;s page has one-click LinkedIn searches for alumni, team members, and recruiters.</p>}
+          {!contacts.length && (
+            <div className="grid gap-4 md:grid-cols-3">
+              <section className="match flex flex-col gap-3 rounded-[18px] p-5">
+                <span className="grid h-11 w-11 place-items-center rounded-xl bg-pop text-pop-ink"><Icon name="people" className="h-[22px] w-[22px]" /></span>
+                <h3 className="!text-[19px]">{conns.length ? `${conns.length} connections loaded` : "See who you already know"}</h3>
+                <p className="text-[15px] opacity-85">{conns.length ? `${known.length} of the companies we track have someone you know.` : "Bring in your LinkedIn connections and every job shows who you know there. The file stays on this device."}</p>
+                <button className="mt-auto rounded-xl bg-pop px-4 py-2.5 text-[15.5px] font-bold text-pop-ink hover:brightness-95" onClick={() => setTab("known")}>{conns.length ? "See who you know" : "Bring in connections"}</button>
+              </section>
+              <section className="panel flex flex-col gap-3 p-5">
+                <span className="icon-chip h-11 w-11 !rounded-xl"><Icon name="search" className="h-[22px] w-[22px]" /></span>
+                <h3 className="!text-[19px]">Find people at a role you saved</h3>
+                {savedRoles.length ? (
+                  <ul className="space-y-1">{savedRoles.map((a) => (
+                    <li key={a.jobId}><Link href={`/jobs/${a.jobId}`} className="flex items-center gap-2 rounded-lg px-2 py-1.5 text-[15px] hover:bg-sunk"><span className="min-w-0 flex-1 truncate"><b className="font-semibold">{a.company}</b> <span className="text-muted">{a.title}</span></span><Icon name="chevron" className="h-4 w-4 text-faint" /></Link></li>
+                  ))}</ul>
+                ) : <p className="text-[15px] text-muted">Each job page has one-click LinkedIn searches for alumni, the team, and recruiters. Hit Track and they land here.</p>}
+                {!savedRoles.length && <Link href="/feed" className="btn mt-auto">Pick a role</Link>}
+              </section>
+              <section className="panel flex flex-col gap-3 p-5">
+                <span className="icon-chip h-11 w-11 !rounded-xl"><Icon name="chat" className="h-[22px] w-[22px]" /></span>
+                <h3 className="!text-[19px]">Start from a message that works</h3>
+                <p className="text-[15px] text-muted">Short templates for alumni, recruiters and follow-ups, filled in with your school and class year.</p>
+                <button className="btn mt-auto" onClick={() => setTab("templates")}>See templates</button>
+              </section>
+            </div>
+          )}
           <div className="grid gap-3 md:grid-cols-2 xl:grid-cols-3">
             {contacts.map((c) => (
               <div key={c.id} className="card lift space-y-2.5 p-3.5 text-sm">
@@ -130,7 +157,7 @@ export default function NetworkView({ companies, pathNames }: { companies: Co[];
               <li>Pick <b>Connections</b> only. LinkedIn emails you a download link, usually within 10 minutes.</li>
               <li>Unzip it and upload <b>Connections.csv</b> here. It never leaves this device.</li>
             </ol>
-            <input type="file" accept=".csv" onChange={(e) => upload(e.target.files?.[0])} className="text-sm" />
+            <label className="btn btn-primary w-fit cursor-pointer">Upload Connections.csv<input type="file" accept=".csv" onChange={(e) => upload(e.target.files?.[0])} className="hidden" /></label>
             {err && <p className="text-bad">{err}</p>}
             {conns.length > 0 && <p>{conns.length} connections loaded. <button className="text-muted underline" onClick={() => setConns([])}>Clear</button></p>}
           </div>
