@@ -2,18 +2,16 @@
 // The posting, organized: the role in a sentence or two, what you'd do, what they want (with what your resume
 // already shows), pay and perks, and the company. Every line is the posting's own words.
 import { useMemo, useState } from "react";
-import { Icon, type IconName } from "@/components/PageHeader";
 import { parsePosting, type Kind, type Section } from "@/lib/posting";
-import { checkReq, dutyOf, highlight, STATUS_LABEL, TYPE_LABEL, type Req, type ReqStatus, type ReqType } from "@/lib/reqs";
+import { checkReq, dutyOf, highlight, TYPE_LABEL, type Req, type ReqStatus } from "@/lib/reqs";
 import type { Company, Job, Profile } from "@/lib/types";
 
 const fmtK = (n: number, per: string) => (per === "hour" ? `$${n % 1 ? n.toFixed(2) : n}/hr` : `$${Math.round(n / 1000)}k`);
 
-function Card({ id, icon, title, right, children }: { id: string; icon: IconName; title: string; right?: React.ReactNode; children: React.ReactNode }) {
+function Card({ id, title, right, children }: { id: string; icon?: string; title: string; right?: React.ReactNode; children: React.ReactNode }) {
   return (
     <section id={id} className="panel scroll-mt-24 p-6">
-      <div className="flex flex-wrap items-center gap-3">
-        <span className="icon-chip h-10 w-10 !rounded-xl"><Icon name={icon} className="h-5 w-5" /></span>
+      <div className="flex flex-wrap items-baseline gap-3">
         <h2 className="flex-1">{title}</h2>
         {right}
       </div>
@@ -22,31 +20,22 @@ function Card({ id, icon, title, right, children }: { id: string; icon: IconName
   );
 }
 
-const TYPE_COLOR: Record<ReqType, string> = {
-  education: "var(--sky)", experience: "var(--warn)", skill: "var(--accent)", authorization: "var(--bad)",
-  logistics: "var(--muted)", credential: "#8b5cf6", soft: "var(--good)", other: "var(--faint)",
-};
 const STATUS_COLOR: Record<ReqStatus, string> = { met: "var(--good)", partial: "var(--warn)", missing: "var(--bad)", blocker: "var(--bad)", check: "var(--muted)" };
-const STATUS_ICON: Record<ReqStatus, string> = { met: "✓", partial: "~", missing: "✕", blocker: "!", check: "?" };
+const SHORT: Record<ReqStatus, string> = { met: "Have it", partial: "Partly", missing: "Missing", blocker: "Rules you out", check: "Check" };
 
-// The posting's words, with each skill or tool it names marked (green when it's on your resume)
-function Marked({ text, have }: { text: string; have: Map<string, string> }) {
-  return <>{highlight(text).map((p, i) => p.skill
-    ? <span key={i} className={`rounded px-1 font-semibold ${have.has(p.skill) ? "bg-good/12 text-good" : "bg-accent-soft text-accent"}`}>{p.t}</span>
-    : <span key={i}>{p.t}</span>)}</>;
+// Skills and tools in a line are bolded, so the asks are easy to spot
+function Marked({ text }: { text: string }) {
+  return <>{highlight(text).map((p, i) => p.skill ? <b key={i} className="font-semibold">{p.t}</b> : <span key={i}>{p.t}</span>)}</>;
 }
 
-function ReqRow({ r, have }: { r: Req; have: Map<string, string> }) {
-  const c = STATUS_COLOR[r.status];
+function ReqRow({ r, checked }: { r: Req; checked: boolean }) {
   return (
-    <li className="grid grid-cols-[auto_1fr] gap-x-3.5 gap-y-1 border-b border-line py-3.5 last:border-0 sm:grid-cols-[auto_1fr_auto]">
-      <span className="mt-[3px] grid h-6 w-6 place-items-center rounded-full text-[13px] font-extrabold" style={{ color: c, background: `color-mix(in srgb, ${c} 14%, transparent)` }} aria-hidden>{STATUS_ICON[r.status]}</span>
-      <div className="min-w-0">
-        <span className="mb-1 mr-2 inline-block rounded-md px-1.5 py-px align-middle text-[12.5px] font-semibold" style={{ color: TYPE_COLOR[r.type], background: `color-mix(in srgb, ${TYPE_COLOR[r.type]} 12%, transparent)` }}>{TYPE_LABEL[r.type]}</span>
-        <span className="text-[16px] leading-relaxed"><Marked text={r.text} have={have} /></span>
-        {r.why && <div className="mt-1 text-[14px] text-muted">{r.why}</div>}
+    <li className="flex gap-4 border-b border-line py-3 last:border-0">
+      <div className="min-w-0 flex-1">
+        <div className="text-[16px] leading-relaxed"><Marked text={r.text} /></div>
+        <div className="mt-0.5 text-[14px] text-muted">{TYPE_LABEL[r.type]}{checked && r.why ? `. ${r.why}` : ""}</div>
       </div>
-      <span className="col-start-2 w-fit rounded-full px-2.5 py-1 text-[13px] font-bold sm:col-start-3 sm:row-start-1 sm:self-start" style={{ color: c, background: `color-mix(in srgb, ${c} 12%, transparent)` }}>{STATUS_LABEL[r.status]}</span>
+      {checked && <span className="shrink-0 pt-0.5 text-[14px] font-semibold" style={{ color: STATUS_COLOR[r.status] }}>{SHORT[r.status]}</span>}
     </li>
   );
 }
@@ -58,8 +47,8 @@ function Bullets({ items, mark }: { items: string[]; mark?: (b: string) => strin
         const hit = mark?.(b);
         return (
           <li key={i} className="flex gap-3 text-[16px] leading-relaxed">
-            {hit ? <Icon name="check" className="mt-[4px] h-[18px] w-[18px] shrink-0 text-good" /> : <span className="mt-[10px] h-2 w-2 shrink-0 rounded-full bg-accent/60" />}
-            <span>{b}{hit && <span className="ml-2 inline-block rounded-md bg-good/10 px-1.5 text-[13px] font-semibold text-good">On your resume: {hit}</span>}</span>
+            <span className="mt-[11px] h-1.5 w-1.5 shrink-0 rounded-full bg-muted" />
+            <span>{b}{hit && <span className="ml-2 text-[14px] text-good">On your resume</span>}</span>
           </li>
         );
       })}
@@ -95,6 +84,7 @@ export default function JobDetails({ job, company, description, profile, fit }: 
   const needReqs = needItems.map((t) => checkReq(t, profile));
   const niceReqs = niceItems.map((t) => checkReq(t, profile));
   const reqs = [...needReqs, ...niceReqs];
+  const checked = !!profile?.resume;
   const tally = { met: 0, partial: 0, missing: 0, blocker: 0, check: 0 } as Record<ReqStatus, number>;
   for (const r of reqs) tally[r.status]++;
   const duties = (() => {
@@ -114,7 +104,7 @@ export default function JobDetails({ job, company, description, profile, fit }: 
   const nav: [string, string, number | string][] = [
     ["overview", "Overview", ""],
     ...(doItems.length ? [["do", "What you'd do", doItems.length] as [string, string, number]] : []),
-    ...(needItems.length || niceItems.length ? [["need", "What they want", profile ? `${tally.met}/${needItems.length + niceItems.length}` : needItems.length + niceItems.length] as [string, string, number | string]] : []),
+    ...(needItems.length || niceItems.length ? [["need", "What they want", needItems.length + niceItems.length] as [string, string, number | string]] : []),
     ["fit", "Your resume vs this role", ""],
     ...(lo || perkText.length || payLines.length ? [["pay", "Pay and perks", ""] as [string, string, string]] : []),
     ...(about.length ? [["company", `About ${job.company}`, ""] as [string, string, string]] : []),
@@ -150,11 +140,11 @@ export default function JobDetails({ job, company, description, profile, fit }: 
         </div>
         {p.tools.length > 0 && (
           <div className="mt-5">
-            <div className="mb-2 text-[14.5px] font-semibold text-muted">Skills and tools it mentions{mine.size ? ", green ones are on your resume" : ""}</div>
+            <div className="mb-2 text-[14.5px] text-muted">Skills and tools it mentions{mine.size ? ". Green ones are on your resume" : ""}</div>
             <div className="flex flex-wrap gap-2">
               {p.tools.map((t) => {
                 const on = mine.has(t);
-                return <span key={t} className={`chip !px-3 !py-1 !text-[14.5px] ${on ? "!border-good/40 !bg-good/10 font-semibold !text-good" : ""}`}>{on && <Icon name="check" className="h-3.5 w-3.5" />}{t}</span>;
+                return <span key={t} className={`chip !px-3 !py-1 !text-[14.5px] ${on ? "!border-good/40 font-semibold !text-good" : ""}`}>{t}</span>;
               })}
             </div>
           </div>
@@ -163,22 +153,12 @@ export default function JobDetails({ job, company, description, profile, fit }: 
 
       {doItems.length > 0 && (
         <Card id="do" icon="briefcase" title="What you'd do">
-          {duties.mix.length > 0 && (
-            <div className="mb-5">
-              <div className="mb-2 text-[14.5px] font-semibold text-muted">The work, by type</div>
-              <div className="flex h-3 overflow-hidden rounded-full bg-sunk">
-                {duties.mix.map(([d, n], i) => <div key={d} title={`${d}: ${n}`} style={{ width: `${(n / duties.tagged) * 100}%`, background: `color-mix(in srgb, var(--accent) ${100 - i * 14}%, var(--card))` }} />)}
-              </div>
-              <div className="mt-2 flex flex-wrap gap-x-4 gap-y-1 text-[14px]">
-                {duties.mix.map(([d, n], i) => <span key={d} className="flex items-center gap-1.5"><span className="h-2.5 w-2.5 rounded-full" style={{ background: `color-mix(in srgb, var(--accent) ${100 - i * 14}%, var(--card))` }} />{d} <span className="tabular text-muted">{n}</span></span>)}
-              </div>
-            </div>
-          )}
-          <ul className="grid gap-x-8 gap-y-3.5 lg:grid-cols-2">
+          {duties.mix.length > 0 && <p className="mb-4 text-[15.5px] text-muted">Mostly {duties.mix.slice(0, 2).map(([d]) => d.toLowerCase()).join(" and ")}.</p>}
+          <ul className="grid gap-x-8 gap-y-3 lg:grid-cols-2">
             {doItems.map((b, i) => (
               <li key={i} className="flex gap-3 text-[16px] leading-relaxed">
-                <span className="mt-[10px] h-2 w-2 shrink-0 rounded-full bg-accent/60" />
-                <span>{duties.tags[i] && <span className="mr-2 inline-block rounded-md bg-sunk px-1.5 py-px align-middle text-[12.5px] font-semibold text-muted">{duties.tags[i]}</span>}<Marked text={b} have={mine} /></span>
+                <span className="mt-[11px] h-1.5 w-1.5 shrink-0 rounded-full bg-muted" />
+                <span><Marked text={b} /></span>
               </li>
             ))}
           </ul>
@@ -187,32 +167,22 @@ export default function JobDetails({ job, company, description, profile, fit }: 
 
       {(needItems.length > 0 || niceItems.length > 0) && (
         <Card id="need" icon="check" title="What they want">
-          {profile && (
-            <div className="mb-5 rounded-xl bg-sunk p-4">
-              <div className="flex flex-wrap items-baseline justify-between gap-2">
-                <span className="text-[16.5px] font-bold">{tally.met} of {reqs.length} you clearly have{tally.blocker ? <span className="text-bad">, {tally.blocker} rules you out</span> : ""}</span>
-                <span className="text-[14px] text-muted">From your profile and resume</span>
-              </div>
-              <div className="mt-3 flex h-2.5 overflow-hidden rounded-full bg-card">
-                {(["met", "partial", "check", "missing", "blocker"] as ReqStatus[]).map((st) => tally[st] ? <div key={st} style={{ width: `${(tally[st] / reqs.length) * 100}%`, background: STATUS_COLOR[st] }} /> : null)}
-              </div>
-              <div className="mt-2.5 flex flex-wrap gap-x-4 gap-y-1 text-[14px]">
-                {(["met", "partial", "check", "missing", "blocker"] as ReqStatus[]).filter((st) => tally[st]).map((st) => (
-                  <span key={st} className="flex items-center gap-1.5"><span className="h-2.5 w-2.5 rounded-full" style={{ background: STATUS_COLOR[st] }} />{STATUS_LABEL[st]} <span className="tabular text-muted">{tally[st]}</span></span>
-                ))}
-              </div>
-            </div>
+          {checked && (
+            <p className="mb-2 text-[16px]">
+              You have <b>{tally.met}</b> of {reqs.length}{tally.partial ? <>, partly {tally.partial}</> : null}{tally.missing ? <>, missing {tally.missing}</> : null}.
+              {tally.blocker > 0 && <span className="font-semibold text-bad"> {tally.blocker} rules you out.</span>}
+            </p>
           )}
           {needReqs.length > 0 && (
             <div>
-              <h3 className="flex items-center gap-2">Required <span className="tabular text-[14px] font-normal text-muted">{needReqs.length}</span></h3>
-              <ul className="mt-1">{needReqs.map((r, i) => <ReqRow key={i} r={r} have={mine} />)}</ul>
+              <h3 className="mt-4">Required</h3>
+              <ul className="mt-1">{needReqs.map((r, i) => <ReqRow key={i} r={r} checked={checked} />)}</ul>
             </div>
           )}
           {niceReqs.length > 0 && (
-            <div className={needReqs.length ? "mt-6 border-t border-line pt-5" : ""}>
-              <h3 className="flex items-center gap-2">Nice to have <span className="tabular text-[14px] font-normal text-muted">{niceReqs.length}</span></h3>
-              <ul className="mt-1">{niceReqs.map((r, i) => <ReqRow key={i} r={r} have={mine} />)}</ul>
+            <div className={needReqs.length ? "mt-6" : ""}>
+              <h3>Nice to have</h3>
+              <ul className="mt-1">{niceReqs.map((r, i) => <ReqRow key={i} r={r} checked={checked} />)}</ul>
             </div>
           )}
           <p className="mt-5 text-[14.5px] text-muted">Postings list more than they require. If you have most of the required list, apply.</p>
@@ -243,7 +213,7 @@ export default function JobDetails({ job, company, description, profile, fit }: 
             </div>
           )}
           {p.perks.length > 0 && (
-            <div className="flex flex-wrap gap-2">{p.perks.map((x) => <span key={x} className="chip !px-3 !py-1.5 !text-[15px] font-medium"><Icon name="check" className="h-4 w-4 text-good" />{x}</span>)}</div>
+            <div className="flex flex-wrap gap-2">{p.perks.map((x) => <span key={x} className="chip !px-3 !py-1.5 !text-[15px]">{x}</span>)}</div>
           )}
           {(perkText.length > 0 || payLines.length > 0) && (
             <details className="mt-4">

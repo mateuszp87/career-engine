@@ -1,7 +1,6 @@
 "use client";
 // What your resume shows vs what this posting asks for, with the line from each side.
 import Link from "next/link";
-import { Icon } from "@/components/PageHeader";
 import SKILLS from "@/lib/skills.json";
 import { experienceMatch } from "@/lib/score";
 import type { Job, Profile } from "@/lib/types";
@@ -22,7 +21,7 @@ export default function ExperienceMatch({ job, profile, description }: { job: Jo
   const total = ev.matched.length + ev.missing.length;
   return (
     <div className="space-y-5">
-      {title && <p className="flex items-start gap-2.5 rounded-xl bg-accent-soft px-4 py-3 text-[15.5px]"><Icon name="check" className="mt-[3px] h-[18px] w-[18px] text-accent" /><span>You&apos;ve held a role on this path: &ldquo;{title.evidence[0].line}&rdquo;</span></p>}
+      {title && <p className="text-[15.5px]"><span>You&apos;ve held a role on this path: &ldquo;{title.evidence[0].line}&rdquo;</span></p>}
       {total > 0 && (
         <div>
           <div className="flex items-baseline justify-between gap-3"><span className="text-[17px] font-bold">Your resume shows {ev.matched.length} of the {total} things it asks for</span><span className="display tabular text-[22px] font-extrabold">{Math.round((ev.matched.length / total) * 100)}%</span></div>
@@ -34,7 +33,7 @@ export default function ExperienceMatch({ job, profile, description }: { job: Jo
           <div>
             <div className="mb-2 text-[15px] font-bold text-good">On your resume</div>
             <ul className="space-y-2.5">{ev.matched.map((m) => (
-              <li key={m} className="flex gap-2.5"><Icon name="check" className="mt-1 h-[18px] w-[18px] text-good" /><div className="min-w-0"><div className="text-[16px] font-semibold">{m}</div><div className="text-[14.5px] text-muted">&ldquo;{mine.get(m)?.slice(0, 120)}&rdquo;</div></div></li>
+              <li key={m} className="flex gap-2.5"><span className="mt-[11px] h-1.5 w-1.5 shrink-0 rounded-full bg-good" /><div className="min-w-0"><div className="text-[16px] font-semibold">{m}</div><div className="text-[14.5px] text-muted">&ldquo;{mine.get(m)?.slice(0, 120)}&rdquo;</div></div></li>
             ))}</ul>
           </div>
         )}
@@ -43,7 +42,7 @@ export default function ExperienceMatch({ job, profile, description }: { job: Jo
             <div className="mb-2 text-[15px] font-bold text-warn">Not on your resume yet</div>
             <ul className="space-y-2.5">{ev.missing.map((m) => {
               const q = description ? postingLine(description, m) : "";
-              return <li key={m} className="flex gap-2.5"><span className="mt-[9px] h-2 w-2 shrink-0 rounded-full bg-warn" /><div className="min-w-0"><div className="text-[16px] font-semibold">{m}</div>{q && <div className="text-[14.5px] text-muted">The posting says: &ldquo;{q}&rdquo;</div>}</div></li>;
+              return <li key={m} className="flex gap-2.5"><span className="mt-[11px] h-1.5 w-1.5 shrink-0 rounded-full bg-warn" /><div className="min-w-0"><div className="text-[16px] font-semibold">{m}</div>{q && <div className="text-[14.5px] text-muted">The posting says: &ldquo;{q}&rdquo;</div>}</div></li>;
             })}</ul>
           </div>
         )}
