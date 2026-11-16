@@ -31,11 +31,15 @@ jobs:
           USAJOBS_EMAIL: ${{ secrets.USAJOBS_EMAIL }}
       - run: python tag.py
       - run: python tools/export_web.py
+      - name: Check the new data before it goes live
+        run: python tools/check_data.py
       - name: Pull job facts (rules + overnight batch)
         run: python tools/extract_facts.py
         env:
           ANTHROPIC_API_KEY: ${{ secrets.ANTHROPIC_API_KEY }}
       - name: Load into Supabase
+        # A copy for later features. The site reads the files, so a slow database never blocks fresh roles.
+        continue-on-error: true
         run: python tools/load_supabase.py
         env:
           SUPABASE_URL: ${{ secrets.SUPABASE_URL }}

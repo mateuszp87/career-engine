@@ -25,6 +25,9 @@ export const ICONS = {
   briefcase: "M4 8.5h16v11H4zM9 8.5V6a1 1 0 0 1 1-1h4a1 1 0 0 1 1 1v2.5M4 13.5h16",
   globe: "M12 21a9 9 0 1 0 0-18 9 9 0 0 0 0 18zM3 12h18M12 3c2.5 2.5 3.5 5.5 3.5 9s-1 6.5-3.5 9c-2.5-2.5-3.5-5.5-3.5-9S9.5 5.5 12 3z",
   out: "M9 5h10v10M19 5 8 16M5 9v10h10",
+  chevron: "M9 5.5l6.5 6.5L9 18.5",
+  chart: "M4.5 19.5v-6M10 19.5V8M15.5 19.5v-9M21 19.5V4.5",
+  doc: "M6.5 3.5h8l4 4v13h-12zM14.5 3.5v4h4M9.5 12h6M9.5 15.5h6",
   sliders: "M4 7h9M17 7h3M4 17h3M11 17h9M15 4.5v5M9 14.5v5",
 } as const;
 export type IconName = keyof typeof ICONS;

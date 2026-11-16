@@ -4,7 +4,8 @@ import { useMemo, useState } from "react";
 import { noteApply } from "@/components/ApplyPrompt";
 import Logo from "@/components/Logo";
 import ExperienceMatch from "@/components/ExperienceMatch";
-import { CloseChip, FitRing, ReachBadge, payOf } from "@/components/JobCard";
+import { BookmarkIcon, CloseChip, ReachBadge, fitLabel, payOf } from "@/components/JobCard";
+import { CardTitle, Icon, type IconName } from "@/components/PageHeader";
 import { connectionsAt, whoToContact } from "@/lib/network";
 import { LEVEL_NAMES, levelOf, makeCtx, score } from "@/lib/score";
 import { calForApplied, calForSaved, isApplyReminder, today, useApps, useCal, useConnections, useContacts, useProfile, type Application } from "@/lib/store";
@@ -73,73 +74,109 @@ export default function JobView({ job, company, description, paths, seasons }: {
     ["Level and class year", s.parts.level, 15], ["Eligibility", s.parts.eligibility, 10], ["Company you follow", s.parts.company, 5],
   ];
 
+  const day = (d?: string) => (d && /^\d{4}-\d\d-\d\d/.test(d) ? new Date(`${d.slice(0, 10)}T12:00`).toLocaleDateString("en-US", { month: "short", day: "numeric" }) : d || "");
+  const mode = job.facts?.work_mode?.[0];
+  const sponsor = job.facts?.sponsorship?.[0];
+  const info: [IconName, React.ReactNode][] = [
+    ["pin", job.location || "Location not listed"],
+    ...(mode ? [["laptop", mode[0].toUpperCase() + mode.slice(1)] as [IconName, React.ReactNode]] : []),
+    ...(job.level ? [["briefcase", `${LEVEL_NAMES[job.level]}${job.term ? `, ${job.term}` : ""}`] as [IconName, React.ReactNode]] : []),
+    ...(pay ? [["cash", <b key="p" className="font-semibold">{pay}</b>] as [IconName, React.ReactNode]] : []),
+    ...(job.classYear ? [["cap", `Class of ${job.classYear}`] as [IconName, React.ReactNode]] : []),
+    ...(sponsor ? [["globe", sponsor === "yes" ? "Sponsors visas" : "No visa sponsorship"] as [IconName, React.ReactNode]] : []),
+    ...(known.length ? [["people", <b key="k" className="font-semibold text-accent">You know {known.length} here</b>] as [IconName, React.ReactNode]] : []),
+  ];
+  const isApplied = !!app && app.stage !== "Saved";
+  const c = 2 * Math.PI * 16;
+
   return (
-    <div className="grid items-start gap-5 lg:grid-cols-[minmax(0,1fr)_340px]">
-      <div className="space-y-5">
-        <div className="panel overflow-hidden">
-          <div className="h-20 bg-brand" />
-          <div className="px-5 pb-5 sm:px-6 sm:pb-6">
-          <div className="-mt-9 w-fit rounded-2xl bg-card p-1 shadow-[var(--shadow)]"><Logo name={job.company} domain={job.domain} size={64} /></div>
-          <div className="mt-3 flex gap-4">
-            <div className="min-w-0 flex-1">
-              <h1 className="!text-[clamp(1.35rem,1.1rem+1vw,1.75rem)]">{job.title}</h1>
-              <div className="mt-1 flex flex-wrap gap-x-3 text-[16px] text-muted"><Link href={`/companies/${job.companySlug}`} className="font-medium text-ink hover:underline">{job.company}</Link><span>{job.location || "Location not listed"}</span></div>
-              <div className="mt-2 flex flex-wrap gap-1.5">
+    <div className="grid items-start gap-6 xl:grid-cols-[minmax(0,1fr)_340px]">
+      <div className="min-w-0 space-y-6">
+        <Link href="/feed" className="inline-flex items-center gap-1.5 text-[15px] font-semibold text-muted hover:text-ink"><Icon name="chevron" className="h-4 w-4 rotate-180" />Jobs</Link>
+
+        <div className="card @container overflow-hidden !rounded-[20px]">
+          <div className="flex flex-col @2xl:flex-row">
+            <div className="min-w-0 flex-1 p-6 sm:p-7">
+              <div className="flex flex-wrap items-center gap-2">
                 <ReachBadge reach={job.reach} years={job.years} />
-                {job.level && <span className="chip">{LEVEL_NAMES[job.level]}{job.term ? `, ${job.term}` : ""}</span>}
                 <CloseChip deadline={deadline} est={job.closeEst} />
-                {pay && <span className="chip">{pay}</span>}
-                {job.paths.map((p) => <Link key={p} href={`/paths/${p}`} className="chip hover:text-ink">{paths.find((x) => x.id === p)?.name ?? p}</Link>)}
+                {job.freshness === "new" && <span className="chip font-semibold" style={{ color: "var(--good)" }}>New this week</span>}
+                {job.freshness === "repost" && <span className="chip" style={{ color: "var(--warn)" }}>Reposted</span>}
+                {app && <span className="chip chip-on font-semibold">{app.stage}</span>}
               </div>
+              <div className="mt-4 flex items-start gap-4">
+                <Logo name={job.company} domain={job.domain} size={68} />
+                <div className="min-w-0 flex-1">
+                  <h1 className="!text-[clamp(1.6rem,1.2rem+1.4vw,2.1rem)]">{job.title}</h1>
+                  <div className="mt-1.5 text-[17px]">
+                    <Link href={`/companies/${job.companySlug}`} className="font-semibold hover:underline">{job.company}</Link>
+                    {(job.industry || company?.industry) && <span className="text-muted"> · {job.industry || company?.industry}</span>}
+                    {company?.size && !/unknown/i.test(company.size) && <span className="text-muted"> · {company.size}</span>}
+                  </div>
+                </div>
+              </div>
+              <div className="mt-5 grid grid-cols-1 gap-x-6 gap-y-3 @md:grid-cols-2">
+                {info.map(([icon, text], i) => <span key={i} className="flex min-w-0 items-center gap-2.5 text-[16px]"><Icon name={icon} className="h-5 w-5 text-faint" /><span>{text}</span></span>)}
+              </div>
+              {job.paths.length > 0 && (
+                <div className="mt-4 flex flex-wrap gap-1.5">{job.paths.map((p) => <Link key={p} href={`/paths/${p}`} className="chip hover:text-ink">{paths.find((x) => x.id === p)?.name ?? p}</Link>)}</div>
+              )}
+              <div className="mt-6 flex flex-wrap items-center gap-2.5 border-t border-line pt-5">
+                {isApplied
+                  ? <Link href="/tracker" className="btn btn-primary !px-6 !py-3 !text-[16.5px]">Open in tracker</Link>
+                  : <a href={job.url} target="_blank" rel="noopener noreferrer" onClick={() => noteApply(job)} className="btn btn-primary hidden !px-6 !py-3 !text-[16.5px] sm:inline-flex">Apply on {job.company}&apos;s site<Icon name="out" className="h-[18px] w-[18px]" /></a>}
+                <button className={`btn hidden !py-3 sm:inline-flex ${app ? "!border-transparent !bg-accent-soft !text-accent !opacity-100" : ""}`} onClick={save} disabled={!!app}><BookmarkIcon on={!!app} />{app ? "Saved" : "Save"}</button>
+                {!isApplied && <button className="btn !py-3" onClick={applied}><Icon name="check" className="h-[18px] w-[18px]" />I applied</button>}
+              </div>
+              <p className="mt-3.5 text-[14.5px] text-muted">
+                {job.freshness === "new" && <>First time this role has been posted. We found it {day(job.firstSeen)}, and early applicants get read first. </>}
+                {job.freshness === "repost" && <>This role was up before (first seen {day(job.firstPosted)}), taken down, and posted again{job.reposts > 1 ? ` ${job.reposts} times` : ""}. They may still be looking, or it may always be open. </>}
+                {job.freshness === "old" && <>{job.company} lists this as posted {day(job.posted)}; we found it {day(job.firstSeen)}. It may already have a lot of applicants. </>}
+                {!job.freshness && <>We found this on {day(job.firstSeen)}{job.posted && job.posted !== job.firstSeen ? `, and ${job.company} lists it as posted ${day(job.posted)}` : ""}. </>}
+                Checked three times a day.
+              </p>
+            </div>
+
+            <div className="match flex flex-col justify-center gap-5 p-6 @2xl:w-[272px] @2xl:shrink-0">
+              <div className="flex items-center gap-4">
+                <div className="relative h-[96px] w-[96px] shrink-0">
+                  <svg viewBox="0 0 40 40" className="h-full w-full -rotate-90">
+                    <circle cx="20" cy="20" r="16" fill="none" stroke="currentColor" strokeOpacity=".16" strokeWidth="3.6" />
+                    <circle cx="20" cy="20" r="16" fill="none" stroke="var(--pop)" strokeWidth="3.6" strokeDasharray={`${(s.fit / 100) * c} ${c}`} strokeLinecap="round" />
+                  </svg>
+                  <span className="display tabular absolute inset-0 grid place-items-center text-[30px] font-extrabold">{s.fit}</span>
+                </div>
+                <div><div className="display text-[22px] font-extrabold leading-tight tracking-tight">{fitLabel(s.fit)}</div><div className="mt-0.5 text-[14.5px] opacity-75">{profile ? "for your search" : "before your setup"}</div></div>
+              </div>
+              <ul className="space-y-2.5">
+                {parts.map(([label, v, max]) => (
+                  <li key={label} className="text-[14px]">
+                    <div className="flex justify-between gap-2"><span className="opacity-85">{label}</span><span className="tabular opacity-70">{Math.round(v)}/{max}</span></div>
+                    <div className="mt-1 h-1.5 overflow-hidden rounded-full bg-current/15"><div className="h-full rounded-full bg-pop" style={{ width: `${(v / max) * 100}%` }} /></div>
+                  </li>
+                ))}
+              </ul>
+              {!profile && <Link href="/onboarding" className="rounded-xl bg-pop px-4 py-2.5 text-center text-[15px] font-bold text-pop-ink">Set up your search</Link>}
             </div>
           </div>
-          <div className="mt-4 flex flex-wrap items-center gap-2">
-            <span className="order-last ml-auto hidden sm:block"><FitRing fit={s.fit} size={58} label /></span>
-            <a href={job.url} target="_blank" rel="noopener noreferrer" onClick={() => noteApply(job)} className="btn btn-primary">Apply on {job.company}&apos;s site ↗</a>
-            <button className="btn" onClick={save} disabled={!!app}>{app ? `In tracker: ${app.stage}` : "Save to tracker"}</button>
-            {app?.stage !== "Applied" && <button className="btn" onClick={applied}>I applied</button>}
-          </div>
-          <p className="mt-3 text-xs text-muted">
-            {job.freshness === "new" && <><b className="text-good">Brand new.</b> First time this role has been posted; we found it {job.firstSeen}. Early applicants get read first. </>}
-            {job.freshness === "repost" && <><b className="text-warn">Reposted.</b> This role was up before (first seen {job.firstPosted}) and was taken down and posted again{job.reposts > 1 ? ` ${job.reposts} times` : ""}. It can mean they&apos;re still looking, or that it&apos;s always open. </>}
-            {job.freshness === "old" && <><b>Older posting.</b> {job.company} lists it as posted {job.posted}; we found it {job.firstSeen}. It may already have a lot of applicants. </>}
-            {!job.freshness && <>We saw this on {job.firstSeen}{job.posted && job.posted !== job.firstSeen ? `, and ${job.company} lists it as posted ${job.posted}` : ""}. </>}
-            Checked again three times a day.
-          </p>
-          </div>
         </div>
 
-        <div className="panel p-5">
-          <h2>Why it&apos;s a {s.fit}% fit</h2>
-          <div className="mt-3 space-y-2">
-            {parts.map(([label, v, max]) => (
-              <div key={label} className="grid grid-cols-[150px_1fr_48px] items-center gap-3 text-sm">
-                <span className="text-muted">{label}</span>
-                <div className="h-1.5 rounded-full bg-line"><div className="h-1.5 rounded-full bg-ink" style={{ width: `${(v / max) * 100}%` }} /></div>
-                <span className="text-right tabular-nums">{Math.round(v)}/{max}</span>
-              </div>
-            ))}
-          </div>
-          {s.reasons.length > 0 && <p className="mt-3 text-sm text-muted">{s.reasons.join(", ")}.</p>}
-          {!profile && <p className="mt-3 text-sm text-muted"><Link href="/onboarding" className="text-accent">Set up your search</Link> to score this against your paths.</p>}
+        <div className="panel scroll-mt-6 p-6" id="resume-match">
+          <CardTitle icon="doc" right={<Link href="/resume" className="link text-[15px]">Resume grader</Link>}>Your resume vs this role</CardTitle>
+          <div className="mt-4"><ExperienceMatch job={job} profile={profile} description={description} /></div>
         </div>
 
-        <div className="panel p-5">
-          <h2>Your experience vs this role</h2>
-          <div className="mt-3"><ExperienceMatch job={job} profile={profile} description={description} /></div>
-        </div>
-
-        <div className="panel p-5">
-          <h2>The posting</h2>
+        <div className="panel p-6">
+          <CardTitle icon="briefcase">The posting</CardTitle>
           {description ? (
-            <div className="mt-3 max-w-[74ch] whitespace-pre-line text-[15.5px] leading-relaxed">{description}</div>
+            <div className="mt-4 max-w-[72ch] whitespace-pre-line text-[16.5px] leading-[1.7]">{description}</div>
           ) : (
             <p className="mt-2 text-sm text-muted">We don&apos;t have the full text for this one. <a className="text-accent" href={job.url} target="_blank" rel="noopener noreferrer">Read it on {job.company}&apos;s site ↗</a></p>
           )}
         </div>
       </div>
 
-      <aside className="space-y-5">
+      <aside className="space-y-5 [&_.text-xs]:text-[14px] [&_.text-sm]:text-[15.5px]">
         <div className="panel p-5">
           <h2>At a glance</h2>
           <p className="text-xs text-muted">Only what the posting says. Tap an answer to see the exact line.</p>
@@ -218,6 +255,13 @@ export default function JobView({ job, company, description, paths, seasons }: {
           </div>
         )}
       </aside>
+
+      {!isApplied && (
+        <div className="fixed inset-x-0 bottom-[62px] z-20 flex gap-2 border-t border-line bg-card/95 px-4 py-2.5 backdrop-blur sm:hidden">
+          <button className="btn !px-3.5" onClick={save} disabled={!!app} aria-label={app ? "Saved" : "Save"}><BookmarkIcon on={!!app} /></button>
+          <a href={job.url} target="_blank" rel="noopener noreferrer" onClick={() => noteApply(job)} className="btn btn-primary flex-1">Apply<Icon name="out" className="h-4 w-4" /></a>
+        </div>
+      )}
     </div>
   );
 }

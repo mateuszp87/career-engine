@@ -131,6 +131,9 @@ export const useContacts = () => useStored<Contact[]>("ce.contacts", []);
 export const useConnections = () => useStored<Connection[]>("ce.conn", []);
 export const useInbox = () => useStored<import("./inbox").InboxEvent[]>("ce.inbox", []);
 export const useSeen = () => useStored<string>("ce.seen", "");
+// The resume text itself stays on this device: it is not in SYNC_KEYS and never goes to the server
+export interface ResumeText { text: string; pages: number; name: string; on: string }
+export const useResumeText = () => useStored<ResumeText | null>("ce.resumetext", null);
 export const useGoal = () => useStored<number>("ce.goal", 5);
 export type DigestFreq = "daily" | "weekly" | "off";
 export const useDigest = () => useStored<{ freq?: DigestFreq; asked?: boolean }>("ce.digest", {});

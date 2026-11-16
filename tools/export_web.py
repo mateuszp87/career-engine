@@ -254,11 +254,11 @@ def main():
 
     for name, obj in [("jobs", out_jobs), ("paths", paths), ("seasons", seasons), ("companies", companies),
                       ("descriptions", descs), ("stats", stats)]:
-        # Posting text is big (GitHub refuses files over 100 MB), so it ships gzipped
-        if name == "descriptions":
-            with gzip.open(os.path.join(OUT, "descriptions.json.gz"), "wt", encoding="utf-8", compresslevel=6) as f:
+        # The two big files ship gzipped: GitHub refuses any file over 100 MB
+        if name in ("descriptions", "jobs"):
+            with gzip.open(os.path.join(OUT, f"{name}.json.gz"), "wt", encoding="utf-8", compresslevel=6) as f:
                 json.dump(obj, f, ensure_ascii=False, separators=(",", ":"))
-            old = os.path.join(OUT, "descriptions.json")
+            old = os.path.join(OUT, f"{name}.json")
             if os.path.exists(old):
                 os.remove(old)
             continue

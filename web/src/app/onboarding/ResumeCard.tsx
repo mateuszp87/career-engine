@@ -1,6 +1,8 @@
 "use client";
 import { useState } from "react";
-import { parseResume, pdfText, type ResumeData } from "@/lib/resume";
+import Link from "next/link";
+import { parseResume, pdfRead, type ResumeData } from "@/lib/resume";
+import { today, useResumeText } from "@/lib/store";
 import type { Path, Profile } from "@/lib/types";
 
 // Upload or paste a resume. Read in the browser; what we keep is the summary below, each item tied to its line.
@@ -9,23 +11,25 @@ export default function ResumeCard({ p, setP, paths }: { p: Profile; setP: (p: P
   const [err, setErr] = useState("");
   const [paste, setPaste] = useState(false);
   const [text, setText] = useState("");
+  const [, setSaved] = useResumeText();
   const r = p.resume;
   const name = (id: string) => paths.find((x) => x.id === id)?.name ?? id;
 
-  const apply = (data: ResumeData) => {
+  const apply = (data: ResumeData, raw: string, pages: number, file: string) => {
     if (!data.roles.length && !data.skills.length && !data.school) {
       setErr("Couldn't read much from that. If it's a scanned image, paste the text instead.");
       return;
     }
     setErr("");
+    setSaved({ text: raw, pages, name: file, on: today() });
     setP({ ...p, resume: data, school: p.school || data.school, classYear: p.classYear || data.gradYear });
   };
   const onFile = async (f?: File) => {
     if (!f) return;
     setBusy(true);
     try {
-      const t = f.type === "application/pdf" || f.name.endsWith(".pdf") ? await pdfText(f) : await f.text();
-      apply(parseResume(t, paths));
+      const r = f.type === "application/pdf" || f.name.endsWith(".pdf") ? await pdfRead(f) : { text: await f.text(), pages: 0 };
+      apply(parseResume(r.text, paths), r.text, r.pages, f.name);
     } catch {
       setErr("Couldn't open that file. Try a PDF, or paste the text.");
     } finally {
@@ -49,7 +53,7 @@ export default function ResumeCard({ p, setP, paths }: { p: Profile; setP: (p: P
       {paste && (
         <div className="space-y-2">
           <textarea className="input min-h-40 font-mono !text-xs" value={text} onChange={(e) => setText(e.target.value)} placeholder="Paste your resume here" />
-          <button className="btn" onClick={() => { apply(parseResume(text, paths)); setPaste(false); }}>Read it</button>
+          <button className="btn" onClick={() => { apply(parseResume(text, paths), text, 0, "Pasted text"); setPaste(false); }}>Read it</button>
         </div>
       )}
       {err && <p className="text-sm text-bad">{err}</p>}
@@ -98,7 +102,10 @@ export default function ResumeCard({ p, setP, paths }: { p: Profile; setP: (p: P
               <div className="flex flex-wrap gap-1.5">{r.skills.map((s) => <span key={s.name} className="chip" title={s.line}>{s.name}</span>)}</div>
             </div>
           )}
-          <button className="text-sm text-muted underline" onClick={() => setP({ ...p, resume: undefined })}>Remove resume</button>
+          <div className="flex flex-wrap items-center gap-4">
+            <Link href="/resume" className="btn">See your resume score</Link>
+            <button className="text-sm text-muted underline" onClick={() => { setSaved(null); setP({ ...p, resume: undefined }); }}>Remove resume</button>
+          </div>
         </div>
       )}
     </section>

@@ -19,24 +19,26 @@ export interface ResumeData {
 }
 
 const MON = "(?:jan|feb|mar|apr|may|jun|jul|aug|sep|sept|oct|nov|dec)[a-z]*\\.?";
-const DATE_RANGE = new RegExp(`((?:${MON}\\s+)?(?:19|20)\\d\\d|(?:summer|fall|spring|winter)\\s+(?:19|20)\\d\\d)\\s*(?:-|–|—|to)\\s*((?:${MON}\\s+)?(?:19|20)\\d\\d|present|current|now)|\\b(?:summer|fall|spring|winter)\\s+(?:19|20)\\d\\d\\b`, "i");
+export const DATE_RANGE = new RegExp(`((?:${MON}\\s+)?(?:19|20)\\d\\d|(?:summer|fall|spring|winter)\\s+(?:19|20)\\d\\d)\\s*(?:-|–|—|to)\\s*((?:${MON}\\s+)?(?:19|20)\\d\\d|present|current|now)|\\b(?:summer|fall|spring|winter)\\s+(?:19|20)\\d\\d\\b`, "i");
 const TITLE_WORDS = /\b(intern(ship)?|analyst|associate|consultant|manager|assistant|representative|coordinator|director|president|vice president|founder|co-?founder|lead|specialist|engineer|developer|researcher|fellow|officer|chair|treasurer|secretary|member|tutor|ambassador|advisor|strategist|trader|accountant|auditor|scholar|captain|editor|organizer)\b/i;
-const HEADER = /^(education|(work |professional |relevant )?experience|employment|leadership|activities|involvement|extracurricular|projects?|skills|technical skills|interests|additional|awards|honors|certifications|languages|volunteer)\b/i;
+export const HEADER = /^(education|(work |professional |relevant )?experience|employment|leadership|activities|involvement|extracurricular|projects?|skills|technical skills|interests|additional|awards|honors|certifications|languages|volunteer)\b/i;
 const LOCATION = /^(remote|hybrid|[a-z .'-]+,\s*[a-z]{2}\b|[a-z .'-]+,\s*(usa|united states|canada|uk))$/i;
 // Phrases about who you worked FOR or WITH, removed before any path matching
 const CLIENT_CONTEXT = /\b(for|with|serving|supporting|across|including)\s+(a|an|the|our|\d+|several|multiple|various)?\s*[\w&,'-]+(\s+[\w&,'-]+){0,4}\s+(clients?|customers?|accounts?|companies|firms|industr(y|ies)|sectors?|portfolio companies)\b/gi;
 
-function clean(t: string) {
+export function clean(t: string) {
   // Keep wide gaps as a double space: on resumes they separate title, company, and location
   return t.replace(/\r/g, "").replace(/[•●▪◦■]/g, "\n• ").split("\n").map((l) => l.replace(/\t+|[ ]{2,}/g, "  ").replace(/[ ]?  [ ]?/g, "  ").trim()).filter(Boolean);
 }
-const titleCase = (s: string) => s.replace(/\s+/g, " ").trim();
+const titleCase = (s: string) => s.replace(/\s+/g, " ").replace(/[\s,;|/-]+$/, "").replace(/,\s*\d{0,2}\/?$/, "").trim();
 
-function sections(lines: string[]) {
+export function sections(lines: string[]) {
   const out: Record<string, string[]> = { top: [] };
   let cur = "top";
   for (const l of lines) {
-    const h = l.length < 40 ? l.replace(/[:|]+$/, "").match(HEADER) : null;
+    // A heading is a short line of its own ("Leadership & Activities"), not a role that starts with the same word ("Project Lead, 2025")
+    const bare = l.replace(/[:|]+$/, "").trim();
+    const h = l.length < 40 && !/\d/.test(l) && !/,/.test(l) && bare.split(/\s+/).length <= 4 && !TITLE_WORDS.test(bare.replace(HEADER, "")) ? bare.match(HEADER) : null;
     if (h) {
       const k = h[1].toLowerCase();
       cur = /experience|employment/.test(l.toLowerCase()) ? "experience" : /education/.test(k) ? "education" : /skill|language|certif/.test(k) ? "skills" : /leader|activit|involv|extracurr|volunteer|project/.test(k) ? "activities" : "other";
@@ -48,6 +50,34 @@ function sections(lines: string[]) {
   return out;
 }
 
+const GLYPH = /^(•|-\s|–\s|\*\s|▸|➢|·|○|§|\uF0B7|\uF0A7|o\s)\s*/;
+const VERBISH = /^([A-Z][a-z]+(ed|ing)|Led|Built|Ran|Drove|Grew|Won|Wrote|Cut|Sold|Made|Set|Taught|Oversaw|Spoke|Began|Held|Kept|Brought|Responsible|Worked|Helped|Duties|Tasked|Manage|Lead|Build|Run|Create|Analyze|Support|Develop|Conduct|Prepare|Research|Coordinate|Assist|Present|Design|Write|Track|Serve)\b/;
+// A resume's bullets. Some PDFs drop the bullet mark itself, so when there are none we fall back to
+// lines under a role that read like a bullet: they start with a verb, or run long.
+export function bulletsOf(lines: string[]): string[] {
+  const out: string[] = [];
+  let open = false;
+  for (const l of lines) {
+    if (GLYPH.test(l)) { out.push(l.replace(GLYPH, "").trim()); open = true; continue; }
+    const head = l.length < 40 && HEADER.test(l.replace(/[:|]+$/, ""));
+    if (open && !head && !DATE_RANGE.test(l) && /^[a-z(]/.test(l)) { out[out.length - 1] += " " + l; continue; }
+    open = false;
+  }
+  const real = out.filter((b) => b.split(/\s+/).length >= 2);
+  if (real.length >= 2) return real;
+  const sec = sections(lines);
+  const body = sec.experience || sec.activities ? [...(sec.experience ?? []), ...(sec.activities ?? [])] : lines;
+  const guess: string[] = [];
+  for (const l of body) {
+    const n = l.split(/\s+/).length;
+    if (DATE_RANGE.test(l) || EMAILISH.test(l)) continue;
+    if ((n >= 4 && VERBISH.test(l)) || n >= 9) guess.push(l);
+    else if (guess.length && /^[a-z(]/.test(l)) guess[guess.length - 1] += " " + l;
+  }
+  return guess.length > real.length ? guess : real;
+}
+const EMAILISH = /@|linkedin\.com|https?:/i;
+
 function splitHeader(lines: string[]): { title: string; company: string } {
   const frags = lines.flatMap((l) => l.replace(DATE_RANGE, " ").split(/\s+[|•·–—-]\s+|\s{2,}|,\s(?=[A-Z])|\sat\s/)).map((f) => f.trim()).filter((f) => f && f.length > 1 && !LOCATION.test(f) && !/^\d/.test(f));
   const title = frags.find((f) => TITLE_WORDS.test(f) && f.length < 70) ?? "";
@@ -57,9 +87,11 @@ function splitHeader(lines: string[]): { title: string; company: string } {
 
 function roles(lines: string[], section: Role["section"]): Role[] {
   const out: Role[] = [];
+  const bl = new Set(bulletsOf(lines));
+  const isBullet = (x: string) => x.startsWith("•") || bl.has(x);
   lines.forEach((l, i) => {
-    if (l.startsWith("•") || !DATE_RANGE.test(l)) return;
-    const near = [lines[i - 1], l, lines[i + 1]].filter((x): x is string => !!x && !x.startsWith("•"));
+    if (isBullet(l) || !DATE_RANGE.test(l)) return;
+    const near = [lines[i - 1], l, lines[i + 1]].filter((x): x is string => !!x && !isBullet(x));
     const { title, company } = splitHeader(near);
     if (title || company) out.push({ title, company, line: near.join(" | "), dates: l.match(DATE_RANGE)?.[0] ?? "", section });
   });
@@ -87,7 +119,7 @@ export function parseResume(text: string, paths: Path[]): ResumeData {
     ?? eduText.match(/\bmajors?\s*(?:in|:)\s*([A-Z][A-Za-z&, ]+?)(?=[;|(\n]|$)/im)?.[1]?.trim() ?? "";
 
   const rs = [...roles(sec.experience ?? lines, "experience"), ...roles(sec.activities ?? [], "activities")];
-  const bullets = lines.filter((l) => l.startsWith("•") || l.startsWith("- ")).map((l) => l.replace(/^[•-]\s*/, ""));
+  const bullets = bulletsOf(lines);
 
   // Skills: same list the job postings are tagged with, each tied to the line it was found on
   // Only your bullets and skills list count: never a company name, title line, or school line
@@ -135,6 +167,9 @@ export function parseResume(text: string, paths: Path[]): ResumeData {
 
 // Pull text from a PDF in the browser (nothing is uploaded anywhere)
 export async function pdfText(file: File): Promise<string> {
+  return (await pdfRead(file)).text;
+}
+export async function pdfRead(file: File): Promise<{ text: string; pages: number }> {
   const pdfjs = await import("pdfjs-dist");
   pdfjs.GlobalWorkerOptions.workerSrc = "/pdf.worker.min.mjs";
   const doc = await pdfjs.getDocument({ data: new Uint8Array(await file.arrayBuffer()) }).promise;
@@ -154,5 +189,5 @@ export async function pdfText(file: File): Promise<string> {
     if (line) out.push(line);
     pages.push(out.join("\n"));
   }
-  return pages.join("\n");
+  return { text: pages.join("\n"), pages: doc.numPages };
 }

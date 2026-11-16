@@ -1,0 +1,74 @@
+name: Site checks
+
+# Two jobs:
+#  - on every change to the site: type-check, lint, build, then click through every page and the main flow
+#  - every morning: the same click-through against the live site, including that the roles are fresh
+# A failure here is the one email worth opening.
+
+on:
+  push:
+    branches: [main]
+    paths: ["web/**", ".github/workflows/checks.yml"]
+  schedule:
+    - cron: "17 14 * * *"   # about 6:17am Pacific
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+jobs:
+  build-and-test:
+    if: github.event_name != 'schedule'
+    runs-on: ubuntu-latest
+    timeout-minutes: 30
+    defaults:
+      run:
+        working-directory: web
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 22
+          cache: npm
+          cache-dependency-path: web/package-lock.json
+      - run: npm ci
+      - run: npx tsc --noEmit
+      - run: npx eslint src
+      - run: npx tsx tests/grade.test.ts
+      - run: npm run build
+      - name: Install the test browser
+        run: npm i --no-save playwright && npx playwright install --with-deps chromium
+      - name: Click through every page
+        run: |
+          npx next start -p 3100 > /tmp/site.log 2>&1 &
+          for i in $(seq 1 30); do curl -sf http://localhost:3100/privacy > /dev/null && break; sleep 2; done
+          SHOTS=/tmp/shots node tests/smoke.cjs
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: screenshots
+          path: /tmp/shots
+          retention-days: 7
+
+  live-site:
+    if: github.event_name != 'push'
+    runs-on: ubuntu-latest
+    timeout-minutes: 20
+    defaults:
+      run:
+        working-directory: web
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 22
+      - name: Install the test browser
+        run: npm i --no-save playwright && npx playwright install --with-deps chromium
+      - name: Click through gradrise.app
+        run: BASE=https://gradrise.app SHOTS=/tmp/shots node tests/smoke.cjs
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: live-screenshots
+          path: /tmp/shots
+          retention-days: 7

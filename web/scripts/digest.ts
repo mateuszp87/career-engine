@@ -7,6 +7,7 @@
 //   ONLY_EMAIL=x@y   send to this one address only (for testing)
 import fs from "node:fs";
 import path from "node:path";
+import zlib from "node:zlib";
 import { calendarItems } from "../src/lib/calitems";
 import { makeCtx, passes, score } from "../src/lib/score";
 import { PROFILE_DEFAULTS, type Application, type CalItem, type Contact } from "../src/lib/store";
@@ -16,7 +17,11 @@ const SB = process.env.SUPABASE_URL ?? "", KEY = process.env.SUPABASE_SERVICE_KE
 const DRY = !!process.env.DRY_RUN, ONLY = (process.env.ONLY_EMAIL ?? "").toLowerCase();
 const SITE = "https://gradrise.app";
 const DATA = path.join(__dirname, "..", "data");
-const load = <T,>(f: string): T => JSON.parse(fs.readFileSync(path.join(DATA, f), "utf8"));
+// The big files ship gzipped (name.json.gz); small ones are plain
+const load = <T,>(f: string): T => {
+  const gz = path.join(DATA, `${f}.gz`);
+  return JSON.parse(fs.existsSync(gz) ? zlib.gunzipSync(fs.readFileSync(gz)).toString("utf8") : fs.readFileSync(path.join(DATA, f), "utf8"));
+};
 
 // The student's calendar day in Pacific time (the job runs early morning there)
 const todayPT = new Intl.DateTimeFormat("en-CA", { timeZone: "America/Los_Angeles" }).format(new Date());

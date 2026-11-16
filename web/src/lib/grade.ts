@@ -1,0 +1,142 @@
+// Resume grader. Fixed rules, runs in the browser, and every point taken off names the exact line it came from.
+// It grades and points. It never rewrites: the words on a resume should be the student's own.
+import { bulletsOf, clean, sections, type ResumeData } from "./resume";
+
+export type Cat = "reads" | "bullets" | "structure" | "polish";
+export const CATS: { id: Cat; label: string; max: number; about: string }[] = [
+  { id: "reads", label: "Reads cleanly", max: 25, about: "Can hiring software and a skimming recruiter find your sections, dates and contact details?" },
+  { id: "bullets", label: "Bullet strength", max: 35, about: "Do your bullets start strong and show results with numbers?" },
+  { id: "structure", label: "Structure", max: 20, about: "Length, and the facts a student resume is expected to carry." },
+  { id: "polish", label: "Consistency", max: 20, about: "Small things that read as careless when they don't match." },
+];
+export interface Finding {
+  id: string; cat: Cat;
+  points: number;     // points this costs right now
+  title: string;      // what's wrong
+  why: string;        // why it matters
+  fix: string;        // what to do (an instruction, never a rewrite)
+  lines: string[];    // the exact lines from the resume
+  more: number;       // how many more lines than shown
+}
+export interface Grade {
+  score: number; label: string;
+  cats: { id: Cat; label: string; max: number; score: number; about: string }[];
+  findings: Finding[];
+  wins: string[];
+  stats: { bullets: number; withNumbers: number; words: number; pages: number; roles: number };
+}
+
+const WEAK = /^(responsible for|duties includ\w*|tasked with|in charge of|helped?\b|helping\b|assist(ed|ing|s)?\b|worked (on|with|in|as|closely)|participated in|involved in|served as|was\b|were\b|various\b|utiliz(ed|ing)\b|exposure to|gained\b|learned\b|shadowed\b)/i;
+const NUMBER = /(\$\s?\d|\d+(\.\d+)?\s?(%|x\b|k\b|m\b|mm\b|bn\b|b\b|\+)|\b\d{1,3}(,\d{3})+\b|\b(?!(?:19|20)\d\d\b)\d+(\.\d+)?\b)/i;
+const FILLER = /\b(hard[- ]?working|team[- ]player|detail[- ]oriented|results[- ](driven|oriented)|self[- ]starter|go[- ]getter|highly motivated|passionate|synerg\w+|think outside the box|dynamic|fast learner|quick learner|people person|strong work ethic|excellent communication skills)\b/i;
+const FIRST_PERSON = /(^|\s)(I|I'm|I've|my|me|we|our)(\s|$)/;
+const EMAIL = /[\w.+-]+@[\w-]+\.[\w.-]+/;
+const PHONE = /(\+?\d[\d\s().-]{8,}\d)/;
+const MON_S = "(?:jan|feb|mar|apr|may|jun|jul|aug|sep|sept|oct|nov|dec)";
+
+const words = (s: string) => s.split(/\s+/).filter(Boolean);
+const show = (ls: string[], n = 4) => ({ lines: ls.slice(0, n).map((l) => (l.length > 190 ? l.slice(0, 190) + "…" : l)), more: Math.max(0, ls.length - n) });
+
+// "Jun 2026", "June 2026", "06/2026", "Summer 2026", "2026": which style a date range uses
+function dateStyle(d: string) {
+  if (/\b\d{1,2}\/\d{2,4}\b/.test(d)) return "numbers (06/2026)";
+  if (/\b(summer|fall|spring|winter)\b/i.test(d)) return "seasons (Summer 2026)";
+  if (new RegExp(`\\b${MON_S}\\.?\\s+\\d{4}`, "i").test(d)) return "short months (Jun 2026)";
+  if (/\b(january|february|march|april|june|july|august|september|october|november|december)\s+\d{4}/i.test(d)) return "full months (June 2026)";
+  return "years only (2026)";
+}
+
+export function gradeResume(text: string, data: ResumeData | null, pages = 0): Grade {
+  const lines = clean(text);
+  const sec = sections(lines);
+  const all = lines.join("\n");
+  const bullets = bulletsOf(lines);
+  const n = bullets.length;
+  const wc = words(all).length;
+  const roles = data?.roles ?? [];
+  const F: Finding[] = [];
+  const wins: string[] = [];
+  const add = (id: string, cat: Cat, points: number, title: string, why: string, fix: string, ls: string[] = []) => {
+    const pts = Math.round(points);
+    if (pts >= 1) F.push({ id, cat, points: pts, title, why, fix, ...show(ls) });
+  };
+
+  // ---------- Reads cleanly (25) ----------
+  const has = { edu: !!sec.education?.length, exp: !!sec.experience?.length, skills: !!sec.skills?.length };
+  if (!has.edu) add("no-edu", "reads", 5, "No Education heading found", "Hiring software sorts a resume by its headings. Without a plain \"Education\" heading your school and degree can be missed.", "Add a heading that says exactly \"Education\" on its own line.");
+  if (!has.exp) add("no-exp", "reads", 5, "No Experience heading found", "Software looks for \"Experience\" or \"Work Experience\" to find your jobs. A creative heading can hide them.", "Use a heading that says \"Experience\" or \"Work Experience\" on its own line.");
+  if (!has.skills) add("no-skills", "reads", 3, "No Skills section found", "Recruiters search by skill. A Skills section is where they and the software look first.", "Add a \"Skills\" heading with the tools you can actually use (Excel, SQL, and so on).");
+  if (has.edu && has.exp && has.skills) wins.push("Education, Experience and Skills headings are all there and easy to find.");
+  const top = lines.slice(0, 8).join(" ");
+  if (!EMAIL.test(all)) add("no-email", "reads", 3, "No email address found", "A recruiter can't reply without it, and software uses it to file you.", "Put your email in the top lines as plain text, not inside an image or header graphic.");
+  if (!PHONE.test(top) && !PHONE.test(all)) add("no-phone", "reads", 2, "No phone number found", "Many recruiters call or text for a first screen.", "Add your phone number next to your email.");
+  if (!/linkedin\.com\/in\//i.test(all)) add("no-linkedin", "reads", 1, "No LinkedIn link", "Most recruiters open it. If it's missing they have to search for you.", "Add your LinkedIn address (linkedin.com/in/yourname) to the top line.");
+  if (has.exp && !roles.some((r) => r.section === "experience")) add("no-roles", "reads", 4, "Couldn't find job titles with dates", "If we can't pair a title with dates, hiring software probably can't either. This usually means dates sit in a table, a column, or a text box.", "Put each role's title, company and dates on normal lines of text, with the dates written like \"Jun 2026 - Aug 2026\".");
+  const garbled = lines.filter((l) => /\(cid:\d+\)|\uFFFD/.test(l) || (words(l).length >= 6 && words(l).filter((w) => w.length === 1).length / words(l).length > 0.6));
+  if (garbled.length) add("garbled", "reads", 2, "Some text doesn't read as text", "These lines came out scrambled when read by a machine. Letter-spaced headings, icons and unusual fonts cause it.", "Use a standard font, remove letter spacing and icons, then check again.", garbled);
+
+  // ---------- Bullet strength (35) ----------
+  let withNum = 0;
+  if (!n) {
+    add("no-bullets", "bullets", 35, "No bullet points found", "Recruiters skim. Paragraphs get skipped, and bullets are where your results go.", "Under each role, list what you did as bullets: one line each, starting with what you did and ending with the result.");
+  } else {
+    const noNum = bullets.filter((b) => !NUMBER.test(b));
+    withNum = n - noNum.length;
+    const share = withNum / n;
+    add("numbers", "bullets", 14 * (1 - Math.min(1, share / 0.5)), `${noNum.length} of ${n} bullets have no number`, "A number is proof. \"Built a model\" is a claim; \"cut quote time 30% for 12 analysts\" is a result. Aim for a number in at least half your bullets.", "For each line, add how many, how much, how often, or how fast. Team size, dollars, percent, hours saved and number of clients all count.", noNum);
+    if (share >= 0.5) wins.push(`${withNum} of ${n} bullets have a number in them.`);
+
+    const weak = bullets.filter((b) => WEAK.test(b));
+    add("weak", "bullets", Math.min(9, weak.length * 3), `${weak.length} bullet${weak.length > 1 ? "s" : ""} open${weak.length > 1 ? "" : "s"} weak`, "Openers like \"Responsible for\", \"Helped\" and \"Assisted with\" describe a job, not what you did. Recruiters read the first two words of each bullet.", "Start with the action you took: built, led, analyzed, sold, wrote, cut, launched.", weak);
+    if (!weak.length) wins.push("Every bullet opens with what you did, not \"Responsible for\" or \"Helped\".");
+
+    const long = bullets.filter((b) => words(b).length > 34), short = bullets.filter((b) => words(b).length < 6);
+    add("long", "bullets", Math.min(3, long.length * 1.5), `${long.length} bullet${long.length > 1 ? "s run" : " runs"} long`, "Past about two lines a bullet stops being read. The result at the end gets lost.", "Cut to two lines. Keep the action and the result, drop the background.", long);
+    add("short", "bullets", Math.min(2, short.length), `${short.length} bullet${short.length > 1 ? "s are" : " is"} too short to say anything`, "A few words can't show what you did or what came of it.", "Add what you did it with and what happened because of it.", short);
+
+    const first = new Map<string, string[]>();
+    for (const b of bullets) { const v = words(b)[0].toLowerCase().replace(/[^a-z]/g, ""); if (v.length > 2) first.set(v, [...(first.get(v) ?? []), b]); }
+    const repeats = [...first.entries()].filter(([, ls]) => ls.length >= 3);
+    if (repeats.length) add("repeat", "bullets", Math.min(4, repeats.length * 2), `"${repeats.map(([v]) => v[0].toUpperCase() + v.slice(1)).join("\", \"")}" starts ${repeats[0][1].length}${repeats.length > 1 ? "+" : ""} bullets`, "The same opening word over and over makes different work look like the same work.", "Vary the verb to match what you actually did each time.", repeats.flatMap(([, ls]) => ls));
+
+    if (n < 6) add("thin", "bullets", 3, `Only ${n} bullet${n > 1 ? "s" : ""} on the page`, "There isn't enough here for a recruiter to judge. Most strong student resumes carry 10 to 16.", "Add bullets for class projects, clubs, part-time jobs and volunteering. They count.");
+    else if (n < 10) add("thin", "bullets", 1, `${n} bullets is on the light side`, "Most strong student resumes carry 10 to 16 bullets across their roles.", "Add one more bullet to your two most relevant roles.");
+  }
+
+  // ---------- Structure (20) ----------
+  if (pages > 1) add("pages", "structure", 7, `${pages} pages`, "For a student or new grad, one page is the standard. A second page usually goes unread.", "Cut older and less relevant items until it fits one page. Tighten margins before shrinking the font below 10pt.");
+  else if (!pages && wc > 750) add("pages", "structure", 5, `About ${wc} words, likely over one page`, "For a student or new grad, one page is the standard.", "Cut older and less relevant items until it fits one page.");
+  else if (wc < 220) add("too-thin", "structure", 5, `Only about ${wc} words`, "The page looks empty, which reads as little experience even when that isn't true.", "Add projects, clubs, coursework and part-time work with bullets under each.");
+  else if (pages === 1) wins.push("One page, which is what recruiters expect from a student.");
+  if (!data?.gradYear) add("no-grad", "structure", 4, "No graduation date found", "Student and new grad roles are filtered by class year. Without it you can be screened out before anyone reads further.", "Write it in Education as \"Expected June 2027\" or \"May 2026\".");
+  if (!data?.school) add("no-school", "structure", 2, "Couldn't find your school", "Your school name should be easy to spot in the Education section.", "Write the full name, like \"University of Oregon\", on its own line under Education.");
+  if (!data?.gpa) add("no-gpa", "structure", 2, "No GPA listed", "Many student postings set a GPA floor, and a missing GPA is often read as a low one.", "If yours is 3.0 or higher, list it. If not, leave it off.");
+  if (roles.length < 2) add("few-roles", "structure", 5, roles.length ? "Only one role with dates" : "No roles with dates", "One entry can't show a pattern. Recruiters look for two or three things you've stuck with.", "Add clubs, projects, part-time jobs or volunteering as their own entries with a title and dates.");
+  else wins.push(`${roles.length} roles with titles and dates.`);
+
+  // ---------- Consistency (20) ----------
+  const styles = new Map<string, string>();
+  for (const r of roles) if (r.dates) { const s = dateStyle(r.line); if (!styles.has(s)) styles.set(s, r.line.match(/\b\d{1,2}\/\d{2,4}\s*[-–—]\s*[\w/]+/)?.[0] ?? r.dates); }
+  if (styles.size > 1) add("dates", "polish", 6, `Dates are written ${styles.size} different ways`, "Mixed date formats are the most common sign of a resume put together in a hurry. Software can also misread them.", `Pick one style and use it everywhere. You use: ${[...styles.keys()].join(", ")}.`, [...styles.values()]);
+  else if (roles.length > 1) wins.push("Dates are written the same way throughout.");
+  if (n >= 4) {
+    const dot = bullets.filter((b) => /\.\s*$/.test(b));
+    if (dot.length && dot.length < n) {
+      const minority = dot.length <= n / 2 ? dot : bullets.filter((b) => !/\.\s*$/.test(b));
+      add("periods", "polish", 4, "Some bullets end with a period and some don't", "It's a small thing, but it's the kind a careful reader notices.", `${dot.length <= n / 2 ? "Remove the periods from" : "Add periods to"} these so every bullet matches.`, minority);
+    }
+  }
+  const fp = bullets.filter((b) => FIRST_PERSON.test(b));
+  add("first-person", "polish", Math.min(3, fp.length * 1.5), `${fp.length} bullet${fp.length > 1 ? "s use" : " uses"} "I", "my" or "we"`, "Resumes drop the pronoun. It saves space and reads more direct.", "Remove the pronoun and start with the verb.", fp);
+  const fill = lines.filter((l) => FILLER.test(l)).map((l) => l.replace(/^(•|-|–|\*)\s*/, ""));
+  add("filler", "polish", Math.min(4, fill.length * 2), `${fill.length} line${fill.length > 1 ? "s lean" : " leans"} on filler words`, "Words like \"hard-working\" and \"detail-oriented\" are on every resume, so they tell a recruiter nothing.", "Delete the adjective and show it with something you did.", fill);
+  const ing = bullets.filter((b) => /^[A-Za-z]+ing\b/.test(b) && !WEAK.test(b));
+  add("ing", "polish", Math.min(3, ing.length), `${ing.length} bullet${ing.length > 1 ? "s start" : " starts"} with an -ing word`, "\"Managing\" and \"Creating\" read softer than \"Managed\" and \"Created\", and they clash with your other bullets.", "Use past tense for past roles and plain present tense for a current one.", ing);
+  if (/references (available|upon request)/i.test(all)) add("refs", "polish", 2, "\"References available upon request\"", "It's assumed, and it uses a line you need.", "Delete the line.", lines.filter((l) => /references (available|upon request)/i.test(l)));
+  if (/^\s*(objective|career objective)\b/im.test(all)) add("objective", "polish", 2, "An Objective section", "Objectives say what you want. The space is better spent on what you've done.", "Remove it. If you keep a summary, make it two lines of facts.", lines.filter((l) => /^(objective|career objective)\b/i.test(l)));
+
+  const cats = CATS.map((c) => ({ ...c, score: Math.max(0, c.max - F.filter((f) => f.cat === c.id).reduce((s, f) => s + f.points, 0)) }));
+  const score = cats.reduce((s, c) => s + c.score, 0);
+  const label = score >= 90 ? "Ready to send" : score >= 78 ? "Strong" : score >= 62 ? "Getting there" : score >= 45 ? "Needs work" : "Rough draft";
+  return { score, label, cats, findings: F.sort((a, b) => b.points - a.points), wins, stats: { bullets: n, withNumbers: withNum, words: wc, pages, roles: roles.length } };
+}

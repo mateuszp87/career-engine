@@ -124,7 +124,7 @@ code { font-size: .92em; background: var(--sunk); padding: 1px 5px; border-radiu
 .tabbar { display: inline-flex; gap: 4px; padding: 4px; border-radius: 14px; background: var(--card); border: 1px solid var(--line); }
 .tabbar > button { display: inline-flex; align-items: center; gap: 7px; border-radius: 10px; padding: 8px 13px; font-size: 15px; font-weight: 650; color: var(--muted); white-space: nowrap; }
 .tabbar > button:hover { color: var(--ink); }
-.tabbar > button[aria-selected="true"] { background: var(--panel, var(--brand)); color: var(--panel-ink, var(--brand-ink)); }
+.tabbar > button[aria-selected="true"] { background: var(--accent); color: var(--accent-ink); }
 .sunk { background: var(--sunk); border-radius: 8px; }
 
 /* Tags: quiet grey labels. Only a tag that means something gets color. */

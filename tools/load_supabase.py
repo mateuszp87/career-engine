@@ -6,6 +6,7 @@ Roles that were open yesterday but are gone today get closed_on = today.
 
 Needs SUPABASE_URL and SUPABASE_SERVICE_KEY. Run with --dry-run to check payloads offline.
 """
+import time
 import json, os, sys, datetime
 import requests
 
@@ -81,10 +82,22 @@ class DB:
 
     def upsert(self, table, rows, on):
         h = {**self.h, "Prefer": "resolution=merge-duplicates,return=minimal"}
-        for i in range(0, len(rows), BATCH):
-            r = requests.post(f"{self.base}{table}?on_conflict={on}", headers=h, json=rows[i:i + BATCH], timeout=120)
-            if r.status_code >= 300:
-                sys.exit(f"{table} upsert failed ({r.status_code}): {r.text[:400]}")
+        # A slow batch (database timeout) is retried in halves instead of failing the whole run
+        todo = [rows[i:i + BATCH] for i in range(0, len(rows), BATCH)]
+        while todo:
+            chunk = todo.pop(0)
+            try:
+                r = requests.post(f"{self.base}{table}?on_conflict={on}", headers=h, json=chunk, timeout=120)
+                ok, why = r.status_code < 300, f"{r.status_code}: {r.text[:300]}"
+            except requests.RequestException as e:
+                ok, why = False, str(e)[:300]
+            if ok:
+                continue
+            if len(chunk) <= 25:
+                sys.exit(f"{table} upsert failed ({why})")
+            time.sleep(3)
+            half = len(chunk) // 2
+            todo[:0] = [chunk[:half], chunk[half:]]
 
     def open_keys(self):
         keys, start = [], 0

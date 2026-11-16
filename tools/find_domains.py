@@ -6,6 +6,7 @@ or site name matches the company. Misses are remembered so they aren't retried e
 
     python tools/find_domains.py --minutes 20 --limit 1500
 """
+import gzip
 import argparse, csv, json, os, re, sys, time
 from collections import Counter
 from concurrent.futures import ThreadPoolExecutor, as_completed
@@ -68,7 +69,7 @@ def main():
     a = ap.parse_args()
     companies = json.load(open(os.path.join(ROOT, "web", "data", "companies.json"), encoding="utf-8"))
     companies = list(companies.values()) if isinstance(companies, dict) else companies
-    jobs = json.load(open(os.path.join(ROOT, "web", "data", "jobs.json"), encoding="utf-8"))
+    jobs = json.load(gzip.open(os.path.join(ROOT, "web", "data", "jobs.json.gz"), "rt", encoding="utf-8"))
     open_roles = Counter(j["companySlug"] for j in jobs)
     boards = {norm(r["company"]): r.get("board", "") for r in rows(os.path.join(DATA, "feeds.csv"))}
     found = {r["slug"]: r["domain"] for r in rows(FOUND)}
