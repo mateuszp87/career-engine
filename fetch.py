@@ -237,16 +237,58 @@ def _wd_urls(board):
     return api, page
 
 
+# Workday hosts hundreds of companies on a handful of shared clusters (wd1, wd3, wd5...), and each cluster limits
+# how fast one visitor may ask. Asking for 24 companies at once gets most of them refused (429), so:
+# a few companies per cluster at a time, a short pause between requests, and a real wait when told to slow down.
+_wd_slots = __import__("collections").defaultdict(lambda: threading.BoundedSemaphore(3))
+_wd_next = {}          # cluster -> earliest time the next request may go out
+_wd_gap = {}           # cluster -> seconds between requests (grows when the cluster pushes back)
+_wd_lock = threading.Lock()
+
+
+def _wd_cluster(b):
+    m = re.search(r"\.(wd\d+)\.", b)
+    return m.group(1) if m else b.split("/")[0]
+
+
+def _wd_pace(cluster):
+    with _wd_lock:
+        gap = _wd_gap.get(cluster, 0.25)
+        now = time.time()
+        at = max(now, _wd_next.get(cluster, 0))
+        _wd_next[cluster] = at + gap
+    if at > now:
+        time.sleep(at - now)
+
+
+def _wd_slow_down(cluster, r, attempt):
+    try:
+        wait = float(r.headers.get("Retry-After", ""))
+    except ValueError:
+        wait = (5, 15, 30, 60)[attempt]
+    wait = min(max(wait, 3), 90)
+    with _wd_lock:
+        _wd_gap[cluster] = min(_wd_gap.get(cluster, 0.25) * 1.6, 1.0)
+        _wd_next[cluster] = max(_wd_next.get(cluster, 0), time.time() + wait)
+
+
 def workday(b):
     """Workday career sites load postings 20 at a time from the same feed the public page uses."""
     api, page = _wd_urls(b)
+    cluster = _wd_cluster(b)
+    with _wd_slots[cluster]:
+        return _workday(api, page, cluster)
+
+
+def _workday(api, page, cluster):
     out, seen, off, total = JobList(), set(), 0, None
     while off < WD_CAP:
-        for attempt in range(3):
+        for attempt in range(5):
+            _wd_pace(cluster)
             r = S.post(f"{api}/jobs", headers=_wd_headers, timeout=45,
                        data=json.dumps({"appliedFacets": {}, "limit": 20, "offset": off, "searchText": ""}))
-            if r.status_code in (429, 500, 502, 503, 504) and attempt < 2:
-                time.sleep(3 * (attempt + 1))
+            if r.status_code in (429, 500, 502, 503, 504) and attempt < 4:
+                _wd_slow_down(cluster, r, attempt)
                 continue
             break
         r.raise_for_status()
@@ -268,7 +310,6 @@ def workday(b):
         off += 20
         if total and off >= total:
             break
-        time.sleep(0.15)
     out.partial = bool(total and total >= WD_CAP)
     return out
 
@@ -506,8 +547,18 @@ def main():
         feeds = [f for f in feeds if f["ats"] != "USAJOBS"]
 
     known = {r["key"]: r for r in read_jobs()}
-    with cf.ThreadPoolExecutor(24) as ex:
+    with cf.ThreadPoolExecutor(32) as ex:
         results = list(ex.map(pull, feeds))
+    # Second chance for anything that failed (mostly sites that said "slow down"): wait, then go gently
+    again = [i for i, (_, jobs, _) in enumerate(results) if jobs is None]
+    if again and len(again) < len(feeds) * 0.5:
+        print(f"{len(again)} feeds failed on the first pass; retrying them slowly")
+        time.sleep(45)
+        with cf.ThreadPoolExecutor(4) as ex:
+            for i, res in zip(again, ex.map(pull, [feeds[i] for i in again])):
+                if res[1] is not None:
+                    results[i] = res
+        print(f"  {sum(1 for i in again if results[i][1] is not None)} of {len(again)} recovered")
 
     # Keys whose text we already saved, so roles that turn out to be gettable get their text saved once
     saved = set()
@@ -603,7 +654,7 @@ def main():
     # Workday lists don't include the posting text, so fetch it for new student roles (capped per run).
     need = [d for d in new_student if d["detail"] and not d["description"]][:2500]
     if need:
-        with cf.ThreadPoolExecutor(8) as ex:
+        with cf.ThreadPoolExecutor(4) as ex:
             for d, raw in zip(need, ex.map(workday_description, [d["detail"] for d in need])):
                 d["description"] = text_of(raw)[:12000]
     for d in new_student:
