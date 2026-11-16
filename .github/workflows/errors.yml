@@ -1,0 +1,40 @@
+name: Error log
+
+# Prints the errors students' browsers reported in the last few days (page, message, where it happened).
+# Run it from the Actions tab when something looks broken.
+
+on:
+  workflow_dispatch:
+    inputs:
+      days:
+        description: How many days back
+        default: "3"
+
+permissions:
+  contents: read
+
+jobs:
+  show:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Recent errors
+        env:
+          SUPABASE_URL: ${{ secrets.SUPABASE_URL }}
+          SUPABASE_SERVICE_KEY: ${{ secrets.SUPABASE_SERVICE_KEY }}
+          DAYS: ${{ inputs.days }}
+        run: |
+          since=$(date -u -d "-${DAYS:-3} days" +%FT%TZ)
+          curl -sf "$SUPABASE_URL/rest/v1/client_errors?select=at,page,message,stack,agent&at=gte.$since&order=at.desc&limit=200" \
+            -H "apikey: $SUPABASE_SERVICE_KEY" -H "Authorization: Bearer $SUPABASE_SERVICE_KEY" \
+          | python3 -c "
+          import json,sys,collections
+          rows=json.load(sys.stdin)
+          print(len(rows),'errors')
+          seen=collections.Counter()
+          for r in rows:
+              k=(r['page'],(r['message'] or '')[:160])
+              seen[k]+=1
+              if seen[k]==1:
+                  print('---');print(r['at'][:16],r['page']);print(' ',(r['message'] or '')[:400]);print(' ',(r['stack'] or '')[:700].replace(chr(10),' | '));print(' ',(r['agent'] or '')[:120])
+          print('=== counts');[print(n,p,m[:100]) for (p,m),n in seen.most_common(30)]
+          "
