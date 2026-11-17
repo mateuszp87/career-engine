@@ -380,6 +380,47 @@ def workday_description(detail_url):
         return ""
 
 
+def jibe(b):
+    """Career sites built on Jibe (the iCIMS front end at careers.<company>.com: SIG, PepsiCo, ICE, AMD, ZS,
+    State Farm, Aon, Costco...). Its own public /api/jobs feed, with the posting text. Board: the site's host.
+    Big sites (over 1,500 roles) are searched by student words instead, and marked partial."""
+    def page(n, word=""):
+        params = {"page": n, "limit": 100, "sortBy": "posted_date", "descending": "true"}
+        if word:
+            params["keywords"] = word
+        return get(f"https://{b}/api/jobs", params=params, headers={"Accept": "application/json"}).json()
+
+    def add(d, out, seen):
+        for x in d.get("jobs") or []:
+            j = x.get("data") or x
+            jid = str(j.get("req_id") or j.get("slug") or "")
+            if not jid or jid in seen:
+                continue
+            seen.add(jid)
+            cats = j.get("category") or j.get("categories") or ""
+            dept = ", ".join(c.get("name", "") for c in cats) if isinstance(cats, list) and cats and isinstance(cats[0], dict) else re.sub(r"[\[\]']", "", str(cats)).strip()
+            out.append(job(jid, j.get("title"), j.get("full_location") or j.get("location_name"),
+                           f"https://{b}/jobs/{j.get('slug') or jid}", j.get("posted_date") or j.get("create_date"),
+                           dept, (j.get("description") or "") + "\n\n" + (j.get("qualifications") or "")))
+
+    out, seen = JobList(), set()
+    first = page(1)
+    total = first.get("totalCount") or 0
+    if total <= 1500:
+        add(first, out, seen)
+        for n in range(2, (total + 99) // 100 + 1):
+            add(page(n), out, seen)
+        return out
+    for word in STUDENT_WORDS:
+        for n in range(1, 4):
+            d = page(n, word)
+            add(d, out, seen)
+            if n * 100 >= (d.get("totalCount") or 0):
+                break
+    out.partial = True
+    return out
+
+
 # Big boards are searched by student words instead of pulled whole (JPMorgan alone lists 7,000+ roles)
 STUDENT_WORDS = ["intern", "internship", "analyst", "graduate", "university", "campus", "early career", "entry level", "rotational", "associate program"]
 
@@ -554,7 +595,7 @@ FETCHERS = {"Greenhouse": greenhouse, "Lever": lever, "Ashby": ashby, "SmartRecr
             "Rippling ATS": rippling, "Recruitee": recruitee, "Breezy": breezy, "Workable": workable,
             "BambooHR": bamboohr, "Workday": workday, "USAJOBS": usajobs,
             "Oracle": oracle, "Eightfold": eightfold, "Amazon": amazon,
-            "NYC Jobs": nyc_jobs}
+            "NYC Jobs": nyc_jobs, "Jibe": jibe}
 
 
 def pull(feed):
