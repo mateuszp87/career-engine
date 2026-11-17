@@ -362,7 +362,11 @@ def _workday_all(api, page, cluster, first):
 
 def workday_description(detail_url):
     """Posting text for boards whose job lists leave it out (Workday, SmartRecruiters)."""
+    if time.time() > START + BUDGET + 14 * 60:
+        return ""  # out of time: the text gets caught up next run
     try:
+        if "myworkdayjobs.com" in detail_url:
+            _wd_pace(_wd_cluster(detail_url))
         d = get(detail_url, headers={"Accept": "application/json"}).json()
         if "smartrecruiters.com" in detail_url:
             sec = (d.get("jobAd") or {}).get("sections") or {}
@@ -616,9 +620,18 @@ def main():
         if checked[b].get("f", "") < full_before:
             WD_FULL_DUE.add(b)
     rest = [i for i, f in enumerate(feeds) if f["ats"] != "Workday"]
-    fast, slow = cf.ThreadPoolExecutor(24), cf.ThreadPoolExecutor(36)
+    # One small pool per Workday cluster. With one shared pool, every worker ended up waiting on the busiest
+    # cluster (wd1) while boards on quiet clusters (wd3, wd12, wd108...) never got a turn.
+    fast = cf.ThreadPoolExecutor(24)
+    by_cluster = collections.defaultdict(list)
+    for i in wd:
+        by_cluster[_wd_cluster(feeds[i]["board"])].append(i)
+    pools = [fast] + [cf.ThreadPoolExecutor(3) for _ in by_cluster]
     futs = {fast.submit(pull, feeds[i]): i for i in rest}
-    futs.update({slow.submit(pull, feeds[i]): i for i in wd})
+    for pool, idx in zip(pools[1:], by_cluster.values()):
+        futs.update({pool.submit(pull, feeds[i]): i for i in idx})
+    print(f"Workday: {len(wd)} boards on {len(by_cluster)} clusters: "
+          + ", ".join(f"{c} {len(v)}" for c, v in sorted(by_cluster.items(), key=lambda x: -len(x[1]))[:8]), flush=True)
     deadline = START + BUDGET + 8 * 60
     last = time.time()
     pending = set(futs)
@@ -635,8 +648,8 @@ def main():
               + ", ".join(sorted({feeds[futs[f]]['company'] for f in pending})[:15]), flush=True)
         for f in pending:
             results[futs[f]] = (feeds[futs[f]], None, "out of time this run")
-    fast.shutdown(wait=False, cancel_futures=True)
-    slow.shutdown(wait=False, cancel_futures=True)
+    for pool in pools:
+        pool.shutdown(wait=False, cancel_futures=True)
     stamp = datetime.now(timezone.utc).strftime("%Y-%m-%dT%H:%M")
     for i in wd:
         if results[i] and results[i][1] is not None:
@@ -649,7 +662,7 @@ def main():
     ok_wd = sum(1 for i in wd if results[i] and results[i][1] is not None)
     full_wd = sum(1 for i in wd if results[i] and results[i][1] is not None and not getattr(results[i][1], "partial", False))
     print(f"Workday: {ok_wd} of {len(wd)} boards checked this run ({full_wd} read in full); the rest go first next run", flush=True)
-    print(f"fetched {len(feeds)} feeds in {round((time.time() - START) / 60)} min")
+    print(f"fetched {len(feeds)} feeds in {round((time.time() - START) / 60)} min", flush=True)
     # Second chance for anything that failed (mostly sites that said "slow down"): wait, then go gently
     again = [i for i, (_, jobs, _) in enumerate(results) if jobs is None]
     if again and len(again) < len(feeds) * 0.5 and not over_budget(600):
@@ -756,9 +769,11 @@ def main():
     need = [d for d in new_student if d["detail"] and not d["description"]][:2500]
     if need:
         need = need if not over_budget(300) else []  # out of time: their text gets caught up next run
+        t0 = time.time()
         with cf.ThreadPoolExecutor(6) as ex:
             for d, raw in zip(need, ex.map(workday_description, [d["detail"] for d in need])):
                 d["description"] = text_of(raw)[:12000]
+        print(f"posting text: got {sum(1 for d in need if d['description'])} of {len(need)} in {round((time.time() - t0) / 60)} min", flush=True)
     for d in new_student:
         d.pop("detail", None)
 
