@@ -12,7 +12,7 @@ on:
         description: "Most companies to add this run"
         default: "2500"
   schedule:
-    - cron: "17 9 * * 3"   # Wednesdays: each run reads further into the web archive (runs are long, so weekly)
+    - cron: "17 9 15 * *"  # the 15th of each month (kept short to fit Actions minutes; each run picks up where the last stopped)
 
 permissions:
   contents: write
@@ -24,7 +24,7 @@ concurrency:
 jobs:
   crawl:
     runs-on: ubuntu-latest
-    timeout-minutes: 340
+    timeout-minutes: 90
     steps:
       - uses: actions/checkout@v4
       - uses: actions/setup-python@v5
@@ -34,9 +34,9 @@ jobs:
       - name: Hand-picked companies across industries
         run: python tools/discover_boards.py
       - name: Bulk board finder
-        timeout-minutes: 200
+        timeout-minutes: 55
         continue-on-error: true
-        run: python tools/crawl_boards.py --max-check "${{ github.event.inputs.max_check || '6000' }}" --index-pages 15 --minutes 170
+        run: python tools/crawl_boards.py --max-check "${{ github.event.inputs.max_check || '6000' }}" --index-pages 15 --minutes 45
       - name: Add the ones hiring students
         if: always()
         env:

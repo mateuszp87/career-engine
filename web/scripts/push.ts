@@ -1,5 +1,5 @@
 // Phone and browser notifications: new student roles at big firms (and companies you follow) that fit your levels.
-// Runs after each job fetch but only sends after the evening one: one notification per device a day at most,
+// Runs after each job fetch but only sends after the afternoon one: one notification per device a day at most,
 // and only when there's something new since the last one. Devices the browser says are gone (404/410) are removed.
 //
 //   SUPABASE_URL, SUPABASE_SERVICE_KEY, VAPID_PUBLIC_KEY, VAPID_PRIVATE_KEY   required
@@ -32,9 +32,9 @@ interface Sub { endpoint: string; user_id: string; p256dh: string; auth: string;
 async function main() {
   if (!SB || !KEY) throw new Error("SUPABASE_URL and SUPABASE_SERVICE_KEY are needed");
   if (!PUB || !PRIV) { console.log("VAPID keys aren't set yet, so notifications are off. Nothing sent."); return; }
-  // Once a day: only after the evening fetch (it lands around 5:30-7pm Pacific), unless run by hand
+  // Once a day: only after the afternoon fetch (it lands around 4-5pm Pacific), unless run by hand
   const hourUTC = new Date().getUTCHours();
-  if (!process.env.FORCE && (hourUTC > 6)) { console.log(`Notifications go out once a day after the evening fetch; it's ${hourUTC}:00 UTC, so not now.`); return; }
+  if (!process.env.FORCE && hourUTC > 5 && hourUTC < 23) { console.log(`Notifications go out once a day after the afternoon fetch; it's ${hourUTC}:00 UTC, so not now.`); return; }
   webpush.setVapidDetails("mailto:hello@gradrise.app", PUB, PRIV);
   const subs = await sb<Sub[]>("/rest/v1/push_subs?select=*");
   console.log(`${subs.length} devices have notifications on`);

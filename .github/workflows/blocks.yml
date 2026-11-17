@@ -1,7 +1,7 @@
 name: Work blocks
 on:
   schedule:
-    - cron: "23 */3 * * *" # every 3 hours: books new blocks, rebooks a No within a few hours
+    - cron: "23 */6 * * *" # every 6 hours: books new blocks, rebooks a No (every 3 hours cost too many Actions minutes)
   workflow_dispatch:
     inputs:
       only_email:

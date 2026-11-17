@@ -10,7 +10,7 @@ on:
         description: "Or a comma-separated list of company names"
         default: ""
   schedule:
-    - cron: "17 9 * * 0"   # Sundays, about 1:17am Pacific: picks up a few more companies each week
+    - cron: "17 9 1 * *"   # the 1st of each month, about 1:17am Pacific (kept short to fit Actions minutes)
 
 permissions:
   contents: write
@@ -22,7 +22,7 @@ concurrency:
 jobs:
   backfill:
     runs-on: ubuntu-latest
-    timeout-minutes: 300
+    timeout-minutes: 80
     steps:
       - uses: actions/checkout@v4
       - uses: actions/setup-python@v5
@@ -31,7 +31,7 @@ jobs:
       - run: pip install -r requirements.txt
       - run: python tools/wayback.py
         env:
-          WAYBACK_COMPANIES: ${{ github.event.inputs.companies || '80' }}
+          WAYBACK_COMPANIES: ${{ github.event.inputs.companies || '30' }}
           WAYBACK_ONLY: ${{ github.event.inputs.only }}
       - name: Save
         run: |

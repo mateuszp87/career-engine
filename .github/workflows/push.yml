@@ -1,7 +1,8 @@
 name: Notifications
 
 # After each job fetch saves new data: notify students' phones and browsers about new roles at big firms.
-# Only the evening fetch actually sends (once a day per device); the script skips the others.
+# Only the afternoon fetch sends (once a day per device, around 4-5pm Pacific); after the overnight one it stops
+# right away, before installing anything, so it costs about a minute.
 # Waits a few minutes first so the site has the new roles when someone taps the notification.
 
 on:
@@ -21,20 +22,29 @@ jobs:
   send:
     if: github.event_name == 'workflow_dispatch' || github.event.workflow_run.conclusion == 'success'
     runs-on: ubuntu-latest
-    timeout-minutes: 15
+    timeout-minutes: 10
     steps:
+      - name: Only after the afternoon fetch
+        id: when
+        run: |
+          h=$(date -u +%H)
+          if [ "${{ github.event_name }}" = "workflow_dispatch" ] || [ "$h" -ge 23 ] || [ "$h" -le 5 ]; then echo "go=1" >> "$GITHUB_OUTPUT"; else echo "Not the afternoon fetch ($h:00 UTC), nothing to send"; fi
       - uses: actions/checkout@v4
+        if: steps.when.outputs.go == '1'
         with:
           ref: main
       - uses: actions/setup-node@v4
+        if: steps.when.outputs.go == '1'
         with:
           node-version: 22
       - run: npm ci --omit=dev --ignore-scripts
+        if: steps.when.outputs.go == '1'
         working-directory: web
       - name: Let the site pick up the new data
-        if: github.event_name == 'workflow_run'
-        run: sleep 240
+        if: steps.when.outputs.go == '1' && github.event_name == 'workflow_run'
+        run: sleep 90
       - run: npx -y tsx scripts/push.ts
+        if: steps.when.outputs.go == '1'
         working-directory: web
         env:
           SUPABASE_URL: ${{ secrets.SUPABASE_URL }}

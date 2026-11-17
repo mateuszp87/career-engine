@@ -362,7 +362,7 @@ def _workday_all(api, page, cluster, first):
 
 def workday_description(detail_url):
     """Posting text for boards whose job lists leave it out (Workday, SmartRecruiters)."""
-    if time.time() > START + BUDGET + 20 * 60:
+    if time.time() > START + BUDGET + 11 * 60:
         return ""  # out of time: the text gets caught up next run
     try:
         if "myworkdayjobs.com" in detail_url:
@@ -597,6 +597,10 @@ def main():
         feeds = [f for f in feeds if f["ats"] != "USAJOBS"]
 
     known = {r["key"]: r for r in read_jobs()}
+    # Each feed's keys, found once. Scanning all 700k keys once per feed took about 10 minutes a run.
+    by_feed = collections.defaultdict(list)  # "ats:board:" -> keys
+    for k, r in known.items():
+        by_feed[k[: len(k) - len(r["job_id"])] if r.get("job_id") and k.endswith(r["job_id"]) else k.rsplit(":", 1)[0] + ":"].append(k)
     # Workday boards wait their turn per cluster. They get their own workers so they can never hold up
     # the thousands of Greenhouse, Ashby and Lever boards, which finish in about 20 minutes on their own.
     # Nothing is allowed to hold up the save: whatever hasn't answered by the deadline counts as failed this run
@@ -613,7 +617,7 @@ def main():
     for i in wd:
         b = feeds[i]["board"]
         prefix = f"Workday:{b}:"
-        WD_KNOWN[b] = {r["job_id"] for k, r in known.items() if k.startswith(prefix) and not r["closed_on"]}
+        WD_KNOWN[b] = {known[k]["job_id"] for k in by_feed.get(prefix, ()) if not known[k]["closed_on"]}
         if b not in checked:  # first time: spread the full reads over the next three days instead of all at once
             first_full = datetime.now(timezone.utc) - timedelta(hours=sum(map(ord, b)) % 72)
             checked[b] = {"f": first_full.strftime("%Y-%m-%dT%H:%M")}
@@ -689,7 +693,7 @@ def main():
     for feed, jobs, err in results:
         co = feed["company"]
         prefix = f"{feed['ats']}:{feed['board']}:"
-        was_open = sum(1 for k, r in known.items() if k.startswith(prefix) and not r["closed_on"])
+        was_open = sum(1 for k in by_feed.get(prefix, ()) if not known[k]["closed_on"])
         if jobs is None:
             health.append({"company": co, "ats": feed["ats"], "board": feed["board"], "status": "FAILED",
                            "open": was_open, "note": err})
@@ -741,8 +745,9 @@ def main():
                            level=lvl, url=j["url"], closes=j.get("closes", row.get("closes") or ""))
         partial = getattr(jobs, "partial", False)
         if not partial:  # a board that only shows some postings can't tell us what closed
-            for key, row in known.items():
-                if key.startswith(prefix) and not row["closed_on"] and key not in live:
+            for key in by_feed.get(prefix, ()):
+                row = known[key]
+                if not row["closed_on"] and key not in live:
                     row["closed_on"] = today
                     closed += 1
         note = ""

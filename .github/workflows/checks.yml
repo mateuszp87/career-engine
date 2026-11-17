@@ -2,7 +2,7 @@ name: Site checks
 
 # Two jobs:
 #  - on every change to the site: type-check, lint, build, then click through every page and the main flow
-#  - every morning: the same click-through against the live site, including that the roles are fresh
+#  - every Monday: the same click-through against the live site in Chrome and Safari engines (freshness is checked daily by freshness.yml)
 # A failure here is the one email worth opening.
 
 on:
@@ -10,7 +10,7 @@ on:
     branches: [main]
     paths: ["web/**", ".github/workflows/checks.yml"]
   schedule:
-    - cron: "17 14 * * *"   # about 6:17am Pacific
+    - cron: "17 14 * * 1"   # Mondays about 6:17am Pacific: the live site in both browsers
   workflow_dispatch:
 
 permissions:
@@ -36,14 +36,13 @@ jobs:
       - run: npx tsx tests/grade.test.ts
       - run: npm run build
       - name: Install the test browser
-        run: npm i --no-save playwright && npx playwright install --with-deps chromium webkit
+        run: npm i --no-save playwright && npx playwright install --with-deps chromium
       - name: Click through every page
         run: |
           npx next start -p 3100 > /tmp/site.log 2>&1 &
           for i in $(seq 1 30); do curl -sf http://localhost:3100/privacy > /dev/null && break; sleep 2; done
           SHOTS=/tmp/shots node tests/smoke.cjs
-      - name: Same again in Safari's engine (iPhones and Macs)
-        run: BROWSER=webkit SHOTS=/tmp/shots-safari node tests/smoke.cjs
+      # Safari's engine runs in the Monday live-site check, to save Actions minutes on every change
       - uses: actions/upload-artifact@v4
         if: always()
         with:

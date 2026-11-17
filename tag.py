@@ -8,7 +8,7 @@ Path IDs match the Career Path Map (data/paths.csv). Rules read the title first,
 department, and keep up to three paths per posting. Anything the rules miss is left blank
 for AI tagging to fill in later.
 """
-import csv, os, re
+import csv, json, os, re
 
 from fetch import fed_level
 
@@ -229,6 +229,9 @@ NON_US_RX = re.compile(r"london|united kingdom|\buk\b|england|ireland|dublin|par
                        r"montevideo|uruguay|san jos[eé],? costa rica|costa rica|panama|guatemala|puerto rico", re.I)
 
 
+MULTI_LOC = re.compile(r"^\d+ locations?$", re.I)
+
+
 def region_of(loc, url="", title=""):
     loc = loc or ""
     if title and NON_US_RX.search(title) and not US_RX.search(title):
@@ -354,16 +357,40 @@ def main():
     from jobstore import read_jobs
     rows = [r for r in read_jobs() if not r["closed_on"]]
 
+    # Many postings share a title (the same role in 40 cities), so each distinct title is worked out once.
+    # This took tagging from about 5 minutes to well under 1.
+    from functools import lru_cache
+    p_of, d_of, l_of, t_of, c_of = (lru_cache(maxsize=None)(f) for f in (paths_of, degree_of, level_of, term_of, class_of))
+    r_of = lru_cache(maxsize=None)(region_of)
     tags, student = [], []
+    # Postings that haven't changed since last run keep last run's tags. Each row carries a short fingerprint of
+    # everything its tags come from; a changed title, location, department or rule file means it's tagged again.
+    import hashlib
+    rules = hashlib.md5(open(__file__, "rb").read() + json.dumps(company_paths, sort_keys=True).encode()).hexdigest()[:6]
+    prev = {}
+    tp = os.path.join(DATA, "tags.csv")
+    if os.path.exists(tp):
+        with open(tp, newline="", encoding="utf-8") as f:
+            prev = {t["key"]: t for t in csv.DictReader(f) if t.get("sig")}
+    reused = 0
     for r in rows:
-        t = {"key": r["key"],
-             "paths": ", ".join(paths_of(r["title"], r["department"], company_paths.get(r["company"], ""))),
-             "region": region_of(r["location"], r["url"], r["title"]),
-             "degree": degree_of(r["title"]),
-             "level": level_of(r["title"]) or fed_level(r["department"]),
-             "term": term_of(r["title"]),
-             "class_year": class_of(r["title"])}
         e = exp.get(r["key"])
+        sig = hashlib.md5(f'{rules}|{r["title"]}|{r["department"]}|{r["location"]}|{r["company"]}|{r["url"] if not (r["location"] or "").strip() or MULTI_LOC.match(r["location"].strip()) else ""}|{e["years"] if e else ""}'.encode()).hexdigest()[:10]
+        old = prev.get(r["key"])
+        if old and old["sig"] == sig:
+            tags.append(old)
+            reused += 1
+            if old["level"]:
+                student.append({**{k: r[k] for k in ("company", "title", "location", "first_seen", "posted", "url")}, **old})
+            continue
+        t = {"key": r["key"], "sig": sig,
+             "paths": ", ".join(p_of(r["title"], r["department"], company_paths.get(r["company"], ""))),
+             # the link only matters when the location is blank or "3 locations"
+             "region": r_of(r["location"], r["url"] if not (r["location"] or "").strip() or MULTI_LOC.match(r["location"].strip()) else "", r["title"]),
+             "degree": d_of(r["title"]),
+             "level": l_of(r["title"]) or fed_level(r["department"]),
+             "term": t_of(r["title"]),
+             "class_year": c_of(r["title"])}
         t["years"] = e["years"] if e else ""
         t["reach"] = reach_of(t["level"], r["title"], t["degree"], int(e["years"]) if e else None)
         tags.append(t)
@@ -371,7 +398,7 @@ def main():
             student.append({**{k: r[k] for k in ("company", "title", "location", "first_seen", "posted", "url")}, **t})
 
     with open(os.path.join(DATA, "tags.csv"), "w", newline="", encoding="utf-8") as f:
-        w = csv.DictWriter(f, fieldnames=["key", "paths", "region", "level", "degree", "term", "class_year", "years", "reach"])
+        w = csv.DictWriter(f, fieldnames=["key", "paths", "region", "level", "degree", "term", "class_year", "years", "reach", "sig"])
         w.writeheader()
         w.writerows(sorted(tags, key=lambda t: t["key"]))
 
@@ -392,6 +419,7 @@ def main():
     from collections import Counter
     reach = Counter(t["reach"] for t in tags if t["reach"] and t["paths"] and t["region"] in ("US", "US + Non-US", "Remote"))
     print("US roles by reach level:", dict(reach))
+    print(f"reused last run's tags for {reused:,} unchanged postings, tagged {len(tags) - reused:,}")
     print(f"open postings {len(tags)}, with a path {tagged} ({tagged * 100 // max(len(tags), 1)}%), "
           f"student roles {len(student)}, US or remote {us}, US undergrad business-side {ug}")
 

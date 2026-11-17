@@ -1,11 +1,16 @@
 name: Job fetch (3x a day)
+# (Name kept so other workflows that follow it keep working. It runs twice a day now, to fit the
+# 3,000 Actions minutes in GitHub Pro: about 50 minutes overnight plus about 25 in the afternoon.)
 
 on:
   schedule:
-    - cron: "41 10 * * *"   # about 2:41am Pacific
-    - cron: "23 18 * * *"   # about 10:23am Pacific
-    - cron: "37 1 * * *"    # about 5:37pm Pacific
-  workflow_dispatch:          # lets you run it by hand from the Actions tab
+    - cron: "41 10 * * *"   # about 2:41am Pacific: the full run (Workday gets 20 minutes, job facts, weekly Supabase copy)
+    - cron: "43 23 * * *"   # about 3:43pm Pacific: the quick run (every other job site, and Workday for 4 minutes)
+  workflow_dispatch:          # lets you run it by hand from the Actions tab (runs the quick version)
+    inputs:
+      full:
+        description: "Run the full version (1 = yes)"
+        required: false
 
 permissions:
   contents: write
@@ -17,7 +22,7 @@ concurrency:
 jobs:
   fetch:
     runs-on: ubuntu-latest
-    timeout-minutes: 120
+    timeout-minutes: 80
     steps:
       - uses: actions/checkout@v4
       - uses: actions/setup-python@v5
@@ -27,7 +32,8 @@ jobs:
       - run: python tests/test_planner.py
       - run: python fetch.py
         env:
-          FETCH_BUDGET_MIN: "45"
+          # Full run: crawl until about 28 min in. Quick run: about 12. Boards that don't get a turn go first next time.
+          FETCH_BUDGET_MIN: ${{ (github.event.schedule == '41 10 * * *' || github.event.inputs.full == '1') && '20' || '4' }}
           USAJOBS_API_KEY: ${{ secrets.USAJOBS_API_KEY }}
           USAJOBS_EMAIL: ${{ secrets.USAJOBS_EMAIL }}
       - run: python tag.py
@@ -35,13 +41,17 @@ jobs:
       - name: Check the new data before it goes live
         run: python tools/check_data.py
       - name: Pull job facts (rules + overnight batch)
+        if: github.event.schedule == '41 10 * * *' || github.event.inputs.full == '1'
         run: python tools/extract_facts.py
         env:
           ANTHROPIC_API_KEY: ${{ secrets.ANTHROPIC_API_KEY }}
       - name: Load into Supabase
         # A copy for later features. The site reads the files, so a slow database never blocks fresh roles.
+        # Once a week (Sunday's full run): it takes about 7 minutes and nothing on the site reads it yet
+        if: github.event.schedule == '41 10 * * *'
         continue-on-error: true
-        run: python tools/load_supabase.py
+        run: |
+          if [ "$(date -u +%u)" = 7 ]; then python tools/load_supabase.py; else echo "The Supabase copy runs on Sundays"; fi
         env:
           SUPABASE_URL: ${{ secrets.SUPABASE_URL }}
           SUPABASE_SERVICE_KEY: ${{ secrets.SUPABASE_SERVICE_KEY }}
