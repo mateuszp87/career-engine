@@ -362,7 +362,7 @@ def _workday_all(api, page, cluster, first):
 
 def workday_description(detail_url):
     """Posting text for boards whose job lists leave it out (Workday, SmartRecruiters)."""
-    if time.time() > START + BUDGET + 14 * 60:
+    if time.time() > START + BUDGET + 20 * 60:
         return ""  # out of time: the text gets caught up next run
     try:
         if "myworkdayjobs.com" in detail_url:
@@ -766,9 +766,10 @@ def main():
               sorted(health, key=lambda h: (h["status"] == "ok", h["company"].lower())))
 
     # Workday lists don't include the posting text, so fetch it for new student roles (capped per run).
-    need = [d for d in new_student if d["detail"] and not d["description"]][:2500]
+    # Its own time box (see workday_description): the Workday crawl always runs to its deadline, so this
+    # step can't wait for spare time or it would never run. Whatever doesn't get text is caught up next run.
+    need = [d for d in new_student if d["detail"] and not d["description"]][:1500]
     if need:
-        need = need if not over_budget(300) else []  # out of time: their text gets caught up next run
         t0 = time.time()
         with cf.ThreadPoolExecutor(6) as ex:
             for d, raw in zip(need, ex.map(workday_description, [d["detail"] for d in need])):
