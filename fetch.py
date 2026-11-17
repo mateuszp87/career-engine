@@ -272,9 +272,9 @@ def _wd_slow_down(cluster, r, attempt):
         wait = float(r.headers.get("Retry-After", ""))
     except ValueError:
         wait = (5, 15, 30, 60)[attempt]
-    wait = min(max(wait, 3), 30)
+    wait = min(max(wait, 3), 20)
     with _wd_lock:
-        _wd_gap[cluster] = min(_wd_gap.get(cluster, 0.15) * 1.3, 0.5)
+        _wd_gap[cluster] = min(_wd_gap.get(cluster, 0.15) * 1.25, 0.5)
         _wd_next[cluster] = max(_wd_next.get(cluster, 0), time.time() + wait)
 
 
@@ -283,26 +283,62 @@ def workday(b):
     api, page = _wd_urls(b)
     cluster = _wd_cluster(b)
     with _wd_slots[cluster]:
-        return _workday(api, page, cluster)
+        return _workday(api, page, cluster, b)
 
 
-def _workday(api, page, cluster):
-    out, seen, off, total = JobList(), set(), 0, None
+# Workday lists the newest postings first. Most runs only read until they reach postings we already have
+# (usually one request per board), so the rate limit goes much further. Every few days, and for boards we
+# have never read, the whole board is read so that roles that came down get marked closed.
+WD_KNOWN = {}      # board -> job ids we have open from it
+WD_FULL_DUE = set()  # boards due a full read this run
+
+
+def _wd_post(api, cluster, body):
+    for attempt in range(5):
+        _wd_pace(cluster)
+        r = S.post(f"{api}/jobs", headers=_wd_headers, timeout=45, data=json.dumps(body))
+        if r.status_code in (429, 500, 502, 503, 504) and attempt < 4:
+            _wd_slow_down(cluster, r, attempt)
+            continue
+        break
+    r.raise_for_status()
+    return r.json()
+
+
+def _workday(api, page, cluster, board=""):
     if over_budget():
         raise TimeoutError("out of time this run; keeping its roles from last time")
+    first = _wd_post(api, cluster, {"appliedFacets": {}, "limit": 20, "offset": 0, "searchText": ""})
+    have = WD_KNOWN.get(board, set())
+    if not have or (board in WD_FULL_DUE and (first.get("total") or 0) <= WD_CAP):
+        return _workday_all(api, page, cluster, first)
+    out, off, d = JobList(), 0, first
+    while True:
+        posts = d.get("jobPostings", [])
+        fresh = 0
+        for p in posts:
+            path = p.get("externalPath") or ""
+            jid = path.rstrip("/").split("/")[-1]
+            if not jid:
+                continue
+            fresh += jid not in have
+            j = job(jid, p.get("title"), p.get("locationsText"), page + path, _wd_posted(p.get("postedOn")))
+            j["detail"] = api + path
+            out.append(j)
+        off += 20
+        if not posts or not fresh or off >= min(d.get("total") or 0, WD_CAP) or over_budget(-300):
+            break
+        d = _wd_post(api, cluster, {"appliedFacets": {}, "limit": 20, "offset": off, "searchText": ""})
+    out.partial = True  # only the newest postings, so nothing gets marked closed from this read
+    return out
+
+
+def _workday_all(api, page, cluster, first):
+    out, seen, off, total = JobList(), set(), 0, None
     while off < WD_CAP:
         if over_budget(-300):
             raise TimeoutError("ran out of time mid-board; keeping its roles from last time")
-        for attempt in range(5):
-            _wd_pace(cluster)
-            r = S.post(f"{api}/jobs", headers=_wd_headers, timeout=45,
-                       data=json.dumps({"appliedFacets": {}, "limit": 20, "offset": off, "searchText": ""}))
-            if r.status_code in (429, 500, 502, 503, 504) and attempt < 4:
-                _wd_slow_down(cluster, r, attempt)
-                continue
-            break
-        r.raise_for_status()
-        d = r.json()
+        d = first if off == 0 else _wd_post(api, cluster, {"appliedFacets": {}, "limit": 20, "offset": off, "searchText": ""})
         if total is None:
             total = d.get("total", 0)
         posts = d.get("jobPostings", [])
@@ -562,7 +598,23 @@ def main():
     # Nothing is allowed to hold up the save: whatever hasn't answered by the deadline counts as failed this run
     # (its roles stay as they were) and the rest is saved.
     results = [None] * len(feeds)
-    wd = [i for i, f in enumerate(feeds) if f["ats"] == "Workday"]
+    seen_path = os.path.join(DATA, "workday_checked.json")
+    try:
+        checked = json.load(open(seen_path, encoding="utf-8"))
+    except (OSError, ValueError):
+        checked = {}
+    checked = {k: v for k, v in checked.items() if isinstance(v, dict)}
+    wd = sorted((i for i, f in enumerate(feeds) if f["ats"] == "Workday"), key=lambda i: checked.get(feeds[i]["board"], {}).get("c", ""))
+    full_before = (datetime.now(timezone.utc) - timedelta(days=3)).strftime("%Y-%m-%dT%H:%M")
+    for i in wd:
+        b = feeds[i]["board"]
+        prefix = f"Workday:{b}:"
+        WD_KNOWN[b] = {r["job_id"] for k, r in known.items() if k.startswith(prefix) and not r["closed_on"]}
+        if b not in checked:  # first time: spread the full reads over the next three days instead of all at once
+            first_full = datetime.now(timezone.utc) - timedelta(hours=sum(map(ord, b)) % 72)
+            checked[b] = {"f": first_full.strftime("%Y-%m-%dT%H:%M")}
+        if checked[b].get("f", "") < full_before:
+            WD_FULL_DUE.add(b)
     rest = [i for i, f in enumerate(feeds) if f["ats"] != "Workday"]
     fast, slow = cf.ThreadPoolExecutor(24), cf.ThreadPoolExecutor(36)
     futs = {fast.submit(pull, feeds[i]): i for i in rest}
@@ -585,6 +637,18 @@ def main():
             results[futs[f]] = (feeds[futs[f]], None, "out of time this run")
     fast.shutdown(wait=False, cancel_futures=True)
     slow.shutdown(wait=False, cancel_futures=True)
+    stamp = datetime.now(timezone.utc).strftime("%Y-%m-%dT%H:%M")
+    for i in wd:
+        if results[i] and results[i][1] is not None:
+            c = checked.setdefault(feeds[i]["board"], {})
+            c["c"] = stamp
+            if not getattr(results[i][1], "partial", False):
+                c["f"] = stamp
+    with open(seen_path, "w", encoding="utf-8") as fh:
+        json.dump(checked, fh, separators=(",", ":"), sort_keys=True)
+    ok_wd = sum(1 for i in wd if results[i] and results[i][1] is not None)
+    full_wd = sum(1 for i in wd if results[i] and results[i][1] is not None and not getattr(results[i][1], "partial", False))
+    print(f"Workday: {ok_wd} of {len(wd)} boards checked this run ({full_wd} read in full); the rest go first next run", flush=True)
     print(f"fetched {len(feeds)} feeds in {round((time.time() - START) / 60)} min")
     # Second chance for anything that failed (mostly sites that said "slow down"): wait, then go gently
     again = [i for i, (_, jobs, _) in enumerate(results) if jobs is None]
