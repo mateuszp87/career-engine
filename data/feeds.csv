@@ -5026,3 +5026,16 @@ Uber,Large,Big Tech,"bizops, ops_supply_chain, strat_fin, data_analytics",Oracle
 Ford,Large,Automotive & Mobility,"fpa, ops_supply_chain, data_analytics",Oracle,efds.fa.em5.oraclecloud.com/CX_1
 Honeywell,Large,Industrials & Manufacturing,"fpa, ops_supply_chain, sales_dev",Oracle,ibqbjb.fa.ocs.oraclecloud.com/CX_1
 Chubb,Large,Insurance,"risk_compliance, data_analytics, fpa",Oracle,fa-ewgu-saasfaprod1.fa.ocs.oraclecloud.com/CX_2001
+Meta,Large,Big Tech,"bizops, product_mgmt, data_analytics, product_marketing, fpa",Sitemap,https://www.metacareers.com/jobsearch/sitemap.xml|job_details
+Moody's,Large,Investment Banking & Capital Markets,"risk_compliance, data_analytics, fpa",Sitemap,https://careers.moodys.com/sitemap.xml|/job/
+Intuit,Large,Enterprise Software,"product_mgmt, fpa, data_analytics, product_marketing",Sitemap,https://jobs.intuit.com/sitemap.xml|/job/
+EY,Large,Professional Services (Big 4 & Advisory),"mgmt_consulting, tech_consulting, fpa, risk_compliance",Sitemap,https://careers.ey.com/sitemap.xml|/job/
+MSCI,Large,Investment Management,"data_analytics, risk_compliance, quant",Sitemap,https://careers.msci.com/sitemap.xml|/job/
+L'Oreal,Large,Consumer Goods (CPG),"brand_marketing, product_marketing, ops_supply_chain",Sitemap,https://careers.loreal.com/sitemap.xml|/job/
+Amgen,Large,Healthcare & Life Sciences,"fpa, ops_supply_chain, data_analytics",Sitemap,https://careers.amgen.com/sitemap.xml|/job/
+United Airlines,Large,Hospitality & Food Service,"ops_supply_chain, fpa, data_analytics",Sitemap,https://careers.united.com/sitemap.xml|/job/
+Nomura,Large,Investment Banking & Capital Markets,"ib, sales_trading, risk_compliance",Sitemap,https://careers.nomura.com/sitemap.xml|/job/
+McDonald's,Large,Hospitality & Food Service,"brand_marketing, fpa, ops_supply_chain",Sitemap,https://jobs.mcdonalds.com/sitemap.xml|/job/
+Paramount,Large,Media & Entertainment,"media_business, fpa, product_marketing",Sitemap,https://careers.paramount.com/sitemap.xml|/job/
+3M,Large,Industrials & Manufacturing,"ops_supply_chain, fpa, sales_dev",Sitemap,https://careers.3m.com/sitemap.xml|/job/
+Shopify,Large,Enterprise Software,"bizops, sales_dev, account_exec, product_mgmt",Sitemap,https://www.shopify.com/careers/sitemap.xml|careers/[a-z0-9-]+_[0-9a-f]{8}-

@@ -421,6 +421,120 @@ def jibe(b):
     return out
 
 
+# ---- Sitemaps: one reader for custom career sites ----
+# Many big employers run their own career site instead of a shared job system (Meta, Intuit, Moody's and the
+# many "jobs.<company>.com" sites built on Radancy). Most publish a sitemap listing every open job's page, and
+# each page carries the standard JobPosting data that Google for Jobs reads. So: read the sitemap every run
+# (one request: it is the full list of what's open, so anything missing from it has closed), and open the
+# page only for jobs we haven't seen before, a few hundred a run, politely. Only pages robots.txt allows.
+# Board: the sitemap URL, then "|" and a pattern that job links match (optional).
+SITEMAP_KNOWN = {}     # board -> {job_id: known row} for jobs already saved
+SITEMAP_NEW_CAP = 300  # new job pages opened per board per run; the rest are picked up next run
+US_STATES = set("AL AK AZ AR CA CO CT DE FL GA HI ID IL IN IA KS KY LA ME MD MA MI MN MS MO MT NE NV NH NJ NM NY NC ND OH OK OR PA RI SC SD TN TX UT VT VA WA WV WI WY DC".split())
+_robots = {}
+
+
+def _allowed(url):
+    from urllib import robotparser
+    from urllib.parse import urlparse
+    u = urlparse(url)
+    root = f"{u.scheme}://{u.netloc}"
+    if root not in _robots:
+        rp = robotparser.RobotFileParser()
+        try:
+            r = S.get(root + "/robots.txt", timeout=20)
+            rp.parse(r.text.splitlines() if r.status_code == 200 else [])
+        except Exception:
+            rp.parse([])
+        _robots[root] = rp
+    return _robots[root].can_fetch(S.headers["User-Agent"], url)
+
+
+def _sitemap_urls(url, depth=0):
+    """Every <loc> in a sitemap, following sitemap indexes (and .gz files) one level down."""
+    r = get(url)
+    body = gzip.decompress(r.content).decode("utf-8", "replace") if url.endswith(".gz") else r.text
+    locs = [html.unescape(x.strip()) for x in re.findall(r"<loc>\s*([^<]+?)\s*</loc>", body)]
+    if "<sitemapindex" in body[:2000] and depth == 0:
+        out = []
+        for sub in locs[:40]:
+            out += _sitemap_urls(sub, 1)
+        return out
+    return locs
+
+
+def _job_id(u):
+    parts = [p for p in re.split(r"[/?=&#]", u.rstrip("/")) if p]
+    for p in reversed(parts):
+        if re.search(r"\d{3,}", p):
+            return p[-60:]
+    return parts[-1][-60:] if parts else u[-60:]
+
+
+def _posting(u):
+    """Title, location, date and text from a job page's JobPosting data (or its page title as a fallback)."""
+    t = get(u, headers={"Accept": "text/html"}).text
+    for block in re.findall(r'<script[^>]+application/ld\+json[^>]*>(.*?)</script>', t, re.S | re.I):
+        try:
+            d = json.loads(block.strip())
+        except ValueError:
+            continue
+        items = d if isinstance(d, list) else d.get("@graph", [d]) if isinstance(d, dict) else []
+        for x in items:
+            if isinstance(x, dict) and "JobPosting" in str(x.get("@type")):
+                locs = x.get("jobLocation") or []
+                locs = locs if isinstance(locs, list) else [locs]
+                where = "; ".join(", ".join(v for v in [(l.get("address") or {}).get("addressLocality"), (l.get("address") or {}).get("addressRegion"),
+                                                         (l.get("address") or {}).get("addressCountry") if isinstance((l.get("address") or {}).get("addressCountry"), str) else ""] if v)
+                                  or l.get("name", "") for l in locs if isinstance(l, dict))
+                if not where and "TELECOMMUTE" in str(x.get("jobLocationType")):
+                    where = "Remote"
+                return html.unescape(str(x.get("title") or "")), where, str(x.get("datePosted") or "")[:10], html.unescape(str(x.get("description") or ""))
+    m = re.search(r'<meta[^>]+property="og:title"[^>]+content="([^"]+)"', t) or re.search(r"<title>([^<]+)</title>", t)
+    return (html.unescape(m.group(1)).split(" | ")[0].strip() if m else ""), "", "", ""
+
+
+def sitemap(b):
+    src, _, pat = b.partition("|")
+    rx = re.compile(pat or r"/jobs?/|job_details|jobdetail|/positions?/|/opening|/requisition", re.I)
+    urls = list(dict.fromkeys(u for u in _sitemap_urls(src) if rx.search(u)))
+    if not urls:
+        raise ValueError("the sitemap lists no job pages")
+    have = SITEMAP_KNOWN.get(b, {})
+    out = JobList()
+    out.alive = set()
+    new = []
+    for u in urls:
+        jid = _job_id(u)
+        out.alive.add(jid)
+        row = have.get(jid)
+        if row:
+            out.append(job(jid, row["title"], row["location"], row["url"] or u, row["posted"], row["department"]))
+        else:
+            new.append((jid, u))
+    # Student-sounding links first, so a big site's internships don't wait behind its store jobs
+    new.sort(key=lambda x: (0 if re.search(r"intern|graduate|analyst|associate|campus|early|entry|student|program", x[1], re.I) else 1,
+                            0 if re.search(r"united-states|/us/|-usa|\b[A-Z]{2}-\d{5}", x[1], re.I) else 1))
+    opened = 0
+    for jid, u in new:
+        if opened >= SITEMAP_NEW_CAP or over_budget(-120):
+            break
+        if not _allowed(u):
+            continue
+        try:
+            title, where, posted, desc = _posting(u)
+        except Exception:
+            continue
+        opened += 1
+        if not where:  # SuccessFactors-style links carry the place: .../job/New-York-...-NY-10001-8604/123/
+            m = re.search(r"-([A-Z]{2})-\d{5}(?:-\d+)?/", u)
+            where = f"{m.group(1)}, United States" if m and m.group(1) in US_STATES else ""
+        if title:
+            out.append(job(jid, title, where, u, posted, "", desc))
+        time.sleep(0.3)
+    return out
+
+
 # Big boards are searched by student words instead of pulled whole (JPMorgan alone lists 7,000+ roles)
 STUDENT_WORDS = ["intern", "internship", "analyst", "graduate", "university", "campus", "early career", "entry level", "rotational", "associate program"]
 
@@ -595,7 +709,7 @@ FETCHERS = {"Greenhouse": greenhouse, "Lever": lever, "Ashby": ashby, "SmartRecr
             "Rippling ATS": rippling, "Recruitee": recruitee, "Breezy": breezy, "Workable": workable,
             "BambooHR": bamboohr, "Workday": workday, "USAJOBS": usajobs,
             "Oracle": oracle, "Eightfold": eightfold, "Amazon": amazon,
-            "NYC Jobs": nyc_jobs, "Jibe": jibe}
+            "NYC Jobs": nyc_jobs, "Jibe": jibe, "Sitemap": sitemap}
 
 
 def pull(feed):
@@ -655,6 +769,9 @@ def main():
     checked = {k: v for k, v in checked.items() if isinstance(v, dict)}
     wd = sorted((i for i, f in enumerate(feeds) if f["ats"] == "Workday"), key=lambda i: checked.get(feeds[i]["board"], {}).get("c", ""))
     full_before = (datetime.now(timezone.utc) - timedelta(days=3)).strftime("%Y-%m-%dT%H:%M")
+    for f in feeds:
+        if f["ats"] == "Sitemap":
+            SITEMAP_KNOWN[f["board"]] = {known[k]["job_id"]: known[k] for k in by_feed.get(f"Sitemap:{f['board']}:", ()) if not known[k]["closed_on"]}
     for i in wd:
         b = feeds[i]["board"]
         prefix = f"Workday:{b}:"
@@ -786,9 +903,10 @@ def main():
                            level=lvl, url=j["url"], closes=j.get("closes", row.get("closes") or ""))
         partial = getattr(jobs, "partial", False)
         if not partial:  # a board that only shows some postings can't tell us what closed
+            alive = getattr(jobs, "alive", None)  # sitemaps: still listed, just not opened yet this run
             for key in by_feed.get(prefix, ()):
                 row = known[key]
-                if not row["closed_on"] and key not in live:
+                if not row["closed_on"] and key not in live and not (alive and row["job_id"] in alive):
                     row["closed_on"] = today
                     closed += 1
         note = ""
