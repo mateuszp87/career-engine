@@ -11,7 +11,8 @@ import zlib from "node:zlib";
 import { calendarItems } from "../src/lib/calitems";
 import { makeCtx, passes, score } from "../src/lib/score";
 import { PROFILE_DEFAULTS, type Application, type CalItem, type Contact } from "../src/lib/store";
-import { EMPTY_FILTERS, type Job, type Path, type Profile, type Scored, type Season } from "../src/lib/types";
+import { EMPTY_FILTERS, type Company, type Job, type Path, type Profile, type Scored, type Season } from "../src/lib/types";
+import { headsUp, type Heads } from "../src/lib/openings";
 
 const SB = process.env.SUPABASE_URL ?? "", KEY = process.env.SUPABASE_SERVICE_KEY ?? "", RESEND = process.env.RESEND_API_KEY ?? "";
 const DRY = !!process.env.DRY_RUN, ONLY = (process.env.ONLY_EMAIL ?? "").toLowerCase();
@@ -40,7 +41,8 @@ async function sb<T>(p: string, init?: RequestInit): Promise<T> {
 interface Settings { freq?: "daily" | "weekly" | "off" }
 interface Row { user_id: string; key: string; value: unknown }
 
-function build(name: string, fresh: Scored[], closing: { a: Application; when: string; how: string }[], todo: CalItem[], token: string) {
+function build(name: string, fresh: Scored[], closing: { a: Application; when: string; how: string }[], todo: CalItem[], token: string,
+  big: Scored[] = [], heads: Heads[] = []) {
   const unsub = `${SITE}/api/unsubscribe?t=${token}`;
   const btn = (href: string, label: string) => `<a href="${href}" style="display:inline-block;background:#2f5bea;color:#fff;text-decoration:none;font-weight:600;padding:10px 16px;border-radius:10px">${label}</a>`;
   const sec = (title: string, body: string) => `<h2 style="font-size:16px;margin:28px 0 8px;color:#14213d">${title}</h2>${body}`;
@@ -64,6 +66,15 @@ function build(name: string, fresh: Scored[], closing: { a: Application; when: s
     }).join("")));
     text.push("NEW MATCHES", ...fresh.map((j) => `- ${j.title}, ${j.company} ${SITE}/jobs/${j.id}`), "");
   }
+  // Monday extras: what big firms posted this week, and who usually opens soon
+  if (big.length) {
+    html.push(sec("Posted at big firms this week", `<ul style="padding-left:18px;margin:0">${big.map((j) => `<li style="margin:6px 0"><a href="${SITE}/jobs/${j.id}" style="color:#2f5bea;font-weight:600">${esc(j.title)}</a>, ${esc(j.company)}</li>`).join("")}</ul><p style="margin:6px 0 0"><a href="${SITE}/feed?tab=big" style="color:#2f5bea">See all on the Big firms tab</a></p>`));
+    text.push("POSTED AT BIG FIRMS THIS WEEK", ...big.map((j) => `- ${j.title}, ${j.company} ${SITE}/jobs/${j.id}`), "");
+  }
+  if (heads.length) {
+    html.push(sec("Opening soon", `<ul style="padding-left:18px;margin:0">${heads.map((h) => `<li style="margin:6px 0">${esc(h.text)}</li>`).join("")}</ul>`));
+    text.push("OPENING SOON", ...heads.map((h) => `- ${h.text}`), "");
+  }
   html.push(`<p style="margin:24px 0">${btn(`${SITE}/feed`, "Open my feed")}</p>`,
     `<p style="font-size:12px;color:#8a94a8;margin-top:32px">You get this because you turned on email updates at GradRise. <a href="${unsub}" style="color:#8a94a8">Turn off these emails</a> · <a href="${SITE}/account" style="color:#8a94a8">Change how often</a></p></div>`);
   text.push(`Open your feed: ${SITE}/feed`, "", `Turn off these emails: ${unsub}`);
@@ -78,6 +89,7 @@ async function main() {
   if (!probe.ok && !DRY) throw new Error("The unsubscribe function isn't in the database yet (run the last part of supabase/schema.sql). Not sending.");
   const jobs = load<Job[]>("jobs.json"), paths = load<Path[]>("paths.json"), seasons = load<Season[]>("seasons.json");
   const names = Object.fromEntries(paths.map((p) => [p.id, p.name]));
+  const companies = load<Record<string, Company>>("companies.json");
 
   const settings = await sb<Row[]>(`/rest/v1/user_state?key=eq.ce.digest&select=user_id,value`);
   const due = settings.filter((r) => {
@@ -124,14 +136,24 @@ async function main() {
       const all = calendarItems((v["ce.cal"] as CalItem[]) ?? [], profile, (v["ce.contacts"] as Contact[]) ?? [], seasons, names, todayPT);
       const todo = all.filter((i) => (i.date === todayPT && i.kind !== "season" && (!i.id.startsWith("net:") || weekdayPT === "Mon")) || (i.kind === "interview" && i.date === addDays(todayPT, 1))).slice(0, 8);
 
-      if (!fresh.length && !closing.length && !todo.length) { skipped++; continue; }
+      // Mondays: new student roles at big firms this week, and companies/paths that usually open soon
+      const monday = weekdayPT === "Mon";
+      const follow = new Set((profile?.companies ?? []).map((c) => c.toLowerCase()));
+      const shown = new Set(fresh.map((j) => j.id));
+      const big = monday && profile ? jobs
+        .filter((j) => j.level && j.firstSeen > addDays(todayPT, -7) && j.freshness !== "repost" && !shown.has(j.id) && !savedIds.has(j.id)
+          && (j.size === "Large" || follow.has(j.company.toLowerCase())) && passes(j, filters, ctx, new Date()))
+        .map((j) => score(j, ctx)).sort((a, b) => b.fit - a.fit).slice(0, 6) : [];
+      const heads = monday ? headsUp(profile, companies, seasons, (id) => names[id] ?? id, new Date(`${todayPT}T12:00:00Z`)).slice(0, 6) : [];
+
+      if (!fresh.length && !closing.length && !todo.length && !big.length && !heads.length) { skipped++; continue; }
 
       // The private calendar token doubles as the one-click unsubscribe token
       let tok = (await sb<{ token: string }[]>(`/rest/v1/cal_tokens?user_id=eq.${uid}&select=token`))[0]?.token;
       if (!tok) tok = (await sb<{ token: string }[]>(`/rest/v1/cal_tokens`, { method: "POST", headers: { Prefer: "return=representation" }, body: JSON.stringify({ user_id: uid }) }))[0].token;
 
-      const subject = fresh.length ? `${fresh.length} new ${fresh.length === 1 ? "role" : "roles"} for you${closing.length ? `, ${closing.length} closing soon` : ""}` : closing.length ? `${closing.length} saved ${closing.length === 1 ? "role closes" : "roles close"} soon` : "Your plan for today";
-      const { html, text } = build(profile?.name ?? "", fresh, closing, todo, tok);
+      const subject = fresh.length ? `${fresh.length} new ${fresh.length === 1 ? "role" : "roles"} for you${closing.length ? `, ${closing.length} closing soon` : ""}` : closing.length ? `${closing.length} saved ${closing.length === 1 ? "role closes" : "roles close"} soon` : big.length ? `${big.length} new ${big.length === 1 ? "role" : "roles"} at big firms this week` : todo.length ? "Your plan for today" : "Who's opening soon";
+      const { html, text } = build(profile?.name ?? "", fresh, closing, todo, tok, big, heads);
       if (DRY) { console.log(`[dry run] ${email}: ${subject}`); continue; }
       const r = await fetch("https://api.resend.com/emails", {
         method: "POST",

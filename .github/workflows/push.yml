@@ -1,0 +1,43 @@
+name: Notifications
+
+# After each job fetch saves new data: notify students' phones and browsers about new roles at big firms.
+# Waits a few minutes first so the site has the new roles when someone taps the notification.
+
+on:
+  workflow_run:
+    workflows: ["Job fetch (3x a day)"]
+    types: [completed]
+  workflow_dispatch:
+    inputs:
+      dry_run:
+        description: "Work out notifications but send nothing (1 = yes)"
+        required: false
+
+permissions:
+  contents: read
+
+jobs:
+  send:
+    if: github.event_name == 'workflow_dispatch' || github.event.workflow_run.conclusion == 'success'
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          ref: main
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 22
+      - run: npm ci --omit=dev --ignore-scripts
+        working-directory: web
+      - name: Let the site pick up the new data
+        if: github.event_name == 'workflow_run'
+        run: sleep 240
+      - run: npx -y tsx scripts/push.ts
+        working-directory: web
+        env:
+          SUPABASE_URL: ${{ secrets.SUPABASE_URL }}
+          SUPABASE_SERVICE_KEY: ${{ secrets.SUPABASE_SERVICE_KEY }}
+          VAPID_PUBLIC_KEY: ${{ secrets.VAPID_PUBLIC_KEY }}
+          VAPID_PRIVATE_KEY: ${{ secrets.VAPID_PRIVATE_KEY }}
+          DRY_RUN: ${{ github.event.inputs.dry_run }}

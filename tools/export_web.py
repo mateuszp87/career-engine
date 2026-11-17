@@ -13,6 +13,7 @@ from collections import Counter
 ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
 sys.path.insert(0, ROOT)
 from jobstore import read_jobs  # noqa: E402
+import openings  # noqa: E402
 DATA = os.path.join(ROOT, "data")
 OUT = os.path.join(ROOT, "web", "data")
 
@@ -190,6 +191,12 @@ def main():
         if sl in companies:
             months = sorted({m for m, _ in cnt})
             companies[sl]["timeline"] = [[m, cnt[(m, "intern")], cnt[(m, "new_grad")], cnt[(m, "entry")]] for m in months]
+    # When each company usually opens its intern and new-grad roles, from past seasons
+    opens = openings.build(history, {k: t["level"] for k, t in tags.items()}, slug, DATA,
+                           datetime.date.fromisoformat(data_day) if data_day else datetime.date.today())
+    for sl, o in opens.items():
+        if sl in companies:
+            companies[sl]["openings"] = o
     for j in out_jobs:  # agencies from USAJOBS get a company page too
         companies.setdefault(j["companySlug"], {"name": j["company"], "slug": j["companySlug"], "size": "Large",
                                                 "industry": j["industry"], "paths": [], "source": j["source"],

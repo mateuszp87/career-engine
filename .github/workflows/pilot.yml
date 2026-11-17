@@ -1,0 +1,29 @@
+name: Pilot stats
+
+# How the pilot is going: who came back, what they opened, applied to and saved.
+# Every Monday morning, or run it from the Actions tab any time.
+
+on:
+  schedule:
+    - cron: "11 16 * * 1"
+  workflow_dispatch:
+    inputs:
+      days:
+        description: How many days back
+        default: "7"
+
+permissions:
+  contents: read
+
+jobs:
+  stats:
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+    steps:
+      - uses: actions/checkout@v4
+      - name: Pilot stats
+        env:
+          SUPABASE_URL: ${{ secrets.SUPABASE_URL }}
+          SUPABASE_SERVICE_KEY: ${{ secrets.SUPABASE_SERVICE_KEY }}
+          DAYS: ${{ inputs.days || '7' }}
+        run: python3 tools/pilot_stats.py | tee -a "$GITHUB_STEP_SUMMARY"

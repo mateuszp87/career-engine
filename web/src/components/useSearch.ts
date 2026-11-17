@@ -11,6 +11,7 @@ export interface SearchResult {
   filters: Filters;
   fresh?: number;
   facets?: unknown;
+  heads?: import("@/lib/openings").Heads[];
 }
 
 export function useSearch(body: Record<string, unknown> & { profile?: Profile | null }, ready = true) {

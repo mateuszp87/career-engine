@@ -42,7 +42,7 @@ export default function ResumeCard({ p, setP, paths }: { p: Profile; setP: (p: P
       <div className="flex flex-wrap items-start justify-between gap-3">
         <div>
           <span className="label">Resume (optional, makes your fit scores sharper)</span>
-          <p className="max-w-xl text-sm text-muted">Read on this device. Only your own titles and bullets count, never company names or clients you worked with. Your picks above always come first; the resume only suggests.</p>
+          <p className="max-w-xl text-sm text-muted">Read in your browser; the file is never uploaded. Only your own titles and bullets count, never company names or clients you worked with. Your picks above always come first; the resume only suggests.</p>
         </div>
         <div className="flex gap-2">
           <label className="btn btn-primary cursor-pointer">{busy ? "Reading…" : r ? "Replace resume" : "Upload resume"}

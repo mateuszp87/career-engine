@@ -68,6 +68,7 @@ export interface Company {
   visaFilings: string;
   entryFilings: string;
   timeline?: [string, number, number, number][]; // month (YYYY-MM), intern, new grad, entry-level roles posted
+  openings?: import("./openings").Openings; // when it opened student roles in past seasons
 }
 
 export interface Season {

@@ -1,5 +1,6 @@
 import { NextResponse } from "next/server";
-import { cityList, companies, jobs, paths } from "@/lib/data";
+import { cityList, companies, jobs, paths, seasons } from "@/lib/data";
+import { headsUp } from "@/lib/openings";
 import { INDUSTRY_PATHS, makeCtx, parseQuery, passes, score } from "@/lib/score";
 import { EMPTY_FILTERS, type Filters, type Profile, type Scored } from "@/lib/types";
 
@@ -18,6 +19,8 @@ export async function POST(req: Request) {
     path?: string;
     since?: string; // count roles first seen after this date (saved searches)
     facets?: boolean;
+    bigFirms?: boolean; // newest student roles at big firms and companies you follow
+    days?: number;
   };
   const profile = body.profile ?? null;
   const f: Filters = { ...EMPTY_FILTERS, ...(body.filters ?? {}) };
@@ -55,8 +58,12 @@ export async function POST(req: Request) {
   const today = new Date();
 
   let rows: Scored[] = [];
+  const follow = new Set((profile?.companies ?? []).map((c) => c.toLowerCase()));
+  const bigSince = new Date(today.getTime() - (body.days ?? 7) * 86400000).toISOString().slice(0, 10);
   for (const j of jobs()) {
     if (body.company && j.companySlug !== body.company) continue;
+    if (body.bigFirms && (!j.level || j.freshness === "repost" || (j.firstPosted || j.posted || j.firstSeen) < bigSince
+      || !(j.size === "Large" || follow.has(j.company.toLowerCase())))) continue;
     if (body.path && !j.paths.includes(body.path)) continue;
     if (!passes(j, f, ctx, today)) continue;
     if (parsed?.companies.length && !parsed.companies.includes(j.company)) continue;
@@ -71,13 +78,13 @@ export async function POST(req: Request) {
     // A path typed into search wins over the profile's paths
     if (parsed?.paths.length && !j.paths.some((p) => parsed.paths.includes(p)) && !parsed.paths.some((p) => INDUSTRY_PATHS[p] === j.industry)) continue;
     if (parsed?.words.length && s.parts.search === 0 && !parsed.paths.length && !titleWords.length && !phrases.length) continue;
-    if (body.mode === "feed" && !s.group) continue;
+    if ((body.mode === "feed" || body.bigFirms) && !s.group) continue; // big firms: still only roles that fit your paths or companies
     rows.push(s);
   }
 
   // One card per company + title, so the same SDR role in 12 cities shows once
   const seen = new Set<string>();
-  const sort = body.sort ?? "fit";
+  const sort = body.bigFirms ? "newest" : body.sort ?? "fit";
   // Government roles still show, but sit below equal-fit private roles unless you asked for government
   const wantsGov = [...f.paths, ...(parsed?.paths ?? [])].some((p) => GOV_FAMILIES.has(allPaths.find((x) => x.id === p)?.family ?? ""))
     || (profile?.paths ?? []).some((p) => GOV_FAMILIES.has(allPaths.find((x) => x.id === p)?.family ?? ""));
@@ -111,7 +118,11 @@ export async function POST(req: Request) {
   const facets = body.facets ? countFacets(rows) : null;
   const fresh = body.since ? rows.filter((r) => r.firstSeen > body.since!).length : undefined;
 
+  const pathNames = new Map(allPaths.map((p) => [p.id, p.name]));
+  const heads = body.bigFirms ? headsUp(profile, companies(), seasons(), (id) => pathNames.get(id) ?? id, today) : undefined;
+
   return NextResponse.json({
+    heads,
     total: rows.length,
     facets,
     fresh,

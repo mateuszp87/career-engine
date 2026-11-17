@@ -1,0 +1,26 @@
+name: Data freshness alert
+
+# Every morning (about 8am Pacific): emails ALERT_EMAIL if the job data is stale or the fetch is failing.
+# Quiet when everything is fine.
+
+on:
+  schedule:
+    - cron: "53 15 * * *"
+  workflow_dispatch:
+
+permissions:
+  contents: read
+  actions: read
+
+jobs:
+  check:
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+    steps:
+      - uses: actions/checkout@v4
+      - name: Check the data
+        env:
+          GITHUB_TOKEN: ${{ github.token }}
+          ALERT_EMAIL: ${{ secrets.ALERT_EMAIL }}
+          RESEND_API_KEY: ${{ secrets.RESEND_API_KEY }}
+        run: python3 tools/freshness.py

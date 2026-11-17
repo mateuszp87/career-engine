@@ -139,8 +139,20 @@ async function visit(ctx, url, label) {
       await r.locator("input[type=file]").first().setInputFiles(path.join(__dirname, file));
       const ok = await r.getByText(`${file}, graded`).waitFor({ timeout: 20000 }).then(() => true).catch(() => false);
       if (!ok) note("flow", `uploading ${file} did not produce a score: ${(await r.locator("main").innerText()).match(/Couldn't[^.]*\./)?.[0] ?? "no message"}`);
-      else if (!(await r.getByText(/bullets? open weak/).count())) note("flow", `${file} was read but its weak bullets were not found`);
+      else {
+        await r.getByRole("tab", { name: /^Fixes/ }).click();
+        if (!(await r.getByText(/bullets? open weak/).count())) note("flow", `${file} was read but its weak bullets were not found`);
+      }
     }
+    // Every resume tab opens and shows something
+    for (const [tab, expect] of [["Bullets", /Bullet by bullet/], ["Fit to your paths", /Fit to your paths/], ["How it was read", /Roles \(\d+\)/], ["Overview", /Reads cleanly/]]) {
+      await r.getByRole("tab", { name: new RegExp(`^${tab}`) }).click();
+      if (!(await r.getByText(expect).first().waitFor({ timeout: 5000 }).then(() => true).catch(() => false))) note("flow", `resume tab "${tab}" is empty`);
+    }
+    // Big firms tab on Jobs
+    const bf = await visit(ctx, "/feed?tab=big", "flow-bigfirms");
+    if (!(await bf.getByText(/posted in the last week at large companies/).waitFor({ timeout: 15000 }).then(() => true).catch(() => false))) note("flow", "Big firms tab didn't open from /feed?tab=big");
+    else if (!(await bf.locator("article").first().waitFor({ timeout: 20000 }).then(() => true).catch(() => false)) && !(await bf.getByText(/No new student roles at big firms/).count())) note("flow", "Big firms tab shows neither roles nor an empty message");
     await ctx.close();
   }
 

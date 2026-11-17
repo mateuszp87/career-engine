@@ -39,9 +39,11 @@ export default function Sync() {
       if (!uid) return;
       if (!pulled) { early.add(key); return; }
       const value = readRaw(key);
-      if (value == null) return;
       const at = new Date().toISOString();
-      const { error } = await sb.from("user_state").upsert({ user_id: uid, key, value, updated_at: at });
+      // Cleared on this device (like removing your resume): remove the account copy too, so it doesn't come back
+      const { error } = value == null
+        ? await sb.from("user_state").delete().eq("user_id", uid).eq("key", key)
+        : await sb.from("user_state").upsert({ user_id: uid, key, value, updated_at: at });
       if (!error) setStamp(key, at);
       window.dispatchEvent(new CustomEvent("sync:status", { detail: error ? "error" : "saved" }));
     };

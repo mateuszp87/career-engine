@@ -8,6 +8,7 @@ import SplitList from "@/components/SplitList";
 import { useSearch } from "@/components/useSearch";
 import { CITIES, LEVEL_NAMES } from "@/lib/score";
 import { today, useProfile, useSearches, type SavedSearch } from "@/lib/store";
+import { track } from "@/lib/track";
 import type { PathInfo } from "@/lib/lines";
 import { EMPTY_FILTERS, REACH, type Filters, type Level, type Profile, type Reach } from "@/lib/types";
 
@@ -89,7 +90,7 @@ export default function Search({ paths, info, industries, companyNames }: { path
   };
   const activeCount = f.levels.length + f.paths.length + f.cities.length + f.industries.length + f.sizes.length + (f.postedWithin ? 1 : 0) + (f.closingSoon ? 1 : 0) + (f.hideNoSponsor ? 1 : 0)
     + (f.near ? 1 : 0) + f.states.length + f.countries.length + f.workModes.length + (f.minPay ? 1 : 0) + f.exclude.length + f.companies.length + f.excludeCompanies.length;
-  const go = (text: string) => { setInput(text); setQ(text); setPage(0); };
+  const go = (text: string) => { setInput(text); setQ(text); setPage(0); if (text.trim()) track("search", undefined, { q: text.trim().slice(0, 80) }); };
   const u = res?.understood;
   const coHits = coQ.length >= 2 ? companyNames.filter((c) => c.toLowerCase().includes(coQ.toLowerCase()) && !f.companies.includes(c) && !f.excludeCompanies.includes(c)).slice(0, 6) : [];
   const pathHits = pathQ.length >= 2 ? paths.filter((p) => p.name.toLowerCase().includes(pathQ.toLowerCase()) && !f.paths.includes(p.id)).slice(0, 8) : [];

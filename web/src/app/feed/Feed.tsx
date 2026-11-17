@@ -12,6 +12,7 @@ import { useSearch } from "@/components/useSearch";
 import type { PathInfo } from "@/lib/lines";
 import { today, useApps, usePrevSeen, useProfile, useSeen, type Application } from "@/lib/store";
 import { REACH, type Reach } from "@/lib/types";
+import PushOptIn from "@/components/PushOptIn";
 
 const GROUP_HELP: Record<string, string> = {
   "Strong match": "Your paths, in your cities.",
@@ -19,7 +20,7 @@ const GROUP_HELP: Record<string, string> = {
   "Worth a look": "Paths right next to yours. People move between these all the time.",
   "Your companies": "Companies you follow, outside your paths.",
 };
-type View = "rec" | "saved" | "applied";
+type View = "rec" | "big" | "saved" | "applied";
 const REACH_COLOR: Record<Reach, string> = { student: "var(--good)", open: "var(--sky)", stretch: "var(--warn)", reach: "var(--bad)" };
 
 export default function Feed({ asOf }: { info?: PathInfo; asOf: string }) {
@@ -36,6 +37,16 @@ export default function Feed({ asOf }: { info?: PathInfo; asOf: string }) {
     { profile, mode: "feed", filters: { levels: profile?.levels ?? [], reach, hideNoSponsor: false } },
     ready && !!profile,
   );
+  const big = useSearch(
+    { profile, mode: "search", bigFirms: true, days: 7, filters: { levels: profile?.levels ?? [], reach: ["student", "open", "stretch"], hideNoSponsor: false } },
+    ready && !!profile,
+  );
+  // Links from notifications and emails open a tab directly: /feed?tab=big
+  useEffect(() => {
+    const t = new URLSearchParams(window.location.search).get("tab");
+    // eslint-disable-next-line react-hooks/set-state-in-effect -- reads the URL once, after mount
+    if (t === "big" || t === "saved" || t === "applied") setView(t);
+  }, []);
   // First visit of the day: remember the last day they looked, so "new since" holds all day
   useEffect(() => {
     const t = today();
@@ -62,7 +73,7 @@ export default function Feed({ asOf }: { info?: PathInfo; asOf: string }) {
   const saved = apps.filter((a) => a.stage === "Saved").sort((a, b) => (a.closes || "9").localeCompare(b.closes || "9") || b.savedOn.localeCompare(a.savedOn));
   const applied = apps.filter((a) => a.stage !== "Saved").sort((a, b) => (b.appliedOn || b.savedOn).localeCompare(a.appliedOn || a.savedOn));
   const soon = saved.filter((a) => a.closes && a.closes >= today()).slice(0, 4);
-  const TABS: [View, string, number, "star" | "bookmark" | "send"][] = [["rec", "Recommended", total, "star"], ["saved", "Saved", saved.length, "bookmark"], ["applied", "Applied", applied.length, "send"]];
+  const TABS: [View, string, number, "star" | "bookmark" | "send" | "building"][] = [["rec", "Recommended", total, "star"], ["big", "Big firms", big.res?.total ?? 0, "building"], ["saved", "Saved", saved.length, "bookmark"], ["applied", "Applied", applied.length, "send"]];
 
   return (
     <div>
@@ -118,6 +129,32 @@ export default function Feed({ asOf }: { info?: PathInfo; asOf: string }) {
               {res && !groups.length && (
                 <div className="panel p-8 text-center text-muted">Nothing matches yet. Add a path or a city in <Link className="link" href="/onboarding">your preferences</Link>, or turn on Stretch above.</div>
               )}
+            </>
+          )}
+
+          {view === "big" && (
+            <>
+              <p className="text-[15px] text-muted">Student roles posted in the last week at large companies and the companies you follow, in your paths, newest first.</p>
+              <PushOptIn />
+              {big.res?.heads && big.res.heads.length > 0 && (
+                <section className="panel p-5">
+                  <h3>Opening soon</h3>
+                  <ul className="mt-2 space-y-2 text-[15px]">
+                    {big.res.heads.map((h, i) => (
+                      <li key={i} className="flex gap-3">
+                        <span className="tabular w-14 shrink-0 font-semibold text-muted">{new Date(`${h.date}T12:00`).toLocaleDateString("en-US", { month: "short", day: "numeric" })}</span>
+                        <span>{h.slug ? <Link href={`/companies/${h.slug}`} className="hover:text-accent">{h.text}</Link> : h.text}</span>
+                      </li>
+                    ))}
+                  </ul>
+                </section>
+              )}
+              {big.error && <div className="card p-4 text-bad">{big.error}</div>}
+              {big.loading && !big.res && <div className="space-y-4">{[0, 1, 2].map((i) => <div key={i} className="card h-56 animate-pulse" />)}</div>}
+              {big.res && (big.res.rows.length
+                ? <SplitList key="big" rows={big.res.rows} />
+                : <div className="panel p-8 text-center text-muted">No new student roles at big firms this week that fit your levels. Follow more companies in <Link className="link" href="/onboarding">your preferences</Link>.</div>)}
+              {big.res && big.res.total > big.res.rows.length && <p className="text-[15px] text-muted">Showing the newest {big.res.rows.length} of {big.res.total}. <Link href="/search?sort=newest" className="link">See all in search</Link></p>}
             </>
           )}
 

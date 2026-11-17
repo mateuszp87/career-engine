@@ -51,7 +51,7 @@ function read<T>(key: string, fallback: T): T {
   cache.set(key, { raw, val });
   return val;
 }
-export const SYNC_KEYS = ["ce.profile", "ce.apps", "ce.cal", "ce.contacts", "ce.conn", "ce.seen", "ce.inbox", "ce.goal", "ce.searches", "ce.digest", "ce.blocks"] as const;
+export const SYNC_KEYS = ["ce.profile", "ce.apps", "ce.cal", "ce.contacts", "ce.conn", "ce.seen", "ce.inbox", "ce.goal", "ce.searches", "ce.digest", "ce.blocks", "ce.resumetext"] as const;
 
 export function readRaw(key: string): unknown {
   try {
@@ -141,7 +141,8 @@ export const useContacts = () => useStored<Contact[]>("ce.contacts", []);
 export const useConnections = () => useStored<Connection[]>("ce.conn", []);
 export const useInbox = () => useStored<import("./inbox").InboxEvent[]>("ce.inbox", []);
 export const useSeen = () => useStored<string>("ce.seen", "");
-// The resume text itself stays on this device: it is not in SYNC_KEYS and never goes to the server
+// The resume text syncs to the student's account when signed in (only they can read it), so it's on every device.
+// Removing it removes the account copy too.
 export interface ResumeText { text: string; pages: number; name: string; on: string }
 export const useResumeText = () => useStored<ResumeText | null>("ce.resumetext", null);
 export const useGuide = () => useStored<{ hide?: boolean; app?: boolean }>("ce.guide", {});

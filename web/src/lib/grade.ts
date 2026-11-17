@@ -25,6 +25,7 @@ export interface Grade {
   findings: Finding[];
   wins: string[];
   checks: BulletCheck[];   // every bullet, checked on its own
+  order: string[];         // section headings in the order they appear
   stats: { bullets: number; withNumbers: number; words: number; pages: number; roles: number };
 }
 
@@ -119,6 +120,14 @@ export function gradeResume(text: string, data: ResumeData | null, pages = 0): G
     const repeats = [...first.entries()].filter(([, ls]) => ls.length >= 3);
     if (repeats.length) add("repeat", "bullets", Math.min(3, repeats.length * 1.5), `"${repeats.map(([v]) => v[0].toUpperCase() + v.slice(1)).join("\", \"")}" starts ${repeats[0][1].length}${repeats.length > 1 ? "+" : ""} bullets`, "The same opening word over and over makes different work look like the same work.", "Vary the verb to match what you actually did each time.", repeats.flatMap(([, ls]) => ls));
 
+    // Bullets per role: one bullet looks like filler, seven or more buries the best one
+    const perRole = new Map<string, string[]>();
+    for (const c of checks) if (c.role) perRole.set(c.role, [...(perRole.get(c.role) ?? []), c.text]);
+    const lone = [...perRole.entries()].filter(([, b]) => b.length === 1).map(([r]) => r);
+    const heavy = [...perRole.entries()].filter(([, b]) => b.length >= 7);
+    if (lone.length) add("lone", "bullets", Math.min(2, lone.length), `${lone.length} role${lone.length > 1 ? "s have" : " has"} a single bullet`, "One bullet reads like the role didn't matter. Two to four is the usual range for a student role.", "Add a second bullet with a different part of the job, or fold the role into another section.", lone);
+    if (heavy.length) add("heavy", "bullets", 2, `${heavy.map(([r]) => r.split(",")[0]).join(", ")} ${heavy.length > 1 ? "have" : "has"} ${heavy[0][1].length}+ bullets`, "Past five or six bullets a recruiter stops reading, and your best result may be the one they skip.", "Keep the four strongest and move the best one to the top.", heavy.flatMap(([, b]) => b.slice(5)));
+
     if (n < 6) add("thin", "bullets", 3, `Only ${n} bullet${n > 1 ? "s" : ""} on the page`, "There isn't enough here for a recruiter to judge. Most strong student resumes carry 10 to 16.", "Add bullets for class projects, clubs, part-time jobs and volunteering. They count.");
     else if (n < 10) add("thin", "bullets", 1, `${n} bullets is on the light side`, "Most strong student resumes carry 10 to 16 bullets across their roles.", "Add one more bullet to your two most relevant roles.");
   }
@@ -133,6 +142,28 @@ export function gradeResume(text: string, data: ResumeData | null, pages = 0): G
   if (!data?.gpa) add("no-gpa", "structure", 2, "No GPA listed", "Many student postings set a GPA floor, and a missing GPA is often read as a low one.", "If yours is 3.0 or higher, list it. If not, leave it off.");
   if (roles.length < 2) add("few-roles", "structure", 5, roles.length ? "Only one role with dates" : "No roles with dates", "One entry can't show a pattern. Recruiters look for two or three things you've stuck with.", "Add clubs, projects, part-time jobs or volunteering as their own entries with a title and dates.");
   else wins.push(`${roles.length} roles with titles and dates.`);
+
+  // Order: students lead with Education, and roles run newest first
+  const order = Object.keys(sec).filter((k) => k !== "top" && sec[k]?.length);
+  const year = new Date().getFullYear();
+  const student = !data?.gradYear || +data.gradYear >= year;
+  if (student && has.edu && has.exp && order.indexOf("education") > order.indexOf("experience"))
+    add("edu-order", "structure", 2, "Education sits below Experience", "For a student, school, major, graduation date and GPA are the first things a recruiter screens on. They should be at the top.", "Move Education to right under your name and contact line.");
+  const endOf = (d: string) => {
+    if (/present|current|now/i.test(d)) return 999999;
+    const m = d.match(/((?:jan|feb|mar|apr|may|jun|jul|aug|sep|oct|nov|dec)[a-z]*\.?\s+)?((?:19|20)\d\d)\s*$/i) ?? d.match(/(\d{1,2})\/((?:19|20)\d\d)\s*$/);
+    if (!m) return 0;
+    const mon = m[1] ? (/^\d/.test(m[1]) ? +m[1] : "janfebmaraprmayjunjulaugsepoctnovdec".indexOf(m[1].slice(0, 3).toLowerCase()) / 3 + 1) : 12;
+    return +m[2] * 100 + mon;
+  };
+  for (const secName of ["experience", "activities"] as const) {
+    const rs = roles.filter((r) => r.section === secName && r.dates).map((r) => ({ r, end: endOf(r.dates) })).filter((x) => x.end);
+    const out = rs.filter((x, i) => i > 0 && x.end > rs[i - 1].end + 1);
+    if (out.length) { add(`order-${secName}`, "structure", 3, `${secName === "experience" ? "Experience" : "Activities"} isn't newest first`, "Recruiters expect your most recent role at the top of each section and read it first. Out of order, your latest work gets skipped.", "Sort each section by end date, current roles first.", out.map((x) => x.r.line || `${x.r.title}, ${x.r.dates}`)); break; }
+  }
+  if (roles.length >= 2 && !/\b(led|lead|president|vice president|founder|co-?founded|founded|captain|chair|director|head of|organized|managed a team|mentored|treasurer|officer)\b/i.test(all))
+    add("leadership", "structure", 2, "No sign of leading anything", "For business, consulting and finance roles, recruiters look for at least one time you led people or a project.", "If you ran a club role, a project team or an event, make that visible in the title or the first bullet. Don't add it if it isn't true.");
+  else if (roles.length >= 2) wins.push("Shows you've led something, which recruiters look for.");
 
   // ---------- Consistency (20) ----------
   const styles = new Map<string, string>();
@@ -152,11 +183,19 @@ export function gradeResume(text: string, data: ResumeData | null, pages = 0): G
   add("filler", "polish", Math.min(4, fill.length * 2), `${fill.length} line${fill.length > 1 ? "s lean" : " leans"} on filler words`, "Words like \"hard-working\" and \"detail-oriented\" are on every resume, so they tell a recruiter nothing.", "Delete the adjective and show it with something you did.", fill);
   const ing = bullets.filter((b) => /^[A-Za-z]+ing\b/.test(b) && !WEAK.test(b));
   add("ing", "polish", Math.min(3, ing.length), `${ing.length} bullet${ing.length > 1 ? "s start" : " starts"} with an -ing word`, "\"Managing\" and \"Creating\" read softer than \"Managed\" and \"Created\", and they clash with your other bullets.", "Use past tense for past roles and plain present tense for a current one.", ing);
+  // Skills lists: soft skills say nothing there, and "Microsoft Office" is assumed
+  const skillLines = sec.skills ?? [];
+  const soft = skillLines.filter((l) => /\b(communication|teamwork|team player|leadership|problem[- ]solving|time management|critical thinking|interpersonal|work ethic|adaptab\w+|organized|organizational skills)\b/i.test(l));
+  add("soft-skills", "polish", Math.min(2, soft.length * 1.5), "Soft skills listed under Skills", "Anyone can type \"communication\" or \"leadership\". Recruiters skip them in a Skills list and look for them in your bullets instead.", "Keep Skills to tools, languages and methods. Show the soft skills through what you did.", soft);
+  const office = skillLines.filter((l) => /(microsoft|ms) office(?!\s*(suite\s*)?\()/i.test(l));
+  add("office", "polish", Math.min(1, office.length), "\"Microsoft Office\" without specifics", "Everyone has used Office. Recruiters want to know which tools and how far you can go with them.", "Name the tool and the level: \"Excel (pivot tables, VLOOKUP, financial models)\".", office);
+
   if (/references (available|upon request)/i.test(all)) add("refs", "polish", 2, "\"References available upon request\"", "It's assumed, and it uses a line you need.", "Delete the line.", lines.filter((l) => /references (available|upon request)/i.test(l)));
   if (/^\s*(objective|career objective)\b/im.test(all)) add("objective", "polish", 2, "An Objective section", "Objectives say what you want. The space is better spent on what you've done.", "Remove it. If you keep a summary, make it two lines of facts.", lines.filter((l) => /^(objective|career objective)\b/i.test(l)));
 
   const cats = CATS.map((c) => ({ ...c, score: Math.max(0, c.max - F.filter((f) => f.cat === c.id).reduce((s, f) => s + f.points, 0)) }));
   const score = cats.reduce((s, c) => s + c.score, 0);
   const label = score >= 90 ? "Ready to send" : score >= 78 ? "Strong" : score >= 62 ? "Getting there" : score >= 45 ? "Needs work" : "Rough draft";
-  return { score, label, cats, findings: F.sort((a, b) => b.points - a.points), wins, checks, stats: { bullets: n, withNumbers: withNum, words: wc, pages, roles: roles.length } };
+  const NAMES: Record<string, string> = { education: "Education", experience: "Experience", activities: "Activities and projects", skills: "Skills", other: "Other" };
+  return { score, label, cats, findings: F.sort((a, b) => b.points - a.points), wins, checks, order: order.map((k) => NAMES[k] ?? k), stats: { bullets: n, withNumbers: withNum, words: wc, pages, roles: roles.length } };
 }

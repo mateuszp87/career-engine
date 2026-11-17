@@ -24,6 +24,14 @@ assert.ok(f("periods"));
 assert.deepEqual(f("ing")?.lines, ["Presenting findings to the client board"]);
 assert.equal(f("no-gpa"), undefined);
 assert.equal(g.score, g.cats.reduce((s, c) => s + c.score, 0));
+assert.ok(f("order-experience"), "a current role listed under a role that ended should be flagged");
+assert.equal(f("edu-order"), undefined, "Education is already on top");
+assert.equal(f("leadership"), undefined, "Led 5 consultants counts as leading");
+assert.equal(f("lone"), undefined);
+const soft = gradeResume(R.replace("Excel, PowerPoint, SQL, Tableau", "Excel, SQL, Communication, Leadership, Microsoft Office"), d, 1);
+assert.ok(soft.findings.some((x) => x.id === "soft-skills") && soft.findings.some((x) => x.id === "office"));
+const eduLast = "Jordan Example\njordan@example.com | 555-010-2000\n\nEXPERIENCE\n\nTax Intern , Jun 2026 - Aug 2026\nPrepared 40 returns\nFiled 12 extensions\n\nEDUCATION\n\nUniversity of Oregon\nB.S. in Finance, Expected June 2027\n\nSKILLS\n\nExcel";
+assert.ok(gradeResume(eduLast, parseResume(eduLast, []), 1).findings.some((x) => x.id === "edu-order"));
 assert.ok(g.score > 55 && g.score < 85, `score ${g.score} should sit in the middle for a thin but clean resume`);
 
 // A resume with nothing wrong loses nothing for things it does right

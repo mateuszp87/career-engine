@@ -13,15 +13,18 @@ export default function Privacy() {
       <p>GradRise helps students find internships and entry-level jobs. This page says what we keep about you, why, and how to get it deleted. The short version: we keep as little as we can, we never sell it, and most of it never leaves your browser.</p>
 
       <h2>What stays in your browser</h2>
-      <p>Your resume is read inside your browser. The file and its text are not uploaded to our servers. Your profile, saved searches, and tracker are stored in your browser too, so GradRise works without an account.</p>
+      <p>Your resume file is read inside your browser and never uploaded. If you don&apos;t sign in, its text stays in your browser too. Your profile, saved searches, and tracker are stored in your browser too, so GradRise works without an account. Without an account we still count what you do in the app (pages and jobs opened, roles saved) under a random ID that isn&apos;t tied to your name or email.</p>
 
       <h2>What we store if you sign in</h2>
       <ul>
         <li>Your email address, so you can sign in and so we can send alerts you turn on.</li>
         <li>Your profile, saved searches, saved roles, and tracker, so they sync across your devices.</li>
+        <li>The text of your resume (not the file), so the grader and your fit scores work on every device. Only you can read it, and &quot;Remove my resume&quot; on the Resume page deletes it from your account.</li>
         <li>A private calendar link token, if you subscribe to your deadlines in a calendar app.</li>
+        <li>If you turn on notifications, the address your browser gives us for sending them to that device.</li>
+        <li>What you do in the app (which jobs you open, save, and apply to, and which days you visit), so we can see what&apos;s working and fix what isn&apos;t. It&apos;s never sold or shared with advertisers.</li>
       </ul>
-      <p>This is stored with Supabase, our database host. We do not store your resume file or its text.</p>
+      <p>This is stored with Supabase, our database host. We do not store your resume file.</p>
 
       <h2>Google and Microsoft account access</h2>
       <p>If you choose to connect Gmail, Google Calendar, Outlook, or Outlook Calendar, GradRise asks only for the access the feature needs. These connections run in your browser: your emails and calendar go from Google or Microsoft straight to your screen, not through our servers.</p>
