@@ -310,8 +310,13 @@ def _workday(api, page, cluster, board=""):
         raise TimeoutError("out of time this run; keeping its roles from last time")
     first = _wd_post(api, cluster, {"appliedFacets": {}, "limit": 20, "offset": 0, "searchText": ""})
     have = WD_KNOWN.get(board, set())
-    if not have or (board in WD_FULL_DUE and (first.get("total") or 0) <= WD_CAP):
+    total = first.get("total") or 0
+    if total <= WD_SMALL and (not have or board in WD_FULL_DUE):
         return _workday_all(api, page, cluster, first)
+    if not have or board in WD_FULL_DUE:
+        # A big board in full would be up to 100 requests. Search it for the student words instead: about a dozen
+        # requests, and every student role is in there, so those can still be marked closed when they come down.
+        return _workday_student(api, page, cluster, first)
     out, off, d = JobList(), 0, first
     while True:
         posts = d.get("jobPostings", [])
@@ -330,6 +335,45 @@ def _workday(api, page, cluster, board=""):
             break
         d = _wd_post(api, cluster, {"appliedFacets": {}, "limit": 20, "offset": off, "searchText": ""})
     out.partial = True  # only the newest postings, so nothing gets marked closed from this read
+    return out
+
+
+WD_SMALL = 200  # boards up to this size are read whole (10 requests at most)
+WD_SWEEP = ["intern", "internship", "analyst", "graduate", "new grad", "entry level", "early career", "campus",
+            "rotational", "trainee", "apprentice", "co-op"]
+
+
+def _workday_student(api, page, cluster, first):
+    out, seen, done = JobList(), set(), []
+
+    def take(d):
+        for p in d.get("jobPostings", []):
+            path = p.get("externalPath") or ""
+            jid = path.rstrip("/").split("/")[-1]
+            if jid and jid not in seen:
+                seen.add(jid)
+                j = job(jid, p.get("title"), p.get("locationsText"), page + path, _wd_posted(p.get("postedOn")))
+                j["detail"] = api + path
+                out.append(j)
+
+    take(first)  # the newest 20, whatever they are
+    for word in WD_SWEEP:
+        off, complete = 0, False
+        while off < 100:
+            if over_budget(-300):
+                raise TimeoutError("ran out of time mid-board; keeping its roles from last time")
+            d = _wd_post(api, cluster, {"appliedFacets": {}, "limit": 20, "offset": off, "searchText": word})
+            take(d)
+            off += 20
+            if not d.get("jobPostings") or off >= (d.get("total") or 0):
+                complete = True
+                break
+        if complete:
+            done.append(word)
+    out.partial = True
+    # Roles whose title has a word we read every result for, and that didn't come back, have closed
+    out.closes = re.compile(r"\b(" + "|".join(re.escape(w) for w in done) + r")\b", re.I) if done else None
+    out.sweep = True
     return out
 
 
@@ -768,7 +812,7 @@ def main():
         checked = {}
     checked = {k: v for k, v in checked.items() if isinstance(v, dict)}
     wd = sorted((i for i, f in enumerate(feeds) if f["ats"] == "Workday"), key=lambda i: checked.get(feeds[i]["board"], {}).get("c", ""))
-    full_before = (datetime.now(timezone.utc) - timedelta(days=3)).strftime("%Y-%m-%dT%H:%M")
+    full_before = (datetime.now(timezone.utc) - timedelta(days=4)).strftime("%Y-%m-%dT%H:%M")
     for f in feeds:
         if f["ats"] == "Sitemap":
             SITEMAP_KNOWN[f["board"]] = {known[k]["job_id"]: known[k] for k in by_feed.get(f"Sitemap:{f['board']}:", ()) if not known[k]["closed_on"]}
@@ -777,7 +821,7 @@ def main():
         prefix = f"Workday:{b}:"
         WD_KNOWN[b] = {known[k]["job_id"] for k in by_feed.get(prefix, ()) if not known[k]["closed_on"]}
         if b not in checked:  # first time: spread the full reads over the next three days instead of all at once
-            first_full = datetime.now(timezone.utc) - timedelta(hours=sum(map(ord, b)) % 72)
+            first_full = datetime.now(timezone.utc) - timedelta(hours=sum(map(ord, b)) % 96)
             checked[b] = {"f": first_full.strftime("%Y-%m-%dT%H:%M")}
         if checked[b].get("f", "") < full_before:
             WD_FULL_DUE.add(b)
@@ -817,12 +861,12 @@ def main():
         if results[i] and results[i][1] is not None:
             c = checked.setdefault(feeds[i]["board"], {})
             c["c"] = stamp
-            if not getattr(results[i][1], "partial", False):
+            if not getattr(results[i][1], "partial", False) or getattr(results[i][1], "sweep", False):
                 c["f"] = stamp
     with open(seen_path, "w", encoding="utf-8") as fh:
         json.dump(checked, fh, separators=(",", ":"), sort_keys=True)
     ok_wd = sum(1 for i in wd if results[i] and results[i][1] is not None)
-    full_wd = sum(1 for i in wd if results[i] and results[i][1] is not None and not getattr(results[i][1], "partial", False))
+    full_wd = sum(1 for i in wd if results[i] and results[i][1] is not None and (not getattr(results[i][1], "partial", False) or getattr(results[i][1], "sweep", False)))
     print(f"Workday: {ok_wd} of {len(wd)} boards checked this run ({full_wd} read in full); the rest go first next run", flush=True)
     print(f"fetched {len(feeds)} feeds in {round((time.time() - START) / 60)} min", flush=True)
     # Second chance for anything that failed (mostly sites that said "slow down"): wait, then go gently
@@ -902,6 +946,13 @@ def main():
                 row.update(title=j["title"], location=j["location"], department=j["department"],
                            level=lvl, url=j["url"], closes=j.get("closes", row.get("closes") or ""))
         partial = getattr(jobs, "partial", False)
+        closes = getattr(jobs, "closes", None)
+        if partial and closes:  # a student-word sweep: close only the student roles it would have found
+            for key in by_feed.get(prefix, ()):
+                row = known[key]
+                if not row["closed_on"] and key not in live and closes.search(row["title"] or ""):
+                    row["closed_on"] = today
+                    closed += 1
         if not partial:  # a board that only shows some postings can't tell us what closed
             alive = getattr(jobs, "alive", None)  # sitemaps: still listed, just not opened yet this run
             for key in by_feed.get(prefix, ()):
