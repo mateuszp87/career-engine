@@ -3,6 +3,7 @@
 // The rule that keeps it honest: paths come from YOUR titles and YOUR bullets, never from company names,
 // clients, or industries you happened to work near. "Ops intern at a firm with a construction client"
 // says Operations, not Construction. Paths found only in bullets are "maybe", never added on their own.
+import { pageText } from "./pdflines";
 import SKILLS from "./skills.json";
 import type { Path } from "./types";
 
@@ -19,7 +20,7 @@ export interface ResumeData {
 }
 
 const MON = "(?:jan|feb|mar|apr|may|jun|jul|aug|sep|sept|oct|nov|dec)[a-z]*\\.?";
-export const DATE_RANGE = new RegExp(`((?:${MON}\\s+)?(?:19|20)\\d\\d|(?:summer|fall|spring|winter)\\s+(?:19|20)\\d\\d)\\s*(?:-|–|—|to)\\s*((?:${MON}\\s+)?(?:19|20)\\d\\d|present|current|now)|\\b(?:summer|fall|spring|winter)\\s+(?:19|20)\\d\\d\\b`, "i");
+export const DATE_RANGE = new RegExp(`((?:${MON}\\s+)?(?:19|20)\\d\\d|\\d{1,2}/(?:19|20)\\d\\d|(?:summer|fall|spring|winter)\\s+(?:19|20)\\d\\d)\\s*(?:-|–|—|to)\\s*((?:${MON}\\s+)?(?:19|20)\\d\\d|\\d{1,2}/(?:19|20)\\d\\d|present|current|now)|\\b(?:summer|fall|spring|winter)\\s+(?:19|20)\\d\\d\\b`, "i");
 const TITLE_WORDS = /\b(intern(ship)?|analyst|associate|consultant|manager|assistant|representative|coordinator|director|president|vice president|founder|co-?founder|lead|specialist|engineer|developer|researcher|fellow|officer|chair|treasurer|secretary|member|tutor|ambassador|advisor|strategist|trader|accountant|auditor|scholar|captain|editor|organizer)\b/i;
 export const HEADER = /^(education|(work |professional |relevant )?experience|employment|leadership|activities|involvement|extracurricular|projects?|skills|technical skills|interests|additional|awards|honors|certifications|languages|volunteer)\b/i;
 const LOCATION = /^(remote|hybrid|[a-z .'-]+,\s*[a-z]{2}\b|[a-z .'-]+,\s*(usa|united states|canada|uk))$/i;
@@ -176,19 +177,12 @@ export async function pdfRead(file: File): Promise<{ text: string; pages: number
   const doc = await pdfjs.getDocument({ data: new Uint8Array(await file.arrayBuffer()) }).promise;
   const pages: string[] = [];
   for (let i = 1; i <= doc.numPages; i++) {
-    const c = await (await doc.getPage(i)).getTextContent();
-    let lastY: number | null = null;
-    let line = "";
-    const out: string[] = [];
-    for (const it of c.items as { str: string; transform: number[]; hasEOL?: boolean }[]) {
-      const y = Math.round(it.transform[5]);
-      if (lastY !== null && Math.abs(y - lastY) > 2) { out.push(line); line = ""; }
-      line += (line && !line.endsWith(" ") ? " " : "") + it.str;
-      lastY = y;
-      if (it.hasEOL) { out.push(line); line = ""; lastY = null; }
-    }
-    if (line) out.push(line);
-    pages.push(out.join("\n"));
+    const page = await doc.getPage(i);
+    const c = await page.getTextContent();
+    const items = (c.items as { str: string; transform: number[]; width: number; height: number }[])
+      .filter((it) => typeof it.str === "string" && it.str.length)
+      .map((it) => ({ str: it.str, x: it.transform[4], y: it.transform[5], w: it.width, h: it.height || Math.abs(it.transform[3]) || 10 }));
+    pages.push(pageText(items, page.view[2] - page.view[0]));
   }
   return { text: pages.join("\n"), pages: doc.numPages };
 }

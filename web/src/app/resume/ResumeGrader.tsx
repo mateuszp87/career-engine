@@ -3,6 +3,7 @@
 // The file is read in the browser and the text stays on this device.
 import Link from "next/link";
 import { useMemo, useState } from "react";
+import BulletCheckList from "@/components/BulletCheck";
 import PageHeader, { Icon, type IconName } from "@/components/PageHeader";
 import { gradeResume, type Cat, type Finding } from "@/lib/grade";
 import { report } from "@/lib/report";
@@ -167,6 +168,8 @@ export default function ResumeGrader({ paths }: { paths: Path[] }) {
                 </div>
               ))}
             </section>
+
+            {grade.checks.length > 0 && <BulletCheckList checks={grade.checks} />}
 
             {grade.findings.length > 0 && (
               <section className="panel overflow-hidden">

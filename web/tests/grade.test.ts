@@ -30,7 +30,39 @@ assert.ok(g.score > 55 && g.score < 85, `score ${g.score} should sit in the midd
 const clean = R.replace("Responsible for organizing client documents", "Organized documents for 40 clients").replace("Worked on research memos for partners", "Wrote 6 research memos for 2 partners")
   .replace("September 2025", "Sep 2025").replace("credit union.", "credit union").replace("Presenting findings to the client board", "Presented findings to a 7-person client board");
 const g2 = gradeResume(clean, parseResume(clean, []), 1);
-assert.ok(g2.score > g.score + 15, `fixing the flagged lines should raise the score (${g.score} -> ${g2.score})`);
+assert.ok(g2.score >= g.score + 12, `fixing the flagged lines should raise the score (${g.score} -> ${g2.score})`);
 assert.equal(g2.findings.filter((x) => ["weak", "dates", "periods", "ing", "numbers"].includes(x.id)).length, 0);
 
-console.log(`grader ok: ${g.score} -> ${g2.score} after fixes`);
+// Bullet by bullet: the X-Y-Z parts and a fill-in shape in the student's own words
+import { checkBullet } from "../src/lib/bullets";
+const b1 = checkBullet("Responsible for updating pitch books for senior bankers", "", false);
+assert.equal(b1.strength, "weak");
+assert.ok(b1.shape.startsWith("Updated pitch books for senior bankers"), b1.shape);
+assert.ok(b1.shape.includes("[what came of it]"));
+const b2 = checkBullet("Grew membership from 30 to 85 by launching a weekly stock pitch competition");
+assert.equal(b2.strength, "strong");
+assert.deepEqual(b2.has, { action: true, how: true, result: true, number: true });
+assert.equal(checkBullet("Helping plan events for 200 attendees").shape.split(",")[0], "Planned events for 200 attendees");
+assert.equal(checkBullet("Processed ticket sales").has.how, false, "a job function is not a how");
+
+// Real PDF layouts: one column with dates on the right, a two-column sidebar template, a Word-style table
+(async () => {
+  const { readPdf } = await import("./readpdf");
+  const want: Record<string, { roles: string[]; school: string; grad: string; gpa: string; bullets: number }> = {
+    "single-column": { roles: ["Investment Banking Summer Analyst", "Project Lead", "Vice President"], school: "University of Oregon", grad: "2027", gpa: "3.62", bullets: 7 },
+    "two-column": { roles: ["Marketing Analyst Intern", "Peer Tutor"], school: "University of Washington", grad: "2026", gpa: "3.4", bullets: 5 },
+    "table-layout": { roles: ["Audit Intern", "Ticket Office Associate"], school: "University of Oregon", grad: "2026", gpa: "3.8", bullets: 4 },
+  };
+  for (const [f, w] of Object.entries(want)) {
+    const r = await readPdf(`${__dirname}/resumes/${f}.pdf`);
+    const d = parseResume(r.text, []);
+    assert.deepEqual(d.roles.map((x) => x.title), w.roles, `${f}: roles`);
+    assert.equal(d.school, w.school, `${f}: school`);
+    assert.equal(d.gradYear, w.grad, `${f}: grad year`);
+    assert.equal(d.gpa, w.gpa, `${f}: gpa`);
+    const gr = gradeResume(r.text, d, r.pages);
+    assert.equal(gr.checks.length, w.bullets, `${f}: bullets found`);
+    assert.ok(gr.checks.every((c) => c.role), `${f}: every bullet sits under a role`);
+  }
+  console.log(`grader ok: ${g.score} -> ${g2.score} after fixes; 3 PDF layouts read correctly`);
+})();

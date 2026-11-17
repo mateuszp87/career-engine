@@ -1,6 +1,7 @@
 // Resume grader. Fixed rules, runs in the browser, and every point taken off names the exact line it came from.
 // It grades and points. It never rewrites: the words on a resume should be the student's own.
-import { bulletsOf, clean, sections, type ResumeData } from "./resume";
+import { checkBullet, type BulletCheck } from "./bullets";
+import { bulletsOf, clean, DATE_RANGE, sections, type ResumeData } from "./resume";
 
 export type Cat = "reads" | "bullets" | "structure" | "polish";
 export const CATS: { id: Cat; label: string; max: number; about: string }[] = [
@@ -23,6 +24,7 @@ export interface Grade {
   cats: { id: Cat; label: string; max: number; score: number; about: string }[];
   findings: Finding[];
   wins: string[];
+  checks: BulletCheck[];   // every bullet, checked on its own
   stats: { bullets: number; withNumbers: number; words: number; pages: number; roles: number };
 }
 
@@ -76,6 +78,20 @@ export function gradeResume(text: string, data: ResumeData | null, pages = 0): G
   if (garbled.length) add("garbled", "reads", 2, "Some text doesn't read as text", "These lines came out scrambled when read by a machine. Letter-spaced headings, icons and unusual fonts cause it.", "Use a standard font, remove letter spacing and icons, then check again.", garbled);
 
   // ---------- Bullet strength (35) ----------
+  // Each bullet against the X-Y-Z shape, tagged with the role it sits under
+  const checks: BulletCheck[] = [];
+  {
+    let role = "", current = true;
+    const roleAt = new Map(roles.map((r) => [r.line, r]));
+    for (const l of lines) {
+      const d = !/^(•|-\s)/.test(l) ? l.match(DATE_RANGE)?.[0] : undefined;
+      const r = roleAt.get(l) ?? roles.find((x) => x.line && l.includes(x.line.slice(0, 30))) ?? (d ? roles.find((x) => x.dates && (x.dates === d || x.dates.includes(d) || d.includes(x.dates))) : undefined);
+      if (r && !/^(•|-\s)/.test(l)) { role = [r.title, r.company].filter(Boolean).join(", "); current = /present|current|now/i.test(r.dates); continue; }
+      const b = l.replace(/^(•|-|–|\*)\s*/, "");
+      if (bullets.includes(b)) checks.push(checkBullet(b, role, current));
+    }
+    for (const b of bullets) if (!checks.some((c) => c.text === b.trim().replace(/\.$/, ""))) checks.push(checkBullet(b, "", true));
+  }
   let withNum = 0;
   if (!n) {
     add("no-bullets", "bullets", 35, "No bullet points found", "Recruiters skim. Paragraphs get skipped, and bullets are where your results go.", "Under each role, list what you did as bullets: one line each, starting with what you did and ending with the result.");
@@ -83,11 +99,15 @@ export function gradeResume(text: string, data: ResumeData | null, pages = 0): G
     const noNum = bullets.filter((b) => !NUMBER.test(b));
     withNum = n - noNum.length;
     const share = withNum / n;
-    add("numbers", "bullets", 14 * (1 - Math.min(1, share / 0.5)), `${noNum.length} of ${n} bullets have no number`, "A number is proof. \"Built a model\" is a claim; \"cut quote time 30% for 12 analysts\" is a result. Aim for a number in at least half your bullets.", "For each line, add how many, how much, how often, or how fast. Team size, dollars, percent, hours saved and number of clients all count.", noNum);
+    add("numbers", "bullets", 10 * (1 - Math.min(1, share / 0.5)), `${noNum.length} of ${n} bullets have no number`, "A number is proof. \"Built a model\" is a claim; \"cut quote time 30% for 12 analysts\" is a result. Aim for a number in at least half your bullets.", "For each line, add how many, how much, how often, or how fast. Team size, dollars, percent, hours saved and number of clients all count.", noNum);
     if (share >= 0.5) wins.push(`${withNum} of ${n} bullets have a number in them.`);
 
+    const noResult = checks.filter((c) => c.has.action && !c.has.result).map((c) => c.text);
+    add("results", "bullets", Math.min(8, Math.round((noResult.length / n) * 12)), `${noResult.length} bullet${noResult.length > 1 ? "s say" : " says"} what you did but not what came of it`, "Google's recruiters ask for the X-Y-Z shape: accomplished X, as measured by Y, by doing Z. A task with no outcome reads like a job description. The outcome is what a recruiter remembers.", "End each with what changed because of you: time saved, money made, people reached, a decision made. See the bullet-by-bullet check below for the shape to fill in.", noResult);
+    if (n && noResult.length <= n * 0.25) wins.push("Most of your bullets show what came of your work, not just the task.");
+
     const weak = bullets.filter((b) => WEAK.test(b));
-    add("weak", "bullets", Math.min(9, weak.length * 3), `${weak.length} bullet${weak.length > 1 ? "s" : ""} open${weak.length > 1 ? "" : "s"} weak`, "Openers like \"Responsible for\", \"Helped\" and \"Assisted with\" describe a job, not what you did. Recruiters read the first two words of each bullet.", "Start with the action you took: built, led, analyzed, sold, wrote, cut, launched.", weak);
+    add("weak", "bullets", Math.min(7, weak.length * 2.5), `${weak.length} bullet${weak.length > 1 ? "s" : ""} open${weak.length > 1 ? "" : "s"} weak`, "Openers like \"Responsible for\", \"Helped\" and \"Assisted with\" describe a job, not what you did. Recruiters read the first two words of each bullet.", "Start with the action you took: built, led, analyzed, sold, wrote, cut, launched.", weak);
     if (!weak.length) wins.push("Every bullet opens with what you did, not \"Responsible for\" or \"Helped\".");
 
     const long = bullets.filter((b) => words(b).length > 34), short = bullets.filter((b) => words(b).length < 6);
@@ -97,7 +117,7 @@ export function gradeResume(text: string, data: ResumeData | null, pages = 0): G
     const first = new Map<string, string[]>();
     for (const b of bullets) { const v = words(b)[0].toLowerCase().replace(/[^a-z]/g, ""); if (v.length > 2) first.set(v, [...(first.get(v) ?? []), b]); }
     const repeats = [...first.entries()].filter(([, ls]) => ls.length >= 3);
-    if (repeats.length) add("repeat", "bullets", Math.min(4, repeats.length * 2), `"${repeats.map(([v]) => v[0].toUpperCase() + v.slice(1)).join("\", \"")}" starts ${repeats[0][1].length}${repeats.length > 1 ? "+" : ""} bullets`, "The same opening word over and over makes different work look like the same work.", "Vary the verb to match what you actually did each time.", repeats.flatMap(([, ls]) => ls));
+    if (repeats.length) add("repeat", "bullets", Math.min(3, repeats.length * 1.5), `"${repeats.map(([v]) => v[0].toUpperCase() + v.slice(1)).join("\", \"")}" starts ${repeats[0][1].length}${repeats.length > 1 ? "+" : ""} bullets`, "The same opening word over and over makes different work look like the same work.", "Vary the verb to match what you actually did each time.", repeats.flatMap(([, ls]) => ls));
 
     if (n < 6) add("thin", "bullets", 3, `Only ${n} bullet${n > 1 ? "s" : ""} on the page`, "There isn't enough here for a recruiter to judge. Most strong student resumes carry 10 to 16.", "Add bullets for class projects, clubs, part-time jobs and volunteering. They count.");
     else if (n < 10) add("thin", "bullets", 1, `${n} bullets is on the light side`, "Most strong student resumes carry 10 to 16 bullets across their roles.", "Add one more bullet to your two most relevant roles.");
@@ -116,7 +136,7 @@ export function gradeResume(text: string, data: ResumeData | null, pages = 0): G
 
   // ---------- Consistency (20) ----------
   const styles = new Map<string, string>();
-  for (const r of roles) if (r.dates) { const s = dateStyle(r.line); if (!styles.has(s)) styles.set(s, r.line.match(/\b\d{1,2}\/\d{2,4}\s*[-–—]\s*[\w/]+/)?.[0] ?? r.dates); }
+  for (const r of roles) if (r.dates) { const s = dateStyle(r.dates); if (!styles.has(s)) styles.set(s, r.line.match(/\b\d{1,2}\/\d{2,4}\s*[-–—]\s*[\w/]+/)?.[0] ?? r.dates); }
   if (styles.size > 1) add("dates", "polish", 6, `Dates are written ${styles.size} different ways`, "Mixed date formats are the most common sign of a resume put together in a hurry. Software can also misread them.", `Pick one style and use it everywhere. You use: ${[...styles.keys()].join(", ")}.`, [...styles.values()]);
   else if (roles.length > 1) wins.push("Dates are written the same way throughout.");
   if (n >= 4) {
@@ -138,5 +158,5 @@ export function gradeResume(text: string, data: ResumeData | null, pages = 0): G
   const cats = CATS.map((c) => ({ ...c, score: Math.max(0, c.max - F.filter((f) => f.cat === c.id).reduce((s, f) => s + f.points, 0)) }));
   const score = cats.reduce((s, c) => s + c.score, 0);
   const label = score >= 90 ? "Ready to send" : score >= 78 ? "Strong" : score >= 62 ? "Getting there" : score >= 45 ? "Needs work" : "Rough draft";
-  return { score, label, cats, findings: F.sort((a, b) => b.points - a.points), wins, stats: { bullets: n, withNumbers: withNum, words: wc, pages, roles: roles.length } };
+  return { score, label, cats, findings: F.sort((a, b) => b.points - a.points), wins, checks, stats: { bullets: n, withNumbers: withNum, words: wc, pages, roles: roles.length } };
 }
