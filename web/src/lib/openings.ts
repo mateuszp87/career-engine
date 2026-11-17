@@ -29,7 +29,7 @@ export function headsUp(profile: Profile | null, companies: Record<string, Compa
   const out: Heads[] = [];
   for (const c of Object.values(companies)) {
     const mine = follow.has(c.name.toLowerCase());
-    const onPath = c.size === "Large" && c.paths.some((p) => profile.paths.includes(p));
+    const onPath = !!c.known && c.paths.some((p) => profile.paths.includes(p));
     if (!c.openings || (!mine && !onPath)) continue;
     for (const lvl of levels) {
       const o = c.openings[lvl as "intern" | "new_grad"];

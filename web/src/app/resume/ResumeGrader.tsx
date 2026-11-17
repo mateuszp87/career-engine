@@ -150,7 +150,7 @@ export default function ResumeGrader({ paths, pathSkills }: { paths: Path[]; pat
           <section className="panel p-6">
             <h2>What it checks</h2>
             <ul className="mt-4 space-y-4">
-              {([["Reads cleanly", "Whether hiring software and a skimming recruiter can find your sections, dates and contact details."], ["Bullets", "Each bullet against Google's X-Y-Z formula: what you did, how, what came of it, and a number."], ["Structure", "One page, Education on top, newest roles first, graduation date, GPA, and a sign you've led something."], ["Consistency", "Date formats, punctuation, pronouns, filler words and a clean Skills list."], ["Fit to your paths", "The skills postings in your career paths ask for most, and which ones your resume shows."]] as [string, string][]).map(([t, d]) => (
+              {([["Reads cleanly", "Whether hiring software and a skimming recruiter can find your sections, dates and contact details."], ["Bullets", "Each bullet checked for what you did, how you did it, and the outcome, with a number to prove it."], ["Structure", "One page, Education on top, newest roles first, graduation date, GPA, and a sign you've led something."], ["Consistency", "Date formats, punctuation, pronouns, filler words and a clean Skills list."], ["Fit to your paths", "The skills postings in your career paths ask for most, and which ones your resume shows."]] as [string, string][]).map(([t, d]) => (
                 <li key={t}><div className="text-[16.5px] font-bold">{t}</div><p className="text-[15px] text-muted">{d}</p></li>
               ))}
             </ul>

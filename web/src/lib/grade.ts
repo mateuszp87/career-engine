@@ -79,7 +79,7 @@ export function gradeResume(text: string, data: ResumeData | null, pages = 0): G
   if (garbled.length) add("garbled", "reads", 2, "Some text doesn't read as text", "These lines came out scrambled when read by a machine. Letter-spaced headings, icons and unusual fonts cause it.", "Use a standard font, remove letter spacing and icons, then check again.", garbled);
 
   // ---------- Bullet strength (35) ----------
-  // Each bullet against the X-Y-Z shape, tagged with the role it sits under
+  // Each bullet against What / How / Outcome, tagged with the role it sits under
   const checks: BulletCheck[] = [];
   {
     let role = "", current = true;
@@ -104,7 +104,7 @@ export function gradeResume(text: string, data: ResumeData | null, pages = 0): G
     if (share >= 0.5) wins.push(`${withNum} of ${n} bullets have a number in them.`);
 
     const noResult = checks.filter((c) => c.has.action && !c.has.result).map((c) => c.text);
-    add("results", "bullets", Math.min(8, Math.round((noResult.length / n) * 12)), `${noResult.length} bullet${noResult.length > 1 ? "s say" : " says"} what you did but not what came of it`, "Google's recruiters ask for the X-Y-Z shape: accomplished X, as measured by Y, by doing Z. A task with no outcome reads like a job description. The outcome is what a recruiter remembers.", "End each with what changed because of you: time saved, money made, people reached, a decision made. See the bullet-by-bullet check below for the shape to fill in.", noResult);
+    add("results", "bullets", Math.min(8, Math.round((noResult.length / n) * 12)), `${noResult.length} bullet${noResult.length > 1 ? "s have" : " has"} no outcome`, "A strong bullet is what you did, how, and the outcome. A task with no outcome reads like a job description, and the outcome is what a recruiter remembers.", "End each with what changed because of you: time saved, money made, people reached, a decision made. The Bullets tab has a shape to fill in for each one.", noResult);
     if (n && noResult.length <= n * 0.25) wins.push("Most of your bullets show what came of your work, not just the task.");
 
     const weak = bullets.filter((b) => WEAK.test(b));

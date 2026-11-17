@@ -142,7 +142,7 @@ async function main() {
       const shown = new Set(fresh.map((j) => j.id));
       const big = monday && profile ? jobs
         .filter((j) => j.level && j.firstSeen > addDays(todayPT, -7) && j.freshness !== "repost" && !shown.has(j.id) && !savedIds.has(j.id)
-          && (j.size === "Large" || follow.has(j.company.toLowerCase())) && passes(j, filters, ctx, new Date()))
+          && (companies[j.companySlug]?.known || follow.has(j.company.toLowerCase())) && passes(j, filters, ctx, new Date()))
         .map((j) => score(j, ctx)).sort((a, b) => b.fit - a.fit).slice(0, 6) : [];
       const heads = monday ? headsUp(profile, companies, seasons, (id) => names[id] ?? id, new Date(`${todayPT}T12:00:00Z`)).slice(0, 6) : [];
 

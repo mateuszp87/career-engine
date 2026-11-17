@@ -191,6 +191,19 @@ def main():
         if sl in companies:
             months = sorted({m for m, _ in cnt})
             companies[sl]["timeline"] = [[m, cnt[(m, "intern")], cnt[(m, "new_grad")], cnt[(m, "entry")]] for m in months]
+    # Widely known firms students apply to (data/known_firms.csv, hand-kept): they make up the Big firms tab
+    squash = lambda x: re.sub(r"[^a-z0-9]", "", x.lower().replace("&", "and"))
+    known_by = {}
+    for r in load("known_firms.csv"):
+        for n in [r["name"], *[a for a in (r.get("aliases") or "").split("|") if a]]:
+            known_by.setdefault(squash(n), r["group"])
+    matched = 0
+    for c in companies.values():
+        g = known_by.get(squash(c["name"])) or known_by.get(squash(c["slug"]))
+        if g:
+            c["known"] = g
+            matched += 1
+    print(f"{matched} companies matched the known-firms list")
     # When each company usually opens its intern and new-grad roles, from past seasons
     opens = openings.build(history, {k: t["level"] for k, t in tags.items()}, slug, DATA,
                            datetime.date.fromisoformat(data_day) if data_day else datetime.date.today())

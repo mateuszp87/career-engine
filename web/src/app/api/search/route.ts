@@ -59,11 +59,12 @@ export async function POST(req: Request) {
 
   let rows: Scored[] = [];
   const follow = new Set((profile?.companies ?? []).map((c) => c.toLowerCase()));
+  const coMap = companies();
   const bigSince = new Date(today.getTime() - (body.days ?? 7) * 86400000).toISOString().slice(0, 10);
   for (const j of jobs()) {
     if (body.company && j.companySlug !== body.company) continue;
     if (body.bigFirms && (!j.level || j.freshness === "repost" || (j.firstPosted || j.posted || j.firstSeen) < bigSince
-      || !(j.size === "Large" || follow.has(j.company.toLowerCase())))) continue;
+      || !(coMap[j.companySlug]?.known || follow.has(j.company.toLowerCase())))) continue;
     if (body.path && !j.paths.includes(body.path)) continue;
     if (!passes(j, f, ctx, today)) continue;
     if (parsed?.companies.length && !parsed.companies.includes(j.company)) continue;

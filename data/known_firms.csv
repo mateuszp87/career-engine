@@ -1,0 +1,343 @@
+group,name,aliases
+Consulting (MBB),McKinsey & Company,McKinsey
+Consulting (MBB),Boston Consulting Group,BCG
+Consulting (MBB),Bain & Company,Bain
+Big 4,Deloitte,
+Big 4,PwC,PricewaterhouseCoopers
+Big 4,EY,Ernst & Young
+Big 4,KPMG,
+Consulting,Accenture,Accenture Federal Services
+Consulting,Oliver Wyman,
+Consulting,Kearney,A.T. Kearney
+Consulting,Strategy&,
+Consulting,L.E.K. Consulting,LEK Consulting
+Consulting,Roland Berger,
+Consulting,Booz Allen Hamilton,
+Consulting,Guidehouse,
+Consulting,Huron Consulting,Huron
+Consulting,Alvarez & Marsal,
+Consulting,FTI Consulting,
+Consulting,Charles River Associates,
+Consulting,Cornerstone Research,
+Consulting,Analysis Group,
+Consulting,Bates White,
+Consulting,Capco,
+Consulting,Slalom,
+Consulting,Mercer,
+Consulting,Grant Thornton,
+Consulting,RSM,
+Consulting,BDO,
+Consulting,Baker Tilly,
+Consulting,Protiviti,
+Consulting,West Monroe,
+Consulting,ZS Associates,ZS
+Consulting,Simon-Kucher,Simon Kucher
+Consulting,IBM Consulting,IBM
+Consulting,Gartner,
+Investment banking,Goldman Sachs,
+Investment banking,JPMorgan Chase,J.P. Morgan|JP Morgan|JPMorganChase
+Investment banking,Morgan Stanley,
+Investment banking,Bank of America,BofA Securities
+Investment banking,Citi,Citigroup|Citibank
+Investment banking,Barclays,
+Investment banking,Deutsche Bank,
+Investment banking,UBS,
+Investment banking,Wells Fargo,
+Investment banking,RBC Capital Markets,RBC
+Investment banking,BMO Capital Markets,BMO
+Investment banking,Jefferies,
+Investment banking,Evercore,
+Investment banking,Lazard,
+Investment banking,Centerview Partners,Centerview
+Investment banking,PJT Partners,PJT
+Investment banking,Moelis & Company,Moelis
+Investment banking,Perella Weinberg Partners,Perella Weinberg
+Investment banking,Guggenheim Securities,Guggenheim
+Investment banking,Qatalyst Partners,Qatalyst
+Investment banking,Houlihan Lokey,
+Investment banking,William Blair,
+Investment banking,Lincoln International,
+Investment banking,Piper Sandler,
+Investment banking,Raymond James,
+Investment banking,Baird,
+Investment banking,Harris Williams,
+Investment banking,Stifel,
+Investment banking,Mizuho,
+Investment banking,MUFG,Mufgub
+Investment banking,Santander,
+Investment banking,BNP Paribas,
+Investment banking,HSBC,
+Investment banking,Nomura,
+Investment banking,Truist,
+Investment banking,PNC,
+Investment banking,Capital One,
+Investment banking,US Bank,U.S. Bank
+Asset management,BlackRock,
+Asset management,Vanguard,
+Asset management,Fidelity,Fidelity Investments
+Asset management,State Street,
+Asset management,PIMCO,
+Asset management,Capital Group,
+Asset management,T. Rowe Price,
+Asset management,Wellington Management,
+Asset management,Northern Trust,Ntrs
+Asset management,Charles Schwab,Schwab
+Asset management,Franklin Templeton,
+Asset management,Invesco,
+Asset management,Nuveen,
+Asset management,Northwestern Mutual,
+Asset management,Edward Jones,
+Asset management,BNY,BNY Mellon
+Private equity,Blackstone,
+Private equity,KKR,
+Private equity,Apollo Global,Apollo
+Private equity,Carlyle,
+Private equity,TPG,
+Private equity,Bain Capital,
+Private equity,Warburg Pincus,
+Private equity,Thoma Bravo,
+Private equity,Vista Equity Partners,
+Private equity,Ares Management,Ares
+Private equity,General Atlantic,
+Private equity,Silver Lake,
+Private equity,HPS Investment Partners,
+Venture capital,Sequoia Capital,
+Venture capital,Andreessen Horowitz,a16z
+Venture capital,Accel,
+Venture capital,Lightspeed,
+Venture capital,Index Ventures,
+Venture capital,Bessemer Venture Partners,
+Venture capital,ICONIQ,
+Venture capital,Insight Partners,
+Venture capital,General Catalyst,
+Trading and hedge funds,Citadel,Citadel Securities
+Trading and hedge funds,Jane Street,
+Trading and hedge funds,Two Sigma,
+Trading and hedge funds,D. E. Shaw,DE Shaw
+Trading and hedge funds,Hudson River Trading,
+Trading and hedge funds,Jump Trading,
+Trading and hedge funds,Optiver,
+Trading and hedge funds,IMC Trading,IMC
+Trading and hedge funds,SIG,Susquehanna
+Trading and hedge funds,Point72,
+Trading and hedge funds,Millennium,
+Trading and hedge funds,Bridgewater,
+Trading and hedge funds,AQR,
+Trading and hedge funds,Tower Research,
+Trading and hedge funds,Virtu Financial,
+Trading and hedge funds,DRW,
+Trading and hedge funds,Five Rings,
+Trading and hedge funds,Coatue,
+Exchanges and data,CME Group,
+Exchanges and data,Nasdaq,
+Exchanges and data,Cboe,
+Exchanges and data,Intercontinental Exchange,ICE
+Exchanges and data,S&P Global,
+Exchanges and data,Moody's,
+Exchanges and data,Bloomberg,
+Exchanges and data,FactSet,
+Exchanges and data,MSCI,
+Payments and fintech,Visa,
+Payments and fintech,Mastercard,Mastercard (Campus)
+Payments and fintech,American Express,
+Payments and fintech,PayPal,
+Payments and fintech,Stripe,
+Payments and fintech,Block,Square
+Payments and fintech,Ramp,
+Payments and fintech,Brex,
+Payments and fintech,Plaid,
+Payments and fintech,Robinhood,
+Payments and fintech,SoFi,
+Payments and fintech,Chime,
+Payments and fintech,Affirm,
+Payments and fintech,Adyen,
+Payments and fintech,Wise,
+Payments and fintech,Nubank,
+Payments and fintech,Toast,
+Crypto,Coinbase,
+Crypto,Kraken,
+Crypto,Circle,
+Crypto,Ripple,
+Crypto,Crypto.com,
+Crypto,Gemini,
+Crypto,Galaxy Digital,Galaxy
+Crypto,Paradigm,
+Crypto,Chainalysis,
+Crypto,Kalshi,
+Crypto,Polymarket,
+Crypto,OKX,
+Big Tech,Google,Alphabet
+Big Tech,Apple,
+Big Tech,Microsoft,
+Big Tech,Amazon,
+Big Tech,Meta,Facebook
+Big Tech,NVIDIA,
+Big Tech,Netflix,
+Tech,Salesforce,
+Tech,Adobe,
+Tech,Oracle,
+Tech,Intel,
+Tech,IBM,
+Tech,Cisco,
+Tech,ServiceNow,
+Tech,Workday,
+Tech,Intuit,
+Tech,Uber,
+Tech,Lyft,
+Tech,Airbnb,
+Tech,DoorDash,
+Tech,Instacart,
+Tech,LinkedIn,
+Tech,Snap,
+Tech,Pinterest,
+Tech,Reddit,
+Tech,Spotify,
+Tech,Dropbox,
+Tech,Databricks,
+Tech,Snowflake,
+Tech,Palantir,
+Tech,Figma,
+Tech,Notion,
+Tech,Canva,
+Tech,Atlassian,
+Tech,Shopify,
+Tech,HubSpot,
+Tech,Zoom,
+Tech,Cloudflare,
+Tech,Datadog,
+Tech,MongoDB,
+Tech,Okta,
+Tech,Twilio,
+Tech,DocuSign,
+Tech,Duolingo,
+Tech,Roblox,
+Tech,Epic Games,
+Tech,Riot Games,
+Tech,Electronic Arts,EA
+Tech,Tesla,
+Tech,SpaceX,
+Tech,Waymo,
+Tech,Anduril,
+Tech,Rivian,
+Tech,Qualcomm,
+Tech,AMD,
+Tech,Micron,
+Tech,Samsung,
+Tech,Sony,
+Tech,Dell,Dell Technologies
+Tech,HP,
+Tech,VMware,Broadcom
+Tech,ASML,
+AI,OpenAI,
+AI,Anthropic,
+AI,Scale AI,
+AI,Perplexity,
+AI,CoreWeave,
+AI,Crusoe,
+AI,Cohere,
+AI,Mistral,
+Consumer and retail,Nike,
+Consumer and retail,Procter & Gamble,P&G
+Consumer and retail,PepsiCo,
+Consumer and retail,Coca-Cola,
+Consumer and retail,Unilever,
+Consumer and retail,L'Oreal,L'Oréal
+Consumer and retail,Estee Lauder,Estée Lauder
+Consumer and retail,LVMH,
+Consumer and retail,Kraft Heinz,Heinz
+Consumer and retail,General Mills,
+Consumer and retail,Mars,
+Consumer and retail,Nestle,Nestlé
+Consumer and retail,Colgate-Palmolive,Colgate
+Consumer and retail,Kimberly-Clark,
+Consumer and retail,Johnson & Johnson,Jj
+Consumer and retail,Target,
+Consumer and retail,Walmart,
+Consumer and retail,Costco,
+Consumer and retail,Home Depot,Homedepot
+Consumer and retail,Lowe's,
+Consumer and retail,Starbucks,
+Consumer and retail,McDonald's,
+Consumer and retail,Lululemon,
+Consumer and retail,Adidas,
+Consumer and retail,Patagonia,
+Consumer and retail,Red Bull,
+Media and entertainment,Disney,The Walt Disney Company
+Media and entertainment,NBCUniversal,Comcast
+Media and entertainment,Warner Bros. Discovery,
+Media and entertainment,Paramount,
+Media and entertainment,Fox Corporation,Fox
+Media and entertainment,ESPN,
+Media and entertainment,Live Nation,
+Media and entertainment,WPP,WPP Media
+Media and entertainment,Omnicom,
+Media and entertainment,Interpublic,
+Media and entertainment,Endeavor,
+Media and entertainment,Fanatics,
+Media and entertainment,FanDuel,
+Media and entertainment,DraftKings,
+Healthcare,UnitedHealth Group,Optum
+Healthcare,CVS Health,Cvshealth
+Healthcare,Pfizer,
+Healthcare,Eli Lilly,Eli Lilly and Company|Lilly
+Healthcare,Merck,Msd
+Healthcare,AbbVie,
+Healthcare,Abbott,Abbott Laboratories
+Healthcare,Medtronic,
+Healthcare,Genentech,
+Healthcare,Roche,
+Healthcare,Novartis,
+Healthcare,Sanofi,
+Healthcare,Amgen,
+Healthcare,Gilead,
+Healthcare,Kaiser Permanente,
+Healthcare,McKesson,Mckesson
+Healthcare,Cardinal Health,Cardinalhealth
+Healthcare,Danaher,
+Healthcare,Stryker,
+Healthcare,GE HealthCare,Gehc
+Industrial and auto,General Motors,Generalmotors|GM
+Industrial and auto,Ford,Ford Motor Company
+Industrial and auto,Stellantis,
+Industrial and auto,Toyota,
+Industrial and auto,Boeing,
+Industrial and auto,Lockheed Martin,
+Industrial and auto,Northrop Grumman,Ngc
+Industrial and auto,RTX,Raytheon
+Industrial and auto,General Dynamics,
+Industrial and auto,Caterpillar,
+Industrial and auto,Deere,John Deere
+Industrial and auto,Honeywell,
+Industrial and auto,3M,
+Industrial and auto,GE Aerospace,
+Industrial and auto,GE Vernova,Gevernova
+Industrial and auto,Siemens,
+Industrial and auto,Bosch,
+Industrial and auto,Exxon Mobil,ExxonMobil
+Industrial and auto,Chevron,
+Industrial and auto,Shell,
+Industrial and auto,BP,
+Industrial and auto,FedEx,
+Industrial and auto,UPS,
+Industrial and auto,Delta Air Lines,Delta
+Industrial and auto,United Airlines,
+Industrial and auto,Maersk,
+Telecom,AT&T,Att
+Telecom,Verizon,
+Telecom,T-Mobile,
+Insurance,State Farm,
+Insurance,Allstate,
+Insurance,Progressive,
+Insurance,MetLife,
+Insurance,Prudential,
+Insurance,Travelers,
+Insurance,Liberty Mutual,
+Insurance,AIG,
+Insurance,Chubb,
+Insurance,Marsh McLennan,Marsh
+Insurance,Aon,
+Government and research,NASA,
+Government and research,Central Intelligence Agency,CIA
+Government and research,Federal Reserve,
+Government and research,RAND Corporation,
+Government and research,MIT Lincoln Laboratory,

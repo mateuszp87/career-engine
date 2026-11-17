@@ -41,12 +41,12 @@ const g2 = gradeResume(clean, parseResume(clean, []), 1);
 assert.ok(g2.score >= g.score + 12, `fixing the flagged lines should raise the score (${g.score} -> ${g2.score})`);
 assert.equal(g2.findings.filter((x) => ["weak", "dates", "periods", "ing", "numbers"].includes(x.id)).length, 0);
 
-// Bullet by bullet: the X-Y-Z parts and a fill-in shape in the student's own words
+// Bullet by bullet: What / How / Outcome and a fill-in shape in the student's own words
 import { checkBullet } from "../src/lib/bullets";
 const b1 = checkBullet("Responsible for updating pitch books for senior bankers", "", false);
 assert.equal(b1.strength, "weak");
 assert.ok(b1.shape.startsWith("Updated pitch books for senior bankers"), b1.shape);
-assert.ok(b1.shape.includes("[what came of it]"));
+assert.ok(b1.shape.includes("[the outcome]"));
 const b2 = checkBullet("Grew membership from 30 to 85 by launching a weekly stock pitch competition");
 assert.equal(b2.strength, "strong");
 assert.deepEqual(b2.has, { action: true, how: true, result: true, number: true });

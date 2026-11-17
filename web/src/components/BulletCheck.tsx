@@ -1,6 +1,5 @@
 "use client";
-// Every bullet on the resume, checked on its own against the X-Y-Z shape: what you did, how, and what came of it,
-// with a number. Open one for a fill-in shape made from your own words and questions that find the missing parts.
+// Every bullet on the resume, checked on its own against What / How / Outcome, with a number for proof. Open one for a fill-in shape made from your own words and questions that find the missing parts.
 import { useState } from "react";
 import { PART_LABEL, type BulletCheck, type Part, type Strength } from "@/lib/bullets";
 
@@ -27,9 +26,9 @@ export default function BulletCheckList({ checks }: { checks: BulletCheck[] }) {
             <button className={all ? "font-semibold text-ink" : "text-muted hover:text-ink"} onClick={() => setAll(true)}>All ({checks.length})</button>
           </div>
         </div>
-        <p className="mt-1 max-w-2xl text-[15px] text-muted">Each bullet is checked for the four parts of a strong one: what you did, how you did it, what came of it, and a number that proves it. That&apos;s Google&apos;s X-Y-Z formula, and the Action and Result of STAR.</p>
+        <p className="mt-1 max-w-2xl text-[15px] text-muted">Each bullet is checked for the three parts of a strong one: <b className="font-semibold text-ink">what</b> you did, <b className="font-semibold text-ink">how</b> you did it, and the <b className="font-semibold text-ink">outcome</b>, with a number to prove it where you can.</p>
       </div>
-      {!shown.length && <p className="px-5 py-6 text-muted">Every bullet has all four parts.</p>}
+      {!shown.length && <p className="px-5 py-6 text-muted">Every bullet has what, how and outcome.</p>}
       <ul>
         {shown.map(([c, i], k) => {
           const head = c.role && c.role !== shown[k - 1]?.[0].role ? c.role : "";

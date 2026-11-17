@@ -151,7 +151,7 @@ async function visit(ctx, url, label) {
     }
     // Big firms tab on Jobs
     const bf = await visit(ctx, "/feed?tab=big", "flow-bigfirms");
-    if (!(await bf.getByText(/posted in the last week at large companies/).waitFor({ timeout: 15000 }).then(() => true).catch(() => false))) note("flow", "Big firms tab didn't open from /feed?tab=big");
+    if (!(await bf.getByText(/posted in the last week at well-known firms/).waitFor({ timeout: 15000 }).then(() => true).catch(() => false))) note("flow", "Big firms tab didn't open from /feed?tab=big");
     else if (!(await bf.locator("article").first().waitFor({ timeout: 20000 }).then(() => true).catch(() => false)) && !(await bf.getByText(/No new student roles at big firms/).count())) note("flow", "Big firms tab shows neither roles nor an empty message");
     await ctx.close();
   }

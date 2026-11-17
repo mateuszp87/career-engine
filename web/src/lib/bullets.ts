@@ -1,7 +1,7 @@
-// One bullet at a time, the way a recruiter reads it. Built on Google's X-Y-Z formula ("Accomplished X, as
-// measured by Y, by doing Z") and the Action and Result half of STAR. For each bullet: did it open with what
-// you did, say how, show what came of it, and prove it with a number? The fix is a fill-in-the-blank shape
-// made from the student's own words, plus questions to dig the numbers out. It never writes the bullet for them.
+// One bullet at a time, the way a recruiter reads it, in the What / How / Outcome shape: open with what you did,
+// say how you did it, and end with the outcome, proved with a number where there is one. (The same idea as
+// Google's X-Y-Z formula and the Action and Result of STAR.) The fix is a fill-in-the-blank shape made from the
+// student's own words, plus questions to dig the numbers out. It never writes the bullet for them.
 import SKILLS from "./skills.json";
 
 export type Part = "action" | "how" | "result" | "number";
@@ -18,7 +18,7 @@ export interface BulletCheck {
   tense: string;           // "" or a note about tense
 }
 
-export const PART_LABEL: Record<Part, string> = { action: "What you did", how: "How", result: "Result", number: "Number" };
+export const PART_LABEL: Record<Part, string> = { action: "What", how: "How", result: "Outcome", number: "Number" };
 
 const WEAK = /^(responsible for|duties includ\w*|tasked with|in charge of|helped?( to| with)?|helping( to| with)?|assist(ed|ing|s)?( with| in)?|work(ed|ing) (on|with|in|as|closely with|alongside)|participated in|involved in|served as|was|were|various|utiliz(ed|ing)|exposure to|gained|learned|shadowed|handled|did)\b/i;
 const NUMBER = /(\$\s?\d|\d+(\.\d+)?\s?(%|x\b|k\b|m\b|mm\b|bn\b|b\b|\+)|\b\d{1,3}(,\d{3})+\b|\b(?!(?:19|20)\d\d\b)\d+(\.\d+)?\b|\b(one|two|three|four|five|six|seven|eight|nine|ten|dozens?|hundreds?|thousands?)\b)/i;
@@ -75,11 +75,12 @@ export function checkBullet(text: string, role = "", current = true): BulletChec
   const result = RESULT.test(t) || /^(Grew|Increased|Reduced|Cut|Saved|Raised|Won|Doubled|Tripled|Generated|Boosted|Improved|Exceeded|Secured|Closed)\b/.test(first);
   const how = HOW.test(t) || RX.some((rx) => rx.test(t));
   const has = { action, how, result, number };
-  const strength: Strength = action && number && (result || how) ? "strong" : action && (number || result) ? "good" : "weak";
+  // Strong: all three parts, with a number. Almost: what you did plus an outcome or a number.
+  const strength: Strength = action && how && result && number ? "strong" : action && (number || result) ? "good" : "weak";
 
   const missing = (Object.keys(has) as Part[]).filter((p) => !has[p]);
-  const note = !missing.length ? "Has all four: what you did, how, the result, and a number."
-    : `Add ${missing.map((p) => ({ action: "a strong opening verb", how: "how you did it", result: "what came of it", number: "a number" })[p]).join(", ").replace(/, ([^,]*)$/, " and $1")}.`;
+  const note = !missing.length ? "Has all three: what you did, how, and the outcome, with a number."
+    : `Add ${missing.map((p) => ({ action: "what you did, as the opening verb", how: "how you did it", result: "the outcome", number: "a number" })[p]).join(", ").replace(/, ([^,]*)$/, " and $1")}.`;
 
   // The fill-in shape: their own words, with a stronger opener if the old one was weak, and blanks for what's missing
   let body = t;
@@ -91,7 +92,7 @@ export function checkBullet(text: string, role = "", current = true): BulletChec
     const verbish = base && !/^(the|a|an|with|in|on|for|of|our|my|various|several|research|email|social|data|team|client|customer|daily|weekly)$/.test(base[1]);
     body = g ? `${past(g[1])} ${g[2]}` : /^work/i.test(weak[0]) ? `[What you did] ${weak[0].replace(/^work(ed|ing)\s+/i, "")} ${rest}` : verbish && /^help|^assist/i.test(weak[0]) ? `${pastBase(base![1])} ${base![2]}` : `[Your verb] ${rest}`;
   }
-  const blanks = [!how && "by [how you did it]", !result && "[what came of it]", !number && !result && "[by how much]", !number && result && "[how many or how much]"].filter(Boolean);
+  const blanks = [!how && "by [how you did it]", !result && "[the outcome]", !number && !result && "[by how much]", !number && result && "[how many or how much]"].filter(Boolean);
   const shape = blanks.length ? `${body}${body.endsWith(",") ? "" : ","} ${blanks.join(", ")}` : body;
 
   const ing = /^[A-Z][a-z]+ing\b/.test(first) && !weak;

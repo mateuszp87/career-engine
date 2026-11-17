@@ -38,7 +38,7 @@ export default function Feed({ asOf }: { info?: PathInfo; asOf: string }) {
     ready && !!profile,
   );
   const big = useSearch(
-    { profile, mode: "search", bigFirms: true, days: 7, filters: { levels: profile?.levels ?? [], reach: ["student", "open", "stretch"], hideNoSponsor: false } },
+    { profile, mode: "search", bigFirms: true, days: 7, filters: { levels: profile?.levels ?? [], reach: ["student", "open", "stretch"], hideNoSponsor: !!profile?.needsSponsorship, usOnly: profile?.usOnly ?? true } },
     ready && !!profile,
   );
   // Links from notifications and emails open a tab directly: /feed?tab=big
@@ -134,7 +134,7 @@ export default function Feed({ asOf }: { info?: PathInfo; asOf: string }) {
 
           {view === "big" && (
             <>
-              <p className="text-[15px] text-muted">Student roles posted in the last week at large companies and the companies you follow, in your paths, newest first.</p>
+              <p className="text-[15px] text-muted">Student roles posted in the last week at well-known firms and the companies you follow, in your paths, newest first.</p>
               <PushOptIn />
               {big.res?.heads && big.res.heads.length > 0 && (
                 <section className="panel p-5">

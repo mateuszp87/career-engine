@@ -1,6 +1,7 @@
 name: Notifications
 
 # After each job fetch saves new data: notify students' phones and browsers about new roles at big firms.
+# Only the evening fetch actually sends (once a day per device); the script skips the others.
 # Waits a few minutes first so the site has the new roles when someone taps the notification.
 
 on:
@@ -41,3 +42,4 @@ jobs:
           VAPID_PUBLIC_KEY: ${{ secrets.VAPID_PUBLIC_KEY }}
           VAPID_PRIVATE_KEY: ${{ secrets.VAPID_PRIVATE_KEY }}
           DRY_RUN: ${{ github.event.inputs.dry_run }}
+          FORCE: ${{ github.event_name == 'workflow_dispatch' && '1' || '' }}
