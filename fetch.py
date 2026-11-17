@@ -15,7 +15,7 @@ like a wave of closings.
 
 Usage:  python fetch.py [--date YYYY-MM-DD] [--only "Company A,Company B"]
 """
-import argparse, glob, csv, gzip, html, json, os, re, sys, time, threading
+import argparse, collections, glob, csv, gzip, html, json, os, re, sys, time, threading
 import concurrent.futures as cf
 from datetime import datetime, timedelta, timezone
 
@@ -559,14 +559,32 @@ def main():
     known = {r["key"]: r for r in read_jobs()}
     # Workday boards wait their turn per cluster. They get their own workers so they can never hold up
     # the thousands of Greenhouse, Ashby and Lever boards, which finish in about 20 minutes on their own.
+    # Nothing is allowed to hold up the save: whatever hasn't answered by the deadline counts as failed this run
+    # (its roles stay as they were) and the rest is saved.
     results = [None] * len(feeds)
     wd = [i for i, f in enumerate(feeds) if f["ats"] == "Workday"]
     rest = [i for i, f in enumerate(feeds) if f["ats"] != "Workday"]
-    with cf.ThreadPoolExecutor(24) as fast, cf.ThreadPoolExecutor(36) as slow:
-        futs = {fast.submit(pull, feeds[i]): i for i in rest}
-        futs.update({slow.submit(pull, feeds[i]): i for i in wd})
-        for fu in cf.as_completed(futs):
+    fast, slow = cf.ThreadPoolExecutor(24), cf.ThreadPoolExecutor(36)
+    futs = {fast.submit(pull, feeds[i]): i for i in rest}
+    futs.update({slow.submit(pull, feeds[i]): i for i in wd})
+    deadline = START + BUDGET + 8 * 60
+    last = time.time()
+    pending = set(futs)
+    while pending and time.time() < deadline:
+        done, pending = cf.wait(pending, timeout=min(60, max(1, deadline - time.time())), return_when=cf.FIRST_COMPLETED)
+        for fu in done:
             results[futs[fu]] = fu.result()
+        if time.time() - last > 120:
+            left = collections.Counter(feeds[futs[f]]["ats"] for f in pending)
+            print(f"  {round((time.time() - START) / 60)} min: {len(futs) - len(pending)} of {len(futs)} feeds done; waiting on {dict(left.most_common(4))}", flush=True)
+            last = time.time()
+    if pending:
+        print(f"  out of time: {len(pending)} feeds didn't answer and keep their roles from last time: "
+              + ", ".join(sorted({feeds[futs[f]]['company'] for f in pending})[:15]), flush=True)
+        for f in pending:
+            results[futs[f]] = (feeds[futs[f]], None, "out of time this run")
+    fast.shutdown(wait=False, cancel_futures=True)
+    slow.shutdown(wait=False, cancel_futures=True)
     print(f"fetched {len(feeds)} feeds in {round((time.time() - START) / 60)} min")
     # Second chance for anything that failed (mostly sites that said "slow down"): wait, then go gently
     again = [i for i, (_, jobs, _) in enumerate(results) if jobs is None]
@@ -701,8 +719,18 @@ def main():
             print(f"  WARN {h['company']}: {h['note']}")
     # Fail the run only if most feeds broke, so one dead board doesn't block the daily save.
     if feeds and len(failed) > len(feeds) * 0.5:
-        sys.exit(1)
+        return 1
+    return 0
 
 
 if __name__ == "__main__":
-    main()
+    try:
+        code = main() or 0
+    except Exception:
+        import traceback
+        traceback.print_exc()
+        code = 1
+    # Threads still waiting on a slow site must not keep the job alive after everything is saved
+    sys.stdout.flush()
+    sys.stderr.flush()
+    os._exit(code)
