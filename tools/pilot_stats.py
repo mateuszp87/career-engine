@@ -15,7 +15,7 @@ def get(path):
 
 rows, off = [], 0
 while True:
-    page = get(f"/rest/v1/usage_events?select=at,user_id,anon_id,kind,job_key&at=gte.{since}&order=at&limit=1000&offset={off}")
+    page = get(f"/rest/v1/usage_events?select=at,user_id,anon_id,kind,job_key,meta&at=gte.{since}&order=at&limit=1000&offset={off}")
     rows += page
     off += 1000
     if len(page) < 1000:
@@ -49,3 +49,12 @@ print("|---|---|---|---|---|---|---|")
 for w in sorted(per, key=lambda w: (-len(days_seen[w]), -sum(per[w].values()))):
     c = per[w]
     print(f"| {w} | {len(days_seen[w])} | {c['job_open']} | {c['apply_click']} | {c['applied']} | {c['save']} | {c['search']} |")
+
+reports = [r for r in rows if r["kind"] == "report"]
+if reports:
+    why = collections.Counter((r.get("meta") or {}).get("reason", "?") for r in reports)
+    print(f"\n## Flagged roles ({len(reports)})\n")
+    print(", ".join(f"{k}: {v}" for k, v in why.most_common()))
+    print("\n| Role | Reason |\n|---|---|")
+    for r in reports[-40:]:
+        print(f"| https://gradrise.app/jobs/{r['job_key']} | {(r.get('meta') or {}).get('reason', '')} |")

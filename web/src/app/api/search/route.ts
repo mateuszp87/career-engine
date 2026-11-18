@@ -1,13 +1,28 @@
 import { NextResponse } from "next/server";
 import { cityList, companies, jobs, paths, seasons } from "@/lib/data";
 import { headsUp } from "@/lib/openings";
-import { INDUSTRY_PATHS, makeCtx, parseQuery, passes, score } from "@/lib/score";
+import { INDUSTRY_PATHS, levelOf, makeCtx, parseQuery, passes, score } from "@/lib/score";
 import { EMPTY_FILTERS, type Filters, type Profile, type Scored } from "@/lib/types";
 
 // POST { profile, q, filters, sort, page, mode }
 //   mode "feed": ranked roles grouped by fit to the profile
 //   mode "search": free text + filters, ranked by fit (or newest / closing soonest)
+// A light per-visitor limit: every search scans every open role, so one script hammering it slows it for everyone.
+// Counted per server instance, which is enough to stop a runaway loop without bothering a real student.
+const hits = new Map<string, number[]>();
+function limited(req: Request) {
+  const ip = (req.headers.get("x-forwarded-for") ?? "").split(",")[0].trim() || req.headers.get("x-real-ip") || "";
+  if (!ip) return false;
+  const now = Date.now();
+  const recent = (hits.get(ip) ?? []).filter((t) => now - t < 60_000);
+  recent.push(now);
+  hits.set(ip, recent);
+  if (hits.size > 5000) for (const [k, v] of hits) if (now - v[v.length - 1] > 60_000) hits.delete(k);
+  return recent.length > 90;
+}
+
 export async function POST(req: Request) {
+  if (limited(req)) return NextResponse.json({ error: "Too many searches at once. Wait a minute and try again." }, { status: 429 });
   const body = (await req.json()) as {
     profile?: Profile | null;
     q?: string;
@@ -80,6 +95,9 @@ export async function POST(req: Request) {
     if (parsed?.paths.length && !j.paths.some((p) => parsed.paths.includes(p)) && !parsed.paths.some((p) => INDUSTRY_PATHS[p] === j.industry)) continue;
     if (parsed?.words.length && s.parts.search === 0 && !parsed.paths.length && !titleWords.length && !phrases.length) continue;
     if ((body.mode === "feed" || body.bigFirms) && !s.group) continue; // big firms: still only roles that fit your paths or companies
+    // The feed only shows the levels and class year you picked; a search can still find anything
+    if (body.mode === "feed" && profile?.levels?.length && !profile.levels.includes(levelOf(j))) continue;
+    if (body.mode === "feed" && profile?.classYear && j.classYear && j.classYear !== profile.classYear) continue;
     rows.push(s);
   }
 
@@ -95,7 +113,8 @@ export async function POST(req: Request) {
       ? (b.freshness === "repost" ? "" : b.firstPosted || b.firstSeen).localeCompare(a.freshness === "repost" ? "" : a.firstPosted || a.firstSeen) || b.fit - a.fit
       : sort === "closing"
         ? (a.closes || "9999").localeCompare(b.closes || "9999") || b.fit - a.fit
-        : b.fit - govPenalty(b) - (a.fit - govPenalty(a)) || RANK[a.reach] - RANK[b.reach] || (b.isNew ? 1 : 0) - (a.isNew ? 1 : 0),
+        : b.fit - govPenalty(b) - (a.fit - govPenalty(a)) || RANK[a.reach] - RANK[b.reach] || (b.isNew ? 1 : 0) - (a.isNew ? 1 : 0)
+          || (b.firstPosted || b.firstSeen).localeCompare(a.firstPosted || a.firstSeen),
   );
   rows = rows.filter((r) => {
     const k = `${r.company}|${r.title.replace(/[\s\-–—|,(].*$/, "").toLowerCase().slice(0, 60)}|${r.level}`;

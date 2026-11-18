@@ -46,7 +46,7 @@ RULES = [
     ("tech_consulting", r"digital transformation|(technology|\bit\b|implementation|salesforce|workday|\bsap\b|servicenow|oracle|cloud|digital|d365|erp) (consult|advisor)|technical consultant|solution consultant(?=.*implement)"),
     ("econ_consulting", r"economic (consult|analyst|associate)|litigation consult|economics (analyst|associate)"),
     ("hr_consulting", r"benefits (consult|analyst)|health (&|and) benefits|\bh&b\b|total rewards|retirement consult"),
-    ("mgmt_consulting", r"management consult|change management|strategy consult|associate consultant|\bconsultant\b|\bconsulting (analyst|associate|intern)|business analyst.*consult|value creation|\bstrategy&|engagement manager"),
+    ("mgmt_consulting", r"management consult|change management|strategy consult|associate consultant|\bconsulting (analyst|associate|intern)|business analyst.*consult|value creation|\bstrategy&|engagement manager"),
     ("big4_advisory", r"advisory (associate|intern|analyst|staff)|risk advisory|risk assurance|forensic"),
     ("corp_strategy", r"corporate strategy|strategy (analyst|associate|intern|manager)(?!.*operations)|strategic planning|strategic initiatives"),
     ("bizops", r"biz ?ops|\bcoo (summer|intern|program|office)|chief operating office|business operations|strategy (&|and) operations|\bs&o\b|strategy & ops|business strategy (&|and) operations|operations strategy"),
@@ -161,12 +161,24 @@ RULES.append(("customer_ops", r"customer experience|customer support|customer op
 RULES.append(("eng_other", r"engineer|technician|mechanic|machinist|drafter|\bcad\b|fabricat|assembl|welder|"
                           r"electrician|scientist|lab |laborator|\bphd\b|chemist|biolog|physic|manufactur|"
                           r"maintenance|repair|apprentice(ship)?$|production (worker|operator|associate)"))
+# Titles the rules above missed that still name a field
+RULES += [
+    ("account_exec", r"\bsales\b(?!.*(engineer|operations|ops|analyst|enablement|marketing))"),
+    ("legal", r"\bcontracts? (intern|analyst|administrator|specialist|associate)|\bparalegal"),
+    ("growth_marketing", r"digital growth|growth (intern|analyst|associate|marketing)"),
+    ("customer_ops", r"member experience|client experience"),
+]
 COMPILED = [(pid, re.compile(rx, re.I)) for pid, rx in RULES]
+# "Consultant" alone reads as consulting, but these are sales, benefits, tech or service jobs with that word in them
+NOT_MC = re.compile(r"\b(sales|benefits?|educational|education|technology|technical|implementation|it|salesforce|solutions?|beauty|"
+                    r"travel|insurance|retirement|wellness|leasing|design|customer|support|recruit\w*|staffing|hr|erp|sap|"
+                    r"oracle|workday|software|application|integration|product|marketing|retail|mortgage|loan|real estate|"
+                    r"fitness|nutrition|lactation|admissions|energy|solar)\s+(sales\s+)?consultant", re.I)
 TECH_ARCH = re.compile(r"software|solution|cloud|data|enterprise|security|system|salesforce|network|infrastructure|technical|platform|\bit\b|ai\b", re.I)
 
 # Titles that say nothing about the path on their own ("Analyst", "Associate") borrow from the
 # company's own path list in feeds.csv. Kept off for engineering-only titles.
-GENERIC = re.compile(r"^\W*(20\d\d\s+)?(summer\s+)?(full[- ]time\s+)?(analyst|associate|intern(ship)?|analyst program|"
+GENERIC = re.compile(r"^\W*(20\d\d\s+)?(summer\s+)?(full[- ]time\s+)?(junior\s+|business\s+)?(analyst|associate|consultant|intern(ship)?|analyst program|"
                      r"associate program|summer analyst|summer associate|new grad|graduate program)"
                      r"(\s+(program|class))?(\s*[-–(,].*)?$", re.I)
 
@@ -317,6 +329,8 @@ def paths_of(title, dept, company_paths):
         found.remove("fpa")  # "Financial Analyst" at a bank is a banking title, not FP&A
     if "architecture" in found and TECH_ARCH.search(title or ""):
         found.remove("architecture")  # "Solutions Architect" is a tech job, not a building
+    if "mgmt_consulting" in found and NOT_MC.search(title or "") and not re.search(r"management|strategy|strategic", title or "", re.I):
+        found.remove("mgmt_consulting")
     if "eng_other" in found and len(found) > 1:
         found = [f for f in found if f != "eng_other"]  # a specific field beats the catch-all
     if not found and GENERIC.match(title or "") and company_paths:

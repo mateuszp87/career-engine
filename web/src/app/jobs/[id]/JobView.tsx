@@ -4,6 +4,7 @@ import { useMemo, useState } from "react";
 import { noteApply } from "@/components/ApplyPrompt";
 import Logo from "@/components/Logo";
 import JobDetails from "@/components/JobDetails";
+import ReportRole from "@/components/ReportRole";
 import ExperienceMatch from "@/components/ExperienceMatch";
 import { BookmarkIcon, CloseChip, ReachBadge, fitLabel, payOf } from "@/components/JobCard";
 import { Icon, type IconName } from "@/components/PageHeader";
@@ -71,7 +72,7 @@ export default function JobView({ job, company, description, paths, seasons }: {
   };
 
   const parts: [string, number, number][] = [
-    ["Career path", s.parts.path, 35], ["Your experience", s.parts.experience, 15], ["Your search", s.parts.search, 10], ["Location", s.parts.location, 15],
+    ["Career path", s.parts.path, 35], ["Your experience", s.parts.experience, 15], ["Your search", s.parts.search, 15], ["Location", s.parts.location, 15],
     ["Level and class year", s.parts.level, 15], ["Eligibility", s.parts.eligibility, 10], ["Company you follow", s.parts.company, 5],
   ];
 
@@ -164,6 +165,7 @@ export default function JobView({ job, company, description, paths, seasons }: {
 
         <JobDetails job={job} company={company} description={description} profile={profile}
           fit={<ExperienceMatch job={job} profile={profile} description={description} />} />
+        <div className="px-1"><ReportRole jobId={job.id} /></div>
       </div>
 
       <aside className="space-y-5 [&_.text-xs]:text-[14px] [&_.text-sm]:text-[15.5px]">

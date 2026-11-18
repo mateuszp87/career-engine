@@ -31,7 +31,7 @@ export default function JobPreview({ job, pathName, pathTerm }: { job: Scored; p
   const loaded = extra?.id === job.id ? extra : null;
   const pay = payOf(job.facts);
   const parts: [string, number, number][] = [
-    ["Career path", job.parts.path, 35], ["Experience", job.parts.experience, 15], ["Your search", job.parts.search, 10], ["Location", job.parts.location, 15],
+    ["Career path", job.parts.path, 35], ["Experience", job.parts.experience, 15], ["Your search", job.parts.search, 15], ["Location", job.parts.location, 15],
     ["Level and class", job.parts.level, 15], ["Eligibility", job.parts.eligibility, 10],
   ];
   const who = whoToContact(job.company, pathName, pathTerm, profile?.school ?? "", profile?.resume?.employers ?? []).slice(0, 4);

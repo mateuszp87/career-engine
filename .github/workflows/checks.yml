@@ -34,6 +34,7 @@ jobs:
       - run: npm ci
       - run: npx eslint src
       - run: npx tsx tests/grade.test.ts
+      - run: npx tsx --conditions=react-server tests/rank.test.ts
       - run: npm run build
       - name: Install the test browser
         run: npm i --no-save playwright && npx playwright install --with-deps chromium

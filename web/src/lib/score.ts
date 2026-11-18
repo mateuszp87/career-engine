@@ -4,7 +4,7 @@ import type { Filters, FitParts, Job, Level, Path, Profile, Scored } from "./typ
 
 export const CITIES: Record<string, RegExp> = {
   "SF Bay Area": /san francisco|\bsf\b|bay area|palo alto|menlo park|mountain view|san jose|sunnyvale|redwood city|san mateo|oakland|berkeley|santa clara|cupertino|foster city|san bruno|burlingame|fremont|milpitas|los gatos|san carlos|emeryville|pleasanton/i,
-  "New York": /new york|\bnyc\b|manhattan|brooklyn|jersey city|hoboken/i,
+  "New York": /new york|\bnyc\b|manhattan|brooklyn(?! park| center)|jersey city|hoboken/i,
   Seattle: /seattle|bellevue|redmond|kirkland/i,
   "Los Angeles": /los angeles|santa monica|culver city|irvine|el segundo|hawthorne|long beach|pasadena|burbank/i,
   Chicago: /chicago/i,
@@ -23,7 +23,7 @@ export const LEVEL_NAMES: Record<Level, string> = { intern: "Internship", new_gr
 const US = new Set(["US", "US + Non-US", "Remote"]);
 
 function inCity(job: Job, cities: string[]) {
-  const hay = `${job.location} ${job.url.replace(/-/g, " ")}`;
+  const hay = `${job.location} ${(job.places ?? []).join("; ")} ${job.url.replace(/-/g, " ")}`;
   return cities.some((c) => CITIES[c]?.test(hay));
 }
 
@@ -43,7 +43,12 @@ export interface ParsedQuery {
   sponsorship: boolean;
   classYear: string;
   countries: string[];
+  terms: [string, string][]; // what was typed for each path it matched: [typed phrase, path id], for title relevance
 }
+
+// Role words on their own say nothing about the field ("analyst" is in banking, data and sales titles alike),
+// so they never pick a path. They still count as words, so a title with "analyst" ranks higher.
+const GENERIC_ROLE = new Set(["analyst", "analysts", "associate", "associates", "specialist", "coordinator", "manager", "assistant", "representative", "generalist", "program", "programs", "rotational", "trainee", "fellow", "fellowship"]);
 
 // ---------- places ----------
 import COUNTRY_WORDS_RAW from "./countries.json";
@@ -106,7 +111,7 @@ export const INDUSTRY_PATHS: Record<string, string> = { crypto: "Crypto & Web3" 
 
 export function parseQuery(q: string, paths: Path[], companyNames: string[], cityList: City[] = []): ParsedQuery {
   let rest = ` ${q.toLowerCase()} `;
-  const out: ParsedQuery = { paths: [], cities: [], levels: [], industries: [], companies: [], words: [], near: null, states: [], workModes: [], minPay: 0, exclude: [], sponsorship: false, classYear: "", countries: [] };
+  const out: ParsedQuery = { paths: [], cities: [], levels: [], industries: [], companies: [], words: [], near: null, states: [], workModes: [], minPay: 0, exclude: [], sponsorship: false, classYear: "", countries: [], terms: [] };
   const take = (rx: RegExp) => {
     rest = rest.replace(rx, " ");
   };
@@ -178,7 +183,7 @@ export function parseQuery(q: string, paths: Path[], companyNames: string[], cit
     const word = m[0];
     const stem = word.replace(/(ing|s)$/, "");
     if (longer.some((t) => t.includes(stem) && new RegExp(`(^|[^a-z])${t.replace(/[.*+?^${}()|[\]\\]/g, "\\$&")}`).test(rest))) continue;
-    for (const p of paths) if (fams.includes(p.family) && !out.paths.includes(p.id)) { out.paths.push(p.id); fromFamily.add(p.id); }
+    for (const p of paths) if (fams.includes(p.family) && !out.paths.includes(p.id)) { out.paths.push(p.id); fromFamily.add(p.id); out.terms.push([word, p.id]); }
     take(rx);
   }
   // Path names and search terms, longest first so "strategy and operations" beats "strategy"
@@ -190,20 +195,25 @@ export function parseQuery(q: string, paths: Path[], companyNames: string[], cit
   }
   phrases.sort((a, b) => b[0].length - a[0].length);
   for (const [phrase, id] of phrases) {
-    if (phrase.length < 2) continue;
+    if (phrase.length < 2 || GENERIC_ROLE.has(phrase)) continue;
     const rx = new RegExp(`(^|[^a-z0-9])${phrase.replace(/[.*+?^${}()|[\]\\&]/g, "\\$&")}(?:s|es|ing|ers?)?(?=$|[^a-z0-9])`, "i");
     if (rx.test(rest)) {
       if (!out.paths.includes(id)) out.paths.push(id);
+      out.terms.push([phrase, id]);
       take(rx);
     }
   }
   // A specific field beats the broad word: "civil engineering" means civil, not every engineering path
-  if (out.paths.some((p) => !fromFamily.has(p))) out.paths = out.paths.filter((p) => !fromFamily.has(p));
+  if (out.paths.some((p) => !fromFamily.has(p))) {
+    out.paths = out.paths.filter((p) => !fromFamily.has(p));
+    out.terms = out.terms.filter(([, id]) => out.paths.includes(id));
+  }
   // "crypto bd" means BD at crypto companies: an industry-named path plus another path becomes an industry filter
   if (out.paths.length > 1) {
     for (const [pid, ind] of Object.entries(INDUSTRY_PATHS)) {
       if (out.paths.includes(pid) && !fromFamily.has(pid)) {
         out.paths = out.paths.filter((x) => x !== pid);
+        out.terms = out.terms.filter(([, id]) => id !== pid);
         out.industries.push(ind);
       }
     }
@@ -265,16 +275,14 @@ export function score(job: Job, ctx: Ctx): Scored {
     reasons.push(`${name(near[0])} sits next to ${name(adjacentOf.get(near[0])!)}`);
   }
 
-  if (query && (query.words.length || query.industries.length || query.companies.length)) {
-    const hay = [job.title, job.company, job.industry, job.department, ...job.paths.map((p) => `${name(p)} ${pathMap.get(p)?.searchTerms.join(" ") ?? ""}`)]
-      .join(" ")
-      .toLowerCase();
-    const checks = [
-      ...query.words.map((w) => hay.includes(w)),
-      ...query.industries.map((i) => job.industry === i),
-      ...query.companies.map((c) => job.company === c),
-    ];
-    parts.search = Math.round((10 * checks.filter(Boolean).length) / checks.length * 10) / 10;
+  const rel = relevance(job, ctx);
+  if (rel !== null) parts.search = Math.round(15 * rel * 10) / 10;
+  else if (picked.length) {
+    // No search typed: a title that names one of your paths beats one only tagged with it
+    const title = ` ${job.title.toLowerCase().replace(/[^a-z0-9&+]+/g, " ")} `;
+    const named = picked.some((id) => [pathMap.get(id)?.name ?? "", ...(pathMap.get(id)?.searchTerms ?? [])]
+      .some((t) => t.length >= 3 && title.includes(` ${t.toLowerCase().replace(/[^a-z0-9&+]+/g, " ").trim()}`)));
+    parts.search = named ? 12 : 8;
   }
 
   if (city || (job.region === "Remote" && profile?.remoteOk !== false)) {
@@ -294,7 +302,7 @@ export function score(job: Job, ctx: Ctx): Scored {
   else if (cy && cy === mine) {
     parts.level = 15;
     reasons.push(`hiring the class of ${cy}`);
-  } else parts.level = 10.5;
+  } else parts.level = job.level ? 10.5 : 7.5; // a role that says intern / new grad / entry beats one we only guess is open to students
   if (job.reach === "stretch") parts.level = Math.min(parts.level, 3);
   if (job.reach === "reach") parts.level = 0;
   if (job.reach === "open") reasons.push(job.years === "0" ? "asks for no prior experience" : `asks for ${job.years} year of experience`);
@@ -330,13 +338,53 @@ export function score(job: Job, ctx: Ctx): Scored {
 
   // A role that asks for years you don't have can't be a top match, however well the rest lines up
   const cap = job.reach === "stretch" ? 80 : job.reach === "reach" ? 60 : 100;
-  const fit = Math.min(cap, Math.round(parts.path + parts.experience + parts.search + parts.location + parts.level + parts.eligibility + parts.company));
+  // Old postings sink: a role up for months is often filled or a standing ad that never moves
+  const age = ageDays(job);
+  const stale = age > 180 ? 12 : age > 90 ? 5 : 0;
+  if (age > 180) reasons.push(`posted over ${Math.floor(age / 30)} months ago`);
+  const fit = Math.max(0, Math.min(cap, Math.round(parts.path + parts.experience + parts.search + parts.location + parts.level + parts.eligibility + parts.company)) - stale - (job.freshness === "repost" ? 2 : 0));
   let group: Scored["group"] = "";
   if (picked.length && (city || !cities.length || job.region === "Remote")) group = "Strong match";
   else if (picked.length) group = "Your paths, other cities";
   else if (near.length) group = "Worth a look";
   else if (followed) group = "Your companies";
   return { ...job, fit, parts, reasons, group };
+}
+
+// Days since the role first went up (the company's posted date or our first sighting, whichever is earlier)
+export function ageDays(job: Job, today = Date.now()) {
+  const d = job.firstPosted || job.posted || job.firstSeen;
+  const t = d ? Date.parse(d.slice(0, 10)) : NaN;
+  return Number.isNaN(t) ? 0 : Math.max(0, Math.floor((today - t) / 86400000));
+}
+
+// How well a role's own words match what was searched, 0 to 1. The title counts most, then the department,
+// then only being tagged with the path. null = nothing typed that the text could match.
+export function relevance(job: Job, ctx: Ctx): number | null {
+  const q = ctx.query;
+  if (!q || !(q.terms.length || q.words.length || q.industries.length || q.companies.length)) return null;
+  const norm = (x: string) => ` ${x.toLowerCase().replace(/[^a-z0-9&+]+/g, " ").trim()} `;
+  const title = norm(job.title), dept = norm(job.department || ""), co = norm(job.company);
+  const has = (hay: string, t: string) => {
+    const w = norm(t).trim();
+    if (!w) return false;
+    if (hay.includes(` ${w} `) || hay.includes(` ${w}s `)) return true;
+    return w.length >= 5 && hay.includes(` ${w.replace(/(ing|s|er)$/, "")}`);
+  };
+  const scores: number[] = [];
+  // Several paths from one search are alternatives ("finance" = every finance path): the best one counts
+  const byPath = new Map<string, string[]>();
+  for (const [t, id] of q.terms) byPath.set(id, [...(byPath.get(id) ?? []), t]);
+  const pathScores: number[] = [];
+  for (const [id, typed] of byPath) {
+    const terms = [...typed, ...(ctx.pathMap.get(id)?.searchTerms ?? []).filter((t) => t.length >= 4)];
+    pathScores.push(typed.some((t) => has(title, t)) ? 1 : terms.some((t) => has(title, t)) ? 0.85 : terms.some((t) => has(dept, t)) ? 0.6 : job.paths.includes(id) ? 0.35 : 0);
+  }
+  if (pathScores.length) scores.push(Math.max(...pathScores));
+  for (const w of q.words) scores.push(has(title, w) ? 1 : has(dept, w) || has(co, w) ? 0.6 : 0);
+  for (const i of q.industries) scores.push(job.industry === i ? 1 : 0);
+  for (const c of q.companies) scores.push(job.company === c ? 1 : 0);
+  return scores.reduce((a, b) => a + b, 0) / scores.length;
 }
 
 // Skills too vague to tell roles apart: shown, never scored

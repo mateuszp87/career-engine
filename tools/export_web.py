@@ -37,6 +37,62 @@ def clean_name(n):
     return re.sub(r"[^a-z0-9]", "", n)
 
 
+SUFFIX = re.compile(r"\s*(?:[-|–]\s*)?(?:careers?(?:'s)?(?: page| site)?|campus recruiting|recruiting|-?jobs)\s*$", re.I)
+
+
+def squash(x):
+    return re.sub(r"[^a-z0-9]", "", x.lower().replace("&", "and"))
+
+
+def pretty_names(names, texts, known_rows):
+    """Readable company names. Many boards only give a slug ("Cvshealth", "Fifththird"), some add "Careers page"
+    or stray spaces. A widely known firm takes its hand-kept name; otherwise the way the company writes its own
+    name in its postings ("CVS Health") wins when it squashes to the same letters."""
+    known = {}
+    for r in known_rows:
+        for n in [r["name"], *[a for a in (r.get("aliases") or "").split("|") if a]]:
+            known.setdefault(squash(n), r["name"])
+    hand = {r["name"]: r["display"] for r in load("company_names.csv")} if os.path.exists(os.path.join(DATA, "company_names.csv")) else {}
+    out = {}
+    for name in names:
+        if name.strip() in hand:  # hand fixes in data/company_names.csv win
+            out[name] = hand[name.strip()]
+            continue
+        n = SUFFIX.sub("", re.sub(r"\s+", " ", name).strip()).strip(" -|") or name.strip()
+        if squash(n) in known:
+            out[name] = known[squash(n)]
+            continue
+        looks_slug = bool(re.fullmatch(r"[A-Z]?[a-z0-9]{6,}", n)) or n.islower()
+        if looks_slug and texts.get(name):
+            target = {squash(n), squash(re.sub(r"(hr|inc|corp|careers|group|usa)$", "", n.lower()))}
+            seen = Counter()
+            for m in re.finditer(r"\b[A-Z][A-Za-z0-9&.'-]*(?:\s+[A-Z&][A-Za-z0-9&.'-]*){0,3}", texts[name]):
+                words = m.group(0).split()
+                for k in range(1, len(words) + 1):  # "At CVS Health we" -> try "CVS", "CVS Health"
+                    cand = " ".join(words[:k])
+                    if squash(cand) in target:
+                        seen[cand] += 1
+            if seen:
+                best = seen.most_common(1)[0][0]
+                if best.lower() != best:
+                    n = best
+        out[name] = n
+    return out
+
+
+def tidy_location(loc):
+    """Drop map coordinates and pipe clutter, and cap very long lists of places."""
+    loc = re.sub(r"\|\s*-?\d{1,3}\.\d{3,}", "", loc or "")
+    loc = re.sub(r"\s*\|\s*", " | ", re.sub(r"\s+", " ", loc)).strip(" |;,")
+    if len(loc) > 70:
+        parts = [x.strip() for x in re.split(r"\s*[;|]\s*", loc) if x.strip()]
+        if len(parts) > 1:
+            loc = f"{parts[0]} + {len(parts) - 1} more"
+        else:
+            loc = loc[:67].rsplit(" ", 1)[0] + "..."
+    return loc
+
+
 def main():
     os.makedirs(OUT, exist_ok=True)
     jobs = {r["key"]: r for r in read_jobs() if not r["closed_on"]}
@@ -267,6 +323,38 @@ def main():
     for j in out_jobs:
         t = descs.get(j["id"], "")
         j["skills"] = [k for k, rx in skills.items() if rx.search(t)] if t else []
+
+    # Class year the posting states in its text, when the title didn't say
+    for j in out_jobs:
+        cy = (j["facts"].get("class_year") or [""])[0]
+        if not j["classYear"] and re.fullmatch(r"20\d\d", cy or ""):
+            j["classYear"] = cy
+
+    # Readable company names (slug stays the same, so links don't break)
+    texts = {}
+    for j in out_jobs:
+        if len(texts.get(j["company"], "")) < 20000 and j["id"] in descs:
+            texts[j["company"]] = texts.get(j["company"], "") + " " + descs[j["id"]][:4000]
+    names = pretty_names({j["company"] for j in out_jobs} | {c["name"] for c in companies.values()}, texts, load("known_firms.csv"))
+    renamed = sum(1 for a, b in names.items() if a != b)
+    for j in out_jobs:
+        j["company"] = names.get(j["company"], j["company"])
+        j["location"] = tidy_location(j["location"])
+    for c in companies.values():
+        c["name"] = names.get(c["name"], c["name"])
+
+    # The same role listed twice (same company, title and place) shows once: the earliest copy stays
+    out_jobs.sort(key=lambda j: (j["firstSeen"] or "9999", j["id"]))
+    seen, kept = set(), []
+    for j in out_jobs:
+        k = (j["companySlug"], title_key(j["title"]), j["location"].lower())
+        if k in seen:
+            descs.pop(j["id"], None)
+            continue
+        seen.add(k)
+        kept.append(j)
+    print(f"renamed {renamed} companies, dropped {len(out_jobs) - len(kept)} duplicate listings")
+    out_jobs = kept
 
     runs = load("runs.csv")
     stats = {"asOf": runs[-1]["date"], "openRoles": int(runs[-1]["open"]), "studentRoles": len(out_jobs),

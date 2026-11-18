@@ -4,7 +4,7 @@
 // Signed-in students are counted by account; everyone else by a random id kept on this device.
 import { supabase } from "./supabase";
 
-export type EventKind = "visit" | "page" | "job_open" | "apply_click" | "applied" | "save" | "unsave" | "stage" | "search" | "resume_graded" | "install";
+export type EventKind = "visit" | "page" | "job_open" | "apply_click" | "applied" | "save" | "unsave" | "stage" | "search" | "resume_graded" | "install" | "report";
 
 interface Ev { kind: EventKind; job_key?: string; meta?: Record<string, string | number | boolean>; anon_id: string; at: string }
 const queue: Ev[] = [];
