@@ -329,6 +329,8 @@ def paths_of(title, dept, company_paths):
         found.remove("fpa")  # "Financial Analyst" at a bank is a banking title, not FP&A
     if "architecture" in found and TECH_ARCH.search(title or ""):
         found.remove("architecture")  # "Solutions Architect" is a tech job, not a building
+    if "quant" in found and re.search(r"pharmac|biolog|clinical|chemi|genom|biostat|imaging", title or "", re.I):
+        found.remove("quant")  # "Quantitative Pharmacology" is science, not trading
     if "mgmt_consulting" in found and NOT_MC.search(title or "") and not re.search(r"management|strategy|strategic", title or "", re.I):
         found.remove("mgmt_consulting")
     if "eng_other" in found and len(found) > 1:
