@@ -1,5 +1,6 @@
 // The resume grader must find what a recruiter would, on text exactly as a PDF gives it (no bullet marks).
 //   npx tsx tests/grade.test.ts
+import fs from "node:fs";
 import assert from "node:assert/strict";
 import { gradeResume } from "../src/lib/grade";
 import { parseResume } from "../src/lib/resume";
@@ -74,3 +75,25 @@ assert.equal(checkBullet("Processed ticket sales").has.how, false, "a job functi
   }
   console.log(`grader ok: ${g.score} -> ${g2.score} after fixes; 3 PDF layouts read correctly`);
 })();
+
+// Graded like a person would: a strong senior's resume (experience first, education last, a Campus Leadership
+// section, roles grouped under one organization, outcomes written as "lifting 550%" or "at a 65% win rate")
+// is an A, and the same resume with weak bullets swapped in drops a full grade or more.
+{
+  const strong = fs.readFileSync(new URL("./resumes/strong-senior.txt", import.meta.url), "utf8");
+  const gs = gradeResume(strong, parseResume(strong, []), 1);
+  const ids = gs.findings.map((x) => x.id);
+  assert.ok(gs.score >= 90, `strong senior resume scored ${gs.score} (${ids.join(", ")})`);
+  assert.ok(!ids.includes("edu-order"), "education last is fine once there are 2+ real roles");
+  assert.ok(!ids.includes("order-experience"), "roles grouped under one organization aren't out of order");
+  const weak = strong
+    .replace(/^Built an AI business development agent.*$/m, "Responsible for building an AI tool for the business development team")
+    .replace(/^Rebuilt 20 Excel.*$/m, "Worked on Excel workpapers for clients")
+    .replace(/^Researched and qualified.*$/m, "Helped research companies in Spain")
+    .replace(/^Rewrote LinkedIn.*$/m, "Managed LinkedIn page")
+    .replace(/^Led a 5-person.*$/m, "Participated in an ERP project for a client")
+    .replace(/^Designed risk limits.*$/m, "Designed risk rules for the bot");
+  const gw = gradeResume(weak, parseResume(weak, []), 1);
+  assert.ok(gs.score - gw.score >= 10, `weak bullets only cost ${gs.score - gw.score} points`);
+  console.log(`human-style grading ok: strong ${gs.score} (${gs.letter}), weakened ${gw.score} (${gw.letter})`);
+}

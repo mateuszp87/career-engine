@@ -163,7 +163,7 @@ export default function ResumeGrader({ paths, pathSkills }: { paths: Path[]; pat
             <Ring score={grade.score} label={grade.label} />
             <div className="min-w-0 flex-1 basis-64">
               <p className="text-[14.5px] font-semibold opacity-75">{saved?.name}{saved?.on ? `, graded ${new Date(`${saved.on}T12:00`).toLocaleDateString("en-US", { month: "short", day: "numeric" })}` : ""}</p>
-              <h2 className="mt-1 !text-[30px] !leading-tight">{grade.label}</h2>
+              <h2 className="mt-1 !text-[30px] !leading-tight">{grade.letter ? `${grade.letter}: ${grade.label}` : grade.label}</h2>
               <p className="mt-2 max-w-lg text-[16.5px] opacity-90">
                 {grade.findings.length
                   ? <>{grade.findings.length} fix{grade.findings.length > 1 ? "es" : ""} worth <b>+{gain}</b> points. {grade.findings.length > 3 && <>The top three alone get you to <b>{Math.min(100, grade.score + top3)}</b>.</>}</>

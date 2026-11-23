@@ -22,7 +22,11 @@ export const PART_LABEL: Record<Part, string> = { action: "What", how: "How", re
 
 const WEAK = /^(responsible for|duties includ\w*|tasked with|in charge of|helped?( to| with)?|helping( to| with)?|assist(ed|ing|s)?( with| in)?|work(ed|ing) (on|with|in|as|closely with|alongside)|participated in|involved in|served as|was|were|various|utiliz(ed|ing)|exposure to|gained|learned|shadowed|handled|did)\b/i;
 const NUMBER = /(\$\s?\d|\d+(\.\d+)?\s?(%|x\b|k\b|m\b|mm\b|bn\b|b\b|\+)|\b\d{1,3}(,\d{3})+\b|\b(?!(?:19|20)\d\d\b)\d+(\.\d+)?\b|\b(one|two|three|four|five|six|seven|eight|nine|ten|dozens?|hundreds?|thousands?)\b)/i;
-const RESULT = /\b(result(ing|ed)? in|lead(ing)? to|led to|which|so that|enabling|allowing|sav(ed|ing)|cut(ting)?|reduc\w+|increas\w+|gr[eo]w(ing|th)?|grew|improv\w+|boost\w+|rais(ed|ing)|generat\w+|won|earn(ed|ing)|adopted|used by|selected|ranked|achiev\w+|exceed\w+|surpass\w+|doubl\w+|tripl\w+|accelerat\w+|shortened|eliminat\w+|recover\w+|secur(ed|ing)|clos(ed|ing) \$|award\w*|top \d+|from \S+ to \S+|resulted|outcome|recognized)\b/i;
+const RESULT = /\b(result(ing|ed)? in|lead(ing)? to|led to|which|so that|enabling|allowing|sav(ed|ing)|cut(ting)?|reduc\w+|increas\w+|gr[eo]w(ing|th)?|grew|improv\w+|boost\w+|rais(ed|ing)|generat\w+|won|earn(ed|ing)|adopted|used by|selected|ranked|achiev\w+|exceed\w+|surpass\w+|doubl\w+|tripl\w+|accelerat\w+|shortened|eliminat\w+|recover\w+|secur(ed|ing)|clos(ed|ing) \$|award\w*|top \d+|from \S+ to \S+|resulted|outcome|recognized|lift(ed|ing)|winning|returning|keeping|deliver(ed|ing)|launch(ed|ing)|handing off|now (owns?|uses?|runs?)|took .{3,40} from|first (place|of)|\d+% (win|success|accuracy|conversion|retention|response|open) rate|win rate|turning .{3,80} into)\b/i;
+// Outcomes that need context: work shown to people who decide, or work that produced something others used
+const RESULT_CTX = /\b(presented|pitched|briefed|recommended)\b.{0,60}\b(leadership|executives?|partners?|board|clients?|founders?|investors?|bank|leaders|managers?|vps?|ceo|cfo)\b|\bto (build|deliver|create|produce|launch|shape|inform|set)\b.{3,}|\b(used|adopted|selected|approved|funded|implemented) (by|for|as)\b|\bthat (the )?\w+ (used|uses|adopted|owns|runs|took)\b|\bthat (cap|cut|save|grow|set|took|keep)s?\b/i;
+// The method can sit in a clause instead of a "by": "..., running 200+ surveys and a CLV model" or "with scenario analysis"
+const HOW_CLAUSE = /[,;]\s+(?:and\s+)?[a-z]+ing\b|\b(with|under|on|in) (a |an |the )?[\w'&.-]+( [\w'&.-]+)? (analysis|model|models|framework|api|survey|surveys|interviews|focus groups|data|playbook|scoring|criteria)\b|\b(in|on) (python|excel|sql|the \w+ api)\b/i;
 const HOW = /\b(by|using|through|via|leveraging|with (a|an|the)?\s*\w+ (model|tool|dashboard|script|process|framework|system|survey|campaign)|in (excel|sql|python|r|tableau|power bi|sheets|salesforce|figma))\b/i;
 // Tools and methods count as "how"; job functions like Sales or Strategy don't
 const TOOLS = ["Excel", "Financial modeling", "Valuation", "SQL", "Python", "R", "Tableau", "Power BI", "Looker", "PowerPoint", "Salesforce / CRM", "Bloomberg / CapIQ / FactSet", "Market research", "Due diligence"];
@@ -72,8 +76,8 @@ export function checkBullet(text: string, role = "", current = true): BulletChec
   const action = !weak && /^[A-Z][a-z]+/.test(first) && !/^(I|My|We|Our|The|A|An|This|Responsible)$/.test(first);
   const number = NUMBER.test(t);
   // A result can live in the opening verb itself ("Grew membership from 30 to 85")
-  const result = RESULT.test(t) || /^(Grew|Increased|Reduced|Cut|Saved|Raised|Won|Doubled|Tripled|Generated|Boosted|Improved|Exceeded|Secured|Closed)\b/.test(first);
-  const how = HOW.test(t) || RX.some((rx) => rx.test(t));
+  const result = RESULT.test(t) || RESULT_CTX.test(t) || /^(Grew|Increased|Reduced|Cut|Saved|Raised|Won|Doubled|Tripled|Generated|Boosted|Improved|Exceeded|Secured|Closed)\b/.test(first);
+  const how = HOW.test(t) || HOW_CLAUSE.test(t) || RX.some((rx) => rx.test(t));
   const has = { action, how, result, number };
   // Strong: all three parts, with a number. Almost: what you did plus an outcome or a number.
   const strength: Strength = action && how && result && number ? "strong" : action && (number || result) ? "good" : "weak";

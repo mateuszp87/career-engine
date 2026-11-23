@@ -1,0 +1,46 @@
+Alex Rivera
+San Jose, CA | alex.rivera@example.com | 555-010-3000 | linkedin.com/in/alexrivera
+
+WORK EXPERIENCE
+PwC San Jose, California
+Tax Intern – Private Financial & Client Services Jun 2026–Aug 2026
+Built an AI business development agent that grades prospects on 10 criteria, benchmarked against past clients and team rankings in a self-built Excel model, replacing manual research; leadership adopted it, saving ~5 hours/week
+Rebuilt 20 Excel workpapers by reconciling them to client financial statements, turning equity compensation and investment data for high-net-worth tech executives into client-ready deliverables during peak filing season
+Scoped a Salesforce integration for the agent with senior associates and managers, mapping data requirements and handing off a rollout plan the team now owns
+Elastic Potential Barcelona, Spain
+Business Development Intern | Startup selling automation software to precast concrete manufacturers Jun 2025–Aug 2025
+Researched and qualified 60 small and mid-size precast concrete manufacturers across Spain, building the target list the founders used for outreach and growing client acquisition 150%
+Rewrote LinkedIn and digital messaging with the founders to match brand positioning, lifting lead quality and visibility 550%
+With demand growing, built a €2M+ factory acquisition model with scenario analysis and pitched it to the bank, securing financing for the company's first factory and in-house production
+
+CAMPUS LEADERSHIP
+Oregon Consulting Group Eugene, Oregon
+Project Manager Jan 2026–Present
+Led a 5-person team on ERP selection for a natural supplement brand in 35,000+ stores; brought in outside ERP implementers to pressure-test a weighted framework across 9 systems and presented a ranked top 3 to client leadership
+Strategy Consultant Sep 2025–Dec 2025
+Led a 4-person team on a 10-week GTM engagement for SELCO Community Credit Union, running 200+ surveys, 5 focus groups, and a CLV model to build a 2027 loyalty rollout plan for 150k+ members
+Won 1st of ~30 teams with a 4-person team in the Lundquist x Nike Supply Chain Case Competition by building 3 low-cost experiments under MIT's 5x5 framework and pitching them to Nike supply chain leaders
+Oregon Blockchain Group Eugene, Oregon
+Founder & Prediction Markets Lead Jan 2026–Present
+Founded OBG's Prediction Markets vertical and recruited 10 analysts in one term, writing the training and operations playbook that took the fund from zero to live trading
+Run weekly research meetings across crypto, economics, and politics sectors, splitting coverage across analysts and executing systematic trades on Synthesis at a 75% win rate in the fund's first year
+Senior VC Analyst Sep 2024–Dec 2025
+Pitched 3 venture investments to a 40+ member investment group, winning adoption on all 3 and returning $10K+ to the portfolio
+Sourced and screened 25+ early-stage crypto startups, writing investment memos that set the group's pipeline each term
+
+PROJECTS
+Kalshi Trading Agent Jun 2026–Present
+Built an automated prediction-market trading agent in Python on the Kalshi API, executing 200+ live trades at a 65% win rate running 24/7 on real capital
+Designed risk limits and position sizing rules that cap losses per market, keeping drawdowns under 10% across live trading
+GradRise Nov 2026–Present
+Built gradrise.app, a student job platform that reads 5,000+ company career sites twice a day and ranks roles by fit for each student
+Recruited a 30-student pilot and presented the product to 40+ members of a campus consulting group
+
+TECHNICAL SKILLS & TOOLS
+Programming & Data: Python, SQL, API integration, Tableau, Power BI
+Finance & AI Tools: Excel (DCF, scenario modeling), Bloomberg Terminal, Messari, Salesforce, AI agent building (Claude Code)
+
+EDUCATION
+University of Oregon Eugene, Oregon
+Bachelor of Science in Business Administration (Finance & Marketing); Minor Multimedia Expected: June 2027
+Cumulative GPA: 3.55, Awards: 2x Dean's List, Minds Move Mountains Scholarship

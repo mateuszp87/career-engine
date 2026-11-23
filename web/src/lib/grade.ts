@@ -1,7 +1,7 @@
 // Resume grader. Fixed rules, runs in the browser, and every point taken off names the exact line it came from.
 // It grades and points. It never rewrites: the words on a resume should be the student's own.
 import { checkBullet, type BulletCheck } from "./bullets";
-import { bulletsOf, clean, DATE_RANGE, sections, type ResumeData } from "./resume";
+import { bulletsOf, clean, DATE_RANGE, HEADER, sections, type ResumeData } from "./resume";
 
 export type Cat = "reads" | "bullets" | "structure" | "polish";
 export const CATS: { id: Cat; label: string; max: number; about: string }[] = [
@@ -20,7 +20,7 @@ export interface Finding {
   more: number;       // how many more lines than shown
 }
 export interface Grade {
-  score: number; label: string;
+  score: number; label: string; letter: string;
   cats: { id: Cat; label: string; max: number; score: number; about: string }[];
   findings: Finding[];
   wins: string[];
@@ -104,20 +104,24 @@ export function gradeResume(text: string, data: ResumeData | null, pages = 0): G
     if (share >= 0.5) wins.push(`${withNum} of ${n} bullets have a number in them.`);
 
     const noResult = checks.filter((c) => c.has.action && !c.has.result).map((c) => c.text);
-    add("results", "bullets", Math.min(8, Math.round((noResult.length / n) * 12)), `${noResult.length} bullet${noResult.length > 1 ? "s have" : " has"} no outcome`, "A strong bullet is what you did, how, and the outcome. A task with no outcome reads like a job description, and the outcome is what a recruiter remembers.", "End each with what changed because of you: time saved, money made, people reached, a decision made. The Bullets tab has a shape to fill in for each one.", noResult);
+    add("results", "bullets", Math.min(12, Math.round((noResult.length / n) * 20)), `${noResult.length} bullet${noResult.length > 1 ? "s have" : " has"} no outcome`, "A strong bullet is what you did, how, and the outcome. A task with no outcome reads like a job description, and the outcome is what a recruiter remembers.", "End each with what changed because of you: time saved, money made, people reached, a decision made. The Bullets tab has a shape to fill in for each one.", noResult);
     if (n && noResult.length <= n * 0.25) wins.push("Most of your bullets show what came of your work, not just the task.");
 
     const weak = bullets.filter((b) => WEAK.test(b));
-    add("weak", "bullets", Math.min(7, weak.length * 2.5), `${weak.length} bullet${weak.length > 1 ? "s" : ""} open${weak.length > 1 ? "" : "s"} weak`, "Openers like \"Responsible for\", \"Helped\" and \"Assisted with\" describe a job, not what you did. Recruiters read the first two words of each bullet.", "Start with the action you took: built, led, analyzed, sold, wrote, cut, launched.", weak);
+    add("weak", "bullets", Math.min(12, weak.length * 3), `${weak.length} bullet${weak.length > 1 ? "s" : ""} open${weak.length > 1 ? "" : "s"} weak`, "Openers like \"Responsible for\", \"Helped\" and \"Assisted with\" describe a job, not what you did. Recruiters read the first two words of each bullet.", "Start with the action you took: built, led, analyzed, sold, wrote, cut, launched.", weak);
     if (!weak.length) wins.push("Every bullet opens with what you did, not \"Responsible for\" or \"Helped\".");
 
-    const long = bullets.filter((b) => words(b).length > 34), short = bullets.filter((b) => words(b).length < 6);
+    // About two printed lines on a one-page resume is ~230 characters; past that the end of the bullet stops being read
+    const long = bullets.filter((b) => b.length > 235), short = bullets.filter((b) => words(b).length < 6);
     add("long", "bullets", Math.min(3, long.length * 1.5), `${long.length} bullet${long.length > 1 ? "s run" : " runs"} long`, "Past about two lines a bullet stops being read. The result at the end gets lost.", "Cut to two lines. Keep the action and the result, drop the background.", long);
     add("short", "bullets", Math.min(2, short.length), `${short.length} bullet${short.length > 1 ? "s are" : " is"} too short to say anything`, "A few words can't show what you did or what came of it.", "Add what you did it with and what happened because of it.", short);
 
+    // The same verb three times under one role or section reads as the same work; across a whole page it's normal
     const first = new Map<string, string[]>();
-    for (const b of bullets) { const v = words(b)[0].toLowerCase().replace(/[^a-z]/g, ""); if (v.length > 2) first.set(v, [...(first.get(v) ?? []), b]); }
-    const repeats = [...first.entries()].filter(([, ls]) => ls.length >= 3);
+    for (const c of checks) { const v = c.verb.toLowerCase().replace(/[^a-z]/g, ""); if (v.length > 2) { const k = `${v}|${c.role.split(",").slice(-1)[0]}`; first.set(k, [...(first.get(k) ?? []), c.text]); } }
+    const overall = new Map<string, number>();
+    for (const c of checks) { const v = c.verb.toLowerCase().replace(/[^a-z]/g, ""); overall.set(v, (overall.get(v) ?? 0) + 1); }
+    const repeats = [...first.entries()].filter(([k, ls]) => ls.length >= 3 || (overall.get(k.split("|")[0]) ?? 0) >= 5).map(([k, ls]) => [k.split("|")[0], ls] as [string, string[]]);
     if (repeats.length) add("repeat", "bullets", Math.min(3, repeats.length * 1.5), `"${repeats.map(([v]) => v[0].toUpperCase() + v.slice(1)).join("\", \"")}" starts ${repeats[0][1].length}${repeats.length > 1 ? "+" : ""} bullets`, "The same opening word over and over makes different work look like the same work.", "Vary the verb to match what you actually did each time.", repeats.flatMap(([, ls]) => ls));
 
     // Bullets per role: one bullet looks like filler, seven or more buries the best one
@@ -147,7 +151,10 @@ export function gradeResume(text: string, data: ResumeData | null, pages = 0): G
   const order = Object.keys(sec).filter((k) => k !== "top" && sec[k]?.length);
   const year = new Date().getFullYear();
   const student = !data?.gradYear || +data.gradYear >= year;
-  if (student && has.edu && has.exp && order.indexOf("education") > order.indexOf("experience"))
+  // Education first is the rule while school is your strongest line. Once you have two or more real roles, putting
+  // experience first is a normal choice recruiters and reviewers often recommend, so it costs nothing.
+  const jobs = roles.filter((r) => r.section === "experience").length;
+  if (student && has.edu && has.exp && jobs < 2 && order.indexOf("education") > order.indexOf("experience"))
     add("edu-order", "structure", 2, "Education sits below Experience", "For a student, school, major, graduation date and GPA are the first things a recruiter screens on. They should be at the top.", "Move Education to right under your name and contact line.");
   const endOf = (d: string) => {
     if (/present|current|now/i.test(d)) return 999999;
@@ -156,10 +163,31 @@ export function gradeResume(text: string, data: ResumeData | null, pages = 0): G
     const mon = m[1] ? (/^\d/.test(m[1]) ? +m[1] : "janfebmaraprmayjunjulaugsepoctnovdec".indexOf(m[1].slice(0, 3).toLowerCase()) / 3 + 1) : 12;
     return +m[2] * 100 + mon;
   };
-  for (const secName of ["experience", "activities"] as const) {
-    const rs = roles.filter((r) => r.section === secName && r.dates).map((r) => ({ r, end: endOf(r.dates) })).filter((x) => x.end);
-    const out = rs.filter((x, i) => i > 0 && x.end > rs[i - 1].end + 1);
-    if (out.length) { add(`order-${secName}`, "structure", 3, `${secName === "experience" ? "Experience" : "Activities"} isn't newest first`, "Recruiters expect your most recent role at the top of each section and read it first. Out of order, your latest work gets skipped.", "Sort each section by end date, current roles first.", out.map((x) => x.r.line || `${x.r.title}, ${x.r.dates}`)); break; }
+  // Newest first, the way a person reads it: within each heading (Leadership and Projects are separate lists), and
+  // several roles at one organization stay grouped under it, so the group sorts by its latest role
+  {
+    // A role line can be two printed lines joined ("Company, City | Title Dates"): find where its title line sits
+    const lineAt = (r: (typeof roles)[number]) => {
+      const parts = (r.line || "").split(" | ").map((x) => x.slice(0, 30)).filter(Boolean);
+      return Math.max(-1, ...parts.map((p) => lines.findIndex((l) => l.includes(p))));
+    };
+    const heads = lines.map((l, i) => (l.length < 40 && !/\d/.test(l) && !/,/.test(l) && l.split(/\s+/).length <= 4 && HEADER.test(l.replace(/[:|]+$/, "")) ? i : -1)).filter((i) => i >= 0);
+    const blocks = new Map<number, { r: (typeof roles)[number]; end: number }[][]>();
+    for (const r of roles.filter((x) => x.dates)) {
+      const at = lineAt(r), end = endOf(r.dates);
+      if (at < 0 || !end) continue;
+      const h = Math.max(-1, ...heads.filter((i) => i < at));
+      const groups = blocks.get(h) ?? [];
+      if (r.company || !groups.length) groups.push([{ r, end }]); else groups[groups.length - 1].push({ r, end });
+      blocks.set(h, groups);
+    }
+    const out: string[] = [];
+    for (const groups of blocks.values()) {
+      const ends = groups.map((g) => Math.max(...g.map((x) => x.end)));
+      groups.forEach((g, i) => { if (i > 0 && ends[i] > ends[i - 1] + 1) out.push(g[0].r.line || `${g[0].r.title}, ${g[0].r.dates}`); });
+      for (const g of groups) g.forEach((x, i) => { if (i > 0 && x.end > g[i - 1].end + 1) out.push(x.r.line || `${x.r.title}, ${x.r.dates}`); });
+    }
+    if (out.length) add("order-experience", "structure", 3, "Some sections aren't newest first", "Recruiters expect your most recent role at the top of each section and read it first. Out of order, your latest work gets skipped.", "Sort each section by end date, current roles first. Roles at the same organization can stay grouped together.", out);
   }
   if (roles.length >= 2 && !/\b(led|lead|president|vice president|founder|co-?founded|founded|captain|chair|director|head of|organized|managed a team|mentored|treasurer|officer)\b/i.test(all))
     add("leadership", "structure", 2, "No sign of leading anything", "For business, consulting and finance roles, recruiters look for at least one time you led people or a project.", "If you ran a club role, a project team or an event, make that visible in the title or the first bullet. Don't add it if it isn't true.");
@@ -195,7 +223,8 @@ export function gradeResume(text: string, data: ResumeData | null, pages = 0): G
 
   const cats = CATS.map((c) => ({ ...c, score: Math.max(0, c.max - F.filter((f) => f.cat === c.id).reduce((s, f) => s + f.points, 0)) }));
   const score = cats.reduce((s, c) => s + c.score, 0);
+  const letter = score >= 95 ? "A+" : score >= 90 ? "A" : score >= 86 ? "A-" : score >= 82 ? "B+" : score >= 78 ? "B" : score >= 74 ? "B-" : score >= 70 ? "C+" : score >= 64 ? "C" : score >= 58 ? "C-" : score >= 50 ? "D" : "F";
   const label = score >= 90 ? "Ready to send" : score >= 78 ? "Strong" : score >= 62 ? "Getting there" : score >= 45 ? "Needs work" : "Rough draft";
   const NAMES: Record<string, string> = { education: "Education", experience: "Experience", activities: "Activities and projects", skills: "Skills", other: "Other" };
-  return { score, label, cats, findings: F.sort((a, b) => b.points - a.points), wins, checks, order: order.map((k) => NAMES[k] ?? k), stats: { bullets: n, withNumbers: withNum, words: wc, pages, roles: roles.length } };
+  return { score, label, letter, cats, findings: F.sort((a, b) => b.points - a.points), wins, checks, order: order.map((k) => NAMES[k] ?? k), stats: { bullets: n, withNumbers: withNum, words: wc, pages, roles: roles.length } };
 }
