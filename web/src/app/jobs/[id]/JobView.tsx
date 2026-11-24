@@ -5,10 +5,11 @@ import { noteApply } from "@/components/ApplyPrompt";
 import Logo from "@/components/Logo";
 import JobDetails from "@/components/JobDetails";
 import ReportRole from "@/components/ReportRole";
+import PeopleFinder from "@/components/PeopleFinder";
 import ExperienceMatch from "@/components/ExperienceMatch";
 import { BookmarkIcon, CloseChip, ReachBadge, fitLabel, payOf } from "@/components/JobCard";
 import { Icon, type IconName } from "@/components/PageHeader";
-import { connectionsAt, whoToContact } from "@/lib/network";
+import { connectionsAt } from "@/lib/network";
 import { LEVEL_NAMES, levelOf, makeCtx, score } from "@/lib/score";
 import { calForApplied, calForSaved, isApplyReminder, today, useApps, useCal, useConnections, useContacts, useProfile, type Application } from "@/lib/store";
 import { windows } from "@/lib/timing";
@@ -54,7 +55,6 @@ export default function JobView({ job, company, description, paths, seasons }: {
   const deadline = job.closes || job.facts?.deadline?.[0] || "";
   const pay = payOf(job.facts);
   const known = connectionsAt(job.company, conns);
-  const who = whoToContact(job.company, path?.name ?? "the team", path?.searchTerms[0] ?? path?.name ?? "", profile?.school ?? "", profile?.resume?.employers ?? []);
   const timing = path ? windows(seasons, [path.id], [levelOf(job)], profile?.classYear ?? "") : [];
 
   const base = (): Application => ({ jobId: job.id, company: job.company, title: job.title, url: job.url, closes: deadline, stage: "Saved", savedOn: today(), ...(job.closeEst ? { est: job.closeEst } : {}) });
@@ -200,12 +200,8 @@ export default function JobView({ job, company, description, paths, seasons }: {
           ) : (
             <p className="mt-1 text-xs text-muted"><Link href="/network" className="text-accent">Upload your LinkedIn connections</Link> to see who you already know here.</p>
           )}
-          <ul className="mt-3 space-y-3">{who.map((w) => (
-            <li key={w.who} className="text-sm">
-              <a href={w.url} target="_blank" rel="noopener noreferrer" className="font-medium text-accent hover:underline">{w.who} ↗</a>
-              <div className="text-xs text-muted">{w.why}</div>
-            </li>))}</ul>
-          <p className="mt-3 text-xs text-muted">Opens a LinkedIn search in your own account. Message templates are on the <Link href="/network" className="text-accent">Network</Link> page.</p>
+          <PeopleFinder key={`${profile?.school ?? ""}|${path?.id ?? ""}`} job={job} pathName={path?.name ?? "Team"} pathTerm={path?.name ?? ""} school={profile?.school ?? ""} employers={profile?.resume?.employers ?? []} />
+          <p className="mt-2 text-xs text-muted">Message templates are on the <Link href="/network" className="text-accent">Network</Link> page.</p>
         </div>
 
         {job.closeEst && (

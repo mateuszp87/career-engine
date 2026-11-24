@@ -91,3 +91,30 @@ export const TEMPLATES = [
     body: "Hi {name}, I just applied to {role} ({link}). Based on our conversation I think it's a strong fit because {one reason}. Would you be comfortable referring me? I can send my resume and a two-line summary to make it easy.",
   },
 ];
+
+// --- the filterable people finder on each job page ---
+// Each filter adds words to one LinkedIn people search the student runs in their own account.
+// Quotes keep names together; OR lets one search cover a role type ("recruiter OR talent").
+export interface PeopleFilter { id: string; label: string; words: string }
+export function peopleFilters(job: { company: string; location: string; places?: string[] }, pathName: string, pathTerm: string, school: string, employers: string[]): PeopleFilter[] {
+  const city = (job.places?.[0] || job.location || "").split(/[,;|+]/)[0].trim();
+  const out: PeopleFilter[] = [];
+  if (school) out.push({ id: "school", label: `${school} alumni`, words: `"${school}"` });
+  if (pathTerm) out.push({ id: "team", label: `${pathName} team`, words: `"${pathTerm}"` });
+  out.push({ id: "recruiters", label: "Recruiters", words: "(recruiter OR \"talent acquisition\" OR \"university recruiting\")" });
+  out.push({ id: "analysts", label: "Analysts and associates", words: "(analyst OR associate)" });
+  out.push({ id: "managers", label: "Managers and up", words: "(manager OR director OR VP)" });
+  if (city && !/remote|multiple|locations/i.test(city)) out.push({ id: "city", label: `In ${city}`, words: `"${city}"` });
+  for (const e of employers.filter((x) => x && x.toLowerCase() !== job.company.toLowerCase()).slice(0, 2))
+    out.push({ id: `from-${e}`, label: `Also worked at ${e}`, words: `"${e}"` });
+  return out;
+}
+// Role types are alternatives (pick recruiters OR analysts), so several of them join with OR
+export function peopleSearch(company: string, filters: PeopleFilter[], on: Set<string>) {
+  const picked = filters.filter((f) => on.has(f.id));
+  const roles = picked.filter((f) => ["recruiters", "analysts", "managers"].includes(f.id)).map((f) => f.words);
+  const rest = picked.filter((f) => !["recruiters", "analysts", "managers"].includes(f.id)).map((f) => f.words);
+  const q = [`"${company}"`, ...rest, ...(roles.length > 1 ? [`(${roles.join(" OR ")})`] : roles)].join(" ");
+  return { q, url: li(q) };
+}
+export const companyOnLinkedIn = (company: string) => `https://www.linkedin.com/search/results/companies/?keywords=${encodeURIComponent(company)}`;

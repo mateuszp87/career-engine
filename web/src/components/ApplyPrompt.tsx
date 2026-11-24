@@ -1,6 +1,6 @@
 "use client";
-// Applying happens on the company's site, so we can't see it finish. Opening a posting saves the role,
-// and when the student comes back we ask once whether they applied. Yes moves it to Applied.
+// Applying happens on the company's site, so we can't see it finish. Opening a posting doesn't save anything:
+// when the student comes back we ask once. Applied adds it to Applied, Save for later adds it to Saved, Not now does nothing.
 import { useCallback, useEffect, useState } from "react";
 import Logo from "@/components/Logo";
 import { calForApplied, calForSaved, isApplyReminder, today, useApps, useCal, type Application } from "@/lib/store";
@@ -24,9 +24,12 @@ const pending = (): Pending | null => {
 export function useMarkApplied() {
   const [, setApps] = useApps();
   const [, setCal] = useCal();
-  return useCallback((jobId: string) => {
+  return useCallback((jobId: string, fresh?: Application) => {
     const box: { a?: Application } = {};
-    setApps((apps) => apps.map((a) => (a.jobId === jobId ? (box.a = { ...a, stage: "Applied" as const, appliedOn: a.appliedOn || today() }) : a)));
+    setApps((apps) => {
+      if (!apps.some((a) => a.jobId === jobId) && fresh) return [...apps, (box.a = { ...fresh, stage: "Applied" as const, appliedOn: today() })];
+      return apps.map((a) => (a.jobId === jobId ? (box.a = { ...a, stage: "Applied" as const, appliedOn: a.appliedOn || today() }) : a));
+    });
     if (box.a) {
       const done = box.a;
       setCal((cal) => { const kept = cal.filter((c) => !isApplyReminder(c, jobId)); return [...kept, ...calForApplied(done).filter((i) => !kept.some((c) => c.id === i.id))]; });
@@ -41,14 +44,7 @@ export default function ApplyPrompt() {
   const [ask, setAsk] = useState<Pending | null>(null);
 
   useEffect(() => {
-    // Leaving for the posting: keep the role, so it's in Saved even if they never come back to answer
-    const onApply = () => {
-      const p = pending();
-      if (!p) return;
-      const a: Application = { jobId: p.jobId, company: p.company, title: p.title, url: p.url, closes: p.closes, stage: "Saved", savedOn: today(), ...(p.est ? { est: p.est } : {}) };
-      setApps((prev) => (prev.some((x) => x.jobId === p.jobId) ? prev : [...prev, a]));
-      setCal((cal) => [...cal, ...calForSaved(a, p.est).filter((i) => !cal.some((c) => c.id === i.id))]);
-    };
+    const onApply = () => { /* only remember it; nothing is saved until they answer */ };
     // Back on GradRise: ask, unless it was days ago or they only glanced for a couple of seconds
     const onBack = () => {
       if (document.visibilityState !== "visible") return;
@@ -66,6 +62,12 @@ export default function ApplyPrompt() {
   }, [setApps, setCal]);
 
   const close = () => { try { localStorage.removeItem(KEY); } catch { /* nothing to clear */ } setAsk(null); };
+  const asApp = (p: Pending): Application => ({ jobId: p.jobId, company: p.company, title: p.title, url: p.url, closes: p.closes, stage: "Saved", savedOn: today(), ...(p.est ? { est: p.est } : {}) });
+  const saveLater = (p: Pending) => {
+    const a = asApp(p);
+    setApps((prev) => (prev.some((x) => x.jobId === p.jobId) ? prev : [...prev, a]));
+    setCal((cal) => [...cal, ...calForSaved(a, p.est).filter((i) => !cal.some((c) => c.id === i.id))]);
+  };
   const stage = ask && apps.find((a) => a.jobId === ask.jobId)?.stage;
   if (!ask || (stage && stage !== "Saved")) return null;
 
@@ -80,10 +82,11 @@ export default function ApplyPrompt() {
         <button onClick={close} aria-label="Dismiss" className="-mr-1 -mt-1 grid h-8 w-8 place-items-center rounded-full text-faint hover:bg-sunk hover:text-ink">✕</button>
       </div>
       <div className="mt-4 flex gap-2">
-        <button className="btn btn-primary flex-1" onClick={() => { markApplied(ask.jobId); close(); }}>Yes, I applied</button>
-        <button className="btn flex-1" onClick={close}>Not yet</button>
+        <button className="btn btn-primary flex-1" onClick={() => { markApplied(ask.jobId, asApp(ask)); close(); }}>Yes, I applied</button>
+        {!stage && <button className="btn flex-1" onClick={() => { saveLater(ask); close(); }}>Save for later</button>}
+        <button className="btn flex-1" onClick={close}>Not now</button>
       </div>
-      <p className="mt-2.5 text-[13.5px] text-muted">Yes moves it to Applied and sets a follow-up. Not yet keeps it in Saved.</p>
+      <p className="mt-2.5 text-[13.5px] text-muted">Applied adds it to your tracker with a follow-up. Save for later puts it in Saved. Not now leaves it out.</p>
     </div>
   );
 }
