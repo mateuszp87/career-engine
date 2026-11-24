@@ -186,7 +186,7 @@ export default function JobView({ job, company, description, paths, seasons }: {
           </div>
         </div>
 
-        <div className="panel p-5">
+        <div id="people" className="panel scroll-mt-24 p-5">
           <h2>Who to reach out to</h2>
           {known.length > 0 ? (
             <div className="mt-2 rounded-lg bg-accent-soft p-3 text-sm">
@@ -200,7 +200,7 @@ export default function JobView({ job, company, description, paths, seasons }: {
           ) : (
             <p className="mt-1 text-xs text-muted"><Link href="/network" className="text-accent">Upload your LinkedIn connections</Link> to see who you already know here.</p>
           )}
-          <PeopleFinder key={`${profile?.school ?? ""}|${path?.id ?? ""}`} job={job} pathName={path?.name ?? "Team"} pathTerm={path?.name ?? ""} school={profile?.school ?? ""} employers={profile?.resume?.employers ?? []} />
+          <PeopleFinder key={`${profile?.school ?? ""}|${path?.id ?? ""}`} company={job.company} li={company?.li} pathName={path?.name ?? ""} school={profile?.school ?? ""} employers={profile?.resume?.employers ?? []} />
           <p className="mt-2 text-xs text-muted">Message templates are on the <Link href="/network" className="text-accent">Network</Link> page.</p>
         </div>
 

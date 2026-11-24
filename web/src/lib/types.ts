@@ -69,6 +69,7 @@ export interface Company {
   entryFilings: string;
   timeline?: [string, number, number, number][]; // month (YYYY-MM), intern, new grad, entry-level roles posted
   openings?: import("./openings").Openings; // when it opened student roles in past seasons
+  li?: string; // the company's LinkedIn page address (linkedin.com/company/<li>), only when checked
   known?: string; // group on the well-known firms list ("Big 4", "Investment banking"...), if it's on it
 }
 

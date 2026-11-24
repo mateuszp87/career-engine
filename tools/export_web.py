@@ -342,6 +342,13 @@ def main():
         j["location"] = tidy_location(j["location"])
     for c in companies.values():
         c["name"] = names.get(c["name"], c["name"])
+    # Checked LinkedIn page addresses (tools/linkedin_pages.py, from Wikidata): lets job pages open the company's
+    # real page and its current employees, instead of a keyword search
+    if os.path.exists(os.path.join(DATA, "linkedin_pages.csv")):
+        li = {r["name"]: r["li"] for r in load("linkedin_pages.csv")}
+        for c in companies.values():
+            if c["name"] in li:
+                c["li"] = li[c["name"]]
 
     # The same role listed twice (same company, title and place) shows once: the earliest copy stays
     out_jobs.sort(key=lambda j: (j["firstSeen"] or "9999", j["id"]))

@@ -5,7 +5,6 @@ import { useEffect, useState } from "react";
 import Logo from "@/components/Logo";
 import ExperienceMatch from "@/components/ExperienceMatch";
 import { BookmarkIcon, CloseChip, FitRing, ReachBadge, ago, fitColor, fitLabel, payOf, useSave } from "@/components/JobCard";
-import { whoToContact } from "@/lib/network";
 import { LEVEL_NAMES } from "@/lib/score";
 import { useProfile } from "@/lib/store";
 import type { Company, Scored } from "@/lib/types";
@@ -19,7 +18,7 @@ const FACTS: [string, string, (v: string) => string][] = [
   ["start_date", "Start date", (v) => v],
 ];
 
-export default function JobPreview({ job, pathName, pathTerm }: { job: Scored; pathName: string; pathTerm: string }) {
+export default function JobPreview({ job }: { job: Scored; pathName?: string; pathTerm?: string }) {
   const [profile] = useProfile();
   const { saved, save } = useSave(job);
   const [extra, setExtra] = useState<{ id: string; company: Company | null; description: string } | null>(null);
@@ -34,7 +33,6 @@ export default function JobPreview({ job, pathName, pathTerm }: { job: Scored; p
     ["Career path", job.parts.path, 35], ["Experience", job.parts.experience, 15], ["Your search", job.parts.search, 15], ["Location", job.parts.location, 15],
     ["Level and class", job.parts.level, 15], ["Eligibility", job.parts.eligibility, 10],
   ];
-  const who = whoToContact(job.company, pathName, pathTerm, profile?.school ?? "", profile?.resume?.employers ?? []).slice(0, 4);
 
   return (
     <div className="panel overflow-hidden">
@@ -101,9 +99,8 @@ export default function JobPreview({ job, pathName, pathTerm }: { job: Scored; p
 
         <section>
           <h3>Who to reach out to</h3>
-          <ul className="mt-1.5 space-y-1.5 text-sm">
-            {who.map((w) => <li key={w.who}><a href={w.url} target="_blank" rel="noopener noreferrer" className="link">{w.who}</a></li>)}
-          </ul>
+          <p className="mt-1.5 text-sm text-muted">Alumni, recruiters and the team at {job.company}, on LinkedIn in your own account.</p>
+          <Link href={`/jobs/${job.id}#people`} className="link mt-1 inline-block text-sm">Find people at {job.company}</Link>
         </section>
 
         <section className="col-span-2">
