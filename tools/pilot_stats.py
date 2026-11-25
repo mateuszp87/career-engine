@@ -89,6 +89,7 @@ out += ["## Funnel this week\n",
         f"- {len(week)} people used GradRise ({len(new)} new, {len(week) - len(new)} returning; {sum(1 for p in week if not p.startswith('g:'))} signed in)",
         f"- {hit('search')} searched, {hit('job_open')} opened a job, {hit('save', 'applied')} saved one, {hit('apply_click')} clicked Apply, {hit('applied')} marked applied",
         f"- {hit('resume_graded')} graded a resume, {hit('share')} shared a role ({tot['share']} total), {hit('install')} installed the app",
+        f"- Home screen card: shown {tot['install_ask']}, tapped add {tot['install_ask_yes']}",
         f"- Sign-in card after a first save: shown {tot['signin_ask']}, tapped Sign in {tot['signin_ask_yes']}\n",
         "## Each person\n", "| Person | First seen | Days active | Searches | Jobs opened | Saved | Apply clicks | Applied | Shared |", "|---|---|---|---|---|---|---|---|---|"]
 for p in sorted(week, key=lambda p: (-len(active[p]), -sum(kinds[p].values())))[:60]:
