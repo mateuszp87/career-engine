@@ -16,6 +16,7 @@ const LINKS = [
   { href: "/calendar", label: "Calendar", icon: "M4 5.5h16v14.5H4zM4 10h16M8.5 3v4M15.5 3v4" },
 ];
 const SLIDERS = "M4 7h9M17 7h3M4 17h3M11 17h9M15 4.5v5M9 14.5v5";
+const CHAT = "M4 5h16v11H8l-4 4z";
 const DOWNLOAD = "M12 4v11M7.5 11 12 15.5 16.5 11M5 19.5h14";
 const USER = "M12 12a4 4 0 1 0 0-8 4 4 0 0 0 0 8zM4.5 20.5a7.5 7.5 0 0 1 15 0";
 // Phone tab bar: the five things you do daily. Companies and Network sit in the top bar.
@@ -113,6 +114,7 @@ export default function Nav() {
               <div className="mt-2.5 h-2 overflow-hidden rounded-full bg-current/15"><div className="h-full rounded-full bg-pop" style={{ width: `${Math.min(100, Math.round((sent / Math.max(goal, 1)) * 100))}%` }} /></div>
             </Link>
             <div className="flex flex-col gap-1 border-t border-current/12 pt-3">
+              <Link href="/feedback" aria-current={on("/feedback") ? "page" : undefined} className="navitem"><Icon d={CHAT} /><span>Send feedback</span></Link>
               <Link href="/app" aria-current={on("/app") ? "page" : undefined} className="navitem"><Icon d={DOWNLOAD} /><span>Get the app</span></Link>
               <Link href="/onboarding" aria-current={on("/onboarding") ? "page" : undefined} className="navitem"><Icon d={SLIDERS} /><span>Preferences</span></Link>
               <Link href="/account" aria-current={on("/account") ? "page" : undefined} className="navitem">

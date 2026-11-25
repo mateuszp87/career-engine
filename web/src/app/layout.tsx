@@ -46,6 +46,7 @@ export default function RootLayout({ children }: LayoutProps<"/">) {
           {children}
           <footer className="mt-16 flex flex-wrap gap-x-5 gap-y-1 border-t border-line pt-5 text-[14px] text-muted">
             <span>GradRise</span>
+            <Link href="/feedback" className="font-semibold text-ink hover:underline">Send feedback</Link>
             <Link href="/app" className="hover:text-ink">Get the app</Link>
             <Link href="/privacy" className="hover:text-ink">Privacy</Link>
             <Link href="/terms" className="hover:text-ink">Terms</Link>

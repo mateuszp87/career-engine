@@ -96,6 +96,28 @@ for p in sorted(week, key=lambda p: (-len(active[p]), -sum(kinds[p].values())))[
     c = kinds[p]
     out.append(f"| {label(p)} | {first[p]} | {len(active[p])} | {c['search']} | {c['job_open']} | {c['save']} | {c['apply_click']} | {c['applied']} | {c['share']} |")
 
+# Where new people came from (gradrise.app/?ref=ocg), and how each group did
+ref_of = {}
+for r in rows:
+    if r["kind"] == "visit" and (r.get("meta") or {}).get("ref"):
+        ref_of.setdefault(pid(r), r["meta"]["ref"])
+if any(p in ref_of for p in new):
+    out += ["\n## Where new people came from\n", "| Link | New people | Saved first visit | Signed in |", "|---|---|---|---|"]
+    by = collections.defaultdict(list)
+    for p in new:
+        by[ref_of.get(p, "(no ref link)")].append(p)
+    for k, ps in sorted(by.items(), key=lambda kv: -len(kv[1])):
+        out.append(f"| {k} | {len(ps)} | {pct(sum(p in saved_day1 for p in ps), len(ps))} | {pct(sum(not p.startswith('g:') for p in ps), len(ps))} |")
+
+fb = [r for r in rows if r["kind"] == "feedback" and r["at"][:10] >= start]
+if fb:
+    votes = collections.Counter((r.get("meta") or {}).get("again") or "no answer" for r in fb)
+    out += [f"\n## Feedback ({len(fb)})\n", "Would use again: " + ", ".join(f"{k} {v}" for k, v in votes.most_common()) + "\n"]
+    for r in fb:
+        m = r.get("meta") or {}
+        bits = [f"**{m.get('again') or '-'}**"] + [f"{k}: {m[k]}" for k in ("issue", "liked") if m.get(k)]
+        out.append(f"- {label(pid(r))}, {r['at'][:10]}: " + " | ".join(bits).replace("\n", " "))
+
 reports = [r for r in rows if r["kind"] == "report" and r["at"][:10] >= start]
 if reports:
     why = collections.Counter((r.get("meta") or {}).get("reason", "?") for r in reports)

@@ -23,7 +23,11 @@ export default function UsageTracker() {
   useEffect(() => {
     try {
       const day = new Date().toISOString().slice(0, 10);
-      if (localStorage.getItem("ce.visit") !== day) { localStorage.setItem("ce.visit", day); track("visit"); }
+      // Which link brought them: gradrise.app/?ref=ocg, kept from their first landing so each group can be compared
+      const ref = new URLSearchParams(location.search).get("ref")?.toLowerCase().replace(/[^a-z0-9_-]/g, "").slice(0, 24);
+      if (ref && !localStorage.getItem("ce.ref")) localStorage.setItem("ce.ref", ref);
+      const from = localStorage.getItem("ce.ref") || "";
+      if (localStorage.getItem("ce.visit") !== day) { localStorage.setItem("ce.visit", day); track("visit", undefined, from ? { ref: from } : undefined); }
     } catch { /* private window */ }
     if (window.matchMedia?.("(display-mode: standalone)").matches) {
       try { if (!localStorage.getItem("ce.installed")) { localStorage.setItem("ce.installed", "1"); track("install"); } } catch { /* ignore */ }

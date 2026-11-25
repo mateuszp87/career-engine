@@ -13,7 +13,7 @@ export default function Privacy() {
       <p>GradRise helps students find internships and entry-level jobs. This page says what we keep about you, why, and how to get it deleted. The short version: we keep as little as we can, we never sell it, and most of it never leaves your browser.</p>
 
       <h2>What stays in your browser</h2>
-      <p>Your resume file is read inside your browser and never uploaded. If you don&apos;t sign in, its text stays in your browser too. Your profile, saved searches, and tracker are stored in your browser too, so GradRise works without an account. Without an account we still count what you do in the app (pages and jobs opened, roles saved) under a random ID that isn&apos;t tied to your name or email.</p>
+      <p>Your resume file is read inside your browser and never uploaded. If you don&apos;t sign in, its text stays in your browser too. Your profile, saved searches, and tracker are stored in your browser too, so GradRise works without an account. Without an account we still count what you do in the app (pages and jobs opened, roles saved) under a random ID that isn&apos;t tied to your name or email. Feedback you send from the feedback page is kept the same way, so we can read it and fix things.</p>
 
       <h2>What we store if you sign in</h2>
       <ul>
