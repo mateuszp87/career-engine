@@ -3,6 +3,13 @@ import { notFound } from "next/navigation";
 import { companies, description, jobById, paths, seasons } from "@/lib/data";
 import JobView from "./JobView";
 
+// Each job page is built the first time someone (or a search crawler) opens it, then served as a saved copy
+// for six hours. Every data update is a new deploy, which starts the copies fresh, so nothing goes stale.
+export const revalidate = 21600;
+export async function generateStaticParams() {
+  return [];
+}
+
 export async function generateMetadata({ params }: PageProps<"/jobs/[id]">) {
   const { id } = await params;
   const j = jobById(id);

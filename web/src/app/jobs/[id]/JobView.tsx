@@ -5,6 +5,7 @@ import { noteApply } from "@/components/ApplyPrompt";
 import Logo from "@/components/Logo";
 import JobDetails from "@/components/JobDetails";
 import ReportRole from "@/components/ReportRole";
+import ShareRole from "@/components/ShareRole";
 import PeopleFinder from "@/components/PeopleFinder";
 import ExperienceMatch from "@/components/ExperienceMatch";
 import { BookmarkIcon, CloseChip, ReachBadge, fitLabel, payOf } from "@/components/JobCard";
@@ -136,6 +137,7 @@ export default function JobView({ job, company, description, paths, seasons }: {
                   : <a href={job.url} target="_blank" rel="noopener noreferrer" onClick={() => noteApply(job)} className="btn btn-primary hidden !px-6 !py-3 !text-[16.5px] sm:inline-flex">Apply on {job.company}&apos;s site<Icon name="out" className="h-[18px] w-[18px]" /></a>}
                 <button className={`btn hidden !py-3 sm:inline-flex ${app ? "!border-transparent !bg-accent-soft !text-accent !opacity-100" : ""}`} onClick={save} disabled={!!app}><BookmarkIcon on={!!app} />{app ? "Saved" : "Save"}</button>
                 {!isApplied && <button className="btn !py-3" onClick={applied}><Icon name="check" className="h-[18px] w-[18px]" />I applied</button>}
+                <ShareRole id={job.id} title={job.title} company={job.company} />
               </div>
               <p className="mt-3.5 text-[14.5px] text-muted">
                 {job.freshness === "new" && <>First time this role has been posted. We found it {day(job.firstSeen)}, and early applicants get read first. </>}
@@ -254,6 +256,7 @@ export default function JobView({ job, company, description, paths, seasons }: {
       {!isApplied && (
         <div className="fixed inset-x-0 bottom-[62px] z-20 flex gap-2 border-t border-line bg-card/95 px-4 py-2.5 backdrop-blur sm:hidden">
           <button className="btn !px-3.5" onClick={save} disabled={!!app} aria-label={app ? "Saved" : "Save"}><BookmarkIcon on={!!app} /></button>
+          <ShareRole id={job.id} title={job.title} company={job.company} icon />
           <a href={job.url} target="_blank" rel="noopener noreferrer" onClick={() => noteApply(job)} className="btn btn-primary flex-1">Apply<Icon name="out" className="h-4 w-4" /></a>
         </div>
       )}

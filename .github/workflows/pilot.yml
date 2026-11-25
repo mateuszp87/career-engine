@@ -1,7 +1,7 @@
 name: Pilot stats
 
 # How the pilot is going: who came back, what they opened, applied to and saved.
-# Every Monday morning, or run it from the Actions tab any time.
+# Emailed every Monday morning, or run it from the Actions tab any time.
 
 on:
   schedule:
@@ -26,4 +26,7 @@ jobs:
           SUPABASE_URL: ${{ secrets.SUPABASE_URL }}
           SUPABASE_SERVICE_KEY: ${{ secrets.SUPABASE_SERVICE_KEY }}
           DAYS: ${{ inputs.days || '7' }}
+          ALERT_EMAIL: ${{ secrets.ALERT_EMAIL }}
+          RESEND_API_KEY: ${{ secrets.RESEND_API_KEY }}
+          SKIP_ANON: ${{ vars.PILOT_SKIP_ANON }}
         run: python3 tools/pilot_stats.py | tee -a "$GITHUB_STEP_SUMMARY"
