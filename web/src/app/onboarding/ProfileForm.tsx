@@ -66,9 +66,9 @@ function Form({ paths, companyNames, industries, saved, setSaved }: Props & { sa
   useEffect(() => {
     const el = document.getElementById("school-theme");
     if (!el) return;
-    const before = el.textContent;
     el.textContent = colors && p.schoolColors !== false ? themeCSS(colors[0], colors[1]) : "";
-    return () => { el.textContent = before; };
+    // Leaving: show whatever is saved (the new colors once they finish, the old ones if they back out)
+    return () => { try { el.textContent = localStorage.getItem("ce.themecss") ?? ""; } catch { /* keep what's showing */ } };
   }, [colors, p.schoolColors]);
 
   const families = useMemo(() => {

@@ -107,7 +107,10 @@ export async function POST(req: Request) {
   // Government roles still show, but sit below equal-fit private roles unless you asked for government
   const wantsGov = [...f.paths, ...(parsed?.paths ?? [])].some((p) => GOV_FAMILIES.has(allPaths.find((x) => x.id === p)?.family ?? ""))
     || (profile?.paths ?? []).some((p) => GOV_FAMILIES.has(allPaths.find((x) => x.id === p)?.family ?? ""));
-  const govPenalty = (r: Scored) => (!wantsGov && r.industry === "Federal Government" ? 8 : 0);
+  // City, county and state agencies count as government too (NYC's job board lands under other labels)
+  const isGov = (r: Scored) => r.industry === "Federal Government" || r.source === "USAJOBS" || r.source === "NYC Jobs"
+    || /^(city|county|state|commonwealth|department|town|village|port authority) of\b|\b(county|municipal|public schools|school district)\b/i.test(r.company);
+  const govPenalty = (r: Scored) => (!wantsGov && isGov(r) ? 8 : 0);
   rows.sort((a, b) =>
     sort === "newest"
       ? (b.freshness === "repost" ? "" : b.firstPosted || b.firstSeen).localeCompare(a.freshness === "repost" ? "" : a.firstPosted || a.firstSeen) || b.fit - a.fit

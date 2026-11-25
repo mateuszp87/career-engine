@@ -270,7 +270,7 @@ def region_of(loc, url="", title=""):
     return ""
 
 
-DEGREE = [("MBA", re.compile(r"\bmba\b", re.I)),
+DEGREE = [("MBA", re.compile(r"\bmba\b|summer associate(?!.*\b(undergrad|analyst|bachelor))", re.I)),
           ("PhD", re.compile(r"\bph\.?d\b|doctoral|postdoc", re.I)),
           ("Masters", re.compile(r"\bmaster'?s\b|\bms (student|intern)|graduate student", re.I)),
           ("High school", re.compile(r"high school", re.I))]
@@ -309,8 +309,11 @@ def term_of(title):
     return "Off-cycle"
 
 
-def class_of(title):
-    m = CLASS.search(title or "")
+GRAD_ONLY = re.compile(r"class of (20\d\d)|(20\d\d) (graduates?|grads?)|graduating (?:in )?(20\d\d)", re.I)
+
+
+def class_of(title, level=""):
+    m = (GRAD_ONLY if level == "intern" else CLASS).search(title or "")
     if not m:
         return ""
     year = next(g for g in m.groups() if g and g.isdigit())
@@ -319,7 +322,9 @@ def class_of(title):
 
 def paths_of(title, dept, company_paths):
     found = []
-    for text in (title or "", dept or ""):
+    # Clerical titles take their field from the title alone: a "Billing Clerk" in an M&A department isn't banking
+    clerical = re.search(r"\b(clerk|receptionist|administrative|admin assistant|front desk|data entry|mailroom|courier|file clerk)\b", title or "", re.I)
+    for text in ((title or "",) if clerical else (title or "", dept or "")):
         for pid, rx in COMPILED:
             if pid not in found and rx.search(text):
                 found.append(pid)
@@ -333,6 +338,9 @@ def paths_of(title, dept, company_paths):
         found.remove("quant")  # "Quantitative Pharmacology" is science, not trading
     if "mgmt_consulting" in found and NOT_MC.search(title or "") and not re.search(r"management|strategy|strategic", title or "", re.I):
         found.remove("mgmt_consulting")
+    # A sales development rep selling to banks is a sales job: "Business Development Representative - Banking & Wealth"
+    if re.search(r"business development rep|sales development|\b(sdr|bdr)\b|account executive", title or "", re.I):
+        found = [f for f in found if f not in ("wealth_mgmt", "commercial_banking", "ib", "asset_mgmt", "pe")] or found
     if "eng_other" in found and len(found) > 1:
         found = [f for f in found if f != "eng_other"]  # a specific field beats the catch-all
     if not found and GENERIC.match(title or "") and company_paths:
@@ -406,7 +414,7 @@ def main():
              "degree": d_of(r["title"]),
              "level": l_of(r["title"]) or fed_level(r["department"]),
              "term": t_of(r["title"]),
-             "class_year": c_of(r["title"])}
+             "class_year": c_of(r["title"], l_of(r["title"]) or fed_level(r["department"]))}
         t["years"] = e["years"] if e else ""
         t["reach"] = reach_of(t["level"], r["title"], t["degree"], int(e["years"]) if e else None)
         tags.append(t)

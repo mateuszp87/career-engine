@@ -130,7 +130,13 @@ export function parseQuery(q: string, paths: Path[], companyNames: string[], cit
   if (/\b(on-?site|in[- ]office|in person)\b/.test(rest)) { out.workModes.push("onsite"); take(/\b(on-?site|in[- ]office|in person)\b/g); }
   if (/\b(visas?|sponsor(s|ship|ing)?|h-?1b|opt|cpt|international students?)\b/.test(rest)) { out.sponsorship = true; take(/\b(visas?|sponsor(s|ship|ing)?|h-?1b|opt|cpt|international students?|that|who|which|will|can|offers?)\b/g); }
   const cy = rest.match(/\b(?:class of\s*)?(202[6-9])\b/);
-  if (cy) { out.classYear = cy[1]; take(/\b(?:class of\s*)?202[6-9]\b/); }
+  if (cy) {
+    // "class of 2027" is a graduating class. A year next to "summer" or "intern" is the summer the internship
+    // runs, which is for the class a year later: "summer analyst 2027" = class of 2028.
+    const summer = !/class of/.test(cy[0]) && /\b(summer|intern(ship)?s?|co-?op)\b/.test(q.toLowerCase());
+    out.classYear = summer ? String(Number(cy[1]) + 1) : cy[1];
+    take(/\b(?:class of\s*)?202[6-9]\b/);
+  }
   // Places: "in denver", "near austin", "texas", "in tx", or a job city on its own ("seattle")
   const st = Object.entries(STATE_NAMES).sort((a, b) => b[0].length - a[0].length);
   if (cityList.length) {

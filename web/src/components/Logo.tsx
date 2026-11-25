@@ -1,5 +1,5 @@
 "use client";
-import { useState } from "react";
+import { useEffect, useRef, useState } from "react";
 
 // Company logo from its website icon. Falls back to a lettered tile when there's no domain or no real icon.
 const initials = (name: string) =>
@@ -11,6 +11,9 @@ const hue = (name: string) => HUES[[...name].reduce((h, c) => (h * 31 + c.charCo
 
 export default function Logo({ name, domain, size = 44 }: { name: string; domain?: string; size?: number }) {
   const [failed, setFailed] = useState(false);
+  const img = useRef<HTMLImageElement>(null);
+  // An icon that failed before the page woke up never fires onError: check it once on mount
+  useEffect(() => { const i = img.current; if (i && i.complete && (i.naturalWidth || 0) < 32) setFailed(true); }, []);
   const box = { width: size, height: size, borderRadius: size >= 56 ? 10 : 8 };
   if (!domain || failed)
     return (
@@ -22,7 +25,7 @@ export default function Logo({ name, domain, size = 44 }: { name: string; domain
   return (
     <span className="grid shrink-0 place-items-center overflow-hidden border border-line bg-white" style={box} aria-hidden>
       {/* eslint-disable-next-line @next/next/no-img-element */}
-      <img src={`https://www.google.com/s2/favicons?domain=${domain}&sz=128`} alt="" width={size} height={size} loading="lazy" referrerPolicy="no-referrer"
+      <img ref={img} src={`https://www.google.com/s2/favicons?domain=${domain}&sz=128`} alt="" width={size} height={size} loading="lazy" referrerPolicy="no-referrer"
         style={{ width: size * 0.72, height: size * 0.72, objectFit: "contain" }}
         onLoad={(e) => { if ((e.currentTarget.naturalWidth || 0) < 32) setFailed(true); }} onError={() => setFailed(true)} />
     </span>

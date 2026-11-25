@@ -8,7 +8,7 @@ const when = (d: string) => new Date(`${d}T12:00`).toLocaleDateString("en-US", {
 
 // Server-rendered list of roles for company and path pages
 export default function RoleList({ jobs, show = "company" }: { jobs: Job[]; show?: "company" | "title" }) {
-  if (!jobs.length) return <p className="mt-2 text-sm text-muted">No open roles right now. We check three times a day.</p>;
+  if (!jobs.length) return <p className="mt-2 text-sm text-muted">No open roles right now. We check twice a day.</p>;
   return (
     <ul className="mt-3 divide-y divide-line">
       {jobs.map((j) => (

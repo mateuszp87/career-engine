@@ -23,7 +23,14 @@ export const paths = () => load<Path[]>("paths");
 export const seasons = () => load<Season[]>("seasons");
 export const companies = () => load<Record<string, Company>>("companies");
 export const stats = () => load<{ asOf: string; openRoles: number; studentRoles: number; companies: number }>("stats");
-export const description = (id: string) => load<Record<string, string>>("descriptions")[id] ?? "";
+// One shard per lookup: tools/descshards.py splits posting text into 16 files by a hash of the company,
+// so a job page unzips about a sixteenth of it
+export const description = (id: string, companySlug: string) => {
+  const n = String(zlib.crc32(Buffer.from(companySlug, "utf8")) % 16).padStart(2, "0");
+  const shard = path.join(DIR, "desc", `${n}.json.gz`);
+  if (!fs.existsSync(shard)) { try { return load<Record<string, string>>("descriptions")[id] ?? ""; } catch { return ""; } }
+  return load<Record<string, string>>(`desc/${n}`)[id] ?? "";
+};
 
 export const pathById = () => new Map(paths().map((p) => [p.id, p]));
 export const jobById = (id: string) => jobs().find((j) => j.id === id);

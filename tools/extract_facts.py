@@ -302,7 +302,9 @@ def submit(api_key, state, jobs, texts):
 
 def main():
     jobs = json.load(gzip.open(os.path.join(WEB, "jobs.json.gz"), "rt", encoding="utf-8"))
-    texts = json.load(gzip.open(os.path.join(WEB, "descriptions.json.gz"), "rt", encoding="utf-8"))
+    sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
+    from descshards import read_descriptions
+    texts = read_descriptions(WEB)
     # Newest US roles first, since that's what students see
     jobs.sort(key=lambda j: (j.get("region") not in ("US", "Remote", "US + Non-US"), j.get("firstSeen", "")), reverse=False)
     jobs.sort(key=lambda j: j.get("firstSeen", ""), reverse=True)

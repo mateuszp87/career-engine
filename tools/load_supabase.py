@@ -17,6 +17,10 @@ BATCH = 500
 
 
 def load(name):
+    if name == "descriptions":
+        sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
+        from descshards import read_descriptions
+        return read_descriptions(WEB)
     gz = os.path.join(WEB, f"{name}.json.gz")
     if os.path.exists(gz):
         import gzip

@@ -134,7 +134,7 @@ export default function JobDetails({ job, company, description, profile, fit }: 
       <Card id="overview" icon="star" title="The role in brief">
         {p.brief && <p className="max-w-[68ch] text-[18px] leading-[1.6]">{p.brief}</p>}
         <div className="mt-5 grid grid-cols-2 gap-3 sm:grid-cols-4">
-          {([[doItems.length, "things you'd do", "#do"], [needItems.length, "requirements", "#need"], [niceItems.length, "nice to haves", "#need"], [p.perks.length, "perks listed", "#pay"]] as [number, string, string][]).map(([n, l, href]) => (
+          {([[doItems.length, "things you'd do", "#do"], [needItems.length, "requirements", "#need"], [niceItems.length, "nice to haves", "#need"], [p.perks.length, "perks listed", "#pay"]] as [number, string, string][]).filter(([n]) => n > 0).map(([n, l, href]) => (
             <a key={l} href={href} className="sunk rounded-xl p-3.5 hover:bg-line/60"><span className="display tabular block text-[26px] font-extrabold leading-none">{n}</span><span className="mt-1.5 block text-[14px] text-muted">{l}</span></a>
           ))}
         </div>

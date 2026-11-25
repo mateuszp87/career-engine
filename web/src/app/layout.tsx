@@ -16,7 +16,7 @@ const THEME_BOOT = `try{var c=localStorage.getItem("ce.themecss");if(c){var s=do
 export const metadata: Metadata = {
   metadataBase: new URL("https://gradrise.app"),
   title: { default: "GradRise: internships and new grad jobs for every major", template: "%s" },
-  description: "Every internship, new grad, and entry-level role from 800+ company job boards, updated three times a day, for every major. See how realistic each role is and plan your deadlines.",
+  description: "Every internship, new grad, and entry-level role from 5,000+ company career sites, updated twice a day, for every major. See how realistic each role is and plan your deadlines.",
   openGraph: { siteName: "GradRise", type: "website", url: "https://gradrise.app" },
   alternates: { canonical: "/" },
   manifest: "/manifest.webmanifest",

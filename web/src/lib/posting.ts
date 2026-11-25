@@ -66,8 +66,11 @@ function clean(raw: string) {
     .replace(/\r/g, "")
     .replace(/https?:\/\/\S+/g, (u) => (u.length > 60 ? "" : u))
     .replace(/[ \t]+/g, " ")
+    .replace(/[-=_*~]{4,}/g, " ")
     .split("\n")
     .map((l) => l.trim())
+    // Filler that points somewhere else isn't a requirement: "Please see the requirements listed above."
+    .filter((l) => !/^(please )?(see|refer to) (the )?(requirements?|qualifications?|above|below)\b|^for complementary skills, please see/i.test(l))
     .filter((l) => !/^#[a-z]+-?\w*(\s+#[a-z]+-?\w*)*$/i.test(l))
     .filter((l, i, a) => l || (a[i - 1] ?? "") !== "");
 }

@@ -11,7 +11,7 @@ export async function generateMetadata({ params }: PageProps<"/companies/[slug]"
   const name = companies()[slug]?.name ?? "Company";
   return {
     title: `${name} internships and new grad jobs: open roles and hiring timeline · GradRise`,
-    description: `Every open ${name} internship, new grad, and entry-level role, when ${name} posts student roles each month, and what it pays. Updated three times a day.`,
+    description: `Every open ${name} internship, new grad, and entry-level role, when ${name} posts student roles each month, and what it pays. Updated twice a day.`,
     alternates: { canonical: `/companies/${slug}` },
   };
 }

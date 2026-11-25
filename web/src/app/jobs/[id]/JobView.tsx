@@ -15,6 +15,12 @@ import { calForApplied, calForSaved, isApplyReminder, today, useApps, useCal, us
 import { windows } from "@/lib/timing";
 import { REACH, type Company, type Job, type Path, type Season } from "@/lib/types";
 
+// "New York New York United States" -> "New York, New York, United States" when a board drops the commas
+function placeText(loc: string) {
+  if (!loc || /[,;|]/.test(loc)) return loc;
+  return loc.replace(/\s+(United States|USA|US)$/i, ", $1").replace(/^(New York|San Francisco|Los Angeles|Chicago|Seattle|Boston|Austin|Houston|Dallas|Denver|Atlanta|Miami|Charlotte|Washington)\s+(?=[A-Z])/, "$1, ");
+}
+
 const FACT_ROWS: [string, string, (v: string) => string][] = [
   ["sponsorship", "Visa sponsorship", (v) => (v === "yes" ? "Yes" : "No")],
   ["deadline", "Apply by", (v) => v],
@@ -55,7 +61,8 @@ export default function JobView({ job, company, description, paths, seasons }: {
   const deadline = job.closes || job.facts?.deadline?.[0] || "";
   const pay = payOf(job.facts);
   const known = connectionsAt(job.company, conns);
-  const timing = path ? windows(seasons, [path.id], [levelOf(job)], profile?.classYear ?? "") : [];
+  // Timing for this role's own cycle: a summer 2027 internship is for the class of 2028, whatever year you are
+  const timing = path ? windows(seasons, [path.id], [levelOf(job)], job.classYear || profile?.classYear || "") : [];
 
   const base = (): Application => ({ jobId: job.id, company: job.company, title: job.title, url: job.url, closes: deadline, stage: "Saved", savedOn: today(), ...(job.closeEst ? { est: job.closeEst } : {}) });
   const addCal = (items: ReturnType<typeof calForSaved>) => setCal([...cal, ...items.filter((i) => !cal.some((c) => c.id === i.id))]);
@@ -80,7 +87,7 @@ export default function JobView({ job, company, description, paths, seasons }: {
   const mode = job.facts?.work_mode?.[0];
   const sponsor = job.facts?.sponsorship?.[0];
   const info: [IconName, React.ReactNode][] = [
-    ["pin", job.location || "Location not listed"],
+    ["pin", placeText(job.location) || "Location not listed"],
     ...(mode ? [["laptop", mode[0].toUpperCase() + mode.slice(1)] as [IconName, React.ReactNode]] : []),
     ...(job.level ? [["briefcase", `${LEVEL_NAMES[job.level]}${job.term ? `, ${job.term}` : ""}`] as [IconName, React.ReactNode]] : []),
     ...(pay ? [["cash", <b key="p" className="font-semibold">{pay}</b>] as [IconName, React.ReactNode]] : []),
@@ -135,7 +142,7 @@ export default function JobView({ job, company, description, paths, seasons }: {
                 {job.freshness === "repost" && <>This role was up before (first seen {day(job.firstPosted)}), taken down, and posted again{job.reposts > 1 ? ` ${job.reposts} times` : ""}. They may still be looking, or it may always be open. </>}
                 {job.freshness === "old" && <>{job.company} lists this as posted {day(job.posted)}; we found it {day(job.firstSeen)}. It may already have a lot of applicants. </>}
                 {!job.freshness && <>We found this on {day(job.firstSeen)}{job.posted && job.posted !== job.firstSeen ? `, and ${job.company} lists it as posted ${day(job.posted)}` : ""}. </>}
-                Checked three times a day.
+                Checked twice a day.
               </p>
             </div>
 
@@ -148,7 +155,7 @@ export default function JobView({ job, company, description, paths, seasons }: {
                   </svg>
                   <span className="display tabular absolute inset-0 grid place-items-center text-[30px] font-extrabold">{s.fit}</span>
                 </div>
-                <div><div className="display text-[22px] font-extrabold leading-tight tracking-tight">{fitLabel(s.fit)}</div><div className="mt-0.5 text-[14.5px] opacity-75">{profile ? "for your search" : "before your setup"}</div></div>
+                <div><div className="display text-[22px] font-extrabold leading-tight tracking-tight">{fitLabel(s.fit)}</div><div className="mt-0.5 text-[14.5px] opacity-75">{profile ? "for you" : "before your setup"}</div></div>
               </div>
               <ul className="space-y-2.5">
                 {parts.map(([label, v, max]) => (
@@ -223,7 +230,7 @@ export default function JobView({ job, company, description, paths, seasons }: {
             {timing.map((w) => (
               <div key={w.level} className="mt-2 text-sm">
                 <div><b className="capitalize">{w.status}.</b> {LEVEL_NAMES[w.level]} roles usually open around {new Date(`${w.opens.slice(0, 7)}-15`).toLocaleDateString("en-US", { month: "long", year: "numeric" })} and close by {new Date(`${w.closes.slice(0, 7)}-15`).toLocaleDateString("en-US", { month: "long", year: "numeric" })}.</div>
-                <div className="text-muted">Best time to network: {w.networkFrom} to {w.networkUntil}.</div>
+                <div className="text-muted">Best time to network: {new Date(`${w.networkFrom}T12:00`).toLocaleDateString("en-US", { month: "short", day: "numeric" })} to {new Date(`${w.networkUntil}T12:00`).toLocaleDateString("en-US", { month: "short", day: "numeric", year: "numeric" })}.</div>
                 {w.note && <div className="text-xs text-muted">{w.note}</div>}
               </div>
             ))}

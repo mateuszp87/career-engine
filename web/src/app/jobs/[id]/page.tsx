@@ -26,7 +26,7 @@ export default async function Page({ params }: PageProps<"/jobs/[id]">) {
     <JobView
       job={job}
       company={company}
-      description={description(id)}
+      description={description(id, job.companySlug)}
       paths={paths()}
       seasons={seasons()}
     />

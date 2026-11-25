@@ -14,6 +14,7 @@ ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
 sys.path.insert(0, ROOT)
 from jobstore import read_jobs  # noqa: E402
 import openings  # noqa: E402
+from descshards import write_desc_shards  # noqa: E402
 DATA = os.path.join(ROOT, "data")
 OUT = os.path.join(ROOT, "web", "data")
 
@@ -324,11 +325,40 @@ def main():
         t = descs.get(j["id"], "")
         j["skills"] = [k for k, rx in skills.items() if rx.search(t)] if t else []
 
-    # Class year the posting states in its text, when the title didn't say
+    # Class year the posting states in its text, when the title didn't say. The quote decides over the value:
+    # "Penultimate year student (Class of 2028)" is 2028, and "graduate in fall 2027 or spring 2028" is the
+    # spring class, 2028, since that's when most students who qualify finish.
     for j in out_jobs:
-        cy = (j["facts"].get("class_year") or [""])[0]
+        cy, quote = (j["facts"].get("class_year") or ["", ""])[:2] if j["facts"].get("class_year") else ("", "")
+        q = quote or ""
+        named = re.search(r"class of (20\d\d)", q, re.I)
+        years = sorted(set(re.findall(r"\b(20[2-3]\d)\b", q))) if re.search(r"graduat|class|degree|complet", q, re.I) else []
+        if named:
+            cy = named.group(1)
+        elif len(years) >= 2 and int(years[-1]) - int(years[0]) == 1:
+            cy = years[-1]
         if not j["classYear"] and re.fullmatch(r"20\d\d", cy or ""):
             j["classYear"] = cy
+
+    # Widely known firms filed under the catch-all industry get the one their group says
+    GROUP_INDUSTRY = {"Investment banking": "Investment Banking & Capital Markets", "Consulting": "Professional Services (Big 4 & Advisory)",
+                      "Consulting (MBB)": "Professional Services (Big 4 & Advisory)", "Big 4": "Professional Services (Big 4 & Advisory)",
+                      "Asset management": "Investment Management", "Private equity": "Investment Management", "Venture capital": "Investment Management",
+                      "Trading and hedge funds": "Investment Management", "Payments and fintech": "Fintech & Payments",
+                      "Crypto": "Crypto & Web3", "Insurance": "Insurance", "Exchanges and data": "Investment Banking & Capital Markets",
+                      "Healthcare": "Healthcare & Life Sciences", "Industrial and auto": "Industrials & Manufacturing",
+                      "Consumer and retail": "Retail & E-commerce", "Media and entertainment": "Media & Entertainment",
+                      "Telecom": "Telecom", "AI": "AI", "Tech": "Enterprise Software", "Big Tech": "Big Tech"}
+    fixed_ind = {}
+    for c in companies.values():
+        want = GROUP_INDUSTRY.get(c.get("known") or "")
+        if want and c.get("industry") in ("", None, "Startups & Venture-Backed Tech", "Other"):
+            # use the closest label we already use, so filters and pages stay consistent
+            fixed_ind[c["name"]] = c["industry"] = want
+    for j in out_jobs:
+        if j["company"] in fixed_ind:
+            j["industry"] = fixed_ind[j["company"]]
+    print(f"gave {len(fixed_ind)} well-known firms their real industry")
 
     # Readable company names (slug stays the same, so links don't break)
     texts = {}
@@ -367,8 +397,11 @@ def main():
     stats = {"asOf": runs[-1]["date"], "openRoles": int(runs[-1]["open"]), "studentRoles": len(out_jobs),
              "companies": len({f["company"] for f in feeds})}
 
-    for name, obj in [("jobs", out_jobs), ("paths", paths), ("seasons", seasons), ("companies", companies),
-                      ("descriptions", descs), ("stats", stats)]:
+    write_desc_shards(descs, OUT, {j["id"]: j["companySlug"] for j in out_jobs})
+    old_single = os.path.join(OUT, "descriptions.json.gz")
+    if os.path.exists(old_single):
+        os.remove(old_single)
+    for name, obj in [("jobs", out_jobs), ("paths", paths), ("seasons", seasons), ("companies", companies), ("stats", stats)]:
         # The two big files ship gzipped: GitHub refuses any file over 100 MB
         if name in ("descriptions", "jobs"):
             with gzip.open(os.path.join(OUT, f"{name}.json.gz"), "wt", encoding="utf-8", compresslevel=6) as f:

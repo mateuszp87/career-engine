@@ -82,7 +82,7 @@ export default function Home({ seasons, info, open, stats, logos, sample, fields
           <div>
             <h1 className="max-w-[16ch] !text-[clamp(2.1rem,1.4rem+2.6vw,3.25rem)] !leading-[1.05] !tracking-[-0.03em]">Internships and new grad jobs, straight from the source.</h1>
             <p className="mt-4 max-w-[52ch] text-[17px] leading-relaxed opacity-85">
-              {stats.studentRoles.toLocaleString()} internships and early-career roles pulled from {stats.companies.toLocaleString()} company job boards, checked three times a day. Built for every major. See how realistic each role is for you, and keep deadlines and outreach on one calendar.
+              {stats.studentRoles.toLocaleString()} internships and early-career roles pulled from {stats.companies.toLocaleString()} company job boards, checked twice a day. Built for every major. See how realistic each role is for you, and keep deadlines and outreach on one calendar.
             </p>
             <form action="/search" className="mt-6 flex max-w-xl gap-2">
               <input name="q" className="input !border-transparent !py-3 !text-[16px]" aria-label="Search roles" placeholder="Try: marketing internship chicago" />
