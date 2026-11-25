@@ -3,6 +3,9 @@ import Home from "./Home";
 
 const SHOWCASE = ["stripe", "ramp", "coinbase", "notion", "databricks", "anthropic", "robinhood", "blackstone", "jane-street", "figma", "airbnb", "palantir", "plaid", "doordash", "snowflake", "openai", "nvidia", "point72", "brex", "scale-ai", "perplexity", "duolingo", "mercury", "roblox"];
 
+// Names students already know, for the "open now at big names" row on the landing page
+const BIG = ["jpmorgan-chase", "goldman-sachs", "morgan-stanley", "bank-of-america", "citi", "boston-consulting-group", "deloitte", "pwc", "ey", "accenture", "amazon", "meta", "salesforce", "adobe", "nike", "pepsico", "procter-gamble", "intel", "oracle", "uber", "blackrock", "wells-fargo"];
+
 const daysAgo = (n: number) => new Date(Date.now() - n * 86400000).toISOString().slice(0, 10);
 
 export default function Page() {
@@ -23,6 +26,15 @@ export default function Page() {
   const a = pick((f) => BUSINESS.has(f), []);
   const b = pick((f) => ENGINEERING.has(f), [a?.companySlug ?? ""]);
   const d = pick((f) => !!f && !BUSINESS.has(f) && !ENGINEERING.has(f) && !GOV.has(f), [a?.companySlug ?? "", b?.companySlug ?? ""]);
+  // Open now at big names: newest student role at each, one per company, posted in the last six weeks
+  const recent = daysAgo(42), used = new Set<string>();
+  const big = jobs()
+    .filter((j) => BIG.includes(j.companySlug) && j.reach === "student" && ["US", "Remote", "US + Non-US"].includes(j.region) && (j.posted || j.firstSeen) >= recent
+      && ["intern", "new_grad"].includes(j.level) && (BUSINESS.has(famOf(j)) || ENGINEERING.has(famOf(j)))
+      && !/military|apprentice|technician|driver|catering|government|federal|clearance|warehouse|associate program|working student|[fmwd]\/[fmwd]\/[fmwd]/i.test(j.title) && !!j.location.trim())
+    .sort((x, y) => (y.posted || y.firstSeen).localeCompare(x.posted || x.firstSeen))
+    .filter((j) => !used.has(j.companySlug) && used.add(j.companySlug))
+    .slice(0, 8);
   const sample = [a, b, d].filter((x): x is NonNullable<typeof x> => !!x);
   // Browse by field: the biggest families by open roles (government left out of the default view)
   const FIELDS: [string, string[], string, string][] = [
@@ -45,5 +57,5 @@ export default function Page() {
   }
   const hiring = [...freshBy.entries()].filter(([sl]) => c[sl]?.domain && c[sl].industry !== "Federal Government").sort((x, y) => y[1] - x[1]).slice(0, 14)
     .map(([sl, fresh]) => ({ slug: sl, name: c[sl].name.trim(), domain: c[sl].domain!, industry: c[sl].industry, fresh, open: openBy.get(sl) ?? 0 }));
-  return <Home fields={fields} hiring={hiring} seasons={seasons()} info={pathInfo()} adjacent={adj} open={openByPath()} stats={stats()} logos={logos} sample={sample} />;
+  return <Home fields={fields} hiring={hiring} seasons={seasons()} info={pathInfo()} adjacent={adj} open={openByPath()} stats={stats()} logos={logos} sample={sample} big={big} />;
 }

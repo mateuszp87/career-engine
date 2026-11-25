@@ -10,7 +10,7 @@ import { windows } from "@/lib/timing";
 import type { Job, Season } from "@/lib/types";
 import Logo from "@/components/Logo";
 import PageHeader, { CardTitle, Stat, type IconName } from "@/components/PageHeader";
-import { ReachBadge, ago } from "@/components/JobCard";
+import { BookmarkIcon, ReachBadge, ago, useSave } from "@/components/JobCard";
 
 type Stats = { asOf: string; openRoles: number; studentRoles: number; companies: number };
 const mon = (d: string) => new Date(`${d.slice(0, 7)}-15`).toLocaleDateString("en-US", { month: "long" });
@@ -64,8 +64,40 @@ function HiringNow({ hiring }: { hiring: Hiring[] }) {
   );
 }
 
-export default function Home({ seasons, info, open, stats, logos, sample, fields, hiring }: {
-  fields: Field[]; hiring: Hiring[];
+// One role at a big name, with Save right on the card so a first visit can start a list
+function BigRole({ job }: { job: Job }) {
+  const { saved, save } = useSave(job);
+  return (
+    <li className="card lift relative flex flex-col gap-3 p-4">
+      <div className="flex items-start justify-between gap-2">
+        <Logo name={job.company} domain={job.domain} size={44} />
+        <button onClick={save} disabled={!!saved} aria-label={saved ? "Saved" : `Save ${job.title}`} className={`relative z-10 flex items-center gap-1 rounded-full px-2.5 py-1 text-[13.5px] font-semibold ${saved ? "text-accent" : "text-muted hover:bg-sunk hover:text-ink"}`}>
+          <BookmarkIcon on={!!saved} />{saved ? "Saved" : "Save"}
+        </button>
+      </div>
+      <Link href={`/jobs/${job.id}`} className="min-w-0 after:absolute after:inset-0">
+        <span className="line-clamp-2 block font-semibold leading-snug">{job.title}</span>
+        <span className="block text-[15px]">{job.company}</span>
+        <span className="block truncate text-[14px] text-muted">{job.location.split(/[;]/)[0] || "Location not listed"}</span>
+      </Link>
+      <div className="mt-auto flex items-center gap-2"><ReachBadge reach={job.reach} /><span className="text-[13.5px] text-faint">{ago(job.posted || job.firstSeen)}</span></div>
+    </li>
+  );
+}
+
+function BigNames({ big }: { big: Job[] }) {
+  if (big.length < 4) return null;
+  return (
+    <section>
+      <div className="flex items-baseline justify-between"><h2 className="!text-[20px]">Open now at big names</h2><Link href="/companies" className="link text-sm">All companies</Link></div>
+      <p className="mt-1 text-[15px] text-muted">Student roles posted in the last few weeks. Save one to start your list.</p>
+      <ul className="-mx-4 mt-4 flex snap-x gap-3 overflow-x-auto px-4 pb-3 sm:mx-0 sm:grid sm:grid-cols-2 sm:overflow-visible sm:px-0 sm:pb-0 lg:grid-cols-4 [&>li]:w-[260px] [&>li]:shrink-0 [&>li]:snap-start sm:[&>li]:w-auto">{big.map((j) => <BigRole key={j.id} job={j} />)}</ul>
+    </section>
+  );
+}
+
+export default function Home({ seasons, info, open, stats, logos, sample, big = [], fields, hiring }: {
+  fields: Field[]; hiring: Hiring[]; big?: Job[];
   seasons: Season[]; info: PathInfo; adjacent?: Record<string, string[]>; open: Record<string, number>; stats: Stats;
   logos: { name: string; domain: string }[]; sample: Job[];
 }) {
@@ -96,7 +128,7 @@ export default function Home({ seasons, info, open, stats, logos, sample, fields
           <div className="min-w-0 text-ink">
             <div className="panel overflow-hidden shadow-xl">
               <div className="flex items-baseline justify-between border-b border-line px-4 py-2.5 text-[14px]">
-                <span className="font-semibold">Posted this week</span>
+                <span className="font-semibold">Open now</span>
                 <span className="text-muted"><b className="tabular font-semibold text-ink">{stats.studentRoles.toLocaleString()}</b> open now</span>
               </div>
               <ul className="divide-y divide-line">
@@ -119,6 +151,7 @@ export default function Home({ seasons, info, open, stats, logos, sample, fields
           </div>
         </section>
 
+        <BigNames big={big} />
         <Fields fields={fields} />
         <HiringNow hiring={hiring} />
 

@@ -9,6 +9,7 @@ import UsageTracker from "@/components/UsageTracker";
 import SchoolTheme from "@/components/SchoolTheme";
 import ApplyPrompt from "@/components/ApplyPrompt";
 import ConnectionCheck from "@/components/ConnectionCheck";
+import SavePrompt from "@/components/SavePrompt";
 
 // Applies saved school colors before the page paints, so there is no flash of the default colors
 const THEME_BOOT = `try{var c=localStorage.getItem("ce.themecss");if(c){var s=document.createElement("style");s.id="school-theme";s.textContent=c;document.head.appendChild(s)}}catch(e){}`;
@@ -38,6 +39,7 @@ export default function RootLayout({ children }: LayoutProps<"/">) {
         <Nav />
         <ConnectionCheck />
         <ApplyPrompt />
+        <SavePrompt />
         <main className="min-w-0 lg:peer-data-[side]:pl-[256px]"><div className="mx-auto w-full min-w-0 max-w-[1240px] px-4 pb-24 pt-5 sm:px-6 lg:px-9 lg:pb-12 lg:pt-8">
           {children}
           <footer className="mt-16 flex flex-wrap gap-x-5 gap-y-1 border-t border-line pt-5 text-[14px] text-muted">
