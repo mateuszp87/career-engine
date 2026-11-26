@@ -21,6 +21,7 @@ function load<T>(name: string): T {
 export const jobs = () => load<Job[]>("jobs");
 export const paths = () => load<Path[]>("paths");
 export const seasons = () => load<Season[]>("seasons");
+export const playbooks = () => load<import("./playbooks").PlaybookFile>("playbooks");
 export const companies = () => load<Record<string, Company>>("companies");
 export const stats = () => load<{ asOf: string; openRoles: number; studentRoles: number; companies: number }>("stats");
 // One shard per lookup: tools/descshards.py splits posting text into 16 files by a hash of the company,

@@ -53,7 +53,7 @@ function read<T>(key: string, fallback: T): T {
   cache.set(key, { raw, val });
   return val;
 }
-export const SYNC_KEYS = ["ce.profile", "ce.apps", "ce.cal", "ce.contacts", "ce.conn", "ce.seen", "ce.inbox", "ce.goal", "ce.searches", "ce.digest", "ce.blocks", "ce.resumetext"] as const;
+export const SYNC_KEYS = ["ce.profile", "ce.apps", "ce.cal", "ce.contacts", "ce.conn", "ce.seen", "ce.inbox", "ce.goal", "ce.searches", "ce.digest", "ce.blocks", "ce.resumetext", "ce.timing"] as const;
 
 export function readRaw(key: string): unknown {
   try {
@@ -199,3 +199,4 @@ export function calForApplied(a: Application): CalItem[] {
 // Saved searches: what you typed and picked, plus the day you last opened it (for "N new since")
 export interface SavedSearch { id: string; name: string; q: string; filters: Partial<import("./types").Filters>; sort: string; lastOpened: string }
 export const useSearches = () => useStored<SavedSearch[]>("ce.searches", []);
+export const useTiming = () => useStored<import("./playbooks").TimingPrefs>("ce.timing", {});

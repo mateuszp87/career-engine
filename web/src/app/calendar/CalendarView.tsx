@@ -4,11 +4,13 @@ import Link from "next/link";
 import { useEffect, useMemo, useState } from "react";
 import { PlanBlocks } from "@/components/GooglePanel";
 import WorkBlocks from "@/components/WorkBlocks";
+import RecruitingTimeline from "@/components/RecruitingTimeline";
+import type { Playbook } from "@/lib/playbooks";
 import ItemEditor, { isMade } from "./ItemEditor";
 import { calendarItems, toICS, type FirmTiming } from "@/lib/calitems";
 import { useUser } from "@/lib/auth";
 import { supabase } from "@/lib/supabase";
-import { addDays, today, useApps, useCal, useContacts, useProfile, type CalItem } from "@/lib/store";
+import { addDays, today, useApps, useCal, useContacts, useProfile, useTiming, type CalItem } from "@/lib/store";
 import type { Season } from "@/lib/types";
 
 const KIND: Record<CalItem["kind"], { color: string; label: string }> = {
@@ -163,14 +165,15 @@ function Month({ items, month, setMonth, onOpen, onMove }: { items: CalItem[]; m
   );
 }
 
-export default function CalendarView({ seasons, pathNames, firms = [] }: { seasons: Season[]; pathNames: Record<string, string>; firms?: FirmTiming[] }) {
+export default function CalendarView({ seasons, pathNames, firms = [], books = [], checked = "" }: { seasons: Season[]; pathNames: Record<string, string>; firms?: FirmTiming[]; books?: Playbook[]; checked?: string }) {
+  const [timing] = useTiming();
   const [profile] = useProfile();
   const [cal, setCal] = useCal();
   const [contacts] = useContacts();
   const [draft, setDraft] = useState({ date: today(), title: "" });
   const [view, setView] = useState<"month" | "list">("month");
   const [month, setMonth] = useState(today().slice(0, 7));
-  const everything = useMemo(() => calendarItems(cal, profile, contacts, seasons, pathNames, today(), true, firms), [cal, profile, contacts, seasons, pathNames, firms]);
+  const everything = useMemo(() => calendarItems(cal, profile, contacts, seasons, pathNames, today(), true, firms, books, timing), [cal, profile, contacts, seasons, pathNames, firms, books, timing]);
   const all = useMemo(() => everything.filter((i) => !i.hidden), [everything]);
   const hidden = everything.filter((i) => i.hidden);
   const [editing, setEditing] = useState<CalItem | null>(null);
@@ -200,7 +203,7 @@ export default function CalendarView({ seasons, pathNames, firms = [] }: { seaso
 
   return (
     <div className="space-y-5">
-      <div><PageHeader title="Calendar" sub="Deadlines, apply days, follow-ups, and when to network for your paths, timed to your class."
+      <div><PageHeader title="Calendar" sub="When your fields recruit, what to do before each step, and your deadlines and follow-ups, timed to your class."
         actions={<>
           <div className="flex rounded-xl border border-line bg-card p-0.5">{(["month", "list"] as const).map((v) => <button key={v} onClick={() => setView(v)} className={`rounded-lg px-3 py-1.5 text-sm font-semibold capitalize ${view === v ? "bg-accent-soft text-accent" : "text-muted"}`}>{v}</button>)}</div>
           <button className="btn" onClick={download}>Download .ics</button>
@@ -208,6 +211,7 @@ export default function CalendarView({ seasons, pathNames, firms = [] }: { seaso
       {!profile && <div className="panel p-4 text-sm"><Link href="/onboarding" className="link">Set up your paths</Link> to get networking windows on your calendar.</div>}
 
       <WorkBlocks />
+      {books.length > 0 && <RecruitingTimeline books={books} checked={checked} />}
       <div className="grid gap-5 xl:grid-cols-2"><WeeklyPlan items={all} /><Subscribe /></div>
 
       <div className="flex flex-wrap items-center gap-x-4 gap-y-1 text-xs text-muted">

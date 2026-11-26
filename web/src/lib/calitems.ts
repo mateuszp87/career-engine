@@ -4,6 +4,7 @@ import type { CalItem, Contact } from "./store";
 import { windows } from "./timing";
 import type { Company, Profile, Season } from "./types";
 import type { Openings } from "./openings";
+import { covered, playbookItems, type Playbook, type TimingPrefs } from "./playbooks";
 
 // Companies with a past-season opening date we can plan around (from tools/openings.py), kept small for the browser
 export interface FirmTiming { name: string; slug: string; known?: boolean; paths: string[]; openings: Openings }
@@ -31,8 +32,9 @@ const addDays = (d: string, n: number) => iso(new Date(new Date(d).getTime() + n
 // The feed runs on a server in UTC; "today" for a student is their local day (US time, the latest common zone)
 const localToday = () => new Intl.DateTimeFormat("en-CA", { timeZone: "America/Los_Angeles" }).format(new Date());
 
-export function calendarItems(cal: CalItem[], profile: Profile | null, contacts: Contact[], seasons: Season[], pathNames: Record<string, string>, today = localToday(), withHidden = false, firms: FirmTiming[] = []): CalItem[] {
-  const made: CalItem[] = [];
+export function calendarItems(cal: CalItem[], profile: Profile | null, contacts: Contact[], seasons: Season[], pathNames: Record<string, string>, today = localToday(), withHidden = false, firms: FirmTiming[] = [], books: Playbook[] = [], prefs: TimingPrefs = {}): CalItem[] {
+  const made: CalItem[] = [...playbookItems(profile, prefs, books, today)];
+  const done = covered(profile, prefs, books, today);
   // Companies you follow, and well-known firms on your paths, that opened around the same time in past seasons
   if (profile) {
     const follow = new Set(profile.companies.map((c) => c.toLowerCase()));
@@ -55,7 +57,7 @@ export function calendarItems(cal: CalItem[], profile: Profile | null, contacts:
   }
   if (profile) {
     for (const w of windows(seasons, profile.paths, profile.levels, profile.classYear)) {
-      if (w.status === "passed") continue;
+      if (w.status === "passed" || done.has(`${w.path}:${w.level === "entry" ? "new_grad" : w.level}`)) continue;
       const nm = `${pathNames[w.path] ?? w.path} ${LEVEL_NAMES[w.level].toLowerCase()}`;
       made.push({ id: `net:${w.path}:${w.level}`, date: w.networkFrom < today ? today : w.networkFrom, title: `Start networking: ${nm}`, kind: "network" });
       made.push({ id: `open:${w.path}:${w.level}`, date: w.opens, title: `${nm} applications usually open`, kind: "season" });

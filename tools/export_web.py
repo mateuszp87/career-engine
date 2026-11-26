@@ -401,7 +401,10 @@ def main():
     old_single = os.path.join(OUT, "descriptions.json.gz")
     if os.path.exists(old_single):
         os.remove(old_single)
-    for name, obj in [("jobs", out_jobs), ("paths", paths), ("seasons", seasons), ("companies", companies), ("stats", stats)]:
+    # Recruiting playbooks are written by hand (data/playbooks.json) and shipped as they are
+    with open(os.path.join(DATA, "playbooks.json"), encoding="utf-8") as f:
+        playbooks = json.load(f)
+    for name, obj in [("jobs", out_jobs), ("paths", paths), ("seasons", seasons), ("companies", companies), ("stats", stats), ("playbooks", playbooks)]:
         # The two big files ship gzipped: GitHub refuses any file over 100 MB
         if name in ("descriptions", "jobs"):
             with gzip.open(os.path.join(OUT, f"{name}.json.gz"), "wt", encoding="utf-8", compresslevel=6) as f:

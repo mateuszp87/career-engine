@@ -18,6 +18,7 @@ const pill = (text: string, [bg, fg]: [string, string]) => `<span style="display
 export interface DigestParts {
   name: string; today: string; weekly: boolean;
   fresh: Scored[]; closing: { a: Application; when: string; how: string }[]; todo: CalItem[]; big: Scored[]; heads: Heads[]; unsub: string;
+  coming?: { field: string; title: string; tip: string; now: boolean; start: string; end: string }[];
 }
 
 function head(title: string, sub = "") {
@@ -40,7 +41,7 @@ function roleCard(j: Scored, why = true) {
 
 export function digestEmail(p: DigestParts) {
   const { fresh, closing, todo, big, heads } = p;
-  const counts = [fresh.length && `${fresh.length} new for you`, closing.length && `${closing.length} closing soon`, todo.length && `${todo.length} on today`].filter(Boolean) as string[];
+  const counts = [p.coming?.some((c) => c.now) && "a window open now", fresh.length && `${fresh.length} new for you`, closing.length && `${closing.length} closing soon`, todo.length && `${todo.length} on today`].filter(Boolean) as string[];
   const rows: string[] = [];
   const text: string[] = [`GradRise, ${nice(p.today)}`, ""];
 
@@ -56,6 +57,16 @@ export function digestEmail(p: DigestParts) {
     rows.push(head("On your calendar today", `<a href="${SITE}/calendar" style="color:${BLUE}">Move or change these</a>`));
     rows.push(`<tr><td style="padding:0 22px 6px"><table role="presentation" width="100%" cellpadding="0" cellspacing="0" style="background:#fff;border:1px solid ${LINE};border-radius:12px">${todo.map((i, n) => `<tr><td style="padding:11px 14px;font-size:13px;color:${MUTED};width:72px;${n ? `border-top:1px solid ${LINE}` : ""}">${t(i)}</td><td style="padding:11px 14px 11px 0;font-size:14px;color:${INK};${n ? `border-top:1px solid ${LINE}` : ""}">${i.jobId && !i.jobId.startsWith("mail-") ? `<a href="${SITE}/jobs/${encodeURIComponent(i.jobId)}" style="color:${INK}">${esc(i.title)}</a>` : esc(i.title)}</td></tr>`).join("")}</table></td></tr>`);
     text.push("TODAY", ...todo.map((i) => `- ${i.title}`), "");
+  }
+  if (p.coming?.length) {
+    const when = (c: NonNullable<DigestParts["coming"]>[number]) => c.now ? `Open now, usually through ${nice(c.end)}` : `Starts ${nice(c.start)}`;
+    rows.push(head("Coming up in your timeline", `<a href="${SITE}/calendar" style="color:${BLUE}">See your whole timeline</a>`));
+    rows.push(...p.coming.map((c) => `<tr><td style="padding:0 22px 8px"><table role="presentation" width="100%" cellpadding="0" cellspacing="0" style="background:#fff;border:1px solid ${LINE};border-left:4px solid ${MINT};border-radius:12px"><tr><td style="padding:12px 14px">
+<div style="font-size:12px;font-weight:700;color:${MUTED}">${esc(c.field)}</div>
+<div style="font-size:15px;font-weight:700;color:${INK};margin-top:2px">${esc(c.title)}</div>
+<div style="font-size:13px;color:${MUTED};margin-top:2px">${esc(when(c))}</div>
+<div style="font-size:14px;color:${INK};margin-top:6px">${esc(c.tip)}</div></td></tr></table></td></tr>`));
+    text.push("COMING UP IN YOUR TIMELINE", ...p.coming.map((c) => `- ${c.field}: ${c.title} (${when(c)}). ${c.tip}`), "");
   }
   if (fresh.length) {
     rows.push(head(`${fresh.length} new ${fresh.length === 1 ? "role" : "roles"} for you`, p.weekly ? "Posted this past week, picked from your paths and cities" : "Posted since your last email, picked from your paths and cities"));

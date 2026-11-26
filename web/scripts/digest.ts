@@ -14,6 +14,7 @@ import { PROFILE_DEFAULTS, type Application, type CalItem, type Contact } from "
 import { EMPTY_FILTERS, type Company, type Job, type Path, type Profile, type Season } from "../src/lib/types";
 import { headsUp } from "../src/lib/openings";
 import { digestEmail } from "../src/lib/digestEmail";
+import { myPlaybooks, timeline } from "../src/lib/playbooks";
 
 const SB = process.env.SUPABASE_URL ?? "", KEY = process.env.SUPABASE_SERVICE_KEY ?? "", RESEND = process.env.RESEND_API_KEY ?? "";
 const DRY = !!process.env.DRY_RUN, ONLY = (process.env.ONLY_EMAIL ?? "").toLowerCase();
@@ -52,6 +53,7 @@ async function main() {
   const names = Object.fromEntries(paths.map((p) => [p.id, p.name]));
   const companies = load<Record<string, Company>>("companies.json");
   const firms = firmTimings(companies);
+  const books = load<{ playbooks: import("../src/lib/playbooks").Playbook[] }>("playbooks.json").playbooks;
 
   const settings = await sb<Row[]>(`/rest/v1/user_state?key=eq.ce.digest&select=user_id,value`);
   const due = settings.filter((r) => {
@@ -63,7 +65,7 @@ async function main() {
 
   for (const { user_id: uid } of due) {
     try {
-      const rows = await sb<Row[]>(`/rest/v1/user_state?user_id=eq.${uid}&key=in.(ce.profile,ce.apps,ce.cal,ce.contacts,ce.digest.sent)&select=key,value`);
+      const rows = await sb<Row[]>(`/rest/v1/user_state?user_id=eq.${uid}&key=in.(ce.profile,ce.apps,ce.cal,ce.contacts,ce.digest.sent,ce.timing)&select=key,value`);
       const v = Object.fromEntries(rows.map((r) => [r.key, r.value]));
       const user = await sb<{ email?: string }>(`/auth/v1/admin/users/${uid}`);
       const email = (user.email ?? "").toLowerCase();
@@ -97,7 +99,7 @@ async function main() {
       }).slice(0, 6);
 
       // Today's plan: apply days, interviews, follow-ups, networking nudges due today, and tomorrow's interviews
-      const all = calendarItems((v["ce.cal"] as CalItem[]) ?? [], profile, (v["ce.contacts"] as Contact[]) ?? [], seasons, names, todayPT, false, firms);
+      const all = calendarItems((v["ce.cal"] as CalItem[]) ?? [], profile, (v["ce.contacts"] as Contact[]) ?? [], seasons, names, todayPT, false, firms, books, (v["ce.timing"] as never) ?? {});
       const todo = all.filter((i) => (i.date === todayPT && i.kind !== "season" && (!i.id.startsWith("net:") || weekdayPT === "Mon")) || (i.kind === "interview" && i.date === addDays(todayPT, 1))).slice(0, 8);
 
       // Mondays: new student roles at big firms this week, and companies/paths that usually open soon
@@ -108,9 +110,19 @@ async function main() {
         .filter((j) => j.level && j.firstSeen > addDays(todayPT, -7) && j.freshness !== "repost" && !shown.has(j.id) && !savedIds.has(j.id)
           && (companies[j.companySlug]?.known || follow.has(j.company.toLowerCase())) && passes(j, filters, ctx, new Date()))
         .map((j) => score(j, ctx)).sort((a, b) => b.fit - a.fit).slice(0, 6) : [];
+      // Recruiting timeline: at most 2 steps, Mondays and Thursdays for daily readers, every weekly email
+      const dow = new Date(`${todayPT}T12:00:00Z`).getUTCDay();
+      const weeklyReader = (due.find((r) => r.user_id === uid)?.value as Settings)?.freq === "weekly";
+      const soon = new Date(Date.parse(`${todayPT}T12:00:00Z`) + 14 * 86400000).toISOString().slice(0, 10);
+      const coming = weeklyReader || dow === 1 || dow === 4
+        ? myPlaybooks(profile, (v["ce.timing"] as never) ?? {}, books, todayPT).flatMap((m) => timeline(m, todayPT).map((s) => ({ m, s })))
+            .filter(({ s }) => (s.status === "next" && s.start <= soon) || (s.status === "now" && s.phase.step === "apply"))
+            .sort((a, b) => a.s.start.localeCompare(b.s.start)).slice(0, 2)
+            .map(({ m, s }) => ({ field: m.pb.name, title: s.phase.title, tip: s.phase.tip, now: s.status === "now", start: s.start, end: s.end }))
+        : [];
       const heads = monday ? headsUp(profile, companies, seasons, (id) => names[id] ?? id, new Date(`${todayPT}T12:00:00Z`)).slice(0, 6) : [];
 
-      if (!fresh.length && !closing.length && !todo.length && !big.length && !heads.length) { skipped++; continue; }
+      if (!fresh.length && !closing.length && !todo.length && !big.length && !heads.length && !coming.length) { skipped++; continue; }
 
       // The private calendar token doubles as the one-click unsubscribe token
       let tok = (await sb<{ token: string }[]>(`/rest/v1/cal_tokens?user_id=eq.${uid}&select=token`))[0]?.token;
@@ -120,7 +132,7 @@ async function main() {
       const named = who.length ? `: ${who.slice(0, 2).join(", ")}${who.length > 2 ? " and more" : ""}` : "";
       const subject = fresh.length ? `${fresh.length} new ${fresh.length === 1 ? "role" : "roles"} for you${named}${closing.length ? ` (${closing.length} saved closing soon)` : ""}` : closing.length ? `${closing.length} saved ${closing.length === 1 ? "role closes" : "roles close"} soon` : big.length ? `${big.length} new ${big.length === 1 ? "role" : "roles"} at big firms this week` : todo.length ? "Your plan for today" : "Who's opening soon";
       const weekly = (due.find((r) => r.user_id === uid)?.value as Settings)?.freq === "weekly";
-      const { html, text } = digestEmail({ name: profile?.name ?? "", today: todayPT, weekly, fresh, closing, todo, big, heads, unsub: `${SITE}/api/unsubscribe?t=${tok}` });
+      const { html, text } = digestEmail({ name: profile?.name ?? "", today: todayPT, weekly, fresh, closing, todo, big, heads, coming, unsub: `${SITE}/api/unsubscribe?t=${tok}` });
       if (DRY) { console.log(`[dry run] ${email}: ${subject}`); continue; }
       const r = await fetch("https://api.resend.com/emails", {
         method: "POST",
