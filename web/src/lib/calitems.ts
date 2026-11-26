@@ -2,7 +2,28 @@
 import { LEVEL_NAMES } from "./score";
 import type { CalItem, Contact } from "./store";
 import { windows } from "./timing";
-import type { Profile, Season } from "./types";
+import type { Company, Profile, Season } from "./types";
+import type { Openings } from "./openings";
+
+// Companies with a past-season opening date we can plan around (from tools/openings.py), kept small for the browser
+export interface FirmTiming { name: string; slug: string; known?: boolean; paths: string[]; openings: Openings }
+export function firmTimings(companies: Record<string, Company & { openings?: Openings }>): FirmTiming[] {
+  return Object.values(companies)
+    .filter((c) => c.openings && Object.values(c.openings).some((o) => o && !o.allYear && o.next))
+    .map((c) => ({ name: c.name, slug: c.slug, known: !!c.known, paths: c.paths ?? [], openings: c.openings! }));
+}
+const WORD: Record<string, string> = { intern: "internships", new_grad: "new grad roles" };
+const LEAD = 14; // get-ready nudge two weeks before a company usually opens
+
+// Does a company's next opening fit this student's class year? Internships opening in the fall are for the next
+// summer, and the internship that counts is the summer before senior year; new grad roles start the year you graduate.
+function fitsClass(level: string, opens: string, classYear: string) {
+  const cy = parseInt(classYear || "0", 10);
+  if (!cy) return true;
+  const y = Number(opens.slice(0, 4)), m = Number(opens.slice(5, 7));
+  const forYear = m >= 7 ? y + 1 : y;
+  return level === "intern" ? forYear <= cy - 1 && forYear >= cy - 3 : forYear === cy;
+}
 
 const iso = (d: Date) => d.toISOString().slice(0, 10);
 const addDays = (d: string, n: number) => iso(new Date(new Date(d).getTime() + n * 86400000));
@@ -10,8 +31,28 @@ const addDays = (d: string, n: number) => iso(new Date(new Date(d).getTime() + n
 // The feed runs on a server in UTC; "today" for a student is their local day (US time, the latest common zone)
 const localToday = () => new Intl.DateTimeFormat("en-CA", { timeZone: "America/Los_Angeles" }).format(new Date());
 
-export function calendarItems(cal: CalItem[], profile: Profile | null, contacts: Contact[], seasons: Season[], pathNames: Record<string, string>, today = localToday(), withHidden = false): CalItem[] {
+export function calendarItems(cal: CalItem[], profile: Profile | null, contacts: Contact[], seasons: Season[], pathNames: Record<string, string>, today = localToday(), withHidden = false, firms: FirmTiming[] = []): CalItem[] {
   const made: CalItem[] = [];
+  // Companies you follow, and well-known firms on your paths, that opened around the same time in past seasons
+  if (profile) {
+    const follow = new Set(profile.companies.map((c) => c.toLowerCase()));
+    const until = addDays(today, 400); // a full season ahead: the openings that matter are often next fall
+    const picks: { f: FirmTiming; lvl: string; next: string; n: number }[] = [];
+    for (const f of firms) {
+      const mine = follow.has(f.name.toLowerCase());
+      if (!mine && !(f.known && f.paths.some((p) => profile.paths.includes(p)))) continue;
+      for (const lvl of profile.levels) {
+        const o = f.openings[lvl as "intern" | "new_grad"];
+        if (!o?.next || o.allYear || o.next < today || o.next > until || o.n < (mine ? 1 : 2) || !fitsClass(lvl, o.next, profile.classYear)) continue;
+        picks.push({ f, lvl, next: o.next, n: o.n });
+      }
+    }
+    for (const { f, lvl, next, n } of picks.sort((a, b) => a.next.localeCompare(b.next)).slice(0, 12)) {
+      const prep = addDays(next, -LEAD);
+      made.push({ id: `co:${f.slug}:${lvl}:prep`, date: prep < today ? today : prep, title: `Get ready for ${f.name} ${WORD[lvl]}: resume set, 2 people to message`, kind: "network" });
+      made.push({ id: `co:${f.slug}:${lvl}:open`, date: next, title: `${f.name} ${WORD[lvl]} usually open around now (${n} past season${n > 1 ? "s" : ""})`, kind: "season" });
+    }
+  }
   if (profile) {
     for (const w of windows(seasons, profile.paths, profile.levels, profile.classYear)) {
       if (w.status === "passed") continue;

@@ -1,5 +1,5 @@
-import { paths, seasons } from "@/lib/data";
-import { calendarItems, toICS } from "@/lib/calitems";
+import { companies, paths, seasons } from "@/lib/data";
+import { calendarItems, firmTimings, toICS } from "@/lib/calitems";
 
 // The live calendar feed: calendar apps fetch this every few hours. The token is the student's private link.
 export async function GET(_req: Request, ctx: RouteContext<"/api/cal/[token]">) {
@@ -15,7 +15,7 @@ export async function GET(_req: Request, ctx: RouteContext<"/api/cal/[token]">) 
   const data = (await r.json()) as Record<string, unknown>;
   if (!data || !Object.keys(data).length) return new Response("Not found", { status: 404 });
   const names = Object.fromEntries(paths().map((p) => [p.id, p.name]));
-  const items = calendarItems((data["ce.cal"] as never) ?? [], (data["ce.profile"] as never) ?? null, (data["ce.contacts"] as never) ?? [], seasons(), names);
+  const items = calendarItems((data["ce.cal"] as never) ?? [], (data["ce.profile"] as never) ?? null, (data["ce.contacts"] as never) ?? [], seasons(), names, undefined, false, firmTimings(companies()));
   return new Response(toICS(items, "GradRise"), {
     headers: { "Content-Type": "text/calendar; charset=utf-8", "Cache-Control": "public, max-age=1800", "Content-Disposition": 'inline; filename="career-engine.ics"' },
   });

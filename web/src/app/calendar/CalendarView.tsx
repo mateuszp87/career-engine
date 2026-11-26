@@ -5,7 +5,7 @@ import { useEffect, useMemo, useState } from "react";
 import { PlanBlocks } from "@/components/GooglePanel";
 import WorkBlocks from "@/components/WorkBlocks";
 import ItemEditor, { isMade } from "./ItemEditor";
-import { calendarItems, toICS } from "@/lib/calitems";
+import { calendarItems, toICS, type FirmTiming } from "@/lib/calitems";
 import { useUser } from "@/lib/auth";
 import { supabase } from "@/lib/supabase";
 import { addDays, today, useApps, useCal, useContacts, useProfile, type CalItem } from "@/lib/store";
@@ -163,14 +163,14 @@ function Month({ items, month, setMonth, onOpen, onMove }: { items: CalItem[]; m
   );
 }
 
-export default function CalendarView({ seasons, pathNames }: { seasons: Season[]; pathNames: Record<string, string> }) {
+export default function CalendarView({ seasons, pathNames, firms = [] }: { seasons: Season[]; pathNames: Record<string, string>; firms?: FirmTiming[] }) {
   const [profile] = useProfile();
   const [cal, setCal] = useCal();
   const [contacts] = useContacts();
   const [draft, setDraft] = useState({ date: today(), title: "" });
   const [view, setView] = useState<"month" | "list">("month");
   const [month, setMonth] = useState(today().slice(0, 7));
-  const everything = useMemo(() => calendarItems(cal, profile, contacts, seasons, pathNames, today(), true), [cal, profile, contacts, seasons, pathNames]);
+  const everything = useMemo(() => calendarItems(cal, profile, contacts, seasons, pathNames, today(), true, firms), [cal, profile, contacts, seasons, pathNames, firms]);
   const all = useMemo(() => everything.filter((i) => !i.hidden), [everything]);
   const hidden = everything.filter((i) => i.hidden);
   const [editing, setEditing] = useState<CalItem | null>(null);

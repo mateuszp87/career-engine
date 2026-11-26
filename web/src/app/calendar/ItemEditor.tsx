@@ -6,11 +6,13 @@ import { useEffect, useState } from "react";
 import type { CalItem } from "@/lib/store";
 
 // Items GradRise builds fresh every time (from your paths and your Network page); a change is kept as your own copy
-export const isMade = (id: string) => /^(net|open|fu):/.test(id);
+export const isMade = (id: string) => /^(net|open|fu|co):/.test(id);
 
 export function sourceOf(i: CalItem) {
   if (i.id.startsWith("net:")) return "GradRise added this from your paths: about when people in this field start reaching out.";
   if (i.id.startsWith("open:")) return "GradRise added this from your paths: when these applications usually open.";
+  if (i.id.startsWith("co:") && i.id.endsWith(":prep")) return "GradRise added this two weeks before this company usually opens, based on when it opened in past seasons.";
+  if (i.id.startsWith("co:")) return "GradRise added this from when this company opened in past seasons. It's an estimate, so check their careers page around then.";
   if (i.id.startsWith("fu:")) return "GradRise added this from your Network page: a week after you messaged them.";
   if (i.id.startsWith("plan:")) return "From your weekly plan.";
   if (i.kind === "interview") return "From an interview invite.";

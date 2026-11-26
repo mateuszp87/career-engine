@@ -8,7 +8,7 @@
 import fs from "node:fs";
 import path from "node:path";
 import zlib from "node:zlib";
-import { calendarItems } from "../src/lib/calitems";
+import { calendarItems, firmTimings } from "../src/lib/calitems";
 import { makeCtx, passes, score } from "../src/lib/score";
 import { PROFILE_DEFAULTS, type Application, type CalItem, type Contact } from "../src/lib/store";
 import { EMPTY_FILTERS, type Company, type Job, type Path, type Profile, type Season } from "../src/lib/types";
@@ -51,6 +51,7 @@ async function main() {
   const jobs = load<Job[]>("jobs.json"), paths = load<Path[]>("paths.json"), seasons = load<Season[]>("seasons.json");
   const names = Object.fromEntries(paths.map((p) => [p.id, p.name]));
   const companies = load<Record<string, Company>>("companies.json");
+  const firms = firmTimings(companies);
 
   const settings = await sb<Row[]>(`/rest/v1/user_state?key=eq.ce.digest&select=user_id,value`);
   const due = settings.filter((r) => {
@@ -96,7 +97,7 @@ async function main() {
       }).slice(0, 6);
 
       // Today's plan: apply days, interviews, follow-ups, networking nudges due today, and tomorrow's interviews
-      const all = calendarItems((v["ce.cal"] as CalItem[]) ?? [], profile, (v["ce.contacts"] as Contact[]) ?? [], seasons, names, todayPT);
+      const all = calendarItems((v["ce.cal"] as CalItem[]) ?? [], profile, (v["ce.contacts"] as Contact[]) ?? [], seasons, names, todayPT, false, firms);
       const todo = all.filter((i) => (i.date === todayPT && i.kind !== "season" && (!i.id.startsWith("net:") || weekdayPT === "Mon")) || (i.kind === "interview" && i.date === addDays(todayPT, 1))).slice(0, 8);
 
       // Mondays: new student roles at big firms this week, and companies/paths that usually open soon
