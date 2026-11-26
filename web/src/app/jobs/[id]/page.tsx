@@ -1,3 +1,4 @@
+import { REACH } from "@/lib/types";
 import Link from "next/link";
 import { notFound } from "next/navigation";
 import { companies, description, jobById, paths, seasons } from "@/lib/data";
@@ -13,7 +14,12 @@ export async function generateStaticParams() {
 export async function generateMetadata({ params }: PageProps<"/jobs/[id]">) {
   const { id } = await params;
   const j = jobById(id);
-  return { title: j ? `${j.title} at ${j.company} · GradRise` : "Role not found" };
+  if (!j) return { title: "Role not found" };
+  // What shows under the preview card in a group chat: where, how realistic, and that it's straight from the source
+  const place = j.location.split(/[;|]/)[0].trim() || (j.region === "Remote" ? "Remote" : "");
+  const description = [place, REACH[j.reach]?.label].filter(Boolean).join(", ") + `. Apply on ${j.company}'s own site; found on GradRise, updated twice a day.`;
+  const title = `${j.title} at ${j.company}`;
+  return { title: `${title} · GradRise`, description, openGraph: { title, description, type: "website" }, twitter: { card: "summary_large_image", title, description } };
 }
 
 export default async function Page({ params }: PageProps<"/jobs/[id]">) {
