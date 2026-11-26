@@ -127,11 +127,103 @@ if reports:
 text = "\n".join(out)
 print(text)
 
+# ---- The same numbers, shaped for the email ----
+import sys
+sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
+import pilot_email
+from html import escape as html_escape
+
+rate = lambda a, b: (a / b) if b else None
+
+
+def window(lo_d, hi_d):
+    """The three numbers for people who first came in [lo_d, hi_d), and the week before for return."""
+    nw = [p for p, d in first.items() if lo_d <= d < hi_d]
+    sv = sum(p in saved_day1 for p in nw)
+    sg = [p for p in nw if not p.startswith("g:")]
+    c_lo = day(datetime.fromisoformat(lo_d) - timedelta(days=7))
+    co = [p for p, d in first.items() if c_lo <= d < lo_d]
+    cb = sum(any(first[p] < d <= day(datetime.fromisoformat(first[p]) + timedelta(days=7)) for d in active[p]) for p in co)
+    return dict(new=len(nw), saved=sv, signed=len(sg), email=sum(p in email_on for p in sg), cohort=len(co), back=cb)
+
+
+tomorrow = day(now + timedelta(days=1))
+cur = window(start, tomorrow)
+cur["cohort"], cur["back"] = len(cohort), len(came_back)  # return uses people who first came 7-14 days ago
+prev_start = day(now - timedelta(days=2 * days))
+prv = window(prev_start, start)
+prv_lo, prv_hi = day(now - timedelta(days=21)), day(now - timedelta(days=14))
+prv_co = [p for p, d in first.items() if prv_lo <= d < prv_hi]
+prv["cohort"] = len(prv_co)
+prv["back"] = sum(any(first[p] < d <= day(datetime.fromisoformat(first[p]) + timedelta(days=7)) for d in active[p]) for p in prv_co)
+
+r_save, r_sign, r_back = rate(cur["saved"], cur["new"]), rate(cur["signed"], cur["new"]), rate(cur["back"], cur["cohort"])
+metrics = [
+    dict(title="Saved a role on their first visit", rate=r_save, prev=rate(prv["saved"], prv["new"]), target=0.4, target_label="40%+",
+         detail=f'{cur["saved"]} of {cur["new"]} new people'),
+    dict(title="Signed in", rate=r_sign, prev=rate(prv["signed"], prv["new"]), target=0.25, target_label="25%+",
+         detail=f'{cur["signed"]} of {cur["new"]} new people, {cur["email"]} turned on the morning email'),
+    dict(title="Came back within a week", rate=r_back, prev=rate(prv["back"], prv["cohort"]), target=0.25, target_label="25-30%",
+         detail=f'{cur["back"]} of {cur["cohort"]} people who first came {datetime.fromisoformat(lo):%b %-d} to {datetime.fromisoformat(hi) - timedelta(days=1):%b %-d}' if cur["cohort"] else "Needs people from at least a week ago. Fills in next week."),
+]
+
+if not cur["new"]:
+    todo = "Nobody new came this week. Send the link to a group, like gradrise.app/?ref=ocg, and DM 5 people directly."
+elif r_save is not None and r_save < 0.2:
+    todo = f'{cur["new"] - cur["saved"]} of {cur["new"]} new people left without saving a role. Watch one person use it and see where they stop; the first screen or job page isn\'t giving them a reason to save.'
+elif r_sign is not None and r_sign < 0.12:
+    todo = "People save roles but don't sign in. Ask a couple of them why; they may not know their list only lives on that device."
+elif r_back is not None and r_back < 0.1:
+    todo = "People try it once and don't come back. Get the morning email and notifications in front of them, and ask two of them what would bring them back."
+else:
+    todo = "The numbers look healthy. Bring in the next group with its own link and see if it holds."
+
+week_days = [now - timedelta(days=i) for i in range(days - 1, -1, -1)]
+# Bars by UTC day (how activity is stored), labeled with the Pacific weekday most of that day falls on
+daily = [((d - timedelta(hours=8)).strftime("%a"), sum(1 for p in active if day(d) in active[p] and p in kinds)) for d in week_days]
+signed_n = sum(1 for p in week if not p.startswith("g:"))
+stats = dict(
+    metrics=metrics, todo=todo, daily=daily,
+    range=f'{(now - timedelta(days=days - 1, hours=8)):%b %-d} to {(now - timedelta(hours=8)):%b %-d, %Y}',
+    preheader=f'{pct(cur["saved"], cur["new"])} saved on first visit, {pct(cur["signed"], cur["new"])} signed in, {pct(cur["back"], cur["cohort"])} came back. {todo}',
+    people=len(week), new=len(new), returning=len(week) - len(new), signed=signed_n,
+    funnel=[("Used GradRise", len(week)), ("Searched", hit("search")), ("Opened a job", hit("job_open")), ("Saved a role", hit("save", "applied")),
+            ("Clicked Apply", hit("apply_click")), ("Said they applied", hit("applied"))],
+    extras=[("Graded a resume", hit("resume_graded")), ("Shared a role", hit("share")), ("Signed in from the save card", tot["signin_ask_yes"]),
+            ("Added to home screen", hit("install")), ("Sent feedback", hit("feedback"))],
+    refs=[], feedback=[], votes=[], flags=[],
+    people_rows=[[html_escape(label(p)), len(active[p]), kinds[p]["search"], kinds[p]["job_open"], kinds[p]["save"], kinds[p]["applied"]]
+                 for p in sorted(week, key=lambda p: (-len(active[p]), -sum(kinds[p].values())))],
+)
+if any(p in ref_of for p in new):
+    by = collections.defaultdict(list)
+    for p in new:
+        by[ref_of.get(p, "no link")].append(p)
+    stats["refs"] = [(k, len(ps), pct(sum(p in saved_day1 for p in ps), len(ps)), pct(sum(not p.startswith("g:") for p in ps), len(ps)))
+                     for k, ps in sorted(by.items(), key=lambda kv: -len(kv[1]))]
+if fb:
+    stats["votes"] = collections.Counter((r.get("meta") or {}).get("again") or "no answer" for r in fb).most_common()
+    stats["feedback"] = [dict(who=label(pid(r)), when=f'{datetime.fromisoformat(r["at"][:10]):%b %-d}', again=(r.get("meta") or {}).get("again", ""),
+                              issue=(r.get("meta") or {}).get("issue", ""), liked=(r.get("meta") or {}).get("liked", "")) for r in fb[-12:]]
+if reports:
+    # Show the role's title and company, from the job data in this checkout
+    titles = {}
+    try:
+        import gzip
+        jd = json.load(gzip.open(os.path.join(os.path.dirname(os.path.abspath(__file__)), "..", "web", "data", "jobs.json.gz")))
+        titles = {j["id"]: f'{j["title"]}, {j["company"]}' for j in (jd if isinstance(jd, list) else jd.get("jobs", []))}
+    except Exception:
+        pass
+    stats["flags"] = [(r["job_key"] or "", titles.get(r["job_key"] or "", "A role that's no longer listed"), (r.get("meta") or {}).get("reason", "")) for r in reports[-15:]]
+html = pilot_email.build(stats)
+if os.environ.get("HTML_OUT"):
+    open(os.environ["HTML_OUT"], "w").write(html)
+
 to, key = os.environ.get("ALERT_EMAIL"), os.environ.get("RESEND_API_KEY")
 if to and key and os.environ.get("SEND", "1") == "1":
     body = json.dumps({"from": "GradRise <updates@gradrise.app>", "to": [to],
                        "subject": f"GradRise pilot: {pct(len(new_saved), len(new))} saved, {pct(len(new_signed), len(new))} signed in, {pct(len(came_back), len(cohort))} came back",
-                       "text": text}).encode()
+                       "html": html, "text": text}).encode()
     urllib.request.urlopen(urllib.request.Request("https://api.resend.com/emails", data=body, method="POST",
                                                   headers={"Authorization": f"Bearer {key}", "Content-Type": "application/json", "User-Agent": "gradrise-alerts/1.0"}), timeout=30)
     print("\nReport emailed.")
