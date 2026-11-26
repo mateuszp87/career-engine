@@ -10,21 +10,25 @@ const addDays = (d: string, n: number) => iso(new Date(new Date(d).getTime() + n
 // The feed runs on a server in UTC; "today" for a student is their local day (US time, the latest common zone)
 const localToday = () => new Intl.DateTimeFormat("en-CA", { timeZone: "America/Los_Angeles" }).format(new Date());
 
-export function calendarItems(cal: CalItem[], profile: Profile | null, contacts: Contact[], seasons: Season[], pathNames: Record<string, string>, today = localToday()): CalItem[] {
-  const out: CalItem[] = [...cal];
+export function calendarItems(cal: CalItem[], profile: Profile | null, contacts: Contact[], seasons: Season[], pathNames: Record<string, string>, today = localToday(), withHidden = false): CalItem[] {
+  const made: CalItem[] = [];
   if (profile) {
     for (const w of windows(seasons, profile.paths, profile.levels, profile.classYear)) {
       if (w.status === "passed") continue;
       const nm = `${pathNames[w.path] ?? w.path} ${LEVEL_NAMES[w.level].toLowerCase()}`;
-      out.push({ id: `net:${w.path}:${w.level}`, date: w.networkFrom < today ? today : w.networkFrom, title: `Start networking: ${nm}`, kind: "network" });
-      out.push({ id: `open:${w.path}:${w.level}`, date: w.opens, title: `${nm} applications usually open`, kind: "season" });
+      made.push({ id: `net:${w.path}:${w.level}`, date: w.networkFrom < today ? today : w.networkFrom, title: `Start networking: ${nm}`, kind: "network" });
+      made.push({ id: `open:${w.path}:${w.level}`, date: w.opens, title: `${nm} applications usually open`, kind: "season" });
     }
   }
   for (const c of contacts) {
     if (c.stage === "Messaged" && addDays(c.lastTouch, 7) >= addDays(today, -30))
-      out.push({ id: `fu:${c.id}`, date: addDays(c.lastTouch, 7), title: `Follow up with ${c.name} (${c.company})`, kind: "follow-up" });
+      made.push({ id: `fu:${c.id}`, date: addDays(c.lastTouch, 7), title: `Follow up with ${c.name} (${c.company})`, kind: "follow-up" });
   }
-  return out.sort((a, b) => a.date.localeCompare(b.date));
+  // The student's own copy of an item always wins, so one they moved, renamed or hid stays that way
+  const mine = new Set(cal.map((c) => c.id));
+  return [...cal, ...made.filter((i) => !mine.has(i.id))]
+    .filter((i) => withHidden || !i.hidden)
+    .sort((a, b) => a.date.localeCompare(b.date) || (a.start ?? "").localeCompare(b.start ?? ""));
 }
 
 export function toICS(items: CalItem[], name = "GradRise") {

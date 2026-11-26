@@ -191,7 +191,7 @@ export default function Home({ seasons, info, open, stats, logos, sample, big = 
   const t = today();
   const timing = windows(seasons, profile.paths, profile.levels, profile.classYear)
     .filter((w) => w.status === "open now" || w.status === "network now" || (w.status === "upcoming" && w.networkFrom <= addDays(t, 60)));
-  const upcoming = cal.filter((c) => c.date >= t && c.date <= addDays(t, 14)).sort((a, b) => a.date.localeCompare(b.date));
+  const upcoming = cal.filter((c) => !c.hidden && c.date >= t && c.date <= addDays(t, 14)).sort((a, b) => a.date.localeCompare(b.date));
   const followUps = contacts.filter((c) => c.stage === "Messaged" && addDays(c.lastTouch, 7) <= t);
   const top = (res?.groups?.[0]?.rows ?? []).slice(0, 6);
   const counts: [string, number, string, IconName][] = [

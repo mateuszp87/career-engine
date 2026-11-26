@@ -29,6 +29,8 @@ export interface CalItem {
   start?: string; // ISO date-time, for things with a real time (interviews from calendar invites)
   end?: string;
   where?: string; // location or meeting link
+  moved?: boolean; // the student changed one GradRise made (date, time or name); it keeps their version
+  hidden?: boolean; // the student took it off their calendar; kept so it isn't added back
 }
 
 // One cached snapshot per key, so useSyncExternalStore gets a stable value between writes

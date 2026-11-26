@@ -102,6 +102,9 @@ export function InboxScan() {
             if (e.when) {
               // Interview invites become real, timed events; a cancellation removes the one it replaced
               const id = `mail:iv:${e.company || e.id}:${e.when.start}`;
+              // One the student moved, renamed or took off stays the way they left it
+              const theirs = nextCal.find((c) => c.id === id && (c.moved || c.hidden));
+              if (theirs && !e.cancelled) continue;
               nextCal = nextCal.filter((c) => c.id !== id);
               if (!e.cancelled) nextCal.push({ id, date: localDay(e.when.start), start: e.when.start, end: e.when.end, where: e.when.where, title: `Interview: ${e.company || e.subject.slice(0, 60)}`, kind: "interview", jobId });
             } else if (e.deadline) {

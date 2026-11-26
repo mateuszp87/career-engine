@@ -4,6 +4,7 @@ import Link from "next/link";
 import { useEffect, useMemo, useState } from "react";
 import { PlanBlocks } from "@/components/GooglePanel";
 import WorkBlocks from "@/components/WorkBlocks";
+import ItemEditor, { isMade } from "./ItemEditor";
 import { calendarItems, toICS } from "@/lib/calitems";
 import { useUser } from "@/lib/auth";
 import { supabase } from "@/lib/supabase";
@@ -27,6 +28,12 @@ const gcal = (i: CalItem) => `https://calendar.google.com/calendar/render?action
 const outlook = (i: CalItem) => `https://outlook.live.com/calendar/0/deeplink/compose?subject=${encodeURIComponent(i.title)}${i.start ? `&startdt=${i.start}&enddt=${endOf(i)}` : `&startdt=${i.date}&enddt=${addDays(i.date, 1)}&allday=true`}${i.where ? `&location=${encodeURIComponent(i.where)}` : ""}`;
 const timeOf = (i: CalItem) => (i.start ? new Date(i.start).toLocaleTimeString("en-US", { hour: "numeric", minute: "2-digit" }) : "");
 const fmt = (d: string, o: Intl.DateTimeFormatOptions) => new Date(`${d}T12:00`).toLocaleDateString("en-US", o);
+// Moving a timed item keeps its time of day
+const shiftTime = (i: CalItem, date: string) => {
+  const s = new Date(i.start!), e = new Date(i.end ?? s.getTime() + 3600000);
+  const ns = new Date(`${date}T${String(s.getHours()).padStart(2, "0")}:${String(s.getMinutes()).padStart(2, "0")}`);
+  return { start: ns.toISOString(), end: new Date(ns.getTime() + (e.getTime() - s.getTime())).toISOString() };
+};
 const nextWeekday = (from: string, wd: number) => { const d = new Date(`${from}T12:00`); d.setDate(d.getDate() + ((wd - d.getDay() + 7) % 7)); return d.toISOString().slice(0, 10); };
 
 // ---------- live calendar link ----------
@@ -112,7 +119,8 @@ function WeeklyPlan({ items }: { items: CalItem[] }) {
 }
 
 // ---------- month grid ----------
-function Month({ items, month, setMonth }: { items: CalItem[]; month: string; setMonth: (m: string) => void }) {
+function Month({ items, month, setMonth, onOpen, onMove }: { items: CalItem[]; month: string; setMonth: (m: string) => void; onOpen: (i: CalItem) => void; onMove: (id: string, date: string) => void }) {
+  const [over, setOver] = useState("");
   const first = new Date(`${month}-01T12:00`);
   const start = new Date(first); start.setDate(1 - first.getDay());
   const days = Array.from({ length: 42 }, (_, i) => { const d = new Date(start); d.setDate(start.getDate() + i); return d.toISOString().slice(0, 10); });
@@ -132,15 +140,20 @@ function Month({ items, month, setMonth }: { items: CalItem[]; month: string; se
           const list = by.get(d) ?? [];
           const other = d.slice(0, 7) !== month;
           return (
-            <div key={d} className={`min-h-[92px] border-b border-r border-line p-1.5 ${other ? "bg-sunk/50 text-faint" : ""}`}>
+            <div key={d} className={`min-h-[92px] border-b border-r border-line p-1.5 ${other ? "bg-sunk/50 text-faint" : ""} ${over === d ? "!bg-accent-soft" : ""}`}
+              onDragOver={(e) => { e.preventDefault(); setOver(d); }} onDragLeave={() => setOver((o) => (o === d ? "" : o))}
+              onDrop={(e) => { e.preventDefault(); setOver(""); const id = e.dataTransfer.getData("text/plain"); if (id) onMove(id, d); }}>
               <div className={`mb-1 inline-grid h-6 w-6 place-items-center rounded-full text-xs font-semibold ${d === t ? "bg-accent text-white" : ""}`}>{Number(d.slice(8))}</div>
               <div className="space-y-0.5">
                 {list.slice(0, 3).map((i) => (
-                  <div key={i.id} title={i.title} className="truncate rounded px-1.5 py-0.5 text-[12px] font-medium" style={{ background: `color-mix(in srgb, ${KIND[i.kind].color} 14%, var(--card))`, color: KIND[i.kind].color }}>
-                    {i.jobId ? <Link href={`/jobs/${i.jobId}`}>{i.title}</Link> : i.title}
-                  </div>
+                  <button key={i.id} title={`${i.title}. Tap to change, or drag to another day.`} draggable
+                    onDragStart={(e) => { e.dataTransfer.setData("text/plain", i.id); e.dataTransfer.effectAllowed = "move"; }}
+                    onClick={() => onOpen(i)}
+                    className="block w-full cursor-grab truncate rounded px-1.5 py-0.5 text-left text-[12px] font-medium hover:ring-1 hover:ring-current active:cursor-grabbing" style={{ background: `color-mix(in srgb, ${KIND[i.kind].color} 14%, var(--card))`, color: KIND[i.kind].color }}>
+                    {i.start && <span className="tabular">{timeOf(i).replace(":00", "").replace(" ", "").toLowerCase()} </span>}{i.title}
+                  </button>
                 ))}
-                {list.length > 3 && <div className="px-1 text-[12px] text-muted">+{list.length - 3} more</div>}
+                {list.length > 3 && <button className="px-1 text-[12px] text-muted hover:text-ink" onClick={() => onOpen(list[3])}>+{list.length - 3} more</button>}
               </div>
             </div>
           );
@@ -157,7 +170,18 @@ export default function CalendarView({ seasons, pathNames }: { seasons: Season[]
   const [draft, setDraft] = useState({ date: today(), title: "" });
   const [view, setView] = useState<"month" | "list">("month");
   const [month, setMonth] = useState(today().slice(0, 7));
-  const all = useMemo(() => calendarItems(cal, profile, contacts, seasons, pathNames, today()), [cal, profile, contacts, seasons, pathNames]);
+  const everything = useMemo(() => calendarItems(cal, profile, contacts, seasons, pathNames, today(), true), [cal, profile, contacts, seasons, pathNames]);
+  const all = useMemo(() => everything.filter((i) => !i.hidden), [everything]);
+  const hidden = everything.filter((i) => i.hidden);
+  const [editing, setEditing] = useState<CalItem | null>(null);
+  const [showHidden, setShowHidden] = useState(false);
+  // Keep the student's version of an item: replace it if it's stored, add a copy if GradRise made it
+  const put = (i: CalItem) => setCal((cur) => cur.some((c) => c.id === i.id) ? cur.map((c) => (c.id === i.id ? i : c)) : [...cur, i]);
+  const change = (i: CalItem) => { put({ ...i, moved: i.kind !== "custom" ? true : undefined }); setEditing(null); };
+  const hide = (i: CalItem) => { if (i.kind === "custom") setCal((cur) => cur.filter((c) => c.id !== i.id)); else put({ ...i, hidden: true }); setEditing(null); };
+  const reset = (i: CalItem) => { setCal((cur) => cur.filter((c) => c.id !== i.id)); setEditing(null); };
+  const restore = (i: CalItem) => (isMade(i.id) && !i.moved ? reset(i) : put({ ...i, hidden: undefined }));
+  const move = (id: string, date: string) => { const i = all.find((x) => x.id === id); if (i && i.date !== date) put({ ...i, date, moved: i.kind !== "custom" ? true : undefined, ...(i.start ? shiftTime(i, date) : {}) }); };
   const upcoming = all.filter((i) => i.date >= today());
   const months = new Map<string, CalItem[]>();
   for (const i of upcoming) { const m = i.date.slice(0, 7); if (!months.has(m)) months.set(m, []); months.get(m)!.push(i); }
@@ -188,9 +212,22 @@ export default function CalendarView({ seasons, pathNames }: { seasons: Season[]
 
       <div className="flex flex-wrap items-center gap-x-4 gap-y-1 text-xs text-muted">
         {Object.entries(KIND).map(([k, v]) => <span key={k} className="inline-flex items-center gap-1.5"><span className="h-2 w-2 rounded-full" style={{ background: v.color }} />{v.label}</span>)}
+        <span className="basis-full text-[13px] text-muted sm:basis-auto sm:ml-auto">Tap anything to move, rename or remove it.<span className="hidden lg:inline"> Or drag it to another day.</span></span>
+        {hidden.length > 0 && <button className="text-[13px] text-muted underline hover:text-ink" onClick={() => setShowHidden((v) => !v)}>{showHidden ? "Hide" : "Show"} {hidden.length} taken off</button>}
       </div>
+      {showHidden && hidden.length > 0 && (
+        <div className="panel divide-y divide-line">
+          {hidden.map((i) => (
+            <div key={i.id} className="flex items-center gap-3 px-4 py-2.5 text-sm text-muted">
+              <span className="tabular w-24">{fmt(i.date, { weekday: "short", month: "short", day: "numeric" })}</span>
+              <span className="flex-1 line-through">{i.title}</span>
+              <button className="text-accent" onClick={() => restore(i)}>Put back</button>
+            </div>
+          ))}
+        </div>
+      )}
 
-      {view === "month" ? <Month items={all} month={month} setMonth={setMonth} /> : (
+      {view === "month" ? <Month items={all} month={month} setMonth={setMonth} onOpen={setEditing} onMove={move} /> : (
         <div className="space-y-4">
           {[...months.entries()].map(([m, items]) => (
             <section key={m} className="space-y-2">
@@ -203,7 +240,7 @@ export default function CalendarView({ seasons, pathNames }: { seasons: Season[]
                     <span className="flex-1">{i.jobId && !i.jobId.startsWith("mail-") ? <Link className="hover:text-accent" href={`/jobs/${i.jobId}`}>{i.title}</Link> : i.title}{i.start && <span className="text-muted"> at {timeOf(i)}</span>}{i.where && <span className="text-muted">, {/^https?:/.test(i.where) ? <a className="link" href={i.where} target="_blank" rel="noopener noreferrer">join link</a> : i.where}</span>}</span>
                     <a className="text-xs text-accent" href={gcal(i)} target="_blank" rel="noopener noreferrer">+ Google</a>
                     <a className="text-xs text-accent" href={outlook(i)} target="_blank" rel="noopener noreferrer">+ Outlook</a>
-                    {cal.some((c) => c.id === i.id) && <button className="text-xs text-muted hover:text-bad" onClick={() => setCal(cal.filter((c) => c.id !== i.id))}>Remove</button>}
+                    <button className="text-xs font-semibold text-ink hover:text-accent" onClick={() => setEditing(i)}>Edit</button>
                   </div>
                 ))}
               </div>
@@ -219,6 +256,7 @@ export default function CalendarView({ seasons, pathNames }: { seasons: Season[]
         <button className="btn btn-primary" onClick={addCustom}>Add</button>
       </div>
       <PlanBlocks />
+      {editing && <ItemEditor key={editing.id} item={editing} onClose={() => setEditing(null)} onSave={change} onHide={hide} onReset={isMade(editing.id) ? reset : undefined} />}
     </div>
   );
 }
