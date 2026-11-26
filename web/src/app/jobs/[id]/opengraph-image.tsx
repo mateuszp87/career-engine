@@ -1,6 +1,6 @@
 // The card that shows when someone sends a job link to a friend: the role, the company, where, and how realistic it is.
 import { ImageResponse } from "next/og";
-import { Frame, MINT, OG_SIZE, SOFT } from "../../og";
+import { Frame, HEAD, MINT, OG_SIZE, SOFT, ogFonts } from "../../og";
 import { jobById } from "@/lib/data";
 import { REACH } from "@/lib/types";
 
@@ -22,7 +22,7 @@ export default async function Image({ params }: { params: Promise<{ id: string }
     <Frame>
       <div style={{ display: "flex", flexDirection: "column", gap: 18 }}>
         {j && <div style={{ fontSize: 38, color: SOFT, fontWeight: 600 }}>{j.company}</div>}
-        <div style={{ fontSize: long ? 56 : 68, fontWeight: 800, lineHeight: 1.08, letterSpacing: -1, maxWidth: 1050, display: "flex" }}>
+        <div style={{ fontSize: long ? 56 : 68, fontWeight: 800, fontFamily: HEAD, lineHeight: 1.08, letterSpacing: -0.5, maxWidth: 1050, display: "flex" }}>
           {title.length > 110 ? title.slice(0, 107) + "..." : title}
         </div>
         <div style={{ display: "flex", alignItems: "center", gap: 16, marginTop: 6 }}>
@@ -31,10 +31,10 @@ export default async function Image({ params }: { params: Promise<{ id: string }
         </div>
       </div>
       <div style={{ display: "flex", justifyContent: "space-between", fontSize: 28 }}>
-        <span style={{ color: SOFT }}>Straight from the company&apos;s site, updated twice a day</span>
-        <span style={{ color: MINT, fontWeight: 700 }}>gradrise.app</span>
+        <span style={{ color: SOFT }}>Straight from the company&apos;s own site</span>
+        <span style={{ color: MINT, fontWeight: 700, fontFamily: HEAD }}>gradrise.app</span>
       </div>
     </Frame>,
-    size,
+    { ...size, fonts: ogFonts() },
   );
 }

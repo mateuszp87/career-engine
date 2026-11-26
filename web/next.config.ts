@@ -26,7 +26,7 @@ if (vapidRaw && !vapid) console.warn("NEXT_VAPID_KEY doesn't look like a VAPID p
 const nextConfig: NextConfig = {
   env: { NEXT_PUBLIC_SUPABASE_URL: supaUrl, NEXT_PUBLIC_SUPABASE_PUBLISHABLE_KEY: supaKey, NEXT_PUBLIC_VAPID_PUBLIC_KEY: vapid },
   // Job data is read from web/data at request time; make sure it ships with the server functions
-  outputFileTracingIncludes: { "/**": ["./data/**/*", "./public/us-cities.json"] },
+  outputFileTracingIncludes: { "/**": ["./data/**/*", "./public/us-cities.json", "./public/icon.svg", "./og-fonts/*"] },
   turbopack: {
     rules: {
       "*.css": {

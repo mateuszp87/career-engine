@@ -17,7 +17,7 @@ export async function generateMetadata({ params }: PageProps<"/jobs/[id]">) {
   if (!j) return { title: "Role not found" };
   // What shows under the preview card in a group chat: where, how realistic, and that it's straight from the source
   const place = j.location.split(/[;|]/)[0].trim() || (j.region === "Remote" ? "Remote" : "");
-  const description = [place, REACH[j.reach]?.label].filter(Boolean).join(", ") + `. Apply on ${j.company}'s own site; found on GradRise, updated twice a day.`;
+  const description = [place, REACH[j.reach]?.label].filter(Boolean).join(", ") + `. Apply on ${j.company}'s own site; found on GradRise.`;
   const title = `${j.title} at ${j.company}`;
   return { title: `${title} · GradRise`, description, openGraph: { title, description, type: "website" }, twitter: { card: "summary_large_image", title, description } };
 }
