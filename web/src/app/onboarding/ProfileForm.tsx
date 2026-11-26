@@ -151,6 +151,7 @@ function Form({ paths, companyNames, industries, saved, setSaved }: Props & { sa
                 </label>
               )}
               <div className="space-y-2"><span className="label">When do you graduate?</span>
+                <p className="text-[14.5px] text-muted">This times every recruiting step for you, so it&apos;s required.</p>
                 <div className="grid grid-cols-5 gap-2">
                   {YEARS.map((y) => <button key={y} type="button" aria-pressed={p.classYear === y} onClick={() => setP({ ...p, classYear: y })}
                     className={`tabular rounded-xl border py-2.5 text-[16px] font-semibold ${p.classYear === y ? "border-accent bg-accent text-[var(--accent-ink)]" : "border-line bg-card hover:border-faint"}`}>{y}</button>)}
@@ -187,7 +188,18 @@ function Form({ paths, companyNames, industries, saved, setSaved }: Props & { sa
                   <span className="tabular text-sm font-semibold text-accent">{p.paths.length} picked</span>
                 </div>
                 {p.paths.length > 0 && (
-                  <div className="flex flex-wrap gap-2 rounded-xl bg-sunk p-3">{p.paths.map((id) => <Toggle key={id} on onClick={() => flip("paths", id)}>{pathName(id)} ✕</Toggle>)}</div>
+                  <div className="rounded-xl bg-sunk p-3">
+                    <p className="mb-2 text-[13.5px] text-muted">Your first 2 are your top fields. Their recruiting dates go on your calendar; the rest stay in your timeline.</p>
+                    <div className="flex flex-wrap items-center gap-2">
+                      {p.paths.map((id, i) => (
+                        <span key={id} className="inline-flex items-center gap-1">
+                          {i < 2 && <span className="rounded-full bg-accent px-2 py-0.5 text-[11.5px] font-bold text-[var(--accent-ink)]">Top {i + 1}</span>}
+                          <Toggle on onClick={() => flip("paths", id)}>{pathName(id)} ✕</Toggle>
+                          {i >= 2 && <button type="button" className="text-[12.5px] font-semibold text-accent hover:underline" onClick={() => setP({ ...p, paths: [id, ...p.paths.filter((x) => x !== id)] })}>Make top</button>}
+                        </span>
+                      ))}
+                    </div>
+                  </div>
                 )}
                 <input className="input" placeholder="Search paths: mechanical, nursing, UX, banking, sales…" value={pathQ} onChange={(e) => setPathQ(e.target.value)} />
                 <div className="divide-y divide-line overflow-hidden rounded-xl border border-line">
@@ -247,10 +259,10 @@ function Form({ paths, companyNames, industries, saved, setSaved }: Props & { sa
         <div className="flex items-center justify-between gap-2">
           <button type="button" className="btn" disabled={step === 0} onClick={() => setStep(step - 1)}>Back</button>
           <div className="flex items-center gap-2">
-            {!last && p.paths.length > 0 && <button type="button" className="btn" onClick={submit}>{saved ? "Save" : "Finish now"}</button>}
+            {!last && p.paths.length > 0 && <button type="button" className="btn" disabled={!p.classYear} onClick={submit}>{saved ? "Save" : "Finish now"}</button>}
             {last
-              ? <button type="button" className="btn btn-primary !px-6 !py-2.5" disabled={!p.paths.length} onClick={submit}>{p.paths.length ? "Save and see my feed" : "Pick at least one path first"}</button>
-              : <button type="button" className="btn btn-primary !px-6 !py-2.5" onClick={() => setStep(step + 1)}>Continue</button>}
+              ? <button type="button" className="btn btn-primary !px-6 !py-2.5" disabled={!p.paths.length || !p.classYear} onClick={submit}>{!p.classYear ? "Pick your class year first" : p.paths.length ? "Save and see my feed" : "Pick at least one path first"}</button>
+              : <button type="button" className="btn btn-primary !px-6 !py-2.5" disabled={step === 0 && !p.classYear} onClick={() => setStep(step + 1)}>{step === 0 && !p.classYear ? "Pick your class year" : "Continue"}</button>}
           </div>
         </div>
       </div>

@@ -7,6 +7,7 @@ import JobDetails from "@/components/JobDetails";
 import ReportRole from "@/components/ReportRole";
 import ShareRole from "@/components/ShareRole";
 import PeopleFinder from "@/components/PeopleFinder";
+import { RoleRow } from "@/components/RoleTile";
 import ExperienceMatch from "@/components/ExperienceMatch";
 import { BookmarkIcon, CloseChip, ReachBadge, fitLabel, payOf } from "@/components/JobCard";
 import { Icon, type IconName } from "@/components/PageHeader";
@@ -50,7 +51,7 @@ function Fact({ label, value, quote }: { label: string; value: string; quote?: s
   );
 }
 
-export default function JobView({ job, company, description, paths, seasons }: { job: Job; company: Company | null; description: string; paths: Path[]; seasons: Season[] }) {
+export default function JobView({ job, company, description, paths, seasons, similar = [] }: { job: Job; company: Company | null; description: string; paths: Path[]; seasons: Season[]; similar?: Job[] }) {
   const [profile] = useProfile();
   const [apps, setApps] = useApps();
   const [cal, setCal] = useCal();
@@ -175,6 +176,13 @@ export default function JobView({ job, company, description, paths, seasons }: {
         <JobDetails job={job} company={company} description={description} profile={profile}
           fit={<ExperienceMatch job={job} profile={profile} description={description} />} />
         <div className="px-1"><ReportRole jobId={job.id} /></div>
+        {similar.length >= 2 && (
+          <section className="pt-2">
+            <h2 className="!text-[20px]">More roles like this</h2>
+            <p className="mt-1 text-[15px] text-muted">Same kind of role at other companies, posted in the last two months. Save the ones you&apos;d apply to.</p>
+            <RoleRow jobs={similar} from={job.id} />
+          </section>
+        )}
       </div>
 
       <aside className="space-y-5 [&_.text-xs]:text-[14px] [&_.text-sm]:text-[15.5px]">
