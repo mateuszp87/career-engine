@@ -24,6 +24,7 @@ export default function RecruitingTimeline({ books, checked }: { books: Playbook
   const [apps] = useApps();
   const [open, setOpen] = useState<string | null>(null);
   const [adding, setAdding] = useState(false);
+  const [past, setPast] = useState<string[]>([]);
   const t = today();
   const mine = useMemo(() => myPlaybooks(profile, prefs, books, t), [profile, prefs, books, t]);
   const sugg = useMemo(() => suggestions(profile, prefs, books, apps.map((a) => a.company), t), [profile, prefs, books, apps, t]);
@@ -96,8 +97,13 @@ export default function RecruitingTimeline({ books, checked }: { books: Playbook
                       </div>
                     </div>
                   )}
-                  <ol className="mt-4 space-y-3">
-                    {steps.map((s) => (
+                  {steps.some((s) => s.status === "done") && (
+                    <button className="mt-3 text-[13px] text-muted underline hover:text-ink" onClick={() => setPast(past.includes(m.pb.id) ? past.filter((x) => x !== m.pb.id) : [...past, m.pb.id])}>
+                      {past.includes(m.pb.id) ? "Hide passed steps" : `Show ${steps.filter((s) => s.status === "done").length} passed steps`}
+                    </button>
+                  )}
+                  <ol className="mt-3 space-y-3">
+                    {steps.filter((s) => s.status !== "done" || past.includes(m.pb.id)).map((s) => (
                       <li key={s.id} className={`flex gap-3 ${s.status === "done" ? "opacity-55" : ""}`}>
                         <span className={`mt-0.5 h-fit shrink-0 rounded-full px-2 py-0.5 text-[12px] font-bold ${STATUS[s.status].cls}`}>{STATUS[s.status].label}</span>
                         <div className="min-w-0">
