@@ -1,7 +1,7 @@
 name: Notifications
 
 # After each job fetch saves new data: notify students' phones and browsers about new roles at big firms.
-# Only the afternoon fetch sends (once a day per device, around 4-5pm Pacific); after the overnight one it stops
+# Only the evening fetch sends (once a day per device, around 8:30pm Pacific); after the morning one it stops
 # right away, before installing anything, so it costs about a minute.
 # Waits a few minutes first so the site has the new roles when someone taps the notification.
 
@@ -24,11 +24,11 @@ jobs:
     runs-on: ubuntu-latest
     timeout-minutes: 10
     steps:
-      - name: Only after the afternoon fetch
+      - name: Only after the evening fetch
         id: when
         run: |
           h=$(date -u +%H)
-          if [ "${{ github.event_name }}" = "workflow_dispatch" ] || [ "$h" -ge 23 ] || [ "$h" -le 5 ]; then echo "go=1" >> "$GITHUB_OUTPUT"; else echo "Not the afternoon fetch ($h:00 UTC), nothing to send"; fi
+          if [ "${{ github.event_name }}" = "workflow_dispatch" ] || { [ "$h" -ge 2 ] && [ "$h" -le 9 ]; }; then echo "go=1" >> "$GITHUB_OUTPUT"; else echo "Not the evening fetch ($h:00 UTC), nothing to send"; fi
       - uses: actions/checkout@v4
         if: steps.when.outputs.go == '1'
         with:

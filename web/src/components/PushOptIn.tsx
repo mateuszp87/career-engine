@@ -1,6 +1,6 @@
 "use client";
 // "Notify me about new roles at big firms." Turns on phone/browser notifications for this device.
-// A notification goes out at most once a day (after the afternoon fetch), only when there are new student roles that fit your levels
+// A notification goes out at most once a day (after the evening fetch), only when there are new student roles that fit your levels
 // at large companies or companies you follow (web/scripts/push.ts). Needs an account so it knows what fits you.
 // iPhone only allows this from the installed app (Add to Home Screen), so there it explains that first.
 import Link from "next/link";
@@ -66,8 +66,8 @@ export default function PushOptIn() {
       <div className="min-w-0 flex-1 basis-64">
         <h3>{state === "on" ? "Notifications are on" : "Get a notification when big firms post"}</h3>
         <p className="mt-1 text-[15px] text-muted">
-          {state === "on" && "We'll ping this device when new student roles that fit you go up at well-known firms or ones you follow. Once a day at most, late afternoon."}
-          {state === "off" && "New student roles at well-known firms and ones you follow. Once a day at most, late afternoon."}
+          {state === "on" && "We'll ping this device when new student roles that fit you go up at well-known firms or ones you follow. Once a day at most, in the evening."}
+          {state === "off" && "New student roles at well-known firms and ones you follow. Once a day at most, in the evening."}
           {state === "needs-signin" && "Sign in so we know which roles fit you."}
           {state === "needs-install" && "On iPhone, notifications only work from the installed app: tap Share, then Add to Home Screen, and open GradRise from there."}
           {state === "blocked" && "Notifications are blocked for GradRise in this browser. Turn them on in your browser or phone settings, then come back."}

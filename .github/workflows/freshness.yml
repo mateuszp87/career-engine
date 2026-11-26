@@ -1,11 +1,11 @@
 name: Data freshness alert
 
-# Every morning (about 8am Pacific): emails ALERT_EMAIL if the job data is stale or the fetch is failing.
+# Every morning (about 9am Pacific): emails ALERT_EMAIL if the job data is stale or the fetch is failing.
 # Quiet when everything is fine.
 
 on:
   schedule:
-    - cron: "53 15 * * *"
+    - cron: "13 17 * * *"   # about 9:13am Pacific, after the morning fetch should be live
   workflow_dispatch:
 
 permissions:

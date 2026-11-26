@@ -1,7 +1,7 @@
 name: Morning email
 on:
   schedule:
-    - cron: "47 14 * * *" # about 6:47am Pacific (7:47 in summer)
+    - cron: "23 16 * * *" # about 8:23am Pacific (9:23 in summer), right after the morning fetch goes live
   workflow_dispatch:
     inputs:
       only_email:

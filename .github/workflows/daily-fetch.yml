@@ -4,8 +4,9 @@ name: Job fetch (3x a day)
 
 on:
   schedule:
-    - cron: "41 10 * * *"   # about 2:41am Pacific: the full run (Workday gets 20 minutes, job facts, weekly Supabase copy)
-    - cron: "43 23 * * *"   # about 3:43pm Pacific: the quick run (every other job site, and Workday for 4 minutes)
+    - cron: "7 15 * * *"    # about 7:07am Pacific: the full run (~50 min, so fresh roles are live by about 8am; Workday gets 20 minutes, job facts, weekly Supabase copy)
+    - cron: "7 4 * * *"     # about 8:07pm Pacific: the quick run (~25 min: every other job site, and Workday for 4 minutes)
+    # GitHub schedules are in UTC, so in summer (daylight time) both land an hour later: about 8:07am and 9:07pm.
   workflow_dispatch:          # lets you run it by hand from the Actions tab (runs the quick version)
     inputs:
       full:
@@ -33,7 +34,7 @@ jobs:
       - run: python fetch.py
         env:
           # Full run: crawl until about 28 min in. Quick run: about 12. Boards that don't get a turn go first next time.
-          FETCH_BUDGET_MIN: ${{ (github.event.schedule == '41 10 * * *' || github.event.inputs.full == '1') && '20' || '4' }}
+          FETCH_BUDGET_MIN: ${{ (github.event.schedule == '7 15 * * *' || github.event.inputs.full == '1') && '20' || '4' }}
           USAJOBS_API_KEY: ${{ secrets.USAJOBS_API_KEY }}
           USAJOBS_EMAIL: ${{ secrets.USAJOBS_EMAIL }}
       - run: python tag.py
@@ -41,14 +42,14 @@ jobs:
       - name: Check the new data before it goes live
         run: python tools/check_data.py
       - name: Pull job facts (rules + overnight batch)
-        if: github.event.schedule == '41 10 * * *' || github.event.inputs.full == '1'
+        if: github.event.schedule == '7 15 * * *' || github.event.inputs.full == '1'
         run: python tools/extract_facts.py
         env:
           ANTHROPIC_API_KEY: ${{ secrets.ANTHROPIC_API_KEY }}
       - name: Load into Supabase
         # A copy for later features. The site reads the files, so a slow database never blocks fresh roles.
         # Once a week (Sunday's full run): it takes about 7 minutes and nothing on the site reads it yet
-        if: github.event.schedule == '41 10 * * *'
+        if: github.event.schedule == '7 15 * * *'
         continue-on-error: true
         run: |
           if [ "$(date -u +%u)" = 7 ]; then python tools/load_supabase.py; else echo "The Supabase copy runs on Sundays"; fi
