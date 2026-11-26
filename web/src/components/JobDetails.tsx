@@ -42,7 +42,7 @@ function ReqRow({ r, checked }: { r: Req; checked: boolean }) {
 
 function Bullets({ items, mark }: { items: string[]; mark?: (b: string) => string | null }) {
   return (
-    <ul className="grid gap-x-8 gap-y-3 lg:grid-cols-2">
+    <ul className="grid grid-cols-1 gap-x-8 gap-y-3 lg:grid-cols-2">
       {items.map((b, i) => {
         const hit = mark?.(b);
         return (
@@ -63,7 +63,7 @@ const Paras = ({ s, clamp }: { s: Section; clamp?: boolean }) => {
   return (
     <div>
       <div className={`max-w-[72ch] space-y-3 text-[16px] leading-[1.7] ${open ? "" : "line-clamp-4"}`}>{text.map((p, i) => <p key={i}>{p}</p>)}</div>
-      {clamp && text.join(" ").length > 360 && <button className="link mt-2 text-[15px]" onClick={() => setOpen(!open)}>{open ? "Show less" : "Show more"}</button>}
+      {clamp && text.join(" ").length > 360 && <button className="link tap mt-2 text-[15px]" onClick={() => setOpen(!open)}>{open ? "Show less" : "Show more"}</button>}
     </div>
   );
 };
@@ -154,7 +154,7 @@ export default function JobDetails({ job, company, description, profile, fit }: 
       {doItems.length > 0 && (
         <Card id="do" icon="briefcase" title="What you'd do">
           {duties.mix.length > 0 && <p className="mb-4 text-[15.5px] text-muted">Mostly {duties.mix.slice(0, 2).map(([d]) => d.toLowerCase()).join(" and ")}.</p>}
-          <ul className="grid gap-x-8 gap-y-3 lg:grid-cols-2">
+          <ul className="grid grid-cols-1 gap-x-8 gap-y-3 lg:grid-cols-2">
             {doItems.map((b, i) => (
               <li key={i} className="flex gap-3 text-[16px] leading-relaxed">
                 <span className="mt-[11px] h-1.5 w-1.5 shrink-0 rounded-full bg-muted" />
@@ -257,7 +257,7 @@ export default function JobDetails({ job, company, description, profile, fit }: 
           <summary className="cursor-pointer text-[15.5px] font-semibold">The full posting, word for word</summary>
           <div className="mt-4 max-w-[72ch] whitespace-pre-line text-[15.5px] leading-[1.7] text-muted">{description}</div>
         </details>
-        <a href={job.url} target="_blank" rel="noopener noreferrer" className="link mt-4 inline-block text-[15px]">See it on {job.company}&apos;s site</a>
+        <a href={job.url} target="_blank" rel="noopener noreferrer" className="link tap mt-4 text-[15px]">See it on {job.company}&apos;s site</a>
       </section>
     </div>
   );

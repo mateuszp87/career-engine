@@ -89,7 +89,7 @@ export default async function Page({ params }: PageProps<"/companies/[slug]">) {
           {c?.entrySalary ? <Stat icon="send" n={`$${Math.round(Number(c.entrySalary) / 1000)}k`} label="Median entry salary" /> : <Stat icon="calendar" n={roles[0] ? new Date(`${roles[0].firstSeen}T12:00`).toLocaleDateString("en-US", { month: "short", day: "numeric" }) : "None"} label="Latest posting" />}
         </div>
       </PageHeader>
-      <div className="grid items-start gap-5 lg:grid-cols-[minmax(0,1fr)_320px]">
+      <div className="grid grid-cols-1 items-start gap-5 lg:grid-cols-[minmax(0,1fr)_320px]">
         <div className="space-y-5">
           <div className="panel p-5">
             <CardTitle icon="bolt">Open roles for students and early career <span className="font-normal text-faint">{us.length}</span></CardTitle>

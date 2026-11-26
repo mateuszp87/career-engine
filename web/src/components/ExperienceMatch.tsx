@@ -28,7 +28,7 @@ export default function ExperienceMatch({ job, profile, description }: { job: Jo
           <div className="mt-2 h-2.5 overflow-hidden rounded-full bg-sunk"><div className="h-full rounded-full bg-good" style={{ width: `${(ev.matched.length / total) * 100}%` }} /></div>
         </div>
       )}
-      <div className="grid gap-5 @container md:grid-cols-2">
+      <div className="grid grid-cols-1 gap-5 @container md:grid-cols-2">
         {ev.matched.length > 0 && (
           <div>
             <div className="mb-2 text-[15px] font-bold text-good">On your resume</div>

@@ -31,7 +31,7 @@ export default function GetStarted() {
         <button onClick={() => setGuide({ ...guide, hide: true })} aria-label="Hide this guide" className="grid h-8 w-8 place-items-center rounded-full text-faint hover:bg-sunk hover:text-ink">✕</button>
       </div>
       <div className="mx-5 mt-3 h-2 overflow-hidden rounded-full bg-sunk"><div className="h-full rounded-full bg-accent transition-[width]" style={{ width: `${(done / steps.length) * 100}%` }} /></div>
-      <ol className="grid gap-px bg-line sm:grid-cols-2 mt-5 border-t border-line xl:grid-cols-5">
+      <ol className="grid grid-cols-1 gap-px bg-line sm:grid-cols-2 mt-5 border-t border-line xl:grid-cols-5">
         {steps.map((s) => (
           <li key={s.title} className="flex items-start gap-3 bg-card p-4 xl:flex-col xl:gap-2.5">
             <span className={`grid h-10 w-10 shrink-0 place-items-center rounded-xl ${s.done ? "bg-good text-white" : "icon-chip"}`}><Icon name={s.done ? "check" : s.icon} className="h-5 w-5" /></span>

@@ -90,7 +90,7 @@ export default function Home({ seasons, info, open, stats, logos, sample, big = 
   if (!profile)
     return (
       <div className="space-y-14 pb-6">
-        <section className="relative -mt-5 grid lg:-mt-8 items-center gap-10 py-10 text-brand-ink before:absolute before:inset-y-0 before:left-1/2 before:-z-10 before:w-screen before:-translate-x-1/2 before:bg-brand after:absolute after:bottom-0 after:left-1/2 after:-z-10 after:h-[3px] after:w-screen after:-translate-x-1/2 after:bg-pop lg:-mt-6 lg:grid-cols-[minmax(0,1fr)_minmax(0,480px)] lg:py-16">
+        <section className="relative -mt-5 grid grid-cols-1 lg:-mt-8 items-center gap-10 py-10 text-brand-ink before:absolute before:inset-y-0 before:left-1/2 before:-z-10 before:w-screen before:-translate-x-1/2 before:bg-brand after:absolute after:bottom-0 after:left-1/2 after:-z-10 after:h-[3px] after:w-screen after:-translate-x-1/2 after:bg-pop lg:-mt-6 lg:grid-cols-[minmax(0,1fr)_minmax(0,480px)] lg:py-16">
           <div>
             <h1 className="max-w-[16ch] !text-[clamp(2.1rem,1.4rem+2.6vw,3.25rem)] !leading-[1.05] !tracking-[-0.03em]">Internships and new grad jobs, straight from the source.</h1>
             <p className="mt-4 max-w-[52ch] text-[17px] leading-relaxed opacity-85">
@@ -145,7 +145,7 @@ export default function Home({ seasons, info, open, stats, logos, sample, big = 
           </div>
         </section>
 
-        <section className="grid gap-x-10 gap-y-8 border-t border-line pt-10 md:grid-cols-3">
+        <section className="grid grid-cols-1 gap-x-10 gap-y-8 border-t border-line pt-10 md:grid-cols-3">
           {[
             ["Direct from employers", "Each role comes from the company's own careers page. When it closes there, it leaves here. Roles that keep getting taken down and reposted are marked."],
             ["Clear about the requirements", "Every role is rated for how realistic it is for a student, from built for students to a reach, with the exact line from the posting about experience."],
@@ -195,7 +195,7 @@ export default function Home({ seasons, info, open, stats, logos, sample, big = 
 
       <GetStarted />
 
-      <div className="grid items-start gap-5 xl:grid-cols-[minmax(0,1fr)_340px]">
+      <div className="grid grid-cols-1 items-start gap-5 xl:grid-cols-[minmax(0,1fr)_340px]">
         <section className="space-y-4">
           <CardTitle icon="star" right={<Link href="/feed" className="link text-sm">See all</Link>}>Top matches</CardTitle>
           {top.map((j) => <JobCard key={j.id} job={j} />)}

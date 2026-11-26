@@ -60,7 +60,7 @@ export default function ResumeCard({ p, setP, paths }: { p: Profile; setP: (p: P
 
       {r && (
         <div className="space-y-4">
-          <div className="grid gap-3 text-sm sm:grid-cols-4">
+          <div className="grid grid-cols-1 gap-3 text-sm sm:grid-cols-4">
             {[["School", r.school], ["Graduating", r.gradYear], ["Major", r.major], ["GPA", r.gpa]].map(([l, v]) => (
               <div key={l} className="sunk p-3"><div className="text-xs text-muted">{l}</div><div className="font-semibold">{v || "Not found"}</div></div>
             ))}

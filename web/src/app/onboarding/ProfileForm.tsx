@@ -104,7 +104,7 @@ function Form({ paths, companyNames, industries, saved, setSaved }: Props & { sa
   const last = step === STEPS.length - 1;
 
   return (
-    <div className="mx-auto grid max-w-5xl gap-6 lg:grid-cols-[250px_minmax(0,1fr)]">
+    <div className="mx-auto grid grid-cols-1 max-w-5xl gap-6 lg:grid-cols-[250px_minmax(0,1fr)]">
       <aside className="lg:sticky lg:top-[80px] lg:self-start">
         <h1 className="!text-[22px]">{saved ? "Your profile" : "Create your profile"}</h1>
         <p className="mt-1 text-[14.5px] text-muted">Takes about two minutes. Your matches, fit scores and calendar are based on it.</p>
@@ -136,7 +136,7 @@ function Form({ paths, companyNames, industries, saved, setSaved }: Props & { sa
 
           {step === 0 && (
             <div className="mt-5 space-y-6">
-              <div className="grid gap-4 sm:grid-cols-2">
+              <div className="grid grid-cols-1 gap-4 sm:grid-cols-2">
                 <label className="block space-y-1.5"><span className="label">First name</span>
                   <input className="input !py-2.5" value={p.name} onChange={(e) => setP({ ...p, name: e.target.value })} placeholder="Mateusz" /></label>
                 <label className="block space-y-1.5"><span className="label">School</span>
@@ -157,7 +157,7 @@ function Form({ paths, companyNames, industries, saved, setSaved }: Props & { sa
                     className={`tabular rounded-xl border py-2.5 text-[16px] font-semibold ${p.classYear === y ? "border-accent bg-accent text-[var(--accent-ink)]" : "border-line bg-card hover:border-faint"}`}>{y}</button>)}
                 </div></div>
               <div className="space-y-2"><span className="label">What are you looking for?</span>
-                <div className="grid gap-2 sm:grid-cols-3">
+                <div className="grid grid-cols-1 gap-2 sm:grid-cols-3">
                   {([["intern", "Internships", "Summer or during the school year"], ["new_grad", "New grad", "Full-time, starting after you graduate"], ["entry", "Entry level", "Open to 0 to 2 years of experience"]] as [Level, string, string][]).map(([v, l, sub]) =>
                     <Choice key={v} on={p.levels.includes(v)} onClick={() => flip("levels", v)} title={l} sub={sub} />)}
                 </div></div>
@@ -234,7 +234,7 @@ function Form({ paths, companyNames, industries, saved, setSaved }: Props & { sa
                     className={`rounded-xl border px-3 py-2.5 text-left text-[15px] font-medium ${p.cities.includes(c) ? "border-accent bg-accent-soft font-semibold text-accent" : "border-line bg-card hover:border-faint"}`}>{c}</button>)}
                 </div>
                 <p className="text-[14px] text-muted">Somewhere else? You can search any city or state from the Search page.</p></div>
-              <div className="grid gap-2 sm:grid-cols-2">
+              <div className="grid grid-cols-1 gap-2 sm:grid-cols-2">
                 <Choice on={p.remoteOk} onClick={() => setP({ ...p, remoteOk: !p.remoteOk })} title="Remote is fine" sub="Include roles you can do from anywhere" />
                 <Choice on={p.needsSponsorship} onClick={() => setP({ ...p, needsSponsorship: !p.needsSponsorship })} title="I'll need visa sponsorship" sub="F-1, OPT or H-1B. Roles that say no drop in your feed" />
               </div>

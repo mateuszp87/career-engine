@@ -71,7 +71,7 @@ export default function Account() {
   return (
     <div>
       <PageHeader title={user ? "Your account" : "Sign in to GradRise"} sub={user ? "Sync, morning email, and the phone app." : "Keep your setup, tracker and calendar the same on your phone and laptop."} />
-      <div className="grid items-start gap-6 lg:grid-cols-[minmax(0,480px)_minmax(0,1fr)]">
+      <div className="grid grid-cols-1 items-start gap-6 lg:grid-cols-[minmax(0,480px)_minmax(0,1fr)]">
       <div className="space-y-5">
       {!enabled && <div className="panel p-5 text-sm text-muted">Accounts aren&apos;t switched on for this copy of the site yet. Everything you do is saved on this device.</div>}
 

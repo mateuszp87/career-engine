@@ -73,7 +73,7 @@ export default function WorkBlocks() {
         <Link href="/account" className="btn btn-primary">Sign in to get work blocks</Link>
       ) : s.on ? (
         <>
-          <div className="grid gap-4 md:grid-cols-2">
+          <div className="grid grid-cols-1 gap-4 md:grid-cols-2">
             <div>
               <div className="text-sm font-semibold">How many a week</div>
               <div className="mt-1.5 flex items-center gap-3">

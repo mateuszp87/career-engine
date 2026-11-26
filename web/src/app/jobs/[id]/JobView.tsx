@@ -41,7 +41,7 @@ function Fact({ label, value, quote }: { label: string; value: string; quote?: s
       <div className="flex items-baseline justify-between gap-3 text-sm">
         <span className="text-muted">{label}</span>
         {quote ? (
-          <button onClick={() => setOpen(!open)} className="text-right font-medium underline decoration-dotted underline-offset-4" title="Show where the posting says this">{value}</button>
+          <button onClick={() => setOpen(!open)} className="tap justify-end text-right font-medium underline decoration-dotted underline-offset-4" title="Show where the posting says this">{value}</button>
         ) : (
           <span className="text-right text-muted">{value}</span>
         )}
@@ -101,7 +101,7 @@ export default function JobView({ job, company, description, paths, seasons, sim
   const c = 2 * Math.PI * 16;
 
   return (
-    <div className="grid items-start gap-6 xl:grid-cols-[minmax(0,1fr)_340px]">
+    <div className="grid grid-cols-1 items-start gap-6 xl:grid-cols-[minmax(0,1fr)_340px]">
       <div className="min-w-0 space-y-6">
         <Link href="/feed" className="inline-flex items-center gap-1.5 text-[15px] font-semibold text-muted hover:text-ink"><Icon name="chevron" className="h-4 w-4 rotate-180" />Jobs</Link>
 

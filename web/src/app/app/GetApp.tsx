@@ -53,7 +53,7 @@ export default function GetApp() {
         {prompt && !installed && <button className="rounded-xl bg-pop px-7 py-3 text-[16.5px] font-bold text-pop-ink hover:brightness-95" onClick={() => prompt.prompt()}>Install GradRise</button>}
       </section>
 
-      <div className="mt-6 grid gap-5 md:grid-cols-2">
+      <div className="mt-6 grid grid-cols-1 gap-5 md:grid-cols-2">
         {order.map((d) => (
           <section key={d.id} className={`panel p-6 ${d.id === mine ? "!border-accent" : ""}`}>
             <div className="flex items-center gap-3.5">

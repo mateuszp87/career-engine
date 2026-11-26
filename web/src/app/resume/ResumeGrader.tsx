@@ -130,14 +130,14 @@ export default function ResumeGrader({ paths, pathSkills }: { paths: Path[]; pat
 
       {paste && (
         <div className="panel mb-5 space-y-3 p-5">
-          <textarea className="input min-h-48 font-mono !text-[14px]" value={draft} onChange={(e) => setDraft(e.target.value)} placeholder="Paste your resume text here" aria-label="Resume text" />
+          <textarea className="input min-h-48 font-mono sm:!text-[14px]" value={draft} onChange={(e) => setDraft(e.target.value)} placeholder="Paste your resume text here" aria-label="Resume text" />
           <button className="btn btn-primary" onClick={() => { take(draft, 0, "Pasted text"); setPaste(false); }}>Grade it</button>
         </div>
       )}
       {err && <p className="mb-4 rounded-xl border border-bad/30 bg-card px-4 py-3 text-bad">{err}</p>}
 
       {!grade ? (
-        <div className="grid gap-5 lg:grid-cols-[minmax(0,1fr)_minmax(0,1fr)]">
+        <div className="grid grid-cols-1 gap-5 lg:grid-cols-[minmax(0,1fr)_minmax(0,1fr)]">
           <section className="match flex flex-col items-start justify-center gap-4 rounded-[20px] p-8">
             <h2 className="!text-[26px]">Find out what a recruiter sees in six seconds</h2>
             <p className="max-w-md text-[16.5px] opacity-85">Upload your resume as a PDF or Word file. You get a score, a fix list ranked by how many points each fix is worth, a check of every bullet, and the skills your paths ask for that your resume doesn&apos;t show.</p>
@@ -178,11 +178,11 @@ export default function ResumeGrader({ paths, pathSkills }: { paths: Path[]; pat
             ))}
           </div>
 
-          <div className="grid items-start gap-6 xl:grid-cols-[minmax(0,1fr)_320px]">
+          <div className="grid grid-cols-1 items-start gap-6 xl:grid-cols-[minmax(0,1fr)_320px]">
             <div className="min-w-0 space-y-6">
               {tab === "overview" && (
                 <>
-                  <section className="grid gap-4 sm:grid-cols-2">
+                  <section className="grid grid-cols-1 gap-4 sm:grid-cols-2">
                     {grade.cats.map((c) => (
                       <div key={c.id} className="card p-5">
                         <div className="flex items-baseline gap-3">
@@ -257,7 +257,7 @@ export default function ResumeGrader({ paths, pathSkills }: { paths: Path[]; pat
                 <section className="panel p-5 sm:p-6">
                   <h2>How it was read</h2>
                   <p className="mt-1 max-w-2xl text-[15px] text-muted">This is what came out of your file. Hiring software reads it much the same way, so if something here is wrong or missing, fix the layout: plain text lines, no tables or text boxes for dates.</p>
-                  <dl className="mt-4 grid gap-x-6 gap-y-3 sm:grid-cols-2">
+                  <dl className="mt-4 grid grid-cols-1 gap-x-6 gap-y-3 sm:grid-cols-2">
                     {([["School", data.school], ["Major", data.major], ["Graduation", data.gradYear], ["GPA", data.gpa]] as [string, string][]).map(([k, v]) => (
                       <div key={k}><dt className="text-[14px] text-muted">{k}</dt><dd className={`text-[16px] font-semibold ${v ? "" : "text-bad"}`}>{v || "Not found"}</dd></div>
                     ))}

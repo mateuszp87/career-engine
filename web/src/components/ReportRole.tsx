@@ -17,7 +17,7 @@ export default function ReportRole({ jobId }: { jobId: string }) {
   const [open, setOpen] = useState(false);
   const [sent, setSent] = useState("");
   if (sent) return <p className="text-sm text-muted">Thanks, flagged as &ldquo;{REASONS.find((r) => r[0] === sent)?.[1].toLowerCase()}&rdquo;. It helps us fix results.</p>;
-  if (!open) return <button className="link text-sm" onClick={() => setOpen(true)}>Something off with this role?</button>;
+  if (!open) return <button className="link tap text-sm" onClick={() => setOpen(true)}>Something off with this role?</button>;
   return (
     <div>
       <p className="text-sm font-semibold">What&apos;s wrong?</p>

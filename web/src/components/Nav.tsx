@@ -64,8 +64,8 @@ export default function Nav() {
       {/* Top bar: phones always, desktop only on the signed-out front page */}
       <header className={`sticky top-0 z-30 bg-brand text-brand-ink ${landing ? "" : "lg:hidden"}`}>
         <div className="mx-auto flex h-[60px] max-w-[1240px] items-center gap-2 px-4 sm:px-6">
-          <Link href="/" className="display mr-1 flex items-center gap-2 text-[19px] font-extrabold tracking-tight"><Mark /> GradRise</Link>
-          <div className="ml-auto flex items-center gap-1.5 sm:gap-3">
+          <Link href="/" aria-label="GradRise home" className="display mr-1 flex shrink-0 items-center gap-2 text-[19px] font-extrabold tracking-tight max-[380px]:text-[17px]"><Mark /> <span className="max-[350px]:hidden">GradRise</span></Link>
+          <div className="ml-auto flex items-center gap-1.5 max-[380px]:gap-0.5 sm:gap-3">
             {landing ? (
               <>
                 <Link href="/search" className="hidden px-2 text-[15.5px] font-semibold opacity-80 hover:opacity-100 sm:block">Browse roles</Link>
@@ -76,10 +76,10 @@ export default function Nav() {
               </>
             ) : (
               <>
-                <Link href="/companies" aria-label="Companies" className={`grid h-10 w-10 place-items-center rounded-xl ${on("/companies") ? "bg-white/15" : "opacity-75"}`}><Icon d={LINKS[3].icon} /></Link>
-                <Link href="/resume" aria-label="Resume grader" className={`grid h-10 w-10 place-items-center rounded-xl ${on("/resume") ? "bg-white/15" : "opacity-75"}`}><Icon d={LINKS[5].icon} /></Link>
-                <Link href="/network" aria-label="Network" className={`grid h-10 w-10 place-items-center rounded-xl ${on("/network") ? "bg-white/15" : "opacity-75"}`}><Icon d={LINKS[6].icon} /></Link>
-                <Link href="/onboarding" aria-label="Preferences" className={`grid h-10 w-10 place-items-center rounded-xl ${on("/onboarding") ? "bg-white/15" : "opacity-75"}`}><Icon d={SLIDERS} /></Link>
+                <Link href="/companies" aria-label="Companies" className={`grid h-10 w-10 place-items-center rounded-xl max-[380px]:w-9 ${on("/companies") ? "bg-white/15" : "opacity-75"}`}><Icon d={LINKS[3].icon} /></Link>
+                <Link href="/resume" aria-label="Resume grader" className={`grid h-10 w-10 place-items-center rounded-xl max-[380px]:w-9 ${on("/resume") ? "bg-white/15" : "opacity-75"}`}><Icon d={LINKS[5].icon} /></Link>
+                <Link href="/network" aria-label="Network" className={`grid h-10 w-10 place-items-center rounded-xl max-[380px]:w-9 ${on("/network") ? "bg-white/15" : "opacity-75"}`}><Icon d={LINKS[6].icon} /></Link>
+                <Link href="/onboarding" aria-label="Preferences" className={`grid h-10 w-10 place-items-center rounded-xl max-[380px]:w-9 ${on("/onboarding") ? "bg-white/15" : "opacity-75"}`}><Icon d={SLIDERS} /></Link>
                 <Link href="/account" aria-label="Account" className="ml-1 grid h-9 w-9 place-items-center rounded-full bg-pop text-[15px] font-bold text-pop-ink">{initial}</Link>
               </>
             )}

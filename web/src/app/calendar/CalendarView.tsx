@@ -212,7 +212,7 @@ export default function CalendarView({ seasons, pathNames, firms = [], books = [
 
       <WorkBlocks />
       {books.length > 0 && <RecruitingTimeline books={books} checked={checked} />}
-      <div className="grid gap-5 xl:grid-cols-2"><WeeklyPlan items={all} /><Subscribe /></div>
+      <div className="grid grid-cols-1 gap-5 xl:grid-cols-2"><WeeklyPlan items={all} /><Subscribe /></div>
 
       <div className="flex flex-wrap items-center gap-x-4 gap-y-1 text-xs text-muted">
         {Object.entries(KIND).map(([k, v]) => <span key={k} className="inline-flex items-center gap-1.5"><span className="h-2 w-2 rounded-full" style={{ background: v.color }} />{v.label}</span>)}
@@ -244,7 +244,7 @@ export default function CalendarView({ seasons, pathNames, firms = [], books = [
                     <span className="flex-1">{i.jobId && !i.jobId.startsWith("mail-") ? <Link className="hover:text-accent" href={`/jobs/${i.jobId}`}>{i.title}</Link> : i.title}{i.start && <span className="text-muted"> at {timeOf(i)}</span>}{i.where && <span className="text-muted">, {/^https?:/.test(i.where) ? <a className="link" href={i.where} target="_blank" rel="noopener noreferrer">join link</a> : i.where}</span>}</span>
                     <a className="text-xs text-accent" href={gcal(i)} target="_blank" rel="noopener noreferrer">+ Google</a>
                     <a className="text-xs text-accent" href={outlook(i)} target="_blank" rel="noopener noreferrer">+ Outlook</a>
-                    <button className="text-xs font-semibold text-ink hover:text-accent" onClick={() => setEditing(i)}>Edit</button>
+                    <button className="tap px-2 text-xs font-semibold text-ink hover:text-accent" onClick={() => setEditing(i)}>Edit</button>
                   </div>
                 ))}
               </div>

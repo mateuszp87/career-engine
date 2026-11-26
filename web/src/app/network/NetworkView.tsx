@@ -70,7 +70,7 @@ export default function NetworkView({ companies, pathNames }: { companies: Co[];
   return (
     <div className="space-y-5">
       <div><PageHeader title="Network" sub="Who you know, who to reach out to, and who you're waiting on. A steady few messages a week beats a burst before deadlines."
-        actions={<select className="input !w-auto !py-1.5 !text-[14px]" value={goal} onChange={(e) => setGoal(Number(e.target.value))} aria-label="Weekly goal">{[3, 5, 8, 10].map((n) => <option key={n} value={n}>Goal: {n} a week</option>)}</select>}>
+        actions={<select className="input !w-auto !py-1.5 sm:!text-[14px]" value={goal} onChange={(e) => setGoal(Number(e.target.value))} aria-label="Weekly goal">{[3, 5, 8, 10].map((n) => <option key={n} value={n}>Goal: {n} a week</option>)}</select>}>
         <div className="grid grid-cols-2 gap-3 lg:grid-cols-4">
           <Stat icon="send" n={<>{sent}<span className="text-[16px] font-semibold opacity-70"> of {goal}</span></>} label="Sent this week" />
           <Stat icon="clock" n={due.length} label="Follow-ups due" />
@@ -94,7 +94,7 @@ export default function NetworkView({ companies, pathNames }: { companies: Co[];
 
       {tab === "people" && (
         <div className="space-y-3">
-          <div className="panel grid gap-2 p-4 sm:grid-cols-[1fr_1fr_160px_auto]">
+          <div className="panel grid grid-cols-1 gap-2 p-4 sm:grid-cols-[1fr_1fr_160px_auto]">
             <input className="input" placeholder="Name" value={draft.name} onChange={(e) => setDraft({ ...draft, name: e.target.value })} />
             <input className="input" placeholder="Company" value={draft.company} onChange={(e) => setDraft({ ...draft, company: e.target.value })} />
             <select className="input" value={draft.how} onChange={(e) => setDraft({ ...draft, how: e.target.value })}>
@@ -103,7 +103,7 @@ export default function NetworkView({ companies, pathNames }: { companies: Co[];
             <button className="btn btn-primary" onClick={() => { add(draft.name, draft.company, draft.how); setDraft({ name: "", company: "", how: draft.how }); }}>Add</button>
           </div>
           {!contacts.length && (
-            <div className="grid gap-4 md:grid-cols-3">
+            <div className="grid grid-cols-1 gap-4 md:grid-cols-3">
               <section className="match flex flex-col gap-3 rounded-[18px] p-5">
                 <span className="grid h-11 w-11 place-items-center rounded-xl bg-pop text-pop-ink"><Icon name="people" className="h-[22px] w-[22px]" /></span>
                 <h3 className="!text-[19px]">{conns.length ? `${conns.length} connections loaded` : "See who you already know"}</h3>
@@ -128,20 +128,20 @@ export default function NetworkView({ companies, pathNames }: { companies: Co[];
               </section>
             </div>
           )}
-          <div className="grid gap-3 md:grid-cols-2 xl:grid-cols-3">
+          <div className="grid grid-cols-1 gap-3 md:grid-cols-2 xl:grid-cols-3">
             {contacts.map((c) => (
               <div key={c.id} className="card lift space-y-2.5 p-3.5 text-sm">
                 <div className="flex items-start gap-3">
                   <Logo name={c.name} size={40} />
                   <div className="min-w-0 flex-1">
                     {c.link ? <a href={c.link} target="_blank" rel="noopener noreferrer" className="font-semibold hover:underline">{c.name}</a> : <span className="font-semibold">{c.name}</span>}
-                    <div className="truncate text-[14px] text-muted">{c.company}, {c.how.toLowerCase()}</div>
+                    <div className="truncate text-[14px] text-muted">{c.company}{c.how ? `, ${c.how.toLowerCase()}` : ""}</div>
                   </div>
                   <button className="text-xs text-faint hover:text-bad" onClick={() => setContacts(contacts.filter((x) => x.id !== c.id))}>Remove</button>
                 </div>
-                <select className="input !py-1.5 !text-[14px] font-medium" value={c.stage} onChange={(e) => update(c, { stage: e.target.value as OutStage })}>{OUT_STAGES.map((s) => <option key={s}>{s}</option>)}</select>
+                <select className="input !py-1.5 sm:!text-[14px] font-medium" value={c.stage} onChange={(e) => update(c, { stage: e.target.value as OutStage })}>{OUT_STAGES.map((s) => <option key={s}>{s}</option>)}</select>
                 <div className="text-xs text-muted">Last touch {new Date(`${c.lastTouch}T12:00`).toLocaleDateString("en-US", { month: "short", day: "numeric" })}{c.jobId ? <>, <Link href={`/jobs/${c.jobId}`} className="link">the role</Link></> : null}</div>
-                <textarea className="input !text-[14px]" rows={2} placeholder="Notes" value={c.notes ?? ""} onChange={(e) => update(c, { notes: e.target.value })} />
+                <textarea className="input sm:!text-[14px]" rows={2} placeholder="Notes" value={c.notes ?? ""} onChange={(e) => update(c, { notes: e.target.value })} />
               </div>
             ))}
           </div>
@@ -184,7 +184,7 @@ export default function NetworkView({ companies, pathNames }: { companies: Co[];
       )}
 
       {tab === "templates" && (
-        <div className="grid gap-3 md:grid-cols-2">
+        <div className="grid grid-cols-1 gap-3 md:grid-cols-2">
           {TEMPLATES.map((t) => (
             <div key={t.name} className="card space-y-2 p-4 text-sm">
               <div className="flex justify-between gap-2"><b>{t.name}</b><button className="text-xs text-accent" onClick={() => copy(t.name, t.body)}>{copied === t.name ? "Copied" : "Copy"}</button></div>

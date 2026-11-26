@@ -62,7 +62,7 @@ export default function Tracker() {
         </div>
       </PageHeader></div>
       {adding && (
-        <div className="panel grid gap-2 p-4 sm:grid-cols-5">
+        <div className="panel grid grid-cols-1 gap-2 p-4 sm:grid-cols-5">
           <input className="input" placeholder="Company" value={draft.company} onChange={(e) => setDraft({ ...draft, company: e.target.value })} />
           <input className="input sm:col-span-2" placeholder="Role title" value={draft.title} onChange={(e) => setDraft({ ...draft, title: e.target.value })} />
           <input className="input" type="date" value={draft.closes} onChange={(e) => setDraft({ ...draft, closes: e.target.value })} title="Deadline (optional)" />
@@ -108,8 +108,8 @@ export default function Tracker() {
                       {a.appliedOn && st !== "Saved" && <span className="chip">Applied {new Date(`${a.appliedOn}T12:00`).toLocaleDateString("en-US", { month: "short", day: "numeric" })}</span>}
                       {known.length > 0 && st !== "Closed" && <span className="chip chip-on" title={known.slice(0, 5).map((x) => `${x.name}, ${x.position}`).join("\n")}>You know {known.length} here</span>}
                     </div>
-                    <select aria-label="Stage" className="input w-full !py-1.5 !text-[14px] font-medium" value={a.stage} onChange={(e) => move(a, e.target.value as Stage)}>{STAGES.map((s) => <option key={s}>{s}</option>)}</select>
-                    {noting && <textarea aria-label="Notes" className="input w-full resize-y !text-[14px]" rows={2} placeholder="Referral from…, OA due…" value={a.notes ?? ""} onChange={(e) => note(a, e.target.value)} />}
+                    <select aria-label="Stage" className="input w-full !py-1.5 sm:!text-[14px] font-medium" value={a.stage} onChange={(e) => move(a, e.target.value as Stage)}>{STAGES.map((s) => <option key={s}>{s}</option>)}</select>
+                    {noting && <textarea aria-label="Notes" className="input w-full resize-y sm:!text-[14px]" rows={2} placeholder="Referral from…, OA due…" value={a.notes ?? ""} onChange={(e) => note(a, e.target.value)} />}
                     {st === "Saved" && a.url && <a href={a.url} target="_blank" rel="noopener noreferrer" onClick={() => noteApply({ id: a.jobId, company: a.company, title: a.title, url: a.url, closes: a.closes, domain: domains[a.company.toLowerCase()] })} className="btn btn-primary w-full">Apply<Icon name="out" className="h-4 w-4" /></a>}
                     <div className="flex items-center gap-3.5 text-[14px]">
                       {a.url && st !== "Saved" && <a href={a.url} target="_blank" rel="noopener noreferrer" className="link">Posting</a>}
