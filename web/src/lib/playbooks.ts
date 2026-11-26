@@ -13,7 +13,7 @@ export interface Playbook { id: string; name: string; level: "intern" | "new_gra
 export interface PlaybookFile { checked: string; playbooks: Playbook[] }
 
 /** What the student chose: which firm groups per playbook, playbooks turned off, and ones added outside their paths. */
-export interface TimingPrefs { groups?: Record<string, string[]>; off?: string[]; extra?: string[] }
+export interface TimingPrefs { groups?: Record<string, string[]>; off?: string[]; extra?: string[]; remind?: string[] }
 
 export interface Mine { pb: Playbook; groups: Group[]; year: number; why: "path" | "added" | "follows" }
 export interface TimelineStep { id: string; pb: Playbook; group: Group; phase: Phase; start: string; end: string; status: "done" | "now" | "next" | "later" }
@@ -69,7 +69,14 @@ export function myPlaybooks(profile: Profile | null, prefs: TimingPrefs, all: Pl
     if (!chosen?.length && why !== "follows" && !groups.some(stillOpen)) groups = [...groups, ...pb.groups.filter((g) => !groups.includes(g) && stillOpen(g))];
     out.push({ pb, groups, year, why });
   }
-  return out;
+  const rank = (m: Mine) => (m.why === "follows" ? 1000 : m.why === "added" ? 500 : Math.min(...m.pb.paths.map((p) => { const i = profile.paths.indexOf(p); return i < 0 ? 99 : i; })));
+  return out.sort((a, b) => rank(a) - rank(b));
+}
+
+/** Which fields go on the calendar: the ones the student switched on, or by default their top 2 fields. */
+export function reminded(mine: Mine[], prefs: TimingPrefs) {
+  if (prefs.remind) return mine.filter((m) => prefs.remind!.includes(m.pb.id));
+  return mine.filter((m) => m.why !== "follows").slice(0, 2);
 }
 
 export function timeline(m: Mine, today: string): TimelineStep[] {
@@ -97,25 +104,56 @@ const label = (m: Mine, g: Group, follow: string[] = []) => {
   return m.pb.groups.length > 1 && SHORT[g.id] ? `${base} (${SHORT[g.id]})` : base;
 };
 
-/** Calendar items: one at the start of each upcoming phase; an open window shows up today; notes for firms you follow. */
+const LEAD = 21; // a get-ready nudge three weeks before applications open
+const PER_WEEK = 2; // never more than this many timing items in one week
+const monthDay = (d: string) => new Date(`${d}T12:00:00Z`).toLocaleDateString("en-US", { month: "short", day: "numeric", timeZone: "UTC" });
+const plus = (d: string, n: number) => new Date(Date.parse(`${d}T12:00:00Z`) + n * 86400000).toISOString().slice(0, 10);
+const nextMonday = (d: string) => { const t = new Date(`${d}T12:00:00Z`); t.setUTCDate(t.getUTCDate() + (((8 - t.getUTCDay()) % 7) || 7)); return t.toISOString().slice(0, 10); };
+const isoWeek = (d: string) => { const t = new Date(`${d}T12:00:00Z`); t.setUTCDate(t.getUTCDate() - ((t.getUTCDay() + 6) % 7)); return t.toISOString().slice(0, 10); };
+
+/** Calendar items, kept to moments a student acts on: get ready 3 weeks before applications open, the day they
+ *  open, and a second chance only if the main window was missed. Only the fields switched on, at most 2 a week,
+ *  never stacked on today. Everything else (networking stretches, interviews) lives in the timeline, not the calendar. */
 export function playbookItems(profile: Profile | null, prefs: TimingPrefs, all: Playbook[], today: string): CalItem[] {
   const follow = profile?.companies ?? [];
-  const out: CalItem[] = [];
-  for (const m of myPlaybooks(profile, prefs, all, today)) {
-    for (const s of timeline(m, today)) {
-      if (s.status === "done") continue;
-      const kind: CalItem["kind"] = s.phase.step === "prep" || s.phase.step === "network" ? "network" : "season";
-      const by = s.phase.to ? ` (usually through ${new Date(`${s.end}T12:00:00Z`).toLocaleDateString("en-US", { month: "short", day: "numeric", timeZone: "UTC" })})` : "";
-      out.push({ id: s.id, date: s.status === "now" ? today : s.start, title: `${label(m, s.group, follow)}: ${s.phase.title}${s.status === "now" ? " now" : ""}${by}`, kind });
-      // A firm you follow with something specific to know, shown when its group's applications open
-      if (s.phase.step === "apply" && s.group.notes) {
-        for (const [firm, note] of Object.entries(s.group.notes)) {
-          if (followsFirm(follow, firm)) out.push({ id: `${s.id}:${norm(firm)}`, date: s.status === "now" ? today : s.start, title: `${firm}: ${note}`, kind: "season" });
+  const picks: (CalItem & { rank: number })[] = [];
+  for (const m of reminded(myPlaybooks(profile, prefs, all, today), prefs)) {
+    const steps = timeline(m, today);
+    for (const g of m.groups.slice(0, 2)) {
+      const mineG = steps.filter((s) => s.group.id === g.id);
+      const applies = mineG.filter((s) => s.phase.step === "apply");
+      const name = label(m, g, follow);
+      for (const s of applies) {
+        // Open right now and closing within 3 weeks: one heads-up a week before it usually closes
+        if (s.start <= today && s.end >= today && s.end <= plus(today, 21)) {
+          const when = plus(s.end, -7) > today ? plus(s.end, -7) : plus(today, 1);
+          picks.push({ id: `${s.id}:closing`, date: when, title: `${name}: applications usually close around ${monthDay(s.end)}`, kind: "deadline", rank: 0 });
+          continue;
         }
+        if (s.start <= today) continue;
+        const prep = plus(s.start, -LEAD);
+        if (prep > today) picks.push({ id: `${s.id}:ready`, date: prep, title: `Get ready: ${name} applications open around ${monthDay(s.start)}`, kind: "network", rank: 1 });
+        picks.push({ id: s.id, date: s.start, title: `${name}: applications usually open${s.phase.to ? `, through about ${monthDay(s.end)}` : ""}`, kind: "season", rank: 0 });
+        for (const [firm, note] of Object.entries(g.notes ?? {})) {
+          if (followsFirm(follow, firm)) picks.push({ id: `${s.id}:${norm(firm)}`, date: s.start, title: `${firm}: ${note}`, kind: "season", rank: 2 });
+        }
+      }
+      // Main window under way or passed? Point to the second chance, once: on the day it starts, or next Monday if it's already open
+      const late = mineG.find((s) => s.phase.step === "late" && s.end >= today);
+      if (late && applies.length && applies.every((s) => s.start <= today)) {
+        const on = late.start > today ? late.start : nextMonday(today);
+        picks.push({ id: late.id, date: on, title: `${name}: ${late.phase.title.toLowerCase()}${late.start <= today ? " is open" : " starts"}, through about ${monthDay(late.end)}`, kind: "season", rank: 1 });
       }
     }
   }
-  return out;
+  // At most PER_WEEK a week, keeping opens over get-ready over notes
+  const perWeek = new Map<string, number>();
+  return picks.sort((a, b) => a.date.localeCompare(b.date) || a.rank - b.rank).filter((i) => {
+    const w = isoWeek(i.date), n = perWeek.get(w) ?? 0;
+    if (n >= PER_WEEK) return false;
+    perWeek.set(w, n + 1);
+    return true;
+  }).map(({ rank: _r, ...i }) => { void _r; return i; });
 }
 
 /** Paths and levels a playbook already covers for this student, so the older one-month season windows step aside. */

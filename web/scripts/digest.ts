@@ -14,7 +14,7 @@ import { PROFILE_DEFAULTS, type Application, type CalItem, type Contact } from "
 import { EMPTY_FILTERS, type Company, type Job, type Path, type Profile, type Season } from "../src/lib/types";
 import { headsUp } from "../src/lib/openings";
 import { digestEmail } from "../src/lib/digestEmail";
-import { myPlaybooks, timeline } from "../src/lib/playbooks";
+import { myPlaybooks, reminded, timeline } from "../src/lib/playbooks";
 
 const SB = process.env.SUPABASE_URL ?? "", KEY = process.env.SUPABASE_SERVICE_KEY ?? "", RESEND = process.env.RESEND_API_KEY ?? "";
 const DRY = !!process.env.DRY_RUN, ONLY = (process.env.ONLY_EMAIL ?? "").toLowerCase();
@@ -115,7 +115,7 @@ async function main() {
       const weeklyReader = (due.find((r) => r.user_id === uid)?.value as Settings)?.freq === "weekly";
       const soon = new Date(Date.parse(`${todayPT}T12:00:00Z`) + 14 * 86400000).toISOString().slice(0, 10);
       const coming = weeklyReader || dow === 1 || dow === 4
-        ? myPlaybooks(profile, (v["ce.timing"] as never) ?? {}, books, todayPT).flatMap((m) => timeline(m, todayPT).map((s) => ({ m, s })))
+        ? reminded(myPlaybooks(profile, (v["ce.timing"] as never) ?? {}, books, todayPT), (v["ce.timing"] as never) ?? {}).flatMap((m) => timeline(m, todayPT).map((s) => ({ m, s })))
             .filter(({ s }) => (s.status === "next" && s.start <= soon) || (s.status === "now" && s.phase.step === "apply"))
             .sort((a, b) => a.s.start.localeCompare(b.s.start)).slice(0, 2)
             .map(({ m, s }) => ({ field: m.pb.name, title: s.phase.title, tip: s.phase.tip, now: s.status === "now", start: s.start, end: s.end }))

@@ -3,7 +3,7 @@
 // for their class year, with what to do in each. They pick which firms they're aiming for, add or turn off
 // fields, and everything here also lands on the calendar, the live calendar feed and the morning email.
 import { useMemo, useState } from "react";
-import { myPlaybooks, suggestions, timeline, type Playbook, type TimelineStep } from "@/lib/playbooks";
+import { myPlaybooks, reminded, suggestions, timeline, type Playbook, type TimelineStep } from "@/lib/playbooks";
 import { today, useApps, useProfile, useTiming } from "@/lib/store";
 
 const STEP: Record<TimelineStep["phase"]["step"], string> = { prep: "Get ready", network: "Network", apply: "Apply", interview: "Interviews", late: "Second chance" };
@@ -28,6 +28,8 @@ export default function RecruitingTimeline({ books, checked }: { books: Playbook
   const mine = useMemo(() => myPlaybooks(profile, prefs, books, t), [profile, prefs, books, t]);
   const sugg = useMemo(() => suggestions(profile, prefs, books, apps.map((a) => a.company), t), [profile, prefs, books, apps, t]);
   if (!profile) return null;
+  const onCal = new Set(reminded(mine, prefs).map((m) => m.pb.id));
+  const toggleCal = (pb: Playbook) => { const next = new Set(onCal); if (next.has(pb.id)) next.delete(pb.id); else next.add(pb.id); setPrefs({ ...prefs, remind: [...next] }); };
   const levels = new Set(profile.levels.map((l) => (l === "entry" ? "new_grad" : l)));
   const addable = books.filter((b) => levels.has(b.level) && !mine.some((m) => m.pb.id === b.id));
 
@@ -43,7 +45,7 @@ export default function RecruitingTimeline({ books, checked }: { books: Playbook
         <span className="text-[13px] text-muted">Estimates from recent cycles, checked {new Date(`${checked}T12:00:00Z`).toLocaleDateString("en-US", { month: "short", year: "numeric", timeZone: "UTC" })}</span>
       </div>
       <p className="mt-1 text-[15px] text-muted">
-        {cy ? `Dated for the class of ${cy}.` : "Add your class year in setup to date these for you."} Each step is on your calendar, and you get a heads-up before it starts.
+        {cy ? `Dated for the class of ${cy}.` : "Add your class year in setup to date these for you."} Only the fields switched on go on your calendar, and only the moments that matter: get ready, applications open, closing soon, and a second chance. Never more than 2 a week.
       </p>
 
       {sugg.map(({ pb, because }) => (
@@ -63,7 +65,8 @@ export default function RecruitingTimeline({ books, checked }: { books: Playbook
           const chosen = new Set(m.groups.map((g) => g.id));
           return (
             <div key={m.pb.id} className="py-3">
-              <button className="flex w-full items-start justify-between gap-3 text-left" onClick={() => setOpen(isOpen ? "" : m.pb.id)} aria-expanded={isOpen}>
+              <div className="flex items-start gap-3">
+              <button className="flex min-w-0 flex-1 items-start justify-between gap-3 text-left" onClick={() => setOpen(isOpen ? "" : m.pb.id)} aria-expanded={isOpen}>
                 <span className="min-w-0">
                   <span className="block font-semibold">{m.pb.name}</span>
                   {now && <span className="block text-[14px] text-muted">{now.status === "now" ? "Now" : "Next"}: {STEP[now.phase.step].toLowerCase()}, {range(now)}</span>}
@@ -71,6 +74,11 @@ export default function RecruitingTimeline({ books, checked }: { books: Playbook
                 </span>
                 <span className="mt-1 text-faint" aria-hidden>{isOpen ? "−" : "+"}</span>
               </button>
+              <button onClick={() => toggleCal(m.pb)} aria-pressed={onCal.has(m.pb.id)} title={onCal.has(m.pb.id) ? "On your calendar. Tap to take it off." : "Not on your calendar. Tap to add it."}
+                className={`shrink-0 rounded-full border px-2.5 py-1 text-[12.5px] font-semibold ${onCal.has(m.pb.id) ? "border-accent bg-accent-soft text-accent" : "border-line text-muted hover:text-ink"}`}>
+                {onCal.has(m.pb.id) ? "On calendar" : "Add to calendar"}
+              </button>
+              </div>
               {isOpen && (
                 <div className="mt-3">
                   <p className="text-[14.5px] text-muted">{m.pb.summary}</p>

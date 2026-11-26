@@ -42,22 +42,24 @@ export function calendarItems(cal: CalItem[], profile: Profile | null, contacts:
     const picks: { f: FirmTiming; lvl: string; next: string; n: number }[] = [];
     for (const f of firms) {
       const mine = follow.has(f.name.toLowerCase());
-      if (!mine && !(f.known && f.paths.some((p) => profile.paths.includes(p)))) continue;
+      if (!mine) continue; // only companies they follow, so the calendar stays theirs
       for (const lvl of profile.levels) {
         const o = f.openings[lvl as "intern" | "new_grad"];
         if (!o?.next || o.allYear || o.next < today || o.next > until || o.n < (mine ? 1 : 2) || !fitsClass(lvl, o.next, profile.classYear)) continue;
         picks.push({ f, lvl, next: o.next, n: o.n });
       }
     }
-    for (const { f, lvl, next, n } of picks.sort((a, b) => a.next.localeCompare(b.next)).slice(0, 12)) {
+    for (const { f, lvl, next, n } of picks.sort((a, b) => a.next.localeCompare(b.next)).slice(0, 3)) {
       const prep = addDays(next, -LEAD);
       made.push({ id: `co:${f.slug}:${lvl}:prep`, date: prep < today ? today : prep, title: `Get ready for ${f.name} ${WORD[lvl]}: resume set, 2 people to message`, kind: "network" });
       made.push({ id: `co:${f.slug}:${lvl}:open`, date: next, title: `${f.name} ${WORD[lvl]} usually open around now (${n} past season${n > 1 ? "s" : ""})`, kind: "season" });
     }
   }
   if (profile) {
-    for (const w of windows(seasons, profile.paths, profile.levels, profile.classYear)) {
-      if (w.status === "passed" || done.has(`${w.path}:${w.level === "entry" ? "new_grad" : w.level}`)) continue;
+    // The older one-month season dates: only when no timeline covers the student's paths, and for one field at most
+    const legacy = books.length && done.size ? [] : windows(seasons, profile.paths, profile.levels, profile.classYear)
+      .filter((w) => w.status !== "passed" && !done.has(`${w.path}:${w.level === "entry" ? "new_grad" : w.level}`)).slice(0, 1);
+    for (const w of legacy) {
       const nm = `${pathNames[w.path] ?? w.path} ${LEVEL_NAMES[w.level].toLowerCase()}`;
       made.push({ id: `net:${w.path}:${w.level}`, date: w.networkFrom < today ? today : w.networkFrom, title: `Start networking: ${nm}`, kind: "network" });
       made.push({ id: `open:${w.path}:${w.level}`, date: w.opens, title: `${nm} applications usually open`, kind: "season" });
