@@ -217,6 +217,13 @@ export default function ResumeGrader({ paths, pathSkills }: { paths: Path[]; pat
               ) : <div className="panel p-8 text-center text-muted">Nothing to fix by these checks.</div>)}
 
               {tab === "bullets" && (grade.checks.length ? <BulletCheckList checks={grade.checks} /> : <div className="panel p-8 text-center text-muted">No bullets found. Check the How it was read tab to see what came through.</div>)}
+              {tab === "bullets" && grade.skipped?.length > 0 && (
+                <details className="panel mt-4 p-4 text-[14.5px]">
+                  <summary className="cursor-pointer font-semibold">Left alone: {grade.skipped.length} line{grade.skipped.length > 1 ? "s" : ""} that {grade.skipped.length > 1 ? "are" : "is"} facts, not bullets</summary>
+                  <p className="mt-1 text-muted">Dates, places, coursework, skills and short context lines don&apos;t need a result, so they aren&apos;t graded as bullets.</p>
+                  <ul className="mt-2 space-y-1">{grade.skipped.map((x, i) => <li key={i} className="flex gap-2"><span className="w-40 shrink-0 text-muted">{x.why}</span><span className="min-w-0">{x.line}</span></li>)}</ul>
+                </details>
+              )}
 
               {tab === "fit" && (
                 <section className="panel p-5 sm:p-6">

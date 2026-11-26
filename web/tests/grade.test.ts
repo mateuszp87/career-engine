@@ -96,4 +96,13 @@ assert.equal(checkBullet("Processed ticket sales").has.how, false, "a job functi
   const gw = gradeResume(weak, parseResume(weak, []), 1);
   assert.ok(gs.score - gw.score >= 10, `weak bullets only cost ${gs.score - gw.score} points`);
   console.log(`human-style grading ok: strong ${gs.score} (${gs.letter}), weakened ${gw.score} (${gw.letter})`);
+
+  // Dates, places, coursework, skills, a client name or "Member since 2023" are facts, not bullets that need a result
+  const facts = fs.readFileSync(new URL("./resumes/fact-lines.txt", import.meta.url), "utf8");
+  const gf = gradeResume(facts, parseResume(facts, []), 1);
+  for (const t of ["June 2026 – August 2026", "San Jose, CA", "Relevant Coursework", "Languages:", "Interests:", "Member since 2023", "Client:", "GPA:"])
+    assert.ok(!gf.checks.some((c) => c.text.includes(t)), `"${t}" was graded as a bullet`);
+  assert.ok(gf.skipped.length >= 8, `only ${gf.skipped.length} fact lines left alone`);
+  assert.ok(gf.checks.length === 4 && gf.checks.every((c) => c.strength === "strong"), "the four real bullets should be graded, and all are strong");
+  console.log(`fact lines ok: ${gf.skipped.length} left alone, ${gf.checks.length} real bullets graded, score ${gf.score}`);
 }

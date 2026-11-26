@@ -1,7 +1,7 @@
 // Resume grader. Fixed rules, runs in the browser, and every point taken off names the exact line it came from.
 // It grades and points. It never rewrites: the words on a resume should be the student's own.
 import { checkBullet, type BulletCheck } from "./bullets";
-import { bulletsOf, clean, DATE_RANGE, HEADER, sections, type ResumeData } from "./resume";
+import { bulletsOf, clean, DATE_RANGE, HEADER, LOCATION, sections, type ResumeData } from "./resume";
 
 export type Cat = "reads" | "bullets" | "structure" | "polish";
 export const CATS: { id: Cat; label: string; max: number; about: string }[] = [
@@ -25,6 +25,7 @@ export interface Grade {
   findings: Finding[];
   wins: string[];
   checks: BulletCheck[];   // every bullet, checked on its own
+  skipped: { line: string; why: string }[]; // lines that are facts, not bullets, so they don't need an outcome
   order: string[];         // section headings in the order they appear
   stats: { bullets: number; withNumbers: number; words: number; pages: number; roles: number };
 }
@@ -49,11 +50,27 @@ function dateStyle(d: string) {
   return "years only (2026)";
 }
 
+// A line that opens with something done ("Built", "Led", "Organizing") is a bullet even when it's short
+const VERB_START = /^([A-Z][a-z]+(ed|ing)|Led|Built|Ran|Drove|Grew|Won|Wrote|Cut|Sold|Made|Set|Taught|Oversaw|Spoke|Held|Kept|Brought|Raised|Saved|Responsible|Helped|Managed|Created)\b/;
+
 export function gradeResume(text: string, data: ResumeData | null, pages = 0): Grade {
   const lines = clean(text);
   const sec = sections(lines);
   const all = lines.join("\n");
-  const bullets = bulletsOf(lines);
+  // Not every line under a dot is a bullet that needs a result. Dates, places, coursework, skills, a client name or
+  // "Member since 2023" are facts; grading them for an outcome is how a strong resume gets marked down.
+  const skipped: { line: string; why: string }[] = [];
+  const factSections = new Set([...(sec.education ?? []), ...(sec.skills ?? []), ...(sec.interests ?? []), ...(sec.certifications ?? []), ...(sec.awards ?? [])].map((l) => l.replace(/^[•·▪◦‣●○■□➢►\-*]\s*/, "").trim()));
+  const kind = (b: string): string => {
+    const t = b.trim(), w = t.split(/\s+/).length;
+    if (factSections.has(t)) return "Education or skills detail";
+    if (DATE_RANGE.test(t) && t.replace(DATE_RANGE, "").replace(/[\s|,–—-]+/g, "").length < 4) return "A date";
+    if (LOCATION.test(t.replace(/\s*\|.*$/, ""))) return "A place";
+    if (/^[A-Z][A-Za-z0-9 &/'’.-]{1,28}:\s*\S/.test(t) && !/^(Result|Impact|Outcome)s?:/i.test(t)) return "A label and its details";
+    if (w <= 6 && !VERB_START.test(t)) return "Context, not an action";
+    return "";
+  };
+  const bullets = bulletsOf(lines).filter((b) => { const k = kind(b); if (k) skipped.push({ line: b, why: k }); return !k; });
   const n = bullets.length;
   const wc = words(all).length;
   const roles = data?.roles ?? [];
@@ -226,5 +243,5 @@ export function gradeResume(text: string, data: ResumeData | null, pages = 0): G
   const letter = score >= 95 ? "A+" : score >= 90 ? "A" : score >= 86 ? "A-" : score >= 82 ? "B+" : score >= 78 ? "B" : score >= 74 ? "B-" : score >= 70 ? "C+" : score >= 64 ? "C" : score >= 58 ? "C-" : score >= 50 ? "D" : "F";
   const label = score >= 90 ? "Ready to send" : score >= 78 ? "Strong" : score >= 62 ? "Getting there" : score >= 45 ? "Needs work" : "Rough draft";
   const NAMES: Record<string, string> = { education: "Education", experience: "Experience", activities: "Activities and projects", skills: "Skills", other: "Other" };
-  return { score, label, letter, cats, findings: F.sort((a, b) => b.points - a.points), wins, checks, order: order.map((k) => NAMES[k] ?? k), stats: { bullets: n, withNumbers: withNum, words: wc, pages, roles: roles.length } };
+  return { score, label, letter, cats, findings: F.sort((a, b) => b.points - a.points), wins, checks, skipped, order: order.map((k) => NAMES[k] ?? k), stats: { bullets: n, withNumbers: withNum, words: wc, pages, roles: roles.length } };
 }

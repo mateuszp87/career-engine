@@ -65,7 +65,7 @@ async function main() {
 
   for (const { user_id: uid } of due) {
     try {
-      const rows = await sb<Row[]>(`/rest/v1/user_state?user_id=eq.${uid}&key=in.(ce.profile,ce.apps,ce.cal,ce.contacts,ce.digest.sent,ce.timing)&select=key,value`);
+      const rows = await sb<Row[]>(`/rest/v1/user_state?user_id=eq.${uid}&key=in.(ce.profile,ce.apps,ce.cal,ce.contacts,ce.digest.sent,ce.timing,ce.hide)&select=key,value`);
       const v = Object.fromEntries(rows.map((r) => [r.key, r.value]));
       const user = await sb<{ email?: string }>(`/auth/v1/admin/users/${uid}`);
       const email = (user.email ?? "").toLowerCase();
@@ -80,8 +80,11 @@ async function main() {
       const ctx = makeCtx(profile, paths, null);
       const filters = { ...EMPTY_FILTERS, levels: profile?.levels ?? [], hideNoSponsor: !!profile?.needsSponsorship, usOnly: profile?.usOnly ?? true };
       const savedIds = new Set(apps.map((a) => a.jobId));
+      // Roles and companies this student hid from their feed stay out of their email too
+      const hid = (v["ce.hide"] as { jobs?: string[]; companies?: string[] }) ?? {};
+      const hidJobs = new Set(hid.jobs ?? []), hidCos = new Set(hid.companies ?? []);
       const fresh = profile ? jobs
-        .filter((j) => j.firstSeen > since && j.freshness !== "repost" && !savedIds.has(j.id) && passes(j, filters, ctx, new Date()))
+        .filter((j) => j.firstSeen > since && j.freshness !== "repost" && !savedIds.has(j.id) && !hidJobs.has(j.id) && !hidCos.has(j.companySlug) && passes(j, filters, ctx, new Date()))
         .map((j) => score(j, ctx))
         .filter((s) => s.group === "Strong match" || s.group === "Your paths, other cities")
         // Strong matches first, roles built for students ahead of stretches, and no more than 2 from one company
@@ -107,7 +110,7 @@ async function main() {
       const follow = new Set((profile?.companies ?? []).map((c) => c.toLowerCase()));
       const shown = new Set(fresh.map((j) => j.id));
       const big = monday && profile ? jobs
-        .filter((j) => j.level && j.firstSeen > addDays(todayPT, -7) && j.freshness !== "repost" && !shown.has(j.id) && !savedIds.has(j.id)
+        .filter((j) => j.level && j.firstSeen > addDays(todayPT, -7) && j.freshness !== "repost" && !shown.has(j.id) && !savedIds.has(j.id) && !hidJobs.has(j.id) && !hidCos.has(j.companySlug)
           && (companies[j.companySlug]?.known || follow.has(j.company.toLowerCase())) && passes(j, filters, ctx, new Date()))
         .map((j) => score(j, ctx)).sort((a, b) => b.fit - a.fit).slice(0, 6) : [];
       // Recruiting timeline: at most 2 steps, Mondays and Thursdays for daily readers, every weekly email

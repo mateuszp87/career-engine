@@ -6,7 +6,9 @@ import { Icon, type IconName } from "@/components/PageHeader";
 import type { PathInfo } from "@/lib/lines";
 import { LEVEL_NAMES } from "@/lib/score";
 import { connectionsAt } from "@/lib/network";
-import { calForSaved, today, useApps, useCal, useConnections, type Application } from "@/lib/store";
+import { calForSaved, today, useApps, useCal, useConnections, useHidden, type Application, type Hidden } from "@/lib/store";
+import { track } from "@/lib/track";
+import { useState } from "react";
 import { REACH, type Job, type Scored } from "@/lib/types";
 
 export const REACH_COLOR: Record<string, string> = { student: "var(--good)", open: "var(--sky)", stretch: "var(--warn)", reach: "var(--bad)" };
@@ -130,8 +132,23 @@ function Match({ fit, reasons }: { fit: number; reasons: string[] }) {
 }
 
 // One role, with everything a student decides on: what, where, pay, timing, and how well it fits
+// What a hidden card shrinks to, so it can be undone right there
+function HiddenBar({ job, hidden, setHidden, onUndo }: { job: Scored; hidden: Hidden; setHidden: (h: Hidden) => void; onUndo: () => void }) {
+  const allCo = (hidden.companies ?? []).includes(job.companySlug);
+  return (
+    <div className="card flex flex-wrap items-center gap-x-3 gap-y-1 !rounded-[18px] px-5 py-3 text-[14.5px] text-muted">
+      <span className="basis-full sm:basis-auto sm:flex-1">{allCo ? `Hidden every role at ${job.company}.` : `Hidden: ${job.title}.`} Only you see this.</span>
+      {!allCo && <button className="font-semibold text-ink hover:underline" onClick={() => { setHidden({ ...hidden, companies: [...new Set([...(hidden.companies ?? []), job.companySlug])] }); track("hide", job.id, { what: "company" }); }}>Hide all from {job.company}</button>}
+      <button className="font-semibold text-accent hover:underline" onClick={onUndo}>Undo</button>
+    </div>
+  );
+}
+
 export default function JobCard({ job }: { job: Scored; info?: PathInfo; selected?: boolean; onSelect?: (j: Scored) => void }) {
   const { saved, save } = useSave(job);
+  const [hidden, setHidden] = useHidden();
+  const [justHid, setJustHid] = useState(false);
+  const isHidden = (hidden.jobs ?? []).includes(job.id) || (hidden.companies ?? []).includes(job.companySlug);
   const [conns] = useConnections();
   const known = conns.length ? connectionsAt(job.company, conns).length : 0;
   const deadline = job.closes || job.facts?.deadline?.[0] || "";
@@ -143,6 +160,10 @@ export default function JobCard({ job }: { job: Scored; info?: PathInfo; selecte
   const posted = ago(job.firstPosted || (job.posted && job.posted < job.firstSeen ? job.posted : job.firstSeen));
   const applied = saved && saved.stage !== "Saved";
   const about = [job.industry, job.size && !/unknown/i.test(job.size) ? job.size : ""].filter(Boolean).join(" · ");
+  const hide = () => { setHidden({ ...hidden, jobs: [...new Set([...(hidden.jobs ?? []), job.id])] }); setJustHid(true); track("hide", job.id, { what: "role" }); };
+  const undo = () => setHidden({ jobs: (hidden.jobs ?? []).filter((x) => x !== job.id), companies: (hidden.companies ?? []).filter((x) => x !== job.companySlug) });
+  // Hidden before this visit: gone. Hidden just now: a bar with Undo, until they leave the page
+  if (isHidden) return justHid ? <HiddenBar job={job} hidden={hidden} setHidden={setHidden} onUndo={undo} /> : null;
 
   return (
     <article className="card lift @container overflow-hidden !rounded-[18px]">
@@ -183,6 +204,7 @@ export default function JobCard({ job }: { job: Scored; info?: PathInfo; selecte
               <BookmarkIcon on={!!saved} />{saved ? "Saved" : "Save"}
             </button>
             <Link href={`/jobs/${job.id}`} className="btn">Details</Link>
+            {!saved && <button onClick={hide} className="btn !border-transparent !bg-transparent !px-2.5 text-muted hover:!text-ink" title="Hide this role from your feed. Only you see this change.">Not for me</button>}
             {applied
               ? <Link href="/tracker" className="btn ml-auto">Open in tracker</Link>
               : <a href={job.url} target="_blank" rel="noopener noreferrer" onClick={() => noteApply(job)} className="btn btn-primary ml-auto !px-5">Apply<Icon name="out" className="h-4 w-4" /></a>}
