@@ -133,7 +133,7 @@ if to and key and os.environ.get("SEND", "1") == "1":
                        "subject": f"GradRise pilot: {pct(len(new_saved), len(new))} saved, {pct(len(new_signed), len(new))} signed in, {pct(len(came_back), len(cohort))} came back",
                        "text": text}).encode()
     urllib.request.urlopen(urllib.request.Request("https://api.resend.com/emails", data=body, method="POST",
-                                                  headers={"Authorization": f"Bearer {key}", "Content-Type": "application/json"}), timeout=30)
+                                                  headers={"Authorization": f"Bearer {key}", "Content-Type": "application/json", "User-Agent": "gradrise-alerts/1.0"}), timeout=30)
     print("\nReport emailed.")
 elif not (to and key):
     print("\nALERT_EMAIL or RESEND_API_KEY not set, so the report wasn't emailed.")

@@ -57,7 +57,7 @@ text = "GradRise job data needs a look:\n\n" + "\n".join("- " + p for p in probl
 body = json.dumps({"from": "GradRise <updates@gradrise.app>", "to": [to],
                    "subject": f"GradRise data problem: {problems[0][:70]}", "text": text}).encode()
 req = urllib.request.Request("https://api.resend.com/emails", data=body, method="POST",
-                             headers={"Authorization": f"Bearer {key}", "Content-Type": "application/json"})
+                             headers={"Authorization": f"Bearer {key}", "Content-Type": "application/json", "User-Agent": "gradrise-alerts/1.0"})
 urllib.request.urlopen(req, timeout=30)
 print("Alert email sent.")
 sys.exit(1)
