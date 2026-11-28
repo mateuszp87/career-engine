@@ -1369,6 +1369,7 @@ key,field,value,source_sentence,extracted_on
 028-Summer-Financial-Analyst-Financial-Restructuring-Class-of-2029-Chicago-R3679,pay_min,120000,"$120,000-$120,000",2026-11-27
 028-Summer-Financial-Analyst-Financial-Restructuring-Class-of-2029-Chicago-R3679,pay_period,year,"$120,000-$120,000",2026-11-27
 03-myworkdayjobs-com-livenation-LNExternalSite-Venue-Analytics-Intern-JR-93773-2,sponsorship,no,must possess work authorization which does not require sponsorship by the employer for a visa.,2026-11-27
+08-myworkdayjobs-com-seattleu-SeattleUJobs-Campus-Public-Safety-Officer-JR100017,work_mode,hybrid,Positions designated as hybrid eligible may offer the opportunity for a hybrid work schedule after successful,2026-11-27
 08-myworkdayjobs-com-tapestry-Tapestry-Careers-Sales-Support-Associate-I-JR11088,pay_max,21,"$15.00-$21.75 Tapestry will comply with minimum wage requirements and any other applicable pay laws based on city, county, and state regulations.",2026-11-27
 08-myworkdayjobs-com-tapestry-Tapestry-Careers-Sales-Support-Associate-I-JR11088,pay_min,15,"$15.00-$21.75 Tapestry will comply with minimum wage requirements and any other applicable pay laws based on city, county, and state regulations.",2026-11-27
 08-myworkdayjobs-com-tapestry-Tapestry-Careers-Sales-Support-Associate-I-JR11088,pay_period,hour,"$15.00-$21.75 Tapestry will comply with minimum wage requirements and any other applicable pay laws based on city, county, and state regulations.",2026-11-27
@@ -4179,6 +4180,7 @@ Ashby-clera-05ac6c51-579c-4de3-a416-58341a5f07bf,work_mode,onsite,"- San Francis
 Ashby-clera-0a579194-d17b-468d-8500-b421f7cd8920,pay_max,250000,Compensation: $180K – $250K,2026-11-27
 Ashby-clera-0a579194-d17b-468d-8500-b421f7cd8920,pay_min,180000,Compensation: $180K – $250K,2026-11-27
 Ashby-clera-0a579194-d17b-468d-8500-b421f7cd8920,pay_period,year,Compensation: $180K – $250K,2026-11-27
+Ashby-clera-0ed8d996-10e3-4d70-a76b-d779eb9337d9,sponsorship,yes,Health insurance and visa sponsorship are available.,2026-11-27
 Ashby-clera-0ed8d996-10e3-4d70-a76b-d779eb9337d9,work_mode,hybrid,"Hybrid in San Francisco, California.",2026-11-27
 Ashby-clera-0f42f168-438f-4a90-864b-bbc3d4d41783,pay_max,140000,"OTE (on-target earnings, base plus variable) is $90,000 to $140,000, plus equity.",2026-11-27
 Ashby-clera-0f42f168-438f-4a90-864b-bbc3d4d41783,pay_min,90000,"OTE (on-target earnings, base plus variable) is $90,000 to $140,000, plus equity.",2026-11-27
@@ -4200,6 +4202,10 @@ Ashby-clera-16756845-f0e1-4ad8-a053-4f88624e587d,sponsorship,yes,- Visa sponsors
 Ashby-clera-16756845-f0e1-4ad8-a053-4f88624e587d,work_mode,onsite,"This is a fully on-site role based in San Francisco, CA.",2026-11-15
 Ashby-clera-1798e957-ca09-4252-b639-a0a1073afabc,sponsorship,yes,Visa sponsorship is available.,2026-11-15
 Ashby-clera-1798e957-ca09-4252-b639-a0a1073afabc,work_mode,onsite,"On-site in San Francisco, California.",2026-11-15
+Ashby-clera-17e6d532-8c3f-47b7-9504-67664a25efe0,pay_max,200000,Compensation: $120K – $200K,2026-11-27
+Ashby-clera-17e6d532-8c3f-47b7-9504-67664a25efe0,pay_min,120000,Compensation: $120K – $200K,2026-11-27
+Ashby-clera-17e6d532-8c3f-47b7-9504-67664a25efe0,pay_period,year,Compensation: $120K – $200K,2026-11-27
+Ashby-clera-17e6d532-8c3f-47b7-9504-67664a25efe0,sponsorship,yes,Visa sponsorship is available.,2026-11-27
 Ashby-clera-1aefed7c-356d-49c1-b413-843a30aba7b6,pay_max,75000,Compensation: $65K – $75K,2026-11-27
 Ashby-clera-1aefed7c-356d-49c1-b413-843a30aba7b6,pay_min,65000,Compensation: $65K – $75K,2026-11-27
 Ashby-clera-1aefed7c-356d-49c1-b413-843a30aba7b6,pay_period,year,Compensation: $65K – $75K,2026-11-27
@@ -4252,6 +4258,11 @@ Ashby-clera-3f7d7a1b-26af-4c52-b87c-8209156195e2,work_mode,onsite,"This role is 
 Ashby-clera-43eb93b4-4263-40e6-beb6-4b2e2f41cc55,pay_max,110000,Compensation: $80K – $110K,2026-11-19
 Ashby-clera-43eb93b4-4263-40e6-beb6-4b2e2f41cc55,pay_min,80000,Compensation: $80K – $110K,2026-11-19
 Ashby-clera-43eb93b4-4263-40e6-beb6-4b2e2f41cc55,pay_period,year,Compensation: $80K – $110K,2026-11-19
+Ashby-clera-459a70b6-5666-4c00-aac7-42b7d0057bc8,converts_full_time,yes,"Full-time conversion base salary: $80,000 to $200,000, depending on experience, with substantial equity and deal-contingent upside.",2026-11-27
+Ashby-clera-459a70b6-5666-4c00-aac7-42b7d0057bc8,pay_max,200000,"Full-time conversion base salary: $80,000 to $200,000, depending on experience, with substantial equity and deal-contingent upside.",2026-11-27
+Ashby-clera-459a70b6-5666-4c00-aac7-42b7d0057bc8,pay_min,80000,"Full-time conversion base salary: $80,000 to $200,000, depending on experience, with substantial equity and deal-contingent upside.",2026-11-27
+Ashby-clera-459a70b6-5666-4c00-aac7-42b7d0057bc8,pay_period,year,"Full-time conversion base salary: $80,000 to $200,000, depending on experience, with substantial equity and deal-contingent upside.",2026-11-27
+Ashby-clera-459a70b6-5666-4c00-aac7-42b7d0057bc8,work_mode,hybrid,"Hybrid in New York, United States, with increased on-site presence expected as internal screening begins.",2026-11-27
 Ashby-clera-4818e130-b7b2-41bf-a7e8-38904ac7e960,pay_max,170000,Compensation: $130K – $170K,2026-11-27
 Ashby-clera-4818e130-b7b2-41bf-a7e8-38904ac7e960,pay_min,130000,Compensation: $130K – $170K,2026-11-27
 Ashby-clera-4818e130-b7b2-41bf-a7e8-38904ac7e960,pay_period,year,Compensation: $130K – $170K,2026-11-27
@@ -4275,6 +4286,7 @@ Ashby-clera-51d93b40-152a-4b42-b48e-76fc4e81449b,pay_period,year,"Full-time conv
 Ashby-clera-51d93b40-152a-4b42-b48e-76fc4e81449b,work_mode,hybrid,"A hybrid role combining computational protein design, hands-on experimental work, and scientific software operations at an early-stage AI biotech company.",2026-11-20
 Ashby-clera-5280779a-bcd0-499c-9c3b-41e5dc493092,work_mode,remote,- Flexible remote work from anywhere in the US,2026-11-13
 Ashby-clera-53b92892-3588-42b0-8c2b-30682c050d11,work_mode,remote,"Fully remote from the Philippines, working US Pacific Time business hours.",2026-11-24
+Ashby-clera-54e69b0e-7238-44b9-9290-20cd62981493,work_mode,hybrid,"Hybrid, with partial office presence in Kiel, Schleswig-Holstein, Germany.",2026-11-27
 Ashby-clera-58a8e48d-81d7-4e55-8603-12f469ec4602,pay_max,200000,Compensation: $120K – $200K,2026-11-25
 Ashby-clera-58a8e48d-81d7-4e55-8603-12f469ec4602,pay_min,120000,Compensation: $120K – $200K,2026-11-25
 Ashby-clera-58a8e48d-81d7-4e55-8603-12f469ec4602,pay_period,year,Compensation: $120K – $200K,2026-11-25
@@ -4364,6 +4376,7 @@ Ashby-clera-92549653-5f67-498e-9adf-c2bacb89089f,pay_max,250000,"- Salary: $120,
 Ashby-clera-92549653-5f67-498e-9adf-c2bacb89089f,pay_min,120000,"- Salary: $120,000 – $250,000 USD annually",2026-11-18
 Ashby-clera-92549653-5f67-498e-9adf-c2bacb89089f,pay_period,year,"- Salary: $120,000 – $250,000 USD annually",2026-11-18
 Ashby-clera-92549653-5f67-498e-9adf-c2bacb89089f,work_mode,onsite,"This role is on-site in San Francisco, CA.",2026-11-15
+Ashby-clera-977262c5-32f1-4140-96d0-c99af8bd7bf6,work_mode,remote,Fully remote within Europe.,2026-11-27
 Ashby-clera-a03f0130-c250-412e-a892-f03085e38c7a,pay_max,250000,Compensation: $180K – $250K,2026-11-17
 Ashby-clera-a03f0130-c250-412e-a892-f03085e38c7a,pay_min,180000,Compensation: $180K – $250K,2026-11-17
 Ashby-clera-a03f0130-c250-412e-a892-f03085e38c7a,pay_period,year,Compensation: $180K – $250K,2026-11-17
@@ -4418,6 +4431,10 @@ Ashby-clera-bb423c6c-3d23-431f-875e-9240f17cb83b,sponsorship,yes,Visa sponsorshi
 Ashby-clera-bb9641b2-5558-4245-94ba-fcf42991832c,pay_max,182000,Compensation: $156K – $182K,2026-11-17
 Ashby-clera-bb9641b2-5558-4245-94ba-fcf42991832c,pay_min,156000,Compensation: $156K – $182K,2026-11-17
 Ashby-clera-bb9641b2-5558-4245-94ba-fcf42991832c,pay_period,year,Compensation: $156K – $182K,2026-11-17
+Ashby-clera-bc92529c-ca1b-4fbb-b6c4-4e6ca7a8f540,pay_max,160000,"Base salary range: $140,000 to $160,000 annually.",2026-11-27
+Ashby-clera-bc92529c-ca1b-4fbb-b6c4-4e6ca7a8f540,pay_min,140000,"Base salary range: $140,000 to $160,000 annually.",2026-11-27
+Ashby-clera-bc92529c-ca1b-4fbb-b6c4-4e6ca7a8f540,pay_period,year,"Base salary range: $140,000 to $160,000 annually.",2026-11-27
+Ashby-clera-bc92529c-ca1b-4fbb-b6c4-4e6ca7a8f540,work_mode,remote,Fully remote in the United States.,2026-11-27
 Ashby-clera-bc9ae879-1c9c-4265-9e9f-8825fe7b5118,pay_max,120000,Compensation: $80K – $120K,2026-11-23
 Ashby-clera-bc9ae879-1c9c-4265-9e9f-8825fe7b5118,pay_min,80000,Compensation: $80K – $120K,2026-11-23
 Ashby-clera-bc9ae879-1c9c-4265-9e9f-8825fe7b5118,pay_period,year,Compensation: $80K – $120K,2026-11-23
@@ -4493,6 +4510,12 @@ Ashby-clera-ea11d22a-20a8-435d-8de2-5fea5d4dc60c,work_mode,onsite,"On-site in Sa
 Ashby-clera-ea1cea08-7efc-41b8-9e96-b2c029c53617,pay_max,225000,Compensation: $130K – $225K,2026-11-19
 Ashby-clera-ea1cea08-7efc-41b8-9e96-b2c029c53617,pay_min,130000,Compensation: $130K – $225K,2026-11-19
 Ashby-clera-ea1cea08-7efc-41b8-9e96-b2c029c53617,pay_period,year,Compensation: $130K – $225K,2026-11-19
+Ashby-clera-ead70504-5034-4724-81e8-dd66f85ade4b,office_days,4,"On-site in New York, New York, with at least 4 days per week in the office.",2026-11-27
+Ashby-clera-ead70504-5034-4724-81e8-dd66f85ade4b,pay_max,250000,Compensation: $200K – $250K,2026-11-27
+Ashby-clera-ead70504-5034-4724-81e8-dd66f85ade4b,pay_min,200000,Compensation: $200K – $250K,2026-11-27
+Ashby-clera-ead70504-5034-4724-81e8-dd66f85ade4b,pay_period,year,Compensation: $200K – $250K,2026-11-27
+Ashby-clera-ead70504-5034-4724-81e8-dd66f85ade4b,sponsorship,yes,No new visa sponsorship is available.,2026-11-27
+Ashby-clera-ead70504-5034-4724-81e8-dd66f85ade4b,work_mode,hybrid,"On-site in New York, New York, with at least 4 days per week in the office.",2026-11-27
 Ashby-clera-eb3c7369-7c47-4654-a151-8434430f0f38,pay_max,200000,Compensation: $120K – $200K,2026-11-18
 Ashby-clera-eb3c7369-7c47-4654-a151-8434430f0f38,pay_min,120000,Compensation: $120K – $200K,2026-11-18
 Ashby-clera-eb3c7369-7c47-4654-a151-8434430f0f38,pay_period,year,Compensation: $120K – $200K,2026-11-18
@@ -4506,6 +4529,12 @@ Ashby-clera-f1b46944-b25c-4ed7-9192-01d44bbd2120,pay_period,year,Compensation: $
 Ashby-clera-f5dc2946-1e1f-4e60-9219-808cba43bc4a,pay_max,25,$20 to $25 per hour for a part-time internship of 20 hours per week.,2026-11-19
 Ashby-clera-f5dc2946-1e1f-4e60-9219-808cba43bc4a,pay_min,20,$20 to $25 per hour for a part-time internship of 20 hours per week.,2026-11-19
 Ashby-clera-f5dc2946-1e1f-4e60-9219-808cba43bc4a,pay_period,hour,$20 to $25 per hour for a part-time internship of 20 hours per week.,2026-11-19
+Ashby-clera-fc38bcbc-f01c-4593-b1cf-6a5f526f748d,pay_max,150000,Compensation: $110K – $150K,2026-11-27
+Ashby-clera-fc38bcbc-f01c-4593-b1cf-6a5f526f748d,pay_min,110000,Compensation: $110K – $150K,2026-11-27
+Ashby-clera-fc38bcbc-f01c-4593-b1cf-6a5f526f748d,pay_period,year,Compensation: $110K – $150K,2026-11-27
+Ashby-clera-fcfac520-17fb-4939-aabe-e85a0041f6d4,pay_max,300000,Compensation: $150K – $300K,2026-11-27
+Ashby-clera-fcfac520-17fb-4939-aabe-e85a0041f6d4,pay_min,150000,Compensation: $150K – $300K,2026-11-27
+Ashby-clera-fcfac520-17fb-4939-aabe-e85a0041f6d4,pay_period,year,Compensation: $150K – $300K,2026-11-27
 Ashby-clera-fd5f10e9-9002-4d18-93ad-9832f7a820a0,pay_max,225000,Compensation: $130K – $225K,2026-11-17
 Ashby-clera-fd5f10e9-9002-4d18-93ad-9832f7a820a0,pay_min,130000,Compensation: $130K – $225K,2026-11-17
 Ashby-clera-fd5f10e9-9002-4d18-93ad-9832f7a820a0,pay_period,year,Compensation: $130K – $225K,2026-11-17
@@ -5456,6 +5485,8 @@ Ashby-endeavorai-e397ddef-2102-40e5-82e8-cd1e126f9da8,pay_min,120000,Compensatio
 Ashby-endeavorai-e397ddef-2102-40e5-82e8-cd1e126f9da8,pay_period,year,Compensation: $120K – $140K • Offers Equity • 5% match on 401(k),2026-11-27
 Ashby-endex-b178b206-2432-4db4-adec-5c63408a8d5a,office_days,5,Commitment: 5 Days In-Person,2026-11-15
 Ashby-endex-b178b206-2432-4db4-adec-5c63408a8d5a,work_mode,onsite,Commitment: 5 Days In-Person,2026-11-15
+Ashby-enpal-183b8d4a-58d6-49dd-bb3a-782f82a6f279,start_date,2027-02,- You are available for a full-time internship of 6 months starting in February 2027.,2026-11-27
+Ashby-enpal-183b8d4a-58d6-49dd-bb3a-782f82a6f279,work_mode,hybrid,That's why we rely on a hybrid working concept that gives you the freedom to always work in the way that best suits your tasks.,2026-11-27
 Ashby-enpal-f0cdd84d-bbd8-4841-8e4a-2755181a1bf1,work_mode,hybrid,That's why we rely on a hybrid working concept that gives you the freedom to always work in the way that best suits your tasks.,2026-11-18
 Ashby-envoy-50fb0d1e-fa3a-4f05-b40f-df0149882eec,work_mode,hybrid,"This is a hybrid position that requires at least 4 days a week (Monday - Thursday) in our London, UK office.",2026-11-13
 Ashby-epay-policy-d8af85d2-7090-4746-bc8d-bbb0b29f3865,office_days,3,"Standard schedules are three days per week in the office, however, the cadence and days are determined by each team and manager.",2026-11-13
@@ -6443,6 +6474,7 @@ Ashby-happyrobot-ai-539aa8f6-5e03-44eb-8de7-7bade6dbfdd7,pay_period,year,Compens
 Ashby-happyrobot-ai-d2bae179-0079-48c3-8a55-d1835d59156d,pay_max,275000,Compensation: $140K – $275K • Offers Equity • Offers Bonus,2026-11-18
 Ashby-happyrobot-ai-d2bae179-0079-48c3-8a55-d1835d59156d,pay_min,140000,Compensation: $140K – $275K • Offers Equity • Offers Bonus,2026-11-18
 Ashby-happyrobot-ai-d2bae179-0079-48c3-8a55-d1835d59156d,pay_period,year,Compensation: $140K – $275K • Offers Equity • Offers Bonus,2026-11-18
+Ashby-harmattan-ai-19f037a0-a880-47be-8bc2-1e5fb2d637b4,work_mode,hybrid,We are building this capability and exploring hybrid approaches that combine planning and real-time reaction.,2026-11-27
 Ashby-harmattan-ai-e1341aa3-00bb-4c76-8f6a-6c20ec489c57,work_mode,hybrid,"TO PUSH PERFORMANCE BEYOND THESE LIMITS, WE ARE EXPLORING HYBRID APPROACHES THAT COMBINE MODEL-BASED ESTIMATION WITH MODERN MACHINE LEARNING TECHNIQUES.",2026-11-27
 Ashby-harmonic-288d8cce-929a-4ed6-920e-4e80ecaf457a,pay_max,350000,Compensation: $190K – $350K • Offers Equity,2026-11-27
 Ashby-harmonic-288d8cce-929a-4ed6-920e-4e80ecaf457a,pay_min,190000,Compensation: $190K – $350K • Offers Equity,2026-11-27
@@ -7028,6 +7060,7 @@ Ashby-inductive-automation-llc-3bf3c422-9470-423e-a003-3c87c9d92b44,pay_max,9500
 Ashby-inductive-automation-llc-3bf3c422-9470-423e-a003-3c87c9d92b44,pay_min,80000,Compensation: $80K – $95K,2026-11-27
 Ashby-inductive-automation-llc-3bf3c422-9470-423e-a003-3c87c9d92b44,pay_period,year,Compensation: $80K – $95K,2026-11-27
 Ashby-inductive-automation-llc-3bf3c422-9470-423e-a003-3c87c9d92b44,work_mode,hybrid,"This is a full-time role with remote, hybrid, on-site opportunities available.",2026-11-19
+Ashby-inferact-1a871914-b3a9-4291-aac0-e9f151daa9d3,work_mode,onsite,"This role is based in San Francisco, California and is on-site, though we are open to remote candidates.",2026-11-27
 Ashby-inferact-2b6032f9-12a5-4083-b5e6-4bec5376cbaa,work_mode,hybrid,"Implement ideas from research papers; support mixture-of-experts, multimodal, diffusion, and agentic workloads; and improve scheduling, continuous batching, KV-cache memory management, prefix caching, and hybrid model serving.",2026-11-13
 Ashby-infinitus-87da14c7-fe1d-44fa-b43e-fcd167f65802,work_mode,hybrid,- Hybrid work (SF office Mon/Tues/Thurs) + catered lunches (Bay Area Positions only),2026-11-12
 Ashby-influxdata-250fe314-7ace-45e3-b0a0-ae1fd8f52d0b,work_mode,remote,InfluxData is a remote-first company with a globally distributed workforce.,2026-11-13
@@ -7124,6 +7157,10 @@ Ashby-jerry-ai-118257d6-5a95-4372-b8ec-b185329f1300,pay_max,21,Compensation: $19
 Ashby-jerry-ai-118257d6-5a95-4372-b8ec-b185329f1300,pay_min,19,Compensation: $19 – $21 per hour • Offers Equity • Offers Commission,2026-11-27
 Ashby-jerry-ai-118257d6-5a95-4372-b8ec-b185329f1300,pay_period,hour,Compensation: $19 – $21 per hour • Offers Equity • Offers Commission,2026-11-27
 Ashby-jerry-ai-118257d6-5a95-4372-b8ec-b185329f1300,work_mode,remote,"- Remote-first: Work from home with all equipment provided, supported by ongoing training and active team mentorship.",2026-11-19
+Ashby-jerry-ai-4b7cc12c-4b62-4dc0-b296-b63f15b1cfe0,pay_max,100000,Compensation: $80K – $100K,2026-11-27
+Ashby-jerry-ai-4b7cc12c-4b62-4dc0-b296-b63f15b1cfe0,pay_min,80000,Compensation: $80K – $100K,2026-11-27
+Ashby-jerry-ai-4b7cc12c-4b62-4dc0-b296-b63f15b1cfe0,pay_period,year,Compensation: $80K – $100K,2026-11-27
+Ashby-jerry-ai-4b7cc12c-4b62-4dc0-b296-b63f15b1cfe0,work_mode,hybrid,"We support remote work for most roles, but if you prefer in-person or hybrid, we also have offices in Palo Alto, New York City, Chicago, and Toronto.",2026-11-27
 Ashby-jerry-ai-54e9f762-7563-416d-b74e-1168fe4fcf18,pay_max,140000,Compensation: $110K – $140K • Offers Equity,2026-11-19
 Ashby-jerry-ai-54e9f762-7563-416d-b74e-1168fe4fcf18,pay_min,110000,Compensation: $110K – $140K • Offers Equity,2026-11-19
 Ashby-jerry-ai-54e9f762-7563-416d-b74e-1168fe4fcf18,pay_period,year,Compensation: $110K – $140K • Offers Equity,2026-11-19
@@ -7134,6 +7171,10 @@ Ashby-jerry-ai-5706ddcf-fdd2-488e-aa00-1015183209a2,work_mode,hybrid,"We support
 Ashby-jerry-ai-67b832c4-8d9f-4953-ba43-ba892d06fe8a,pay_max,140000,Compensation: $110K – $140K • Offers Equity,2026-11-25
 Ashby-jerry-ai-67b832c4-8d9f-4953-ba43-ba892d06fe8a,pay_min,110000,Compensation: $110K – $140K • Offers Equity,2026-11-25
 Ashby-jerry-ai-67b832c4-8d9f-4953-ba43-ba892d06fe8a,pay_period,year,Compensation: $110K – $140K • Offers Equity,2026-11-25
+Ashby-jerry-ai-694aad38-e5ef-4d24-aac3-9057abb0a013,pay_max,21,Compensation: $19 – $21 per hour • Offers Equity • Offers Commission,2026-11-27
+Ashby-jerry-ai-694aad38-e5ef-4d24-aac3-9057abb0a013,pay_min,19,Compensation: $19 – $21 per hour • Offers Equity • Offers Commission,2026-11-27
+Ashby-jerry-ai-694aad38-e5ef-4d24-aac3-9057abb0a013,pay_period,hour,Compensation: $19 – $21 per hour • Offers Equity • Offers Commission,2026-11-27
+Ashby-jerry-ai-694aad38-e5ef-4d24-aac3-9057abb0a013,work_mode,remote,"- Remote-first: Work from home with all equipment provided, supported by ongoing training and active team mentorship.",2026-11-27
 Ashby-jerry-ai-6dfad0fa-4b45-4ce9-b4fa-45aea78716a5,pay_max,100000,Compensation: $80K – $100K • Offers Equity,2026-11-27
 Ashby-jerry-ai-6dfad0fa-4b45-4ce9-b4fa-45aea78716a5,pay_min,80000,Compensation: $80K – $100K • Offers Equity,2026-11-27
 Ashby-jerry-ai-6dfad0fa-4b45-4ce9-b4fa-45aea78716a5,pay_period,year,Compensation: $80K – $100K • Offers Equity,2026-11-27
@@ -7149,6 +7190,10 @@ Ashby-jerry-ai-6f8e10ba-788f-4a26-ae79-135518f860d4,work_mode,remote,"- Remote-f
 Ashby-jerry-ai-81fcaf5e-3203-4a9d-88cd-fb01c7edf1ea,pay_max,140000,Compensation: $110K – $140K • Offers Equity,2026-11-19
 Ashby-jerry-ai-81fcaf5e-3203-4a9d-88cd-fb01c7edf1ea,pay_min,110000,Compensation: $110K – $140K • Offers Equity,2026-11-19
 Ashby-jerry-ai-81fcaf5e-3203-4a9d-88cd-fb01c7edf1ea,pay_period,year,Compensation: $110K – $140K • Offers Equity,2026-11-19
+Ashby-jerry-ai-a6760c40-858a-4aca-8083-d43c4153f29f,pay_max,100000,Compensation: $80K – $100K • Offers Equity,2026-11-27
+Ashby-jerry-ai-a6760c40-858a-4aca-8083-d43c4153f29f,pay_min,80000,Compensation: $80K – $100K • Offers Equity,2026-11-27
+Ashby-jerry-ai-a6760c40-858a-4aca-8083-d43c4153f29f,pay_period,year,Compensation: $80K – $100K • Offers Equity,2026-11-27
+Ashby-jerry-ai-a6760c40-858a-4aca-8083-d43c4153f29f,work_mode,hybrid,"We support remote work for most roles, but if you prefer in-person or hybrid, we also have offices in Palo Alto, New York City, Chicago, and Toronto.",2026-11-27
 Ashby-jerry-ai-b6b50d51-f5df-4575-95c8-e382076a84c7,pay_max,21,Compensation: $19 – $21 per hour • Offers Equity • Offers Commission,2026-11-27
 Ashby-jerry-ai-b6b50d51-f5df-4575-95c8-e382076a84c7,pay_min,19,Compensation: $19 – $21 per hour • Offers Equity • Offers Commission,2026-11-27
 Ashby-jerry-ai-b6b50d51-f5df-4575-95c8-e382076a84c7,pay_period,hour,Compensation: $19 – $21 per hour • Offers Equity • Offers Commission,2026-11-27
@@ -7164,6 +7209,10 @@ Ashby-jerry-ai-e6289c1b-30c8-46dd-8061-f3cbb9d00b2a,pay_max,100000,Compensation:
 Ashby-jerry-ai-e6289c1b-30c8-46dd-8061-f3cbb9d00b2a,pay_min,80000,Compensation: $80K – $100K • Offers Equity,2026-11-27
 Ashby-jerry-ai-e6289c1b-30c8-46dd-8061-f3cbb9d00b2a,pay_period,year,Compensation: $80K – $100K • Offers Equity,2026-11-27
 Ashby-jerry-ai-e6289c1b-30c8-46dd-8061-f3cbb9d00b2a,work_mode,hybrid,"We support remote work for most roles, but if you prefer in-person or hybrid, we also have offices in Palo Alto, New York City, Chicago, and Toronto.",2026-11-16
+Ashby-jerry-ai-f23681d5-9357-428c-81d8-32a51733fc60,pay_max,100000,Compensation: $80K – $100K • Offers Equity,2026-11-27
+Ashby-jerry-ai-f23681d5-9357-428c-81d8-32a51733fc60,pay_min,80000,Compensation: $80K – $100K • Offers Equity,2026-11-27
+Ashby-jerry-ai-f23681d5-9357-428c-81d8-32a51733fc60,pay_period,year,Compensation: $80K – $100K • Offers Equity,2026-11-27
+Ashby-jerry-ai-f23681d5-9357-428c-81d8-32a51733fc60,work_mode,hybrid,"We support remote work for most roles, but if you prefer in-person or hybrid, we also have offices in Palo Alto, New York City, Chicago, and Toronto.",2026-11-27
 Ashby-jerry-ai-f2ae3410-6d48-4170-ba5d-2fb1d44db175,pay_max,21,Compensation: $19 – $21 per hour • Offers Equity • Offers Commission,2026-11-27
 Ashby-jerry-ai-f2ae3410-6d48-4170-ba5d-2fb1d44db175,pay_min,19,Compensation: $19 – $21 per hour • Offers Equity • Offers Commission,2026-11-27
 Ashby-jerry-ai-f2ae3410-6d48-4170-ba5d-2fb1d44db175,pay_period,hour,Compensation: $19 – $21 per hour • Offers Equity • Offers Commission,2026-11-27
@@ -11301,6 +11350,9 @@ Ashby-thumbtack-3efb1a7b-cfaf-475a-86a9-abff37581b4b,pay_min,145400,"- For candi
 Ashby-thumbtack-3efb1a7b-cfaf-475a-86a9-abff37581b4b,pay_period,year,"- For candidates living in San Francisco / Bay Area, San Jose, New York City, or Seattle metros, the expected salary range for the role is currently $145,400 - $188,100.",2026-11-27
 Ashby-tiny-health-038e2914-8717-45f3-b4d5-31025a045964,work_mode,remote,"- Self-motivated, organized, and able to work independently in a remote-first environment",2026-11-16
 Ashby-tiny-health-237a977c-dfdb-40ef-abf1-7720b887e328,work_mode,remote,"- Self-motivated, organized, and able to work independently in a remote-first environment",2026-11-16
+Ashby-tomo-3fe62186-1132-4e7d-afac-66288e36e603,pay_max,97000,Compensation: $85K – $97K • Offers Equity • Offers Bonus,2026-11-27
+Ashby-tomo-3fe62186-1132-4e7d-afac-66288e36e603,pay_min,85000,Compensation: $85K – $97K • Offers Equity • Offers Bonus,2026-11-27
+Ashby-tomo-3fe62186-1132-4e7d-afac-66288e36e603,pay_period,year,Compensation: $85K – $97K • Offers Equity • Offers Bonus,2026-11-27
 Ashby-tomo-442a9cec-fce5-4c48-8bfb-f78d7f79a75b,pay_max,85000,Compensation: $67K – $85K • Offers Equity • Offers Commission,2026-11-27
 Ashby-tomo-442a9cec-fce5-4c48-8bfb-f78d7f79a75b,pay_min,67000,Compensation: $67K – $85K • Offers Equity • Offers Commission,2026-11-27
 Ashby-tomo-442a9cec-fce5-4c48-8bfb-f78d7f79a75b,pay_period,year,Compensation: $67K – $85K • Offers Equity • Offers Commission,2026-11-27
@@ -13195,6 +13247,10 @@ Greenhouse-acuitymd-6252996004,work_mode,remote,AcuityMD is a remote-first compa
 Greenhouse-acuitymd-6266794004,pay_max,159000,"Salary: $112,861-$159,000.",2026-11-27
 Greenhouse-acuitymd-6266794004,pay_min,112861,"Salary: $112,861-$159,000.",2026-11-27
 Greenhouse-acuitymd-6266794004,pay_period,year,"Salary: $112,861-$159,000.",2026-11-27
+Greenhouse-acumen-8964159002,pay_max,75000,"The salary range for this role is $73,000 to $75,000 plus a performance-based bonus.",2026-11-27
+Greenhouse-acumen-8964159002,pay_min,73000,"The salary range for this role is $73,000 to $75,000 plus a performance-based bonus.",2026-11-27
+Greenhouse-acumen-8964159002,pay_period,year,"The salary range for this role is $73,000 to $75,000 plus a performance-based bonus.",2026-11-27
+Greenhouse-acumen-8964159002,work_mode,hybrid,Acumen operates under a hybrid work agreement.,2026-11-27
 Greenhouse-adamsclinical-4131527009,pay_max,150000,"Salary: $100,000- $150,000",2026-11-27
 Greenhouse-adamsclinical-4131527009,pay_min,100000,"Salary: $100,000- $150,000",2026-11-27
 Greenhouse-adamsclinical-4131527009,pay_period,year,"Salary: $100,000- $150,000",2026-11-27
@@ -14112,6 +14168,36 @@ Greenhouse-allcareers-8956866002,pay_period,hour,The base pay range for this ope
 Greenhouse-allcareers-8957427002,pay_max,24,The base pay range for this opening is $19.43 to $24.29 per hour .,2026-11-27
 Greenhouse-allcareers-8957427002,pay_min,19,The base pay range for this opening is $19.43 to $24.29 per hour .,2026-11-27
 Greenhouse-allcareers-8957427002,pay_period,hour,The base pay range for this opening is $19.43 to $24.29 per hour .,2026-11-27
+Greenhouse-allcareers-8964143002,pay_max,24,The base pay range for this opening is $19.43 to $24.29 per hour .,2026-11-27
+Greenhouse-allcareers-8964143002,pay_min,19,The base pay range for this opening is $19.43 to $24.29 per hour .,2026-11-27
+Greenhouse-allcareers-8964143002,pay_period,hour,The base pay range for this opening is $19.43 to $24.29 per hour .,2026-11-27
+Greenhouse-allcareers-8964197002,pay_max,31,"Pay Range: $ 23.62 to $31.69 per hour, based on experience and education.",2026-11-27
+Greenhouse-allcareers-8964197002,pay_min,23,"Pay Range: $ 23.62 to $31.69 per hour, based on experience and education.",2026-11-27
+Greenhouse-allcareers-8964197002,pay_period,hour,"Pay Range: $ 23.62 to $31.69 per hour, based on experience and education.",2026-11-27
+Greenhouse-allcareers-8964199002,pay_max,31,"Pay Range: $ 23.62 to $31.69 per hour, based on experience and education.",2026-11-27
+Greenhouse-allcareers-8964199002,pay_min,23,"Pay Range: $ 23.62 to $31.69 per hour, based on experience and education.",2026-11-27
+Greenhouse-allcareers-8964199002,pay_period,hour,"Pay Range: $ 23.62 to $31.69 per hour, based on experience and education.",2026-11-27
+Greenhouse-allcareers-8964201002,pay_max,28,"Pay Range: $21.18 to $28.42 per hour, based on experience and education.",2026-11-27
+Greenhouse-allcareers-8964201002,pay_min,21,"Pay Range: $21.18 to $28.42 per hour, based on experience and education.",2026-11-27
+Greenhouse-allcareers-8964201002,pay_period,hour,"Pay Range: $21.18 to $28.42 per hour, based on experience and education.",2026-11-27
+Greenhouse-allcareers-8964207002,pay_max,26,"Pay Range: $ 20.08 to $26.94 per hour, based on experience and education.",2026-11-27
+Greenhouse-allcareers-8964207002,pay_min,20,"Pay Range: $ 20.08 to $26.94 per hour, based on experience and education.",2026-11-27
+Greenhouse-allcareers-8964207002,pay_period,hour,"Pay Range: $ 20.08 to $26.94 per hour, based on experience and education.",2026-11-27
+Greenhouse-allcareers-8964209002,pay_max,28,"Pay Range: $20.87-$28.00 per hour, based on experience and education.",2026-11-27
+Greenhouse-allcareers-8964209002,pay_min,20,"Pay Range: $20.87-$28.00 per hour, based on experience and education.",2026-11-27
+Greenhouse-allcareers-8964209002,pay_period,hour,"Pay Range: $20.87-$28.00 per hour, based on experience and education.",2026-11-27
+Greenhouse-allcareers-8964211002,pay_max,28,"Pay Range: $20.87-$28.00 per hour, based on experience and education.",2026-11-27
+Greenhouse-allcareers-8964211002,pay_min,20,"Pay Range: $20.87-$28.00 per hour, based on experience and education.",2026-11-27
+Greenhouse-allcareers-8964211002,pay_period,hour,"Pay Range: $20.87-$28.00 per hour, based on experience and education.",2026-11-27
+Greenhouse-allcareers-8964212002,pay_max,28,"Pay Range: $21.18 to $28.42 per hour, based on experience and education.",2026-11-27
+Greenhouse-allcareers-8964212002,pay_min,21,"Pay Range: $21.18 to $28.42 per hour, based on experience and education.",2026-11-27
+Greenhouse-allcareers-8964212002,pay_period,hour,"Pay Range: $21.18 to $28.42 per hour, based on experience and education.",2026-11-27
+Greenhouse-allcareers-8964279002,pay_max,29,"Pay Range: $21.73 to $29.15 per hour, based on experience and education.",2026-11-27
+Greenhouse-allcareers-8964279002,pay_min,21,"Pay Range: $21.73 to $29.15 per hour, based on experience and education.",2026-11-27
+Greenhouse-allcareers-8964279002,pay_period,hour,"Pay Range: $21.73 to $29.15 per hour, based on experience and education.",2026-11-27
+Greenhouse-allcareers-8964283002,pay_max,28,"Pay Range: $20.87 to $28.00 per hour, based on experience and education.",2026-11-27
+Greenhouse-allcareers-8964283002,pay_min,20,"Pay Range: $20.87 to $28.00 per hour, based on experience and education.",2026-11-27
+Greenhouse-allcareers-8964283002,pay_period,hour,"Pay Range: $20.87 to $28.00 per hour, based on experience and education.",2026-11-27
 Greenhouse-allego-4376516009,pay_max,67000,"$57,000 - $67,000 base + 10% variable + equity",2026-11-19
 Greenhouse-allego-4376516009,pay_min,57000,"$57,000 - $67,000 base + 10% variable + equity",2026-11-19
 Greenhouse-allego-4376516009,pay_period,year,"$57,000 - $67,000 base + 10% variable + equity",2026-11-19
@@ -14926,6 +15012,8 @@ Greenhouse-altentechnologyusa-5301159007,pay_max,110000,"Salary Range: $90,000 -
 Greenhouse-altentechnologyusa-5301159007,pay_min,90000,"Salary Range: $90,000 - $110,000",2026-11-27
 Greenhouse-altentechnologyusa-5301159007,pay_period,year,"Salary Range: $90,000 - $110,000",2026-11-27
 Greenhouse-altentechnologyusa-5301159007,work_mode,onsite,"Ability to work fully onsite in King of Prussia, PA .",2026-11-19
+Greenhouse-altentechnologyusa-5309883007,pay_max,105000,Salary Range: 90K-105K,2026-11-27
+Greenhouse-altentechnologyusa-5309883007,pay_min,90000,Salary Range: 90K-105K,2026-11-27
 Greenhouse-altentechnologyusa-5309885007,pay_max,115000,Salary Range: $100K - $115K,2026-11-27
 Greenhouse-altentechnologyusa-5309885007,pay_min,100000,Salary Range: $100K - $115K,2026-11-27
 Greenhouse-altentechnologyusa-5309885007,pay_period,year,Salary Range: $100K - $115K,2026-11-27
@@ -18610,12 +18698,30 @@ Greenhouse-bayada-8961034002,pay_period,hour,"Base Pay, depending upon qualifica
 Greenhouse-bayada-8961037002,pay_max,65,"Base Pay, depending upon qualifications: $60-$65 per point",2026-11-27
 Greenhouse-bayada-8961037002,pay_min,60,"Base Pay, depending upon qualifications: $60-$65 per point",2026-11-27
 Greenhouse-bayada-8961037002,pay_period,hour,"Base Pay, depending upon qualifications: $60-$65 per point",2026-11-27
+Greenhouse-bayada-8962271002,pay_max,20,💵 $16.50–$20.00/HR (Depending on Shifts & Clients),2026-11-27
+Greenhouse-bayada-8962271002,pay_min,16,💵 $16.50–$20.00/HR (Depending on Shifts & Clients),2026-11-27
+Greenhouse-bayada-8962271002,pay_period,hour,💵 $16.50–$20.00/HR (Depending on Shifts & Clients),2026-11-27
 Greenhouse-bayada-8962969002,pay_max,95000,"Compensation: Base salary of $90,000–$95,000, based on experience and qualifications.",2026-11-27
 Greenhouse-bayada-8962969002,pay_min,90000,"Compensation: Base salary of $90,000–$95,000, based on experience and qualifications.",2026-11-27
 Greenhouse-bayada-8962969002,pay_period,year,"Compensation: Base salary of $90,000–$95,000, based on experience and qualifications.",2026-11-27
 Greenhouse-bayada-8963102002,pay_max,40,"Pay: LPN NRP pay starts at $27/hour first 6 weeks,$30-$40/hour after 90 days.",2026-11-27
 Greenhouse-bayada-8963102002,pay_min,30,"Pay: LPN NRP pay starts at $27/hour first 6 weeks,$30-$40/hour after 90 days.",2026-11-27
 Greenhouse-bayada-8963102002,pay_period,hour,"Pay: LPN NRP pay starts at $27/hour first 6 weeks,$30-$40/hour after 90 days.",2026-11-27
+Greenhouse-bayada-8964113002,pay_max,52,Base Pay: $48.00 - $52.00 / point depending on qualifications,2026-11-27
+Greenhouse-bayada-8964113002,pay_min,48,Base Pay: $48.00 - $52.00 / point depending on qualifications,2026-11-27
+Greenhouse-bayada-8964113002,pay_period,hour,Base Pay: $48.00 - $52.00 / point depending on qualifications,2026-11-27
+Greenhouse-bayada-8964308002,pay_max,59,$57.00-$59.00 per point,2026-11-27
+Greenhouse-bayada-8964308002,pay_min,57,$57.00-$59.00 per point,2026-11-27
+Greenhouse-bayada-8964308002,pay_period,hour,$57.00-$59.00 per point,2026-11-27
+Greenhouse-bayada-8964314002,pay_max,59,$57.00-$59.00 per point,2026-11-27
+Greenhouse-bayada-8964314002,pay_min,57,$57.00-$59.00 per point,2026-11-27
+Greenhouse-bayada-8964314002,pay_period,hour,$57.00-$59.00 per point,2026-11-27
+Greenhouse-bayada-8964317002,pay_max,60,$57.00-$60.00 per point,2026-11-27
+Greenhouse-bayada-8964317002,pay_min,57,$57.00-$60.00 per point,2026-11-27
+Greenhouse-bayada-8964317002,pay_period,hour,$57.00-$60.00 per point,2026-11-27
+Greenhouse-bayada-8964318002,pay_max,60,$57.00-$60.00 per point,2026-11-27
+Greenhouse-bayada-8964318002,pay_min,57,$57.00-$60.00 per point,2026-11-27
+Greenhouse-bayada-8964318002,pay_period,hour,$57.00-$60.00 per point,2026-11-27
 Greenhouse-bdainc-5264742007,pay_max,85000,"We are pleased to share the base salary range for this position is $81,000 to $85,000.",2026-11-19
 Greenhouse-bdainc-5264742007,pay_min,81000,"We are pleased to share the base salary range for this position is $81,000 to $85,000.",2026-11-19
 Greenhouse-bdainc-5264742007,pay_period,year,"We are pleased to share the base salary range for this position is $81,000 to $85,000.",2026-11-19
@@ -19851,6 +19957,7 @@ Greenhouse-brandwatch-4854444101,pay_period,year,"$48,000 — $65,000 USD",2026-
 Greenhouse-brandwatch-4983342101,work_mode,hybrid,"Hybrid working model- 3 days in the office (Tuesday, Wednesday & Friday).",2026-11-13
 Greenhouse-brandwatch-5008846101,work_mode,hybrid,"Hybrid working model - 3 in-office days per week at our London office, arranged in coordination with your manager.",2026-11-13
 Greenhouse-brandwatch-5010899101,work_mode,hybrid,"Hybrid working model - 3 in-office days per week at our Copenhagen office, arranged in coordination with your manager.",2026-11-13
+Greenhouse-brandwatch-5053906101,work_mode,hybrid,Hybrid working model.,2026-11-27
 Greenhouse-braskem-7777942003,sponsorship,no,Candidates must be currently eligible to work in the United States without the need for any type of sponsorship now or in the future.,2026-11-12
 Greenhouse-braskem-8013018003,sponsorship,no,Candidates must be currently eligible to work in the United States without the need for any type of sponsorship now or in the future.,2026-11-12
 Greenhouse-braskem-8197541003,sponsorship,no,Candidates must be currently eligible to work in the United States without the need for any type of sponsorship now or in the future.,2026-11-12
@@ -20809,6 +20916,10 @@ Greenhouse-carvana-7641886,pay_max,17,Pay Range: $16.00 - $17.00 hourly,2026-11-
 Greenhouse-carvana-7641886,pay_min,16,Pay Range: $16.00 - $17.00 hourly,2026-11-12
 Greenhouse-carvana-7641886,pay_period,hour,Pay Range: $16.00 - $17.00 hourly,2026-11-12
 Greenhouse-carvana-7641886,sponsorship,no,This role is not eligible for visa sponsorship.,2026-11-12
+Greenhouse-carvana-7670146,pay_max,17,Pay Range: $16.00 - $17.00 hourly,2026-11-27
+Greenhouse-carvana-7670146,pay_min,16,Pay Range: $16.00 - $17.00 hourly,2026-11-27
+Greenhouse-carvana-7670146,pay_period,hour,Pay Range: $16.00 - $17.00 hourly,2026-11-27
+Greenhouse-carvana-7670146,sponsorship,no,This role is not eligible for visa sponsorship.,2026-11-27
 Greenhouse-carvana-7852604,sponsorship,no,This role is not eligible for visa sponsorship.,2026-11-27
 Greenhouse-carvana-7976807,pay_max,18,Pay Range: $17.50-$18.50 hourly (based on level of experience),2026-11-12
 Greenhouse-carvana-7976807,pay_min,17,Pay Range: $17.50-$18.50 hourly (based on level of experience),2026-11-12
@@ -20984,6 +21095,10 @@ Greenhouse-carvana-8144540,sponsorship,no,This role is not eligible for visa spo
 Greenhouse-carvana-8144549,pay_min,16,Starting pay for this position is $16/hr.,2026-11-12
 Greenhouse-carvana-8144549,pay_period,hour,Starting pay for this position is $16/hr.,2026-11-12
 Greenhouse-carvana-8144549,sponsorship,no,This role is not eligible for visa sponsorship.,2026-11-16
+Greenhouse-carvana-8144567,pay_max,16,Pay: $15.00 - $16.00 hourly (based on level of experience),2026-11-27
+Greenhouse-carvana-8144567,pay_min,15,Pay: $15.00 - $16.00 hourly (based on level of experience),2026-11-27
+Greenhouse-carvana-8144567,pay_period,hour,Pay: $15.00 - $16.00 hourly (based on level of experience),2026-11-27
+Greenhouse-carvana-8144567,sponsorship,no,This role is not eligible for visa sponsorship.,2026-11-27
 Greenhouse-carvana-8144643,pay_max,17,Pay: Starting pay for this position is $16.00-$17.00/hr.,2026-11-12
 Greenhouse-carvana-8144643,pay_min,16,Pay: Starting pay for this position is $16.00-$17.00/hr.,2026-11-12
 Greenhouse-carvana-8144643,pay_period,hour,Pay: Starting pay for this position is $16.00-$17.00/hr.,2026-11-12
@@ -21013,10 +21128,10 @@ Greenhouse-carvana-8144786,pay_min,20,Starting pay for this position is $20/hr.,
 Greenhouse-carvana-8144786,pay_period,hour,Starting pay for this position is $20/hr.,2026-11-25
 Greenhouse-carvana-8144786,sponsorship,no,This role is not eligible for visa sponsorship.,2026-11-27
 Greenhouse-carvana-8144814,sponsorship,no,This role is not eligible for visa sponsorship.,2026-11-27
-Greenhouse-carvana-8144847,pay_max,20,Pay Range: $19-$20 hourly,2026-11-18
-Greenhouse-carvana-8144847,pay_min,19,Pay Range: $19-$20 hourly,2026-11-18
-Greenhouse-carvana-8144847,pay_period,hour,Pay Range: $19-$20 hourly,2026-11-18
-Greenhouse-carvana-8144847,sponsorship,no,This role is not eligible for visa sponsorship.,2026-11-18
+Greenhouse-carvana-8144847,pay_max,20,Pay Range: $19-$20 hourly,2026-11-27
+Greenhouse-carvana-8144847,pay_min,19,Pay Range: $19-$20 hourly,2026-11-27
+Greenhouse-carvana-8144847,pay_period,hour,Pay Range: $19-$20 hourly,2026-11-27
+Greenhouse-carvana-8144847,sponsorship,no,This role is not eligible for visa sponsorship.,2026-11-27
 Greenhouse-carvana-8144939,pay_max,21,Pay Range: $17.00 - $21.00 hourly (based on level of experience),2026-11-19
 Greenhouse-carvana-8144939,pay_min,17,Pay Range: $17.00 - $21.00 hourly (based on level of experience),2026-11-19
 Greenhouse-carvana-8144939,pay_period,hour,Pay Range: $17.00 - $21.00 hourly (based on level of experience),2026-11-19
@@ -21067,7 +21182,7 @@ Greenhouse-carvana-8165194,pay_period,hour,Starting pay for this position is $17
 Greenhouse-carvana-8165194,sponsorship,no,This role is not eligible for visa sponsorship.,2026-11-12
 Greenhouse-carvana-8165203,pay_min,16,Starting pay for this position is $16/hr.,2026-11-12
 Greenhouse-carvana-8165203,pay_period,hour,Starting pay for this position is $16/hr.,2026-11-12
-Greenhouse-carvana-8165203,sponsorship,no,This role is not eligible for visa sponsorship.,2026-11-16
+Greenhouse-carvana-8165203,sponsorship,no,This role is not eligible for visa sponsorship.,2026-11-27
 Greenhouse-carvana-8167803,pay_max,22,Pay Range: $18.00 - $22.00 hourly (based on level of experience),2026-11-19
 Greenhouse-carvana-8167803,pay_min,18,Pay Range: $18.00 - $22.00 hourly (based on level of experience),2026-11-19
 Greenhouse-carvana-8167803,pay_period,hour,Pay Range: $18.00 - $22.00 hourly (based on level of experience),2026-11-19
@@ -21330,6 +21445,7 @@ Greenhouse-carvana-8246130,work_mode,hybrid,"Experienced Technician (min 5 years
 Greenhouse-carvana-8246213,sponsorship,no,This role is not eligible for visa sponsorship.,2026-11-18
 Greenhouse-carvana-8246213,work_mode,hybrid,"Experienced Technician (min 5 years of professional experience): perform extensive repairs and heavy engine work, as well as advanced vehicle diagnostics on all makes and models, including electric and hybrid vehicles",2026-11-12
 Greenhouse-carvana-8246686,sponsorship,no,This role is not eligible for visa sponsorship.,2026-11-27
+Greenhouse-carvana-8247245,sponsorship,no,This role is not eligible for visa sponsorship.,2026-11-27
 Greenhouse-carvana-8247481,office_days,5,"This is a fully on-site position, Monday through Friday, at our corporate HQ in Tempe, Arizona.",2026-11-12
 Greenhouse-carvana-8247481,pay_period,hour,Full-Time hourly position with a competitive salary.,2026-11-12
 Greenhouse-carvana-8247481,sponsorship,no,This role is not eligible for visa sponsorship.,2026-11-17
@@ -21337,6 +21453,7 @@ Greenhouse-carvana-8247481,work_mode,onsite,"This is a fully on-site position, M
 Greenhouse-carvana-8247483,pay_min,16,Starting pay for this position is $16.00/hr.,2026-11-12
 Greenhouse-carvana-8247483,pay_period,hour,Starting pay for this position is $16.00/hr.,2026-11-12
 Greenhouse-carvana-8247483,sponsorship,no,This role is not eligible for visa sponsorship.,2026-11-18
+Greenhouse-carvana-8247504,sponsorship,no,This role is not eligible for visa sponsorship.,2026-11-27
 Greenhouse-carvana-8247559,sponsorship,no,This role is not eligible for visa sponsorship.,2026-11-18
 Greenhouse-carvana-8247559,work_mode,hybrid,"Experienced Technician (min 5 years of professional experience): perform extensive repairs and heavy engine work, as well as advanced vehicle diagnostics on all makes and models, including electric and hybrid vehicles",2026-11-12
 Greenhouse-carvana-8248138,sponsorship,no,This role is not eligible for visa sponsorship.,2026-11-12
@@ -21775,7 +21892,7 @@ Greenhouse-carvana-8334789,sponsorship,no,This role is not eligible for visa spo
 Greenhouse-carvana-8334789,work_mode,hybrid,"Experienced Technician (min 5 years of professional experience): perform extensive repairs and heavy engine work, as well as advanced vehicle diagnostics on all makes and models, including electric and hybrid vehicles",2026-11-12
 Greenhouse-carvana-8334802,pay_min,16,Starting pay for this position is $16/hr.,2026-11-12
 Greenhouse-carvana-8334802,pay_period,hour,Starting pay for this position is $16/hr.,2026-11-12
-Greenhouse-carvana-8334802,sponsorship,no,This role is not eligible for visa sponsorship.,2026-11-23
+Greenhouse-carvana-8334802,sponsorship,no,This role is not eligible for visa sponsorship.,2026-11-27
 Greenhouse-carvana-8334812,sponsorship,no,This role is not eligible for visa sponsorship.,2026-11-27
 Greenhouse-carvana-8334812,work_mode,hybrid,"Experienced Technician (min 5 years of professional experience): perform extensive repairs and heavy engine work, as well as advanced vehicle diagnostics on all makes and models, including electric and hybrid vehicles",2026-11-11
 Greenhouse-carvana-8334818,sponsorship,no,This role is not eligible for visa sponsorship.,2026-11-27
@@ -21806,6 +21923,7 @@ Greenhouse-carvana-8335020,pay_min,17,Starting pay for this position is $17/hr.,
 Greenhouse-carvana-8335020,pay_period,hour,Starting pay for this position is $17/hr.,2026-11-12
 Greenhouse-carvana-8335020,sponsorship,no,This role is not eligible for visa sponsorship.,2026-11-27
 Greenhouse-carvana-8335063,sponsorship,no,This role is not eligible for visa sponsorship.,2026-11-27
+Greenhouse-carvana-8335064,sponsorship,no,This role is not eligible for visa sponsorship.,2026-11-27
 Greenhouse-carvana-8335065,sponsorship,no,This role is not eligible for visa sponsorship.,2026-11-27
 Greenhouse-carvana-8335073,sponsorship,no,This role is not eligible for visa sponsorship.,2026-11-27
 Greenhouse-carvana-8335075,pay_max,41,Pay Range: $26 - 41 hourly (based on level o experience),2026-11-27
@@ -21899,6 +22017,7 @@ Greenhouse-carvana-8335474,pay_max,19,Pay Range: $18-$19,2026-11-27
 Greenhouse-carvana-8335474,pay_min,18,Pay Range: $18-$19,2026-11-27
 Greenhouse-carvana-8335474,pay_period,hour,Pay Range: $18-$19,2026-11-27
 Greenhouse-carvana-8335474,sponsorship,no,This role is not eligible for visa sponsorship.,2026-11-27
+Greenhouse-carvana-8335487,sponsorship,no,This role is not eligible for visa sponsorship.,2026-11-27
 Greenhouse-carvana-8335489,sponsorship,no,This role is not eligible for visa sponsorship.,2026-11-19
 Greenhouse-carvana-8335510,sponsorship,no,This role is not eligible for visa sponsorship.,2026-11-27
 Greenhouse-carvana-8335572,sponsorship,no,This role is not eligible for visa sponsorship.,2026-11-15
@@ -22090,6 +22209,11 @@ Greenhouse-carvana-8348331,sponsorship,no,This role is not eligible for visa spo
 Greenhouse-carvana-8348331,work_mode,hybrid,"Diagnosing and repairing advanced vehicle electrical issues, including work on electric and hybrid vehicles.",2026-11-12
 Greenhouse-carvana-8348348,sponsorship,no,This role is not eligible for visa sponsorship.,2026-11-19
 Greenhouse-carvana-8348348,work_mode,hybrid,"Diagnosing and repairing advanced vehicle electrical issues, including work on electric and hybrid vehicles.",2026-11-12
+Greenhouse-carvana-8348353,pay_max,36,Pay Range: $24-$36 hourly,2026-11-27
+Greenhouse-carvana-8348353,pay_min,24,Pay Range: $24-$36 hourly,2026-11-27
+Greenhouse-carvana-8348353,pay_period,hour,Pay Range: $24-$36 hourly,2026-11-27
+Greenhouse-carvana-8348353,sponsorship,no,This role is not eligible for visa sponsorship.,2026-11-27
+Greenhouse-carvana-8348353,work_mode,hybrid,"Diagnosing and repairing advanced vehicle electrical issues, including work on electric and hybrid vehicles.",2026-11-27
 Greenhouse-carvana-8348365,pay_max,35,Pay Range: $22.00 - $35.00 hourly (based on level of experience),2026-11-27
 Greenhouse-carvana-8348365,pay_min,22,Pay Range: $22.00 - $35.00 hourly (based on level of experience),2026-11-27
 Greenhouse-carvana-8348365,pay_period,hour,Pay Range: $22.00 - $35.00 hourly (based on level of experience),2026-11-27
@@ -22136,7 +22260,7 @@ Greenhouse-carvana-8350028,sponsorship,no,This role is not eligible for visa spo
 Greenhouse-carvana-8350028,work_mode,hybrid,"Diagnosing and repairing advanced vehicle electrical issues, including work on electric and hybrid vehicles.",2026-11-12
 Greenhouse-carvana-8350031,pay_min,17,Pay: Starting pay for this position is $17.00/hr.,2026-11-12
 Greenhouse-carvana-8350031,pay_period,hour,Pay: Starting pay for this position is $17.00/hr.,2026-11-12
-Greenhouse-carvana-8350031,sponsorship,no,This role is not eligible for visa sponsorship.,2026-11-16
+Greenhouse-carvana-8350031,sponsorship,no,This role is not eligible for visa sponsorship.,2026-11-27
 Greenhouse-carvana-8350073,pay_max,27,Pay Range: $22 - $27 Hourly,2026-11-18
 Greenhouse-carvana-8350073,pay_min,22,Pay Range: $22 - $27 Hourly,2026-11-18
 Greenhouse-carvana-8350073,pay_period,hour,Pay Range: $22 - $27 Hourly,2026-11-18
@@ -22148,10 +22272,10 @@ Greenhouse-carvana-8350099,pay_max,16,Pay: Starting pay for this position is: $1
 Greenhouse-carvana-8350099,pay_min,15,Pay: Starting pay for this position is: $15.00 - $16.00 hourly (based on level of experience),2026-11-23
 Greenhouse-carvana-8350099,pay_period,hour,Pay: Starting pay for this position is: $15.00 - $16.00 hourly (based on level of experience),2026-11-23
 Greenhouse-carvana-8350099,sponsorship,no,This role is not eligible for visa sponsorship.,2026-11-23
-Greenhouse-carvana-8350111,pay_max,16,Pay: Starting pay for this position is: $15.00 - $16.00 hourly (based on level of experience),2026-11-22
-Greenhouse-carvana-8350111,pay_min,15,Pay: Starting pay for this position is: $15.00 - $16.00 hourly (based on level of experience),2026-11-22
-Greenhouse-carvana-8350111,pay_period,hour,Pay: Starting pay for this position is: $15.00 - $16.00 hourly (based on level of experience),2026-11-22
-Greenhouse-carvana-8350111,sponsorship,no,This role is not eligible for visa sponsorship.,2026-11-22
+Greenhouse-carvana-8350111,pay_max,16,Pay: Starting pay for this position is: $15.00 - $16.00 hourly (based on level of experience),2026-11-27
+Greenhouse-carvana-8350111,pay_min,15,Pay: Starting pay for this position is: $15.00 - $16.00 hourly (based on level of experience),2026-11-27
+Greenhouse-carvana-8350111,pay_period,hour,Pay: Starting pay for this position is: $15.00 - $16.00 hourly (based on level of experience),2026-11-27
+Greenhouse-carvana-8350111,sponsorship,no,This role is not eligible for visa sponsorship.,2026-11-27
 Greenhouse-carvana-8350857,pay_max,15,Pay: Starting pay for this position is $15.00/hr.,2026-11-12
 Greenhouse-carvana-8350857,pay_min,15,Pay: Starting pay for this position is $15.00/hr.,2026-11-12
 Greenhouse-carvana-8350857,pay_period,hour,Pay: Starting pay for this position is $15.00/hr.,2026-11-12
@@ -22175,7 +22299,7 @@ Greenhouse-carvana-8352462,sponsorship,no,This role is not eligible for visa spo
 Greenhouse-carvana-8352462,work_mode,hybrid,"Diagnosing and repairing advanced vehicle electrical issues, including work on electric and hybrid vehicles.",2026-11-12
 Greenhouse-carvana-8353164,pay_min,17.5,Starting pay for this position is $17.50/hr.,2026-11-12
 Greenhouse-carvana-8353164,pay_period,hour,Starting pay for this position is $17.50/hr.,2026-11-12
-Greenhouse-carvana-8353164,sponsorship,no,This role is not eligible for visa sponsorship.,2026-11-12
+Greenhouse-carvana-8353164,sponsorship,no,This role is not eligible for visa sponsorship.,2026-11-27
 Greenhouse-carvana-8353190,pay_max,17,Pay : Starting pay for this position is $16-17/hr,2026-11-19
 Greenhouse-carvana-8353190,pay_min,16,Pay : Starting pay for this position is $16-17/hr,2026-11-19
 Greenhouse-carvana-8353190,pay_period,hour,Pay : Starting pay for this position is $16-17/hr,2026-11-19
@@ -22216,7 +22340,7 @@ Greenhouse-carvana-8356143,pay_period,hour,Starting pay for this position is $18
 Greenhouse-carvana-8356143,sponsorship,no,This role is not eligible for visa sponsorship.,2026-11-16
 Greenhouse-carvana-8356260,pay_min,16,Starting pay for this position is $16/hr.,2026-11-12
 Greenhouse-carvana-8356260,pay_period,hour,Starting pay for this position is $16/hr.,2026-11-12
-Greenhouse-carvana-8356260,sponsorship,no,This role is not eligible for visa sponsorship.,2026-11-22
+Greenhouse-carvana-8356260,sponsorship,no,This role is not eligible for visa sponsorship.,2026-11-27
 Greenhouse-carvana-8356370,pay_max,32,Pay range: $26-$32 per hour,2026-11-27
 Greenhouse-carvana-8356370,pay_min,26,Pay range: $26-$32 per hour,2026-11-27
 Greenhouse-carvana-8356370,pay_period,hour,Pay range: $26-$32 per hour,2026-11-27
@@ -22330,7 +22454,7 @@ Greenhouse-carvana-8374712,pay_min,17,Pay Range: $17.00 - $21.00 hourly (based o
 Greenhouse-carvana-8374712,pay_period,hour,Pay Range: $17.00 - $21.00 hourly (based on level of experience),2026-11-27
 Greenhouse-carvana-8374712,sponsorship,no,This role is not eligible for visa sponsorship.,2026-11-27
 Greenhouse-carvana-8374712,work_mode,hybrid,"Experienced Technician (min 5 years of professional experience): perform extensive repairs and heavy engine work, as well as advanced vehicle diagnostics on all makes and models, including electric and hybrid vehicles",2026-11-12
-Greenhouse-carvana-8374909,sponsorship,no,This role is not eligible for visa sponsorship.,2026-11-25
+Greenhouse-carvana-8374909,sponsorship,no,This role is not eligible for visa sponsorship.,2026-11-27
 Greenhouse-carvana-8374977,pay_max,18,Pay Range: $16.00 - $18.00 hourly (based on level of experience),2026-11-27
 Greenhouse-carvana-8374977,pay_min,16,Pay Range: $16.00 - $18.00 hourly (based on level of experience),2026-11-27
 Greenhouse-carvana-8374977,pay_period,hour,Pay Range: $16.00 - $18.00 hourly (based on level of experience),2026-11-27
@@ -22401,7 +22525,7 @@ Greenhouse-carvana-8382893,pay_period,hour,Starting pay for this position is $16
 Greenhouse-carvana-8382893,sponsorship,no,This role is not eligible for visa sponsorship.,2026-11-27
 Greenhouse-carvana-8382905,pay_min,16,Pay: Starting pay for this position is $16/hr.,2026-11-13
 Greenhouse-carvana-8382905,pay_period,hour,Pay: Starting pay for this position is $16/hr.,2026-11-13
-Greenhouse-carvana-8382905,sponsorship,no,This role is not eligible for visa sponsorship.,2026-11-23
+Greenhouse-carvana-8382905,sponsorship,no,This role is not eligible for visa sponsorship.,2026-11-27
 Greenhouse-carvana-8382910,pay_min,16,Starting pay for this position is $16/hr.,2026-11-13
 Greenhouse-carvana-8382910,pay_period,hour,Starting pay for this position is $16/hr.,2026-11-13
 Greenhouse-carvana-8382910,sponsorship,no,This role is not eligible for visa sponsorship.,2026-11-27
@@ -22508,7 +22632,7 @@ Greenhouse-carvana-8383575,pay_period,hour,Starting pay for this position is $16
 Greenhouse-carvana-8383575,sponsorship,no,This role is not eligible for visa sponsorship.,2026-11-16
 Greenhouse-carvana-8383611,pay_min,16,Starting pay for this position is $16/hr.,2026-11-13
 Greenhouse-carvana-8383611,pay_period,hour,Starting pay for this position is $16/hr.,2026-11-13
-Greenhouse-carvana-8383611,sponsorship,no,This role is not eligible for visa sponsorship.,2026-11-23
+Greenhouse-carvana-8383611,sponsorship,no,This role is not eligible for visa sponsorship.,2026-11-27
 Greenhouse-carvana-8383660,pay_max,17,Pay Range: $ 16- $17 hourly (based on level of experience),2026-11-19
 Greenhouse-carvana-8383660,pay_min,16,Pay Range: $ 16- $17 hourly (based on level of experience),2026-11-19
 Greenhouse-carvana-8383660,pay_period,hour,Pay Range: $ 16- $17 hourly (based on level of experience),2026-11-19
@@ -22602,7 +22726,7 @@ Greenhouse-carvana-8396003,sponsorship,no,This role is not eligible for visa spo
 Greenhouse-carvana-8396003,work_mode,hybrid,"Diagnosing and repairing advanced vehicle electrical issues, including work on electric and hybrid vehicles.",2026-11-17
 Greenhouse-carvana-8396267,sponsorship,no,This role is not eligible for visa sponsorship.,2026-11-27
 Greenhouse-carvana-8396267,work_mode,hybrid,"Diagnosing and repairing advanced vehicle electrical issues, including work on electric and hybrid vehicles.",2026-11-17
-Greenhouse-carvana-8396281,sponsorship,no,This role is not eligible for visa sponsorship.,2026-11-17
+Greenhouse-carvana-8396281,sponsorship,no,This role is not eligible for visa sponsorship.,2026-11-27
 Greenhouse-carvana-8397020,pay_max,27,Pay Range: $23 - $27,2026-11-27
 Greenhouse-carvana-8397020,pay_min,23,Pay Range: $23 - $27,2026-11-27
 Greenhouse-carvana-8397020,pay_period,hour,Pay Range: $23 - $27,2026-11-27
@@ -22637,7 +22761,7 @@ Greenhouse-carvana-8399973,pay_period,year,Pay Range: $55-$60k annually,2026-11-
 Greenhouse-carvana-8399973,sponsorship,no,This role is not eligible for visa sponsorship.,2026-11-27
 Greenhouse-carvana-8399996,pay_min,17.5,Starting pay for this position is $17.50/hr.,2026-11-19
 Greenhouse-carvana-8399996,pay_period,hour,Starting pay for this position is $17.50/hr.,2026-11-19
-Greenhouse-carvana-8399996,sponsorship,no,This role is not eligible for visa sponsorship.,2026-11-20
+Greenhouse-carvana-8399996,sponsorship,no,This role is not eligible for visa sponsorship.,2026-11-27
 Greenhouse-carvana-8400036,pay_max,80000,Pay Range: $75k-80k annually,2026-11-27
 Greenhouse-carvana-8400036,pay_min,75000,Pay Range: $75k-80k annually,2026-11-27
 Greenhouse-carvana-8400036,pay_period,year,Pay Range: $75k-80k annually,2026-11-27
@@ -22701,7 +22825,7 @@ Greenhouse-carvana-8402902,pay_min,21,Pay Range: $21 - $24 hourly,2026-11-25
 Greenhouse-carvana-8402902,pay_period,hour,Pay Range: $21 - $24 hourly,2026-11-25
 Greenhouse-carvana-8402902,sponsorship,no,This role is not eligible for visa sponsorship.,2026-11-25
 Greenhouse-carvana-8402902,work_mode,hybrid,"Experienced Technician (min 5 years of professional experience): perform extensive repairs and heavy engine work, as well as advanced vehicle diagnostics on all makes and models, including electric and hybrid vehicles",2026-11-19
-Greenhouse-carvana-8402932,sponsorship,no,This role is not eligible for visa sponsorship.,2026-11-23
+Greenhouse-carvana-8402932,sponsorship,no,This role is not eligible for visa sponsorship.,2026-11-27
 Greenhouse-carvana-8402932,work_mode,hybrid,"Experienced Technician (min 5 years of professional experience): perform extensive repairs and heavy engine work, as well as advanced vehicle diagnostics on all makes and models, including electric and hybrid vehicles",2026-11-19
 Greenhouse-carvana-8402933,sponsorship,no,This role is not eligible for visa sponsorship.,2026-11-27
 Greenhouse-carvana-8402933,work_mode,hybrid,"Experienced Technician (min 5 years of professional experience): perform extensive repairs and heavy engine work, as well as advanced vehicle diagnostics on all makes and models, including electric and hybrid vehicles",2026-11-19
@@ -22989,6 +23113,36 @@ Greenhouse-carvana-8418008,sponsorship,no,This role is not eligible for visa spo
 Greenhouse-carvana-8418008,work_mode,hybrid,"Diagnosing and repairing advanced vehicle electrical issues, including work on electric and hybrid vehicles.",2026-11-27
 Greenhouse-carvana-8418113,sponsorship,no,This role is not eligible for visa sponsorship.,2026-11-27
 Greenhouse-carvana-8418113,work_mode,hybrid,"Experienced Technician (min 5 years of professional experience): perform extensive repairs and heavy engine work, as well as advanced vehicle diagnostics on all makes and models, including electric and hybrid vehicles",2026-11-27
+Greenhouse-carvana-8420928,sponsorship,no,This role is not eligible for visa sponsorship.,2026-11-27
+Greenhouse-carvana-8421219,sponsorship,no,This role is not eligible for visa sponsorship.,2026-11-27
+Greenhouse-carvana-8421224,sponsorship,no,This role is not eligible for visa sponsorship.,2026-11-27
+Greenhouse-carvana-8421246,pay_max,20,Pay Range: $19.00 - $20.00 hourly (based on level of experience),2026-11-27
+Greenhouse-carvana-8421246,pay_min,19,Pay Range: $19.00 - $20.00 hourly (based on level of experience),2026-11-27
+Greenhouse-carvana-8421246,pay_period,hour,Pay Range: $19.00 - $20.00 hourly (based on level of experience),2026-11-27
+Greenhouse-carvana-8421246,sponsorship,no,This role is not eligible for visa sponsorship.,2026-11-27
+Greenhouse-carvana-8421249,pay_max,18,Pay Range: $17.00 - $18.00 hourly (based on level of experience),2026-11-27
+Greenhouse-carvana-8421249,pay_min,17,Pay Range: $17.00 - $18.00 hourly (based on level of experience),2026-11-27
+Greenhouse-carvana-8421249,pay_period,hour,Pay Range: $17.00 - $18.00 hourly (based on level of experience),2026-11-27
+Greenhouse-carvana-8421249,sponsorship,no,This role is not eligible for visa sponsorship.,2026-11-27
+Greenhouse-carvana-8421309,sponsorship,no,This role is not eligible for visa sponsorship.,2026-11-27
+Greenhouse-carvana-8421310,pay_max,30,"Compensation : $19-$30/hr and up to a $6,000 sign on bonus depending on experience",2026-11-27
+Greenhouse-carvana-8421310,pay_min,19,"Compensation : $19-$30/hr and up to a $6,000 sign on bonus depending on experience",2026-11-27
+Greenhouse-carvana-8421310,pay_period,hour,"Compensation : $19-$30/hr and up to a $6,000 sign on bonus depending on experience",2026-11-27
+Greenhouse-carvana-8421310,sponsorship,no,This role is not eligible for visa sponsorship.,2026-11-27
+Greenhouse-carvana-8421310,work_mode,hybrid,"Diagnosing and repairing advanced vehicle electrical issues, including work on electric and hybrid vehicles.",2026-11-27
+Greenhouse-carvana-8421412,pay_max,34,Starting Pay Range: $25-$34 hourly,2026-11-27
+Greenhouse-carvana-8421412,pay_min,25,Starting Pay Range: $25-$34 hourly,2026-11-27
+Greenhouse-carvana-8421412,pay_period,hour,Starting Pay Range: $25-$34 hourly,2026-11-27
+Greenhouse-carvana-8421412,sponsorship,no,This role is not eligible for visa sponsorship.,2026-11-27
+Greenhouse-carvana-8421415,pay_max,33,Starting Pay Range: $25-$33 hourly,2026-11-27
+Greenhouse-carvana-8421415,pay_min,25,Starting Pay Range: $25-$33 hourly,2026-11-27
+Greenhouse-carvana-8421415,pay_period,hour,Starting Pay Range: $25-$33 hourly,2026-11-27
+Greenhouse-carvana-8421415,sponsorship,no,This role is not eligible for visa sponsorship.,2026-11-27
+Greenhouse-carvana-8421467,pay_max,22,Pay Range : $18.00-$22.00/hr,2026-11-27
+Greenhouse-carvana-8421467,pay_min,18,Pay Range : $18.00-$22.00/hr,2026-11-27
+Greenhouse-carvana-8421467,pay_period,hour,Pay Range : $18.00-$22.00/hr,2026-11-27
+Greenhouse-carvana-8421467,sponsorship,no,This role is not eligible for visa sponsorship.,2026-11-27
+Greenhouse-carvana-8421467,work_mode,hybrid,"Experienced Technician (min 5 years of professional experience): perform extensive repairs and heavy engine work, as well as advanced vehicle diagnostics on all makes and models, including electric and hybrid vehicles",2026-11-27
 Greenhouse-caseagency-4025145007,pay_max,17,$17 — $17 USD,2026-11-27
 Greenhouse-caseagency-4025145007,pay_min,17,$17 — $17 USD,2026-11-27
 Greenhouse-caseagency-4025145007,pay_period,hour,$17 — $17 USD,2026-11-27
@@ -23107,6 +23261,7 @@ Greenhouse-celonis-8208057003,work_mode,hybrid,"Work-Life Integration: Enjoy Unl
 Greenhouse-celonis-8209080003,work_mode,hybrid,"Work-Life Integration: Enjoy Unlimited PTO (in applicable regions) and generous PTO globally, as well as a flexible hybrid work model that balances remote focus with vibrant office collaboration.",2026-11-19
 Greenhouse-celonis-8209081003,work_mode,hybrid,"Work-Life Integration: Enjoy Unlimited PTO (in applicable regions) and generous PTO globally, as well as a flexible hybrid work model that balances remote focus with vibrant office collaboration.",2026-11-19
 Greenhouse-celonis-8209085003,work_mode,hybrid,"Work-Life Integration: Enjoy Unlimited PTO (in applicable regions) and generous PTO globally, as well as a flexible hybrid work model that balances remote focus with vibrant office collaboration.",2026-11-19
+Greenhouse-celonis-8213877003,work_mode,hybrid,"Work-Life Integration: Enjoy Unlimited PTO (in applicable regions) and generous PTO globally, as well as a flexible hybrid work model that balances remote focus with vibrant office collaboration.",2026-11-27
 Greenhouse-censys-8922670002,work_mode,remote,Ability to work in a fast-paced team environment and thrive in a remote-first setting,2026-11-13
 Greenhouse-centennial-5204446007,pay_max,40,$31.25 — $40.87 USD,2026-11-27
 Greenhouse-centennial-5204446007,pay_min,31,$31.25 — $40.87 USD,2026-11-27
@@ -23733,6 +23888,7 @@ Greenhouse-cision-5010330101,work_mode,hybrid,"Hybrid working model - 3 in-offic
 Greenhouse-cision-5017642101,pay_max,65000,"$48,000 — $65,000 USD",2026-11-23
 Greenhouse-cision-5017642101,pay_min,48000,"$48,000 — $65,000 USD",2026-11-23
 Greenhouse-cision-5017642101,pay_period,year,"$48,000 — $65,000 USD",2026-11-23
+Greenhouse-cision-5042794101,work_mode,hybrid,Hybrid working model.,2026-11-27
 Greenhouse-citrushealthgroup-5232450007,sponsorship,no,Ongoing eligibility to work for any employer in the US; Citrus is unable to provide work sponsorships at this time.,2026-11-27
 Greenhouse-clarityinnovates-5280086007,pay_max,173000,"$102,200 — $173,000 USD",2026-11-27
 Greenhouse-clarityinnovates-5280086007,pay_min,102200,"$102,200 — $173,000 USD",2026-11-27
@@ -23897,6 +24053,7 @@ Greenhouse-cloudflare-8392302,work_mode,hybrid,Work Mode - Hybrid (3 Days WFO),2
 Greenhouse-cloudflare-8406109,work_mode,hybrid,This is a hybrid role.,2026-11-25
 Greenhouse-cloudflare-8406129,work_mode,hybrid,This is a hybrid role.,2026-11-25
 Greenhouse-cloudflare-8406133,work_mode,hybrid,This is a hybrid role.,2026-11-25
+Greenhouse-cloudflare-8417031,work_mode,hybrid,This is a hybrid role.,2026-11-27
 Greenhouse-cloverhealth-7339624,pay_max,275000,"$250,000 — $275,000 USD",2026-11-27
 Greenhouse-cloverhealth-7339624,pay_min,250000,"$250,000 — $275,000 USD",2026-11-27
 Greenhouse-cloverhealth-7339624,pay_period,year,"$250,000 — $275,000 USD",2026-11-27
@@ -24000,6 +24157,7 @@ Greenhouse-coherehealth-7785882003,pay_max,95000,"The salary range for this posi
 Greenhouse-coherehealth-7785882003,pay_min,85000,"The salary range for this position is $85,000 to $95,000 annually; as part of a total benefits package which includes health insurance, 401k and bonus.",2026-11-22
 Greenhouse-coherehealth-7785882003,pay_period,year,"The salary range for this position is $85,000 to $95,000 annually; as part of a total benefits package which includes health insurance, 401k and bonus.",2026-11-22
 Greenhouse-coherehealth-7785882003,work_mode,remote,💻 Fully remote opportunity with about 5% travel,2026-11-12
+Greenhouse-coherehealth-7984206003,work_mode,remote,"While this is an 100% remote role, and requires robust internet speeds (above 100 megabytes/second), including the ability to utilize zoom meeting software and to stream video, nurses opting to work out of office would work from Nacharam office in Hyderabad, India.",2026-11-27
 Greenhouse-coherehealth-8016891003,pay_max,90000,"The salary range for this position is $75,000 to $90,000 annually; as part of a total benefits package which includes health insurance, 401k and bonus.",2026-11-24
 Greenhouse-coherehealth-8016891003,pay_min,75000,"The salary range for this position is $75,000 to $90,000 annually; as part of a total benefits package which includes health insurance, 401k and bonus.",2026-11-24
 Greenhouse-coherehealth-8016891003,pay_period,year,"The salary range for this position is $75,000 to $90,000 annually; as part of a total benefits package which includes health insurance, 401k and bonus.",2026-11-24
@@ -24957,6 +25115,15 @@ Greenhouse-convenientmd-5495017008,pay_period,hour,$55 — $60 USD,2026-11-27
 Greenhouse-convenientmd-5495020008,pay_max,60,$55 — $60 USD,2026-11-27
 Greenhouse-convenientmd-5495020008,pay_min,55,$55 — $60 USD,2026-11-27
 Greenhouse-convenientmd-5495020008,pay_period,hour,$55 — $60 USD,2026-11-27
+Greenhouse-convenientmd-5495642008,pay_max,48,$35.48 — $48 USD,2026-11-27
+Greenhouse-convenientmd-5495642008,pay_min,35,$35.48 — $48 USD,2026-11-27
+Greenhouse-convenientmd-5495642008,pay_period,hour,$35.48 — $48 USD,2026-11-27
+Greenhouse-convenientmd-5495646008,pay_max,48,$35.48 — $48 USD,2026-11-27
+Greenhouse-convenientmd-5495646008,pay_min,35,$35.48 — $48 USD,2026-11-27
+Greenhouse-convenientmd-5495646008,pay_period,hour,$35.48 — $48 USD,2026-11-27
+Greenhouse-convenientmd-5495648008,pay_max,43,$29.43 — $43.78 USD,2026-11-27
+Greenhouse-convenientmd-5495648008,pay_min,29,$29.43 — $43.78 USD,2026-11-27
+Greenhouse-convenientmd-5495648008,pay_period,hour,$29.43 — $43.78 USD,2026-11-27
 Greenhouse-convera-4971050101,sponsorship,no,"Please note: For this position, we are unable to provide visa sponsorship now or in the future.",2026-11-23
 Greenhouse-convera-5010704101,sponsorship,no,"Please note: For this position, we are unable to provide visa sponsorship now or in the future.",2026-11-27
 Greenhouse-convera-5021057101,sponsorship,no,"Please note: For this position, we are unable to provide visa sponsorship now or in the future.",2026-11-25
@@ -25733,6 +25900,9 @@ Greenhouse-curaleaf-8944911002,pay_period,hour,Pay: $19.25 to $21.25 per hour,20
 Greenhouse-curaleaf-8948581002,pay_max,23,Starting Pay:$18.75 to $23.50 per hour,2026-11-27
 Greenhouse-curaleaf-8948581002,pay_min,18,Starting Pay:$18.75 to $23.50 per hour,2026-11-27
 Greenhouse-curaleaf-8948581002,pay_period,hour,Starting Pay:$18.75 to $23.50 per hour,2026-11-27
+Greenhouse-curaleaf-8964134002,pay_max,34,Pay: $30.50 to $34.00+ per hour,2026-11-27
+Greenhouse-curaleaf-8964134002,pay_min,30,Pay: $30.50 to $34.00+ per hour,2026-11-27
+Greenhouse-curaleaf-8964134002,pay_period,hour,Pay: $30.50 to $34.00+ per hour,2026-11-27
 Greenhouse-current81-8268058,pay_max,120000,"This role has a base salary range of $85,000 - $120,000.",2026-11-17
 Greenhouse-current81-8268058,pay_min,85000,"This role has a base salary range of $85,000 - $120,000.",2026-11-17
 Greenhouse-current81-8268058,pay_period,year,"This role has a base salary range of $85,000 - $120,000.",2026-11-17
@@ -25875,6 +26045,7 @@ Greenhouse-databricks-8863328002,class_year,2028,Pursuing a bachelor's or master
 Greenhouse-databricks-8886944002,work_mode,onsite,"This will be an in-office role and candidates must be based in Chicago, IL.",2026-11-13
 Greenhouse-databricks-8907988002,work_mode,hybrid,Hub Cities: NYC | Mountain View | up to 20% travel to customer sites + Hybrid office expectation,2026-11-15
 Greenhouse-databricks-8910846002,work_mode,hybrid,Hub Cities: NYC | Mountain View | up to 20% travel to customer sites + Hybrid office expectation,2026-11-15
+Greenhouse-databricks-8917482002,work_mode,hybrid,This role will be hybrid in our London office.,2026-11-27
 Greenhouse-databricks-8924302002,work_mode,hybrid,"This role will be hybrid in our Munich office (3 days in the office, 2 days from home).",2026-11-11
 Greenhouse-databricks-8937118002,pay_max,302600,"$220,100 — $302,600 USD",2026-11-27
 Greenhouse-databricks-8937118002,pay_min,220100,"$220,100 — $302,600 USD",2026-11-27
@@ -26397,6 +26568,9 @@ Greenhouse-dental365-8210644003,pay_period,hour,Salary Range: $23-25/HR,2026-11-
 Greenhouse-dental365-8214021003,pay_max,85000,"NY Salary Range: $75,000-$85,000 annually",2026-11-27
 Greenhouse-dental365-8214021003,pay_min,75000,"NY Salary Range: $75,000-$85,000 annually",2026-11-27
 Greenhouse-dental365-8214021003,pay_period,year,"NY Salary Range: $75,000-$85,000 annually",2026-11-27
+Greenhouse-dental365-8218473003,pay_max,27,$25 — $27 USD,2026-11-27
+Greenhouse-dental365-8218473003,pay_min,25,$25 — $27 USD,2026-11-27
+Greenhouse-dental365-8218473003,pay_period,hour,$25 — $27 USD,2026-11-27
 Greenhouse-dept-7626280,work_mode,hybrid,Hybrid working policy,2026-11-13
 Greenhouse-dept-8105170,work_mode,hybrid,"Amsterdam/Rotterdam, hybrid",2026-11-13
 Greenhouse-dept-8237104,pay_max,85000,"$66,300 — $85,000 USD",2026-11-27
@@ -26620,6 +26794,7 @@ Greenhouse-dlhcorporation-5303238007,pay_max,37,Basic Compensation: $28.84 - $37
 Greenhouse-dlhcorporation-5303238007,pay_min,28,Basic Compensation: $28.84 - $37.50 per hour,2026-11-20
 Greenhouse-dlhcorporation-5303238007,pay_period,hour,Basic Compensation: $28.84 - $37.50 per hour,2026-11-20
 Greenhouse-dlhcorporation-5307976007,work_mode,hybrid,"This is a hybrid work environment based out of Atlanta, GA.",2026-11-25
+Greenhouse-dlhcorporation-5307989007,work_mode,hybrid,"This is a hybrid work environment based out of Atlanta, GA.",2026-11-27
 Greenhouse-dlhcorporation-5308463007,pay_max,40,Basic Compensation: $28.84 - $40.84 per hour,2026-11-24
 Greenhouse-dlhcorporation-5308463007,pay_min,28,Basic Compensation: $28.84 - $40.84 per hour,2026-11-24
 Greenhouse-dlhcorporation-5308463007,pay_period,hour,Basic Compensation: $28.84 - $40.84 per hour,2026-11-24
@@ -28398,6 +28573,8 @@ Greenhouse-feverup-5040088101,work_mode,hybrid,#LI-Hybrid,2026-11-17
 Greenhouse-feverup-5043703101,work_mode,hybrid,Hybrid work format,2026-11-25
 Greenhouse-feverup-5044292101,work_mode,hybrid,Hybrid work setup: home office friendly with a central Buenos Aires office location.,2026-11-23
 Greenhouse-feverup-5044298101,work_mode,hybrid,Hybrid work setup: home office friendly with a central Buenos Aires office location.,2026-11-23
+Greenhouse-feverup-5053951101,work_mode,hybrid,#LI-hybrid #LI-fulltime,2026-11-27
+Greenhouse-feverup-5053952101,work_mode,hybrid,#LI-hybrid #LI-fulltime,2026-11-27
 Greenhouse-fgsglobal-5281319007,pay_max,21,$21 — $21 USD,2026-11-27
 Greenhouse-fgsglobal-5281319007,pay_min,21,$21 — $21 USD,2026-11-27
 Greenhouse-fgsglobal-5281319007,pay_period,hour,$21 — $21 USD,2026-11-27
@@ -30389,6 +30566,10 @@ Greenhouse-greenthumbindustries-7978177,pay_min,18,$18.50 — $18.50 USD,2026-11
 Greenhouse-greenthumbindustries-7978177,pay_period,hour,$18.50 — $18.50 USD,2026-11-17
 Greenhouse-greenthumbindustries-7978177,work_mode,hybrid,"Here at GTI, we are looking for true team players who are the perfect hybrid between precision and energy.",2026-11-13
 Greenhouse-greenthumbindustries-7997745,work_mode,hybrid,"Here at GTI, we are looking for true team players who are the perfect hybrid between precision and energy.",2026-11-21
+Greenhouse-greenthumbindustries-8069482,pay_max,19,$18.50 — $19 USD,2026-11-27
+Greenhouse-greenthumbindustries-8069482,pay_min,18,$18.50 — $19 USD,2026-11-27
+Greenhouse-greenthumbindustries-8069482,pay_period,hour,$18.50 — $19 USD,2026-11-27
+Greenhouse-greenthumbindustries-8069482,work_mode,hybrid,"Here at GTI, we are looking for true team players who are the perfect hybrid between precision and energy.",2026-11-27
 Greenhouse-greenthumbindustries-8084184,pay_max,85000,"$60,000 — $85,000 USD",2026-11-16
 Greenhouse-greenthumbindustries-8084184,pay_min,60000,"$60,000 — $85,000 USD",2026-11-16
 Greenhouse-greenthumbindustries-8084184,pay_period,year,"$60,000 — $85,000 USD",2026-11-16
@@ -32603,6 +32784,7 @@ Greenhouse-invisibletech-4643870101,pay_max,199000,"The annual salary range for 
 Greenhouse-invisibletech-4643870101,pay_min,122000,"The annual salary range for this position, depending on level, is: $122,000 - $199,000 USD",2026-11-24
 Greenhouse-invisibletech-4643870101,pay_period,year,"The annual salary range for this position, depending on level, is: $122,000 - $199,000 USD",2026-11-24
 Greenhouse-invisibletech-4643870101,work_mode,hybrid,This is a hybrid role: equal parts data scientist and technical consultant.,2026-11-12
+Greenhouse-ionos2-5052682101,work_mode,hybrid,Hybrid work option;,2026-11-27
 Greenhouse-ionq-6191866004,pay_max,153600,"$102,400 — $153,600 USD",2026-11-27
 Greenhouse-ionq-6191866004,pay_min,102400,"$102,400 — $153,600 USD",2026-11-27
 Greenhouse-ionq-6191866004,pay_period,year,"$102,400 — $153,600 USD",2026-11-27
@@ -34737,6 +34919,10 @@ Greenhouse-lincolninternational-8405758,gpa_min,3.5,REQUIRED: Minimum GPA of 3.5
 Greenhouse-lincolninternational-8405758,pay_max,130000,"The salary range for this role is $120,000-$130,000 on an annual basis.",2026-11-27
 Greenhouse-lincolninternational-8405758,pay_min,120000,"The salary range for this role is $120,000-$130,000 on an annual basis.",2026-11-27
 Greenhouse-lincolninternational-8405758,pay_period,year,"The salary range for this role is $120,000-$130,000 on an annual basis.",2026-11-27
+Greenhouse-lincolninternational-8417980,pay_max,130000,"The salary for this role is $110,000 to $130,000.",2026-11-27
+Greenhouse-lincolninternational-8417980,pay_min,110000,"The salary for this role is $110,000 to $130,000.",2026-11-27
+Greenhouse-lincolninternational-8417980,pay_period,year,"The salary for this role is $110,000 to $130,000.",2026-11-27
+Greenhouse-lincolninternational-8417980,work_mode,hybrid,Lincoln International follows a hybrid work structure with an emphasis on in office collaboration.,2026-11-27
 Greenhouse-linqia-8884555002,office_days,3,Currently located in the San Francisco Bay Area & able to come into our office 3 days a week.,2026-11-17
 Greenhouse-linqia-8959167002,office_days,3,Currently located in the San Francisco Bay Area & able to come into our office 3 days a week.,2026-11-24
 Greenhouse-liontree-5250586007,converts_full_time,yes,"Upon completion of the program, Summer Analysts have the opportunity to receive full-time Analyst offers for a post-graduation start date.",2026-11-12
@@ -34862,6 +35048,7 @@ Greenhouse-loenbro-4513504009,work_mode,onsite,"Location: Douglas, GA / On-site"
 Greenhouse-loenbro-4513781009,pay_max,80000,"$60,000 — $80,000 USD",2026-11-27
 Greenhouse-loenbro-4513781009,pay_min,60000,"$60,000 — $80,000 USD",2026-11-27
 Greenhouse-loenbro-4513781009,pay_period,year,"$60,000 — $80,000 USD",2026-11-27
+Greenhouse-loenbro-4514686009,work_mode,onsite,"Location: Dallas, TX / On-site",2026-11-27
 Greenhouse-loenbro-4515378009,work_mode,onsite,"Location: Atlanta, GA / On-site",2026-11-21
 Greenhouse-loenbro-4515433009,work_mode,onsite,"Location: Nashville, TN / On-site",2026-11-21
 Greenhouse-loenbro-4517681009,work_mode,onsite,"Location: Huntsville, AL / On-site",2026-11-22
@@ -35457,6 +35644,9 @@ Greenhouse-luxinfusion-4514693009,pay_period,hour,$45 — $60 USD,2026-11-27
 Greenhouse-luxinfusion-4514696009,pay_max,60,$45 — $60 USD,2026-11-27
 Greenhouse-luxinfusion-4514696009,pay_min,45,$45 — $60 USD,2026-11-27
 Greenhouse-luxinfusion-4514696009,pay_period,hour,$45 — $60 USD,2026-11-27
+Greenhouse-luxinfusion-4514712009,pay_max,60,$45 — $60 USD,2026-11-27
+Greenhouse-luxinfusion-4514712009,pay_min,45,$45 — $60 USD,2026-11-27
+Greenhouse-luxinfusion-4514712009,pay_period,hour,$45 — $60 USD,2026-11-27
 Greenhouse-luxinfusion-4514751009,pay_max,55,$40 — $55 USD,2026-11-27
 Greenhouse-luxinfusion-4514751009,pay_min,40,$40 — $55 USD,2026-11-27
 Greenhouse-luxinfusion-4514751009,pay_period,hour,$40 — $55 USD,2026-11-27
@@ -35469,6 +35659,9 @@ Greenhouse-luxinfusion-4520773009,pay_period,hour,$30 — $45 USD,2026-11-27
 Greenhouse-luxinfusion-4523804009,pay_max,60,$45 — $60 USD,2026-11-27
 Greenhouse-luxinfusion-4523804009,pay_min,45,$45 — $60 USD,2026-11-27
 Greenhouse-luxinfusion-4523804009,pay_period,hour,$45 — $60 USD,2026-11-27
+Greenhouse-luxinfusion-4525365009,pay_max,65,$55 — $65 USD,2026-11-27
+Greenhouse-luxinfusion-4525365009,pay_min,55,$55 — $65 USD,2026-11-27
+Greenhouse-luxinfusion-4525365009,pay_period,hour,$55 — $65 USD,2026-11-27
 Greenhouse-lyft-8639200002,pay_max,176000,"The expected base pay range for this position in the San Francisco area is $140,800 - $176,000, not inclusive of potential equity offering, bonus or benefits.",2026-11-16
 Greenhouse-lyft-8639200002,pay_min,140800,"The expected base pay range for this position in the San Francisco area is $140,800 - $176,000, not inclusive of potential equity offering, bonus or benefits.",2026-11-16
 Greenhouse-lyft-8639200002,pay_period,year,"The expected base pay range for this position in the San Francisco area is $140,800 - $176,000, not inclusive of potential equity offering, bonus or benefits.",2026-11-16
@@ -38852,6 +39045,20 @@ Greenhouse-ohalogenetics-4754390005,pay_max,115000,"The anticipated pay range fo
 Greenhouse-ohalogenetics-4754390005,pay_min,90000,"The anticipated pay range for this role is $90,000 - $115,000 per year for our Watsonville, CA location.",2026-11-27
 Greenhouse-ohalogenetics-4754390005,pay_period,year,"The anticipated pay range for this role is $90,000 - $115,000 per year for our Watsonville, CA location.",2026-11-27
 Greenhouse-ohalogenetics-4754390005,sponsorship,yes,No visa sponsorship is available for this position at this time.,2026-11-16
+Greenhouse-ohalogenetics-4757741005,pay_max,115000,"The anticipated base pay range for this role is $90,000 - $115,000 per year for our Watsonville, CA location .",2026-11-27
+Greenhouse-ohalogenetics-4757741005,pay_min,90000,"The anticipated base pay range for this role is $90,000 - $115,000 per year for our Watsonville, CA location .",2026-11-27
+Greenhouse-ohalogenetics-4757741005,pay_period,year,"The anticipated base pay range for this role is $90,000 - $115,000 per year for our Watsonville, CA location .",2026-11-27
+Greenhouse-ohalogenetics-4757741005,sponsorship,yes,No visa sponsorship is available for this position at this time.,2026-11-27
+Greenhouse-ohalogenetics-4757741005,work_mode,hybrid,Ohalo is seeking a Seed Production Research (SPR) Scientist focused on Parent Line Characterization to build a detailed understanding of how our hybrid parent lines behave in seed production.,2026-11-27
+Greenhouse-ohalogenetics-4758947005,pay_max,115000,"The anticipated base pay range for this role is $90,000 - $115,000 per year for our Watsonville, CA location .",2026-11-27
+Greenhouse-ohalogenetics-4758947005,pay_min,90000,"The anticipated base pay range for this role is $90,000 - $115,000 per year for our Watsonville, CA location .",2026-11-27
+Greenhouse-ohalogenetics-4758947005,pay_period,year,"The anticipated base pay range for this role is $90,000 - $115,000 per year for our Watsonville, CA location .",2026-11-27
+Greenhouse-ohalogenetics-4758947005,sponsorship,yes,No visa sponsorship is available for this position at this time.,2026-11-27
+Greenhouse-ohalogenetics-4758949005,pay_max,115000,"The anticipated base pay range for this role is $90,000 - $115,000 per year for our Watsonville, CA location .",2026-11-27
+Greenhouse-ohalogenetics-4758949005,pay_min,90000,"The anticipated base pay range for this role is $90,000 - $115,000 per year for our Watsonville, CA location .",2026-11-27
+Greenhouse-ohalogenetics-4758949005,pay_period,year,"The anticipated base pay range for this role is $90,000 - $115,000 per year for our Watsonville, CA location .",2026-11-27
+Greenhouse-ohalogenetics-4758949005,sponsorship,yes,No visa sponsorship is available for this position at this time.,2026-11-27
+Greenhouse-ohalogenetics-4758949005,work_mode,hybrid,"In this role, you will lead research on pollen handling and controlled pollination, and you will write the production instructions that tell our Seed Production team and partners how to produce each hybrid.",2026-11-27
 Greenhouse-oklo-4018702004,pay_max,200000,"About Oklo compensation: $110,000-$200,000",2026-11-27
 Greenhouse-oklo-4018702004,pay_min,110000,"About Oklo compensation: $110,000-$200,000",2026-11-27
 Greenhouse-oklo-4018702004,pay_period,year,"About Oklo compensation: $110,000-$200,000",2026-11-27
@@ -39423,6 +39630,9 @@ Greenhouse-oportun-4758111005,pay_period,hour,The base hourly rate for this full
 Greenhouse-oportun-4758473005,pay_max,28,The base hourly rate for this full-time position is $24.00- $28.00.,2026-11-27
 Greenhouse-oportun-4758473005,pay_min,24,The base hourly rate for this full-time position is $24.00- $28.00.,2026-11-27
 Greenhouse-oportun-4758473005,pay_period,hour,The base hourly rate for this full-time position is $24.00- $28.00.,2026-11-27
+Greenhouse-oportun-4758942005,pay_max,28,The base hourly rate for this full-time position is $24.00- $28.00.,2026-11-27
+Greenhouse-oportun-4758942005,pay_min,24,The base hourly rate for this full-time position is $24.00- $28.00.,2026-11-27
+Greenhouse-oportun-4758942005,pay_period,hour,The base hourly rate for this full-time position is $24.00- $28.00.,2026-11-27
 Greenhouse-opswat-4757756005,work_mode,onsite,"Ability to work onsite in Potrero Hill, San Francisco.",2026-11-24
 Greenhouse-optimadermatologycareers-6270025004,work_mode,hybrid,Multi-site Dermatology Group Seeks Remote/Hybrid Medical Assistant,2026-11-24
 Greenhouse-optimalcare-5226777008,pay_max,116000,"$93,000 — $116,000 USD",2026-11-27
@@ -40051,6 +40261,7 @@ Greenhouse-panthalassa-6207955004,work_mode,onsite,This is an on-site position.,
 Greenhouse-panthalassa-6271477004,pay_max,160000,"Cash compensation of $120,000 - $160,000.",2026-11-27
 Greenhouse-panthalassa-6271477004,pay_min,120000,"Cash compensation of $120,000 - $160,000.",2026-11-27
 Greenhouse-panthalassa-6271477004,pay_period,year,"Cash compensation of $120,000 - $160,000.",2026-11-27
+Greenhouse-panthalassa-6271477004,work_mode,onsite,This is an on-site position.,2026-11-27
 Greenhouse-paperlessparts-4753245005,pay_max,82000,"Salary range: $65,000 - $82,000, inclusive of commission based compensation",2026-11-27
 Greenhouse-paperlessparts-4753245005,pay_min,65000,"Salary range: $65,000 - $82,000, inclusive of commission based compensation",2026-11-27
 Greenhouse-paperlessparts-4753245005,pay_period,year,"Salary range: $65,000 - $82,000, inclusive of commission based compensation",2026-11-27
@@ -41065,6 +41276,10 @@ Greenhouse-point72-8945315002,pay_max,300000,"The annual base salary range for t
 Greenhouse-point72-8945315002,pay_min,180000,"The annual base salary range for this role is $180,000-$300,000 (USD) , which does not include discretionary bonus compensation or our comprehensive benefits package.",2026-11-27
 Greenhouse-point72-8945315002,pay_period,year,"The annual base salary range for this role is $180,000-$300,000 (USD) , which does not include discretionary bonus compensation or our comprehensive benefits package.",2026-11-27
 Greenhouse-point72-8950368002,work_mode,hybrid,"This is a hybrid role, combining support engineering and quantitative development with traditional production support.",2026-11-19
+Greenhouse-pointdigitalfinance-8962833002,pay_max,97650,"Tier 1 | San Francisco Bay Area, New York, and Seattle | $88,350 - $97,650",2026-11-27
+Greenhouse-pointdigitalfinance-8962833002,pay_min,88350,"Tier 1 | San Francisco Bay Area, New York, and Seattle | $88,350 - $97,650",2026-11-27
+Greenhouse-pointdigitalfinance-8962833002,pay_period,year,"Tier 1 | San Francisco Bay Area, New York, and Seattle | $88,350 - $97,650",2026-11-27
+Greenhouse-pointdigitalfinance-8962833002,work_mode,remote,"✨ Remote First Culture, Genuine Connection: Work from anywhere in the U.",2026-11-27
 Greenhouse-pokemoncareers-7828571003,pay_max,102300,"Base Salary Range: For this role, new hires generally start between $86,200 - $102,300 per year.",2026-11-17
 Greenhouse-pokemoncareers-7828571003,pay_min,86200,"Base Salary Range: For this role, new hires generally start between $86,200 - $102,300 per year.",2026-11-17
 Greenhouse-pokemoncareers-7828571003,pay_period,year,"Base Salary Range: For this role, new hires generally start between $86,200 - $102,300 per year.",2026-11-17
@@ -41389,6 +41604,7 @@ Greenhouse-pulse-7597577003,work_mode,remote,"This role is fully remote , offeri
 Greenhouse-pulse-8014284003,work_mode,remote,Location: Fully Remote,2026-11-17
 Greenhouse-pumpcareers-5457861008,office_days,5,We are 5 days a week in office.,2026-11-17
 Greenhouse-pumpcareers-5457861008,work_mode,onsite,We are 5 days a week in office.,2026-11-17
+Greenhouse-pumpcareers-5457891008,work_mode,onsite,Mid-Market Account Executive (Onsite SF),2026-11-27
 Greenhouse-purestorage-8153343,pay_max,170500,"$125,100 — $170,500 USD",2026-11-16
 Greenhouse-purestorage-8153343,pay_min,125100,"$125,100 — $170,500 USD",2026-11-16
 Greenhouse-purestorage-8153343,pay_period,year,"$125,100 — $170,500 USD",2026-11-16
@@ -41472,6 +41688,7 @@ Greenhouse-quantifind-8375448,pay_max,125000,"The base salary range for this ful
 Greenhouse-quantifind-8375448,pay_min,95000,"The base salary range for this full-time position is $95,000-125,000.",2026-11-19
 Greenhouse-quantifind-8375448,pay_period,year,"The base salary range for this full-time position is $95,000-125,000.",2026-11-19
 Greenhouse-quantifind-8375448,work_mode,hybrid,"Quantifind operates an informal hybrid schedule around hubs in Palo Alto, California, Washington D.",2026-11-16
+Greenhouse-quantiq-4280673009,work_mode,onsite,"As a Hardware Developer-New Graduate, you will work in our Chicago office, both independently and collaboratively, to fuel the continuous advancement of our production trading environment.",2026-11-27
 Greenhouse-quantiq-4287936009,class_year,2028,"Expected graduation date between December 2027 and June 2028, with junior standing or higher",2026-11-15
 Greenhouse-quantumspacellc-4193147009,pay_max,220000,"Base Salary: $110,000 to $220,000",2026-11-27
 Greenhouse-quantumspacellc-4193147009,pay_min,110000,"Base Salary: $110,000 to $220,000",2026-11-27
@@ -41516,9 +41733,18 @@ Greenhouse-queracomputinginc-5274706008,pay_max,185000,"The approximate base sal
 Greenhouse-queracomputinginc-5274706008,pay_min,135000,"The approximate base salary range for this position is $135,000-$185,000.",2026-11-27
 Greenhouse-queracomputinginc-5274706008,pay_period,year,"The approximate base salary range for this position is $135,000-$185,000.",2026-11-27
 Greenhouse-queracomputinginc-5274706008,work_mode,onsite,This role is fully on-site and requires a blend of deep scientific knowledge with practical experimental skills.,2026-11-16
+Greenhouse-queracomputinginc-5435899008,work_mode,onsite,On-site internship.,2026-11-27
+Greenhouse-queracomputinginc-5435901008,work_mode,onsite,On-site internship.,2026-11-27
+Greenhouse-queracomputinginc-5435902008,work_mode,onsite,On-site internship.,2026-11-27
+Greenhouse-queracomputinginc-5455950008,work_mode,onsite,This is an on-site Co-Op/Internship.,2026-11-27
 Greenhouse-queracomputinginc-5457113008,pay_max,90000,"Salary Range: $75,000 - $90,000.",2026-11-27
 Greenhouse-queracomputinginc-5457113008,pay_min,75000,"Salary Range: $75,000 - $90,000.",2026-11-27
 Greenhouse-queracomputinginc-5457113008,pay_period,year,"Salary Range: $75,000 - $90,000.",2026-11-27
+Greenhouse-queracomputinginc-5459551008,pay_max,130000,"Salary Range: 115,000 - 130,000.",2026-11-27
+Greenhouse-queracomputinginc-5459551008,pay_min,115000,"Salary Range: 115,000 - 130,000.",2026-11-27
+Greenhouse-queracomputinginc-5460294008,pay_max,60,Compensation for this role will be between $50/$60 per hour.,2026-11-27
+Greenhouse-queracomputinginc-5460294008,pay_min,50,Compensation for this role will be between $50/$60 per hour.,2026-11-27
+Greenhouse-queracomputinginc-5460294008,pay_period,hour,Compensation for this role will be between $50/$60 per hour.,2026-11-27
 Greenhouse-queracomputinginc-5493521008,pay_max,45,The hourly rate for this co-op is $35-$45.,2026-11-27
 Greenhouse-queracomputinginc-5493521008,pay_min,35,The hourly rate for this co-op is $35-$45.,2026-11-27
 Greenhouse-queracomputinginc-5493521008,pay_period,hour,The hourly rate for this co-op is $35-$45.,2026-11-27
@@ -41526,6 +41752,8 @@ Greenhouse-queracomputinginc-5493766008,pay_max,160000,"The salary range for thi
 Greenhouse-queracomputinginc-5493766008,pay_min,125000,"The salary range for this position is $125,000-$160,000 annually.",2026-11-27
 Greenhouse-queracomputinginc-5493766008,pay_period,year,"The salary range for this position is $125,000-$160,000 annually.",2026-11-27
 Greenhouse-queracomputinginc-5493766008,work_mode,onsite,"This position is based onsite in Boston, MA .",2026-11-25
+Greenhouse-queracomputinginc-5495029008,work_mode,onsite,On-site internship.,2026-11-27
+Greenhouse-queracomputinginc-5495037008,work_mode,onsite,On-site internship.,2026-11-27
 Greenhouse-quince-5279352008,pay_max,61057,"Pay Range: $59,726 - $61,057",2026-11-27
 Greenhouse-quince-5279352008,pay_min,59726,"Pay Range: $59,726 - $61,057",2026-11-27
 Greenhouse-quince-5279352008,pay_period,year,"Pay Range: $59,726 - $61,057",2026-11-27
@@ -41599,6 +41827,11 @@ Greenhouse-rackner-4019620005,work_mode,remote,Location: Remote,2026-11-20
 Greenhouse-rackner-4721970005,pay_max,75000,"Compensation: $65,000–$75,000 base salary, based on job-related experience, plus commission",2026-11-27
 Greenhouse-rackner-4721970005,pay_min,65000,"Compensation: $65,000–$75,000 base salary, based on job-related experience, plus commission",2026-11-27
 Greenhouse-rackner-4721970005,pay_period,year,"Compensation: $65,000–$75,000 base salary, based on job-related experience, plus commission",2026-11-27
+Greenhouse-rackner-4752627005,work_mode,remote,"This is a full-time, remote position based in the United States.",2026-11-27
+Greenhouse-rackner-4752631005,work_mode,remote,This is a remote position based in the United States.,2026-11-27
+Greenhouse-rackner-4752680005,work_mode,remote,"This is a remote position based in the United States, with travel to designated equipment-staging locations and exercises as operationally required.",2026-11-27
+Greenhouse-rackner-4752908005,work_mode,remote,This is a remote position based in the United States.,2026-11-27
+Greenhouse-rackner-4752937005,work_mode,remote,This is a remote position based in the United States.,2026-11-27
 Greenhouse-rackner-4758246005,work_mode,remote,Location: Remote — United States,2026-11-25
 Greenhouse-rackner-4758254005,work_mode,remote,Location: Remote — United States,2026-11-25
 Greenhouse-raft-6239800004,pay_max,24,"Compensation : $20 - $24 per hour, based on experience and qualifications.",2026-11-27
@@ -41620,6 +41853,7 @@ Greenhouse-raft-6266181004,work_mode,hybrid,"Remote, hybrid, and flexible work o
 Greenhouse-raisin-4989828101,pay_max,100000,"$80,000 — $100,000 USD",2026-11-22
 Greenhouse-raisin-4989828101,pay_min,80000,"$80,000 — $100,000 USD",2026-11-22
 Greenhouse-raisin-4989828101,pay_period,year,"$80,000 — $100,000 USD",2026-11-22
+Greenhouse-raptortechnologies-5466291008,office_days,3,"This is a hybrid position that will work onsite 3x/week in our Houston, TX office.",2026-11-27
 Greenhouse-raptortechnologies-5466291008,work_mode,remote,Remote-first philosophy,2026-11-15
 Greenhouse-raptortechnologies-5479243008,work_mode,remote,Location: Philippines (Remote),2026-11-21
 Greenhouse-raptortechnologies-5491419008,work_mode,remote,Remote-first philosophy,2026-11-21
@@ -41637,6 +41871,11 @@ Greenhouse-reachdesk-5048757101,pay_max,82000,"$72,000 — $82,000 USD",2026-11-
 Greenhouse-reachdesk-5048757101,pay_min,72000,"$72,000 — $82,000 USD",2026-11-27
 Greenhouse-reachdesk-5048757101,pay_period,year,"$72,000 — $82,000 USD",2026-11-27
 Greenhouse-reachdesk-5048757101,work_mode,hybrid,Hybrid work schedule – 2 days per week (Mondays and Thursdays) in our Manhattan office.,2026-11-25
+Greenhouse-reachdesk-5052801101,work_mode,hybrid,Hybrid work schedule — 2 days per week in our London office.,2026-11-27
+Greenhouse-reachdesk-5052815101,pay_max,82000,"$72,000 — $82,000 USD",2026-11-27
+Greenhouse-reachdesk-5052815101,pay_min,72000,"$72,000 — $82,000 USD",2026-11-27
+Greenhouse-reachdesk-5052815101,pay_period,year,"$72,000 — $82,000 USD",2026-11-27
+Greenhouse-reachdesk-5052815101,work_mode,hybrid,Hybrid work schedule – 2 days per week (Mondays and Thursdays) in our Manhattan office.,2026-11-27
 Greenhouse-realchemistry-5448842008,pay_max,110000,"Pay Range: $90,000 - $110,000",2026-11-27
 Greenhouse-realchemistry-5448842008,pay_min,90000,"Pay Range: $90,000 - $110,000",2026-11-27
 Greenhouse-realchemistry-5448842008,pay_period,year,"Pay Range: $90,000 - $110,000",2026-11-27
@@ -41654,6 +41893,7 @@ Greenhouse-realchemistry-5489519008,pay_max,63000,"Pay Range: $50,000-$63,000 + 
 Greenhouse-realchemistry-5489519008,pay_min,50000,"Pay Range: $50,000-$63,000 + overtime",2026-11-27
 Greenhouse-realchemistry-5489519008,pay_period,year,"Pay Range: $50,000-$63,000 + overtime",2026-11-27
 Greenhouse-realchemistry-5489519008,work_mode,hybrid,"Our Real Hybrid and Regional Teams (Real HART) approach is designed to foster collaboration, learning, innovation, and meaningful relationships while providing flexibility where appropriate.",2026-11-23
+Greenhouse-rebtel-8400341002,work_mode,onsite,This is an in-person position based out of our Miami office.,2026-11-27
 Greenhouse-rebuildmanufacturing-4607706005,pay_max,22,Level 1 (0-3 years of experience): $18-$22,2026-11-27
 Greenhouse-rebuildmanufacturing-4607706005,pay_min,18,Level 1 (0-3 years of experience): $18-$22,2026-11-27
 Greenhouse-rebuildmanufacturing-4607706005,pay_period,hour,Level 1 (0-3 years of experience): $18-$22,2026-11-27
@@ -41693,6 +41933,9 @@ Greenhouse-rebuildmanufacturing-4746478005,pay_period,hour,The hourly rate for t
 Greenhouse-rebuildmanufacturing-4747596005,pay_max,120000,"Compensation: The anticipated base salary range for this role is [$95,000 - $120,000].",2026-11-27
 Greenhouse-rebuildmanufacturing-4747596005,pay_min,95000,"Compensation: The anticipated base salary range for this role is [$95,000 - $120,000].",2026-11-27
 Greenhouse-rebuildmanufacturing-4747596005,pay_period,year,"Compensation: The anticipated base salary range for this role is [$95,000 - $120,000].",2026-11-27
+Greenhouse-rebuildmanufacturing-4748455005,pay_max,95000,"The base salary range for this position is $88,000.00 - $95,000.00 per year.",2026-11-27
+Greenhouse-rebuildmanufacturing-4748455005,pay_min,88000,"The base salary range for this position is $88,000.00 - $95,000.00 per year.",2026-11-27
+Greenhouse-rebuildmanufacturing-4748455005,pay_period,year,"The base salary range for this position is $88,000.00 - $95,000.00 per year.",2026-11-27
 Greenhouse-rebuildmanufacturing-4748466005,pay_max,31,Compensation: The hourly rate for this position is $25.00 - $31.00.,2026-11-27
 Greenhouse-rebuildmanufacturing-4748466005,pay_min,25,Compensation: The hourly rate for this position is $25.00 - $31.00.,2026-11-27
 Greenhouse-rebuildmanufacturing-4748466005,pay_period,hour,Compensation: The hourly rate for this position is $25.00 - $31.00.,2026-11-27
@@ -41702,6 +41945,7 @@ Greenhouse-rebuildmanufacturing-4748979005,pay_period,hour,The hourly rate for t
 Greenhouse-rebuildmanufacturing-4751681005,pay_max,145000,"The base salary range for this position is $97,000 – $145,000 per year.",2026-11-27
 Greenhouse-rebuildmanufacturing-4751681005,pay_min,97000,"The base salary range for this position is $97,000 – $145,000 per year.",2026-11-27
 Greenhouse-rebuildmanufacturing-4751681005,pay_period,year,"The base salary range for this position is $97,000 – $145,000 per year.",2026-11-27
+Greenhouse-rebuildmanufacturing-4753774005,work_mode,onsite,"This position is located full-time, onsite within our Re:Build Manufacturing facility in New Kensington, PA.",2026-11-27
 Greenhouse-rebuildmanufacturing-4753924005,pay_max,45,The hourly rate for this position is $25.00- $45.00.,2026-11-27
 Greenhouse-rebuildmanufacturing-4753924005,pay_min,25,The hourly rate for this position is $25.00- $45.00.,2026-11-27
 Greenhouse-rebuildmanufacturing-4753924005,pay_period,hour,The hourly rate for this position is $25.00- $45.00.,2026-11-27
@@ -41788,6 +42032,11 @@ Greenhouse-reddit-8414836,work_mode,hybrid,#LI-Hybrid,2026-11-24
 Greenhouse-redstoneresidential-4409681009,pay_max,25,COMPENSATION: $23.00 - $25.00 Per Hour,2026-11-27
 Greenhouse-redstoneresidential-4409681009,pay_min,23,COMPENSATION: $23.00 - $25.00 Per Hour,2026-11-27
 Greenhouse-redstoneresidential-4409681009,pay_period,hour,COMPENSATION: $23.00 - $25.00 Per Hour,2026-11-27
+Greenhouse-redstoneresidential-4457888009,pay_max,28,COMPENSATION: $28.00 Per Hour,2026-11-27
+Greenhouse-redstoneresidential-4457888009,pay_min,28,COMPENSATION: $28.00 Per Hour,2026-11-27
+Greenhouse-redstoneresidential-4457888009,pay_period,hour,COMPENSATION: $28.00 Per Hour,2026-11-27
+Greenhouse-redstoneresidential-4500415009,pay_min,18.0,COMPENSATION: $18.00 Per Hour + Commission,2026-11-27
+Greenhouse-redstoneresidential-4500415009,pay_period,hour,COMPENSATION: $18.00 Per Hour + Commission,2026-11-27
 Greenhouse-redstoneresidential-4506078009,pay_max,24,COMPENSATION: $18.00 - $24.00 Per Hour,2026-11-27
 Greenhouse-redstoneresidential-4506078009,pay_min,18,COMPENSATION: $18.00 - $24.00 Per Hour,2026-11-27
 Greenhouse-redstoneresidential-4506078009,pay_period,hour,COMPENSATION: $18.00 - $24.00 Per Hour,2026-11-27
@@ -42186,9 +42435,12 @@ Greenhouse-remason-4284941009,work_mode,hybrid,Alternative/Hybrid Work Schedules
 Greenhouse-remason-4285367009,work_mode,hybrid,Alternative/Hybrid Work Schedules,2026-11-15
 Greenhouse-remason-4310553009,office_days,3,This is a hybrid role requiring three days per week in the office and two days working from home .,2026-11-17
 Greenhouse-remason-4310553009,work_mode,hybrid,This is a hybrid role requiring three days per week in the office and two days working from home .,2026-11-17
+Greenhouse-remason-4335744009,work_mode,onsite,Work 100% onsite at customer facilities,2026-11-27
 Greenhouse-remason-4357149009,work_mode,hybrid,Alternative/Hybrid Work Schedules,2026-11-17
 Greenhouse-remason-4362138009,work_mode,hybrid,Alternative/Hybrid Work Schedules,2026-11-17
 Greenhouse-remason-4362196009,work_mode,hybrid,Alternative/Hybrid Work Schedules,2026-11-17
+Greenhouse-remason-4362204009,pay_min,22,Entry Level starting pay at $22 hourly,2026-11-27
+Greenhouse-remason-4362204009,pay_period,hour,Entry Level starting pay at $22 hourly,2026-11-27
 Greenhouse-remason-4362204009,work_mode,hybrid,Alternative/Hybrid Work Schedules,2026-11-17
 Greenhouse-remason-4390458009,work_mode,hybrid,Alternative/Hybrid Work Schedules,2026-11-15
 Greenhouse-remason-4390538009,work_mode,hybrid,Alternative/Hybrid Work Schedules,2026-11-15
@@ -42238,6 +42490,7 @@ Greenhouse-reolink-4519877009,converts_full_time,yes,Opportunity for Full-Time C
 Greenhouse-res-4942317008,pay_max,37,$33 — $37 USD,2026-11-27
 Greenhouse-res-4942317008,pay_min,33,$33 — $37 USD,2026-11-27
 Greenhouse-res-4942317008,pay_period,hour,$33 — $37 USD,2026-11-27
+Greenhouse-res-5436300008,office_days,3,This role will require you to be in the office at least three (3) days a week unless you are in the field on a project.,2026-11-27
 Greenhouse-resonate-5176965007,pay_max,60000,"The base salary range for this role is $55,000-$60,000 , with on-target earnings (OTE) of $77,000-$82,000, which combines base salary and commission at 100% of target.",2026-11-27
 Greenhouse-resonate-5176965007,pay_min,55000,"The base salary range for this role is $55,000-$60,000 , with on-target earnings (OTE) of $77,000-$82,000, which combines base salary and commission at 100% of target.",2026-11-27
 Greenhouse-resonate-5176965007,pay_period,year,"The base salary range for this role is $55,000-$60,000 , with on-target earnings (OTE) of $77,000-$82,000, which combines base salary and commission at 100% of target.",2026-11-27
@@ -42308,6 +42561,7 @@ Greenhouse-rfsmart-5464974008,sponsorship,no,Employer does not sponsor applicant
 Greenhouse-rfsmart-5468601008,sponsorship,no,Employer does not sponsor applicants for employment visa status (e.,2026-11-27
 Greenhouse-rfsmart-5468601008,work_mode,hybrid,"Jacksonville, FL (Hybrid)",2026-11-17
 Greenhouse-rfsmart-5477523008,sponsorship,no,Employer does not sponsor applicants for employment visa status (e.,2026-11-27
+Greenhouse-rfsmart-5477523008,work_mode,remote,Location: Pacific or Mountain Time Zone (Remote),2026-11-27
 Greenhouse-rfsmart-5492209008,sponsorship,no,Employer does not sponsor applicants for employment visa status (e.,2026-11-24
 Greenhouse-rfsmart-5492209008,work_mode,hybrid,"Build connection across a hybrid team by organizing team lunches, managing attendee lists, and hosting virtual meetings on Zoom.",2026-11-24
 Greenhouse-rhombuspower-8209761003,pay_max,180000,"The estimated base salary range for this position is $110,000 to $180,000/year",2026-11-27
@@ -42316,18 +42570,22 @@ Greenhouse-rhombuspower-8209761003,pay_period,year,"The estimated base salary ra
 Greenhouse-ribolifamilywines-5109154007,pay_max,19,$19 — $19 USD,2026-11-27
 Greenhouse-ribolifamilywines-5109154007,pay_min,19,$19 — $19 USD,2026-11-27
 Greenhouse-ribolifamilywines-5109154007,pay_period,hour,$19 — $19 USD,2026-11-27
+Greenhouse-ribolifamilywines-5109154007,work_mode,onsite,#LI-ONSITE,2026-11-27
 Greenhouse-ribolifamilywines-5205837007,pay_max,29,$26 — $29 USD,2026-11-27
 Greenhouse-ribolifamilywines-5205837007,pay_min,26,$26 — $29 USD,2026-11-27
 Greenhouse-ribolifamilywines-5205837007,pay_period,hour,$26 — $29 USD,2026-11-27
+Greenhouse-ribolifamilywines-5205837007,work_mode,onsite,#LI-ONSITE,2026-11-27
 Greenhouse-ribolifamilywines-5221732007,pay_max,26,$24 — $26 USD,2026-11-27
 Greenhouse-ribolifamilywines-5221732007,pay_min,24,$24 — $26 USD,2026-11-27
 Greenhouse-ribolifamilywines-5221732007,pay_period,hour,$24 — $26 USD,2026-11-27
+Greenhouse-ribolifamilywines-5221732007,work_mode,onsite,This is a part-time position onsite in Los Angeles.,2026-11-27
 Greenhouse-ribolifamilywines-5250533007,pay_max,28,$22 — $28 USD,2026-11-27
 Greenhouse-ribolifamilywines-5250533007,pay_min,22,$22 — $28 USD,2026-11-27
 Greenhouse-ribolifamilywines-5250533007,pay_period,hour,$22 — $28 USD,2026-11-27
 Greenhouse-ribolifamilywines-5253698007,pay_max,26,$20 — $26 USD,2026-11-27
 Greenhouse-ribolifamilywines-5253698007,pay_min,20,$20 — $26 USD,2026-11-27
 Greenhouse-ribolifamilywines-5253698007,pay_period,hour,$20 — $26 USD,2026-11-27
+Greenhouse-ribolifamilywines-5253698007,work_mode,onsite,#LI-ONSITE,2026-11-27
 Greenhouse-ribolifamilywines-5279775007,pay_max,25,$23 — $25 USD,2026-11-18
 Greenhouse-ribolifamilywines-5279775007,pay_min,23,$23 — $25 USD,2026-11-18
 Greenhouse-ribolifamilywines-5279775007,pay_period,hour,$23 — $25 USD,2026-11-18
@@ -42418,6 +42676,7 @@ Greenhouse-ripple-8328949,pay_period,year,"$116,000 — $135,000 USD",2026-11-18
 Greenhouse-ripple-8349630,pay_max,110000,"$92,000 — $110,000 USD",2026-11-27
 Greenhouse-ripple-8349630,pay_min,92000,"$92,000 — $110,000 USD",2026-11-27
 Greenhouse-ripple-8349630,pay_period,year,"$92,000 — $110,000 USD",2026-11-27
+Greenhouse-rise8-4723566007,work_mode,remote,Location : Remote,2026-11-27
 Greenhouse-riseamg-5247728007,pay_max,65000,"Pay Range: $50,000 - $65,000",2026-11-27
 Greenhouse-riseamg-5247728007,pay_min,50000,"Pay Range: $50,000 - $65,000",2026-11-27
 Greenhouse-riseamg-5247728007,pay_period,year,"Pay Range: $50,000 - $65,000",2026-11-27
@@ -42940,6 +43199,9 @@ Greenhouse-ruelala-8214093,pay_period,hour,Approved Salary Range: $40-$65/hr,202
 Greenhouse-ruelala-8214093,sponsorship,no,This position is not eligible for visa sponsorship now or in the future .,2026-11-17
 Greenhouse-ruelala-8353708,sponsorship,no,This position is not eligible for visa sponsorship now or in the future .,2026-11-17
 Greenhouse-ruelala-8353708,work_mode,hybrid,Location: New York or Boston; Hybrid (2 days in the office required),2026-11-17
+Greenhouse-ruggedrobotics-4724214005,work_mode,onsite,"Location: Onsite in Houston, TX",2026-11-27
+Greenhouse-ruggedrobotics-4730900005,work_mode,onsite,"Location: Onsite in Houston, TX",2026-11-27
+Greenhouse-ruggedrobotics-4730908005,work_mode,onsite,"Location: Onsite in Houston, TX",2026-11-27
 Greenhouse-runwise-4713278006,pay_max,30,Salary ( Hourly Rate): $25-$30 (Based on experience),2026-11-27
 Greenhouse-runwise-4713278006,pay_min,25,Salary ( Hourly Rate): $25-$30 (Based on experience),2026-11-27
 Greenhouse-runwise-4713278006,pay_period,hour,Salary ( Hourly Rate): $25-$30 (Based on experience),2026-11-27
@@ -43066,6 +43328,7 @@ Greenhouse-sagehomeloanscorporation-8223283,pay_period,hour,Total Cash Compensat
 Greenhouse-sagehomeloanscorporation-8223283,sponsorship,no,"This role is not open to visa sponsorship or transfer of visa sponsorship, including H-1B, F-1, OPT, STEM-OPT, or TN status, and is not available on a corp-to-corp basis.",2026-11-27
 Greenhouse-sagesure-4719384006,work_mode,hybrid,"Conduct ad hoc analysis on topics such as office usage, hybrid/remote work patterns, and collaboration effectiveness.",2026-11-15
 Greenhouse-sagesure-4719400006,class_year,2028,A graduation date in May 2028.,2026-11-15
+Greenhouse-sagesure-4719400006,gpa_min,3.0,GPA of 3.0 or higher.,2026-11-27
 Greenhouse-sagesure-4719406006,class_year,2028,"An undergraduate education pursuing a degree in business, insurance, risk management, operations, analytics, or a related field, with an anticipated graduation date in 2028",2026-11-15
 Greenhouse-sagesure-4719408006,class_year,2028,"An undergraduate education pursuing a degree in business, insurance, risk management, operations, analytics, or a related field, with an anticipated graduation date in 2028",2026-11-15
 Greenhouse-sagesure-4719517006,class_year,2027,An anticipated graduation date in 2027 or 2028.,2026-11-15
@@ -43412,6 +43675,7 @@ Greenhouse-samsungnext-8853114002,work_mode,hybrid,This is a hybrid position req
 Greenhouse-samsungresearchamerica-8648301002,pay_max,324500,"$163,600 — $324,500 USD",2026-11-27
 Greenhouse-samsungresearchamerica-8648301002,pay_min,163600,"$163,600 — $324,500 USD",2026-11-27
 Greenhouse-samsungresearchamerica-8648301002,pay_period,year,"$163,600 — $324,500 USD",2026-11-27
+Greenhouse-samsungresearchamerica-8648301002,work_mode,onsite,This position will be performed in an office setting.,2026-11-27
 Greenhouse-samsungresearchamerica-8935817002,pay_max,224600,"$163,600 — $224,600 USD",2026-11-27
 Greenhouse-samsungresearchamerica-8935817002,pay_min,163600,"$163,600 — $224,600 USD",2026-11-27
 Greenhouse-samsungresearchamerica-8935817002,pay_period,year,"$163,600 — $224,600 USD",2026-11-27
@@ -43536,6 +43800,7 @@ Greenhouse-sanmaremployeeopenings-5298975007,pay_period,hour,"Salary Range: You`
 Greenhouse-sanmaremployeeopenings-5298975007,work_mode,hybrid,"Hybrid: SanMar's Eastpointe office is located in Issaquah, WA in the Seattle metropolitan area.",2026-11-18
 Greenhouse-sbusa-5387458008,class_year,2027,"Target Candidates: Students pursuing a bachelor's degree in Civil Engineering, Construction Management, Construction Engineering, or a related field who will graduate between December 2026 and May 2027.",2026-11-15
 Greenhouse-sbusa-5387458008,start_date,2027-05,We are seeking highly motivated Civil Engineering and Construction Management graduates to join our team as Field Engineers beginning in May 2027.,2026-11-15
+Greenhouse-sbusa-5389359008,converts_full_time,yes,Many of our intern students go on to become full-time employees with us upon graduation!,2026-11-27
 Greenhouse-sbusa-5480234008,sponsorship,no,S&B USA Construction is unable to provide employment visas sponsorship for this position now or in the future.,2026-11-27
 Greenhouse-scaleai-4594879005,pay_max,270000,"$216,000 — $270,000 USD",2026-11-23
 Greenhouse-scaleai-4594879005,pay_min,216000,"$216,000 — $270,000 USD",2026-11-23
@@ -43602,6 +43867,12 @@ Greenhouse-schneiderdowns-4483136009,class_year,2029,"• Must have an anticipat
 Greenhouse-schneiderdowns-4483136009,converts_full_time,yes,"• Additional benefits upon full-time conversion, including insurance, paid time off, CPA exam bonus, profit sharing and more!",2026-11-15
 Greenhouse-schneiderdowns-4483136009,gpa_min,3.3,• A preferred overall GPA of 3.3 (3.,2026-11-15
 Greenhouse-schneiderdowns-4483136009,work_mode,hybrid,"That’s why we’ve embraced a hybrid work model, allowing you to enjoy the flexibility of working from home as well as in the office.",2026-11-15
+Greenhouse-schonfeld-7402926,pay_max,180000,"The base pay for this role is expected to be between $150,000 and $180,000.",2026-11-27
+Greenhouse-schonfeld-7402926,pay_min,150000,"The base pay for this role is expected to be between $150,000 and $180,000.",2026-11-27
+Greenhouse-schonfeld-7843972,pay_max,225000,"The base pay for this role is expected to be between $175,000 and $225,000.",2026-11-27
+Greenhouse-schonfeld-7843972,pay_min,175000,"The base pay for this role is expected to be between $175,000 and $225,000.",2026-11-27
+Greenhouse-schonfeld-8226258,pay_max,200000,"The base pay for this role is expected to be between $120,000 and $200,000.",2026-11-27
+Greenhouse-schonfeld-8226258,pay_min,120000,"The base pay for this role is expected to be between $120,000 and $200,000.",2026-11-27
 Greenhouse-schrdinger-8215528003,pay_max,80000,"Estimated base salary range: $55,000 - $80,000.",2026-11-27
 Greenhouse-schrdinger-8215528003,pay_min,55000,"Estimated base salary range: $55,000 - $80,000.",2026-11-27
 Greenhouse-schrdinger-8215528003,pay_period,year,"Estimated base salary range: $55,000 - $80,000.",2026-11-27
@@ -43836,6 +44107,7 @@ Greenhouse-scoutmotors-5301141007,work_mode,onsite,"This role requires 4-5 days 
 Greenhouse-sct-4704436006,pay_max,180000,"$100,000 to $180,000, commensurate with education and experience",2026-11-27
 Greenhouse-sct-4704436006,pay_min,100000,"$100,000 to $180,000, commensurate with education and experience",2026-11-27
 Greenhouse-sct-4704436006,pay_period,year,"$100,000 to $180,000, commensurate with education and experience",2026-11-27
+Greenhouse-sct-4704436006,work_mode,onsite,"Work onsite at client office location in Washington, DC or Albuquerque, NM",2026-11-27
 Greenhouse-seatgeek-8180389,pay_max,92000,"The salary range for this role is $63,000 - $92,000 USD.",2026-11-19
 Greenhouse-seatgeek-8180389,pay_min,63000,"The salary range for this role is $63,000 - $92,000 USD.",2026-11-19
 Greenhouse-seatgeek-8180389,pay_period,year,"The salary range for this role is $63,000 - $92,000 USD.",2026-11-19
@@ -43867,6 +44139,7 @@ Greenhouse-seatown-5466242008,pay_max,28,$22 — $28 USD,2026-11-18
 Greenhouse-seatown-5466242008,pay_min,22,$22 — $28 USD,2026-11-18
 Greenhouse-seatown-5466242008,pay_period,hour,$22 — $28 USD,2026-11-18
 Greenhouse-seattlesoundersfc-4731415005,deadline,2026-10-05,"APPLICATION DEADLINE: October 5, 2026",2026-11-15
+Greenhouse-seattlesoundersfc-4741544005,sponsorship,no,Must be eligible to work in the US without sponsorship.,2026-11-27
 Greenhouse-secretariatadvisorsllc-4017620009,pay_max,97500,"This role pays between $80,000 - 97,500 per year.",2026-11-27
 Greenhouse-secretariatadvisorsllc-4017620009,pay_min,80000,"This role pays between $80,000 - 97,500 per year.",2026-11-27
 Greenhouse-secretariatadvisorsllc-4017620009,pay_period,year,"This role pays between $80,000 - 97,500 per year.",2026-11-27
@@ -43908,10 +44181,12 @@ Greenhouse-secretariatadvisorsllc-4401579009,class_year,2028,Expected graduation
 Greenhouse-secretariatadvisorsllc-4401579009,pay_max,30,$20 — $30 USD,2026-11-27
 Greenhouse-secretariatadvisorsllc-4401579009,pay_min,20,$20 — $30 USD,2026-11-27
 Greenhouse-secretariatadvisorsllc-4401579009,pay_period,hour,$20 — $30 USD,2026-11-27
+Greenhouse-secretariatadvisorsllc-4401579009,sponsorship,no,Authorization to work in the United States without current or future sponsorship,2026-11-27
 Greenhouse-secretariatadvisorsllc-4401585009,class_year,2028,Expected graduation date between December 2027 and August 2028,2026-11-15
 Greenhouse-secretariatadvisorsllc-4401585009,pay_max,30,$20 — $30 USD,2026-11-27
 Greenhouse-secretariatadvisorsllc-4401585009,pay_min,20,$20 — $30 USD,2026-11-27
 Greenhouse-secretariatadvisorsllc-4401585009,pay_period,hour,$20 — $30 USD,2026-11-27
+Greenhouse-secretariatadvisorsllc-4401585009,sponsorship,no,Authorization to work in the United States without current or future sponsorship,2026-11-27
 Greenhouse-secretariatadvisorsllc-4401614009,class_year,2029,Expected graduation date between December 2027 and August 2029,2026-11-15
 Greenhouse-secretariatadvisorsllc-4401614009,pay_max,30,$20 — $30 USD,2026-11-17
 Greenhouse-secretariatadvisorsllc-4401614009,pay_min,20,$20 — $30 USD,2026-11-17
@@ -43933,6 +44208,8 @@ Greenhouse-secretariatadvisorsllc-4422928009,pay_period,year,"$92,500 — $110,0
 Greenhouse-secretariatadvisorsllc-4425720009,pay_max,100000,"$90,000 — $100,000 USD",2026-11-27
 Greenhouse-secretariatadvisorsllc-4425720009,pay_min,90000,"$90,000 — $100,000 USD",2026-11-27
 Greenhouse-secretariatadvisorsllc-4425720009,pay_period,year,"$90,000 — $100,000 USD",2026-11-27
+Greenhouse-secretariatadvisorsllc-4425720009,sponsorship,no,Must be authorized to work in the US without the need for sponsorship in the future,2026-11-27
+Greenhouse-secretariatadvisorsllc-4458191009,sponsorship,no,Applicants must be currently authorized to work in the United States without the need for visa sponsorship now or in the future,2026-11-27
 Greenhouse-secretariatadvisorsllc-4488798009,pay_max,110000,"$90,000 — $110,000 USD",2026-11-27
 Greenhouse-secretariatadvisorsllc-4488798009,pay_min,90000,"$90,000 — $110,000 USD",2026-11-27
 Greenhouse-secretariatadvisorsllc-4488798009,pay_period,year,"$90,000 — $110,000 USD",2026-11-27
@@ -43980,6 +44257,7 @@ Greenhouse-senrasystems-4741338008,pay_period,hour,$18 — $23.50 USD,2026-11-27
 Greenhouse-senrasystems-5173560008,pay_max,85000,"Salary Range: $75,000-$85,000",2026-11-27
 Greenhouse-senrasystems-5173560008,pay_min,75000,"Salary Range: $75,000-$85,000",2026-11-27
 Greenhouse-senrasystems-5173560008,pay_period,year,"Salary Range: $75,000-$85,000",2026-11-27
+Greenhouse-senrasystems-5173560008,work_mode,onsite,"This is an onsite role at our factory in Cypress, CA.",2026-11-27
 Greenhouse-senrasystems-5181075008,pay_max,130000,"Salary Range: $100,000-$130,000",2026-11-27
 Greenhouse-senrasystems-5181075008,pay_min,100000,"Salary Range: $100,000-$130,000",2026-11-27
 Greenhouse-senrasystems-5181075008,pay_period,year,"Salary Range: $100,000-$130,000",2026-11-27
@@ -44264,12 +44542,14 @@ Greenhouse-sharkninjaoperatingllc-4731025006,pay_period,year,"$74,000 — $115,0
 Greenhouse-sharpelectronics-4252732009,pay_max,87780,"$60,500 — $87,780 USD",2026-11-27
 Greenhouse-sharpelectronics-4252732009,pay_min,60500,"$60,500 — $87,780 USD",2026-11-27
 Greenhouse-sharpelectronics-4252732009,pay_period,year,"$60,500 — $87,780 USD",2026-11-27
+Greenhouse-sharpelectronics-4252732009,sponsorship,no,All applicants must be authorized to work in the US without sponsorship.,2026-11-27
 Greenhouse-sharpelectronics-4321999009,pay_max,69740,"$49,800 — $69,740 USD",2026-11-27
 Greenhouse-sharpelectronics-4321999009,pay_min,49800,"$49,800 — $69,740 USD",2026-11-27
 Greenhouse-sharpelectronics-4321999009,pay_period,year,"$49,800 — $69,740 USD",2026-11-27
 Greenhouse-sharpelectronics-4354637009,pay_max,45000,"$40,800 — $45,000 USD",2026-11-27
 Greenhouse-sharpelectronics-4354637009,pay_min,40800,"$40,800 — $45,000 USD",2026-11-27
 Greenhouse-sharpelectronics-4354637009,pay_period,year,"$40,800 — $45,000 USD",2026-11-27
+Greenhouse-sharpelectronics-4354637009,sponsorship,no,All applicants must be authorized to work in the US without sponsorship.,2026-11-27
 Greenhouse-sharpelectronics-4361002009,pay_max,65000,"$60,900 — $65,000 USD",2026-11-22
 Greenhouse-sharpelectronics-4361002009,pay_min,60900,"$60,900 — $65,000 USD",2026-11-22
 Greenhouse-sharpelectronics-4361002009,pay_period,year,"$60,900 — $65,000 USD",2026-11-22
@@ -44280,6 +44560,7 @@ Greenhouse-sharpelectronics-4463912009,pay_period,year,"$40,800 — $59,950 USD"
 Greenhouse-sharpelectronics-4482958009,pay_max,20,$20 — $20 USD,2026-11-27
 Greenhouse-sharpelectronics-4482958009,pay_min,20,$20 — $20 USD,2026-11-27
 Greenhouse-sharpelectronics-4482958009,pay_period,hour,$20 — $20 USD,2026-11-27
+Greenhouse-sharpelectronics-4482958009,sponsorship,no,All applicants must be authorized to work in the US without sponsorship.,2026-11-27
 Greenhouse-sharpelectronics-4510595009,pay_max,60000,"$50,500 — $60,000 USD",2026-11-27
 Greenhouse-sharpelectronics-4510595009,pay_min,50500,"$50,500 — $60,000 USD",2026-11-27
 Greenhouse-sharpelectronics-4510595009,pay_period,year,"$50,500 — $60,000 USD",2026-11-27
@@ -44345,6 +44626,7 @@ Greenhouse-shieldshealthsolutions-8199541003,pay_min,72,"Salary: An employee in 
 Greenhouse-shieldshealthsolutions-8199541003,pay_period,hour,"Salary: An employee in this position who performs the job duties in Washington can expect a salary rate between $150,000 and $190,000 (Hourly Equivalent: Approximately $72.12 - $91.35 per hour, based on a 40-hour workweek.",2026-11-27
 Greenhouse-shieldshealthsolutions-8199541003,work_mode,hybrid,Work Arrangement: Hybrid work model combining remote work flexibility with regular onsite collaboration (approximately 50% onsite),2026-11-17
 Greenhouse-shieldshealthsolutions-8201614003,work_mode,hybrid,Opportunity to transition to a hybrid schedule after 12 weeks!,2026-11-17
+Greenhouse-shieldshealthsolutions-8202422003,work_mode,remote,"Maintaining current registration and all remote pharmacist activity to comply with local, state and federal drug laws as regulated by each state board of pharmacy and the DEA.",2026-11-27
 Greenhouse-shieldshealthsolutions-8202727003,work_mode,hybrid,"Monday - Friday, 8:30AM - 5:00PM, hybrid with remote potential.",2026-11-17
 Greenhouse-shieldshealthsolutions-8206246003,pay_max,145000,"Salary: An employee in this position who performs the job duties in Oregon can expect a salary rate between $125,000-$145,000 (Hourly Equivalent: Approximately $60.",2026-11-18
 Greenhouse-shieldshealthsolutions-8206246003,pay_min,125000,"Salary: An employee in this position who performs the job duties in Oregon can expect a salary rate between $125,000-$145,000 (Hourly Equivalent: Approximately $60.",2026-11-18
@@ -44361,6 +44643,7 @@ Greenhouse-shifttechnology-7794260003,work_mode,hybrid,"Location: Hybrid role ba
 Greenhouse-shifttechnology-7984415003,work_mode,hybrid,Flexible remote and hybrid working options,2026-11-18
 Greenhouse-shifttechnology-8014527003,work_mode,hybrid,"🤸‍♀️Flexibility, autonomy and adaptability are part of our core values : We are a horizontal organization without bureaucracy (65% of staff are in tech roles) but optimal and reduced line management, focus on delivery and development while having a hybrid model.",2026-11-15
 Greenhouse-shifttechnology-8014553003,work_mode,hybrid,"🤸‍♀️Flexibility, autonomy and adaptability are part of our core values : We are a horizontal organization without bureaucracy (40% of staff are data scientists) but optimal and reduced line management, focus on delivery and development while having a hybrid model.",2026-11-15
+Greenhouse-shipbobinc-4701797005,work_mode,hybrid,Location: Remote in London-This role is primarily remote but will require onsite presence on a hybrid basis for initial training during the first 2-3 months.,2026-11-27
 Greenhouse-shipbobinc-4715347005,work_mode,hybrid,"Merchants can outsource their entire fulfillment operations, utilize ShipBob’s proprietary warehouse management system for in-house fulfillment, or take advantage of a hybrid solution across ShipBob’s dozens of fulfillment center network in the United States, Canada, United Kingdom, Europe, and Australia.",2026-11-13
 Greenhouse-shipbobinc-4734689005,work_mode,hybrid,"Merchants can outsource their entire fulfillment operations, utilize ShipBob’s proprietary warehouse management system for in-house fulfillment, or take advantage of a hybrid solution across ShipBob’s dozens of fulfillment center network in the United States, Canada, United Kingdom, Europe, and Australia.",2026-11-13
 Greenhouse-shipbobinc-4739494005,work_mode,remote,*Ability to graduate to fully remote after 12-months if in good standing.,2026-11-13
@@ -44371,9 +44654,18 @@ Greenhouse-shipbobinc-4746927005,work_mode,hybrid,"Merchants can outsource their
 Greenhouse-shipbobinc-4746929005,work_mode,hybrid,"Merchants can outsource their entire fulfillment operations, utilize ShipBob’s proprietary warehouse management system for in-house fulfillment, or take advantage of a hybrid solution across ShipBob’s dozens of fulfillment center network in the United States, Canada, United Kingdom, Europe, and Australia.",2026-11-13
 Greenhouse-shipbobinc-4746931005,work_mode,hybrid,"Merchants can outsource their entire fulfillment operations, utilize ShipBob’s proprietary warehouse management system for in-house fulfillment, or take advantage of a hybrid solution across ShipBob’s dozens of fulfillment center network in the United States, Canada, United Kingdom, Europe, and Australia.",2026-11-13
 Greenhouse-shipbobinc-4746935005,work_mode,hybrid,"Merchants can outsource their entire fulfillment operations, utilize ShipBob’s proprietary warehouse management system for in-house fulfillment, or take advantage of a hybrid solution across ShipBob’s dozens of fulfillment center network in the United States, Canada, United Kingdom, Europe, and Australia.",2026-11-13
+Greenhouse-shiphawk-8266112,pay_max,115000,"95,000$ - 115,000$ annually based on experience",2026-11-27
+Greenhouse-shiphawk-8266112,pay_min,95000,"95,000$ - 115,000$ annually based on experience",2026-11-27
+Greenhouse-shiphawk-8266112,pay_period,year,"95,000$ - 115,000$ annually based on experience",2026-11-27
+Greenhouse-shiphawk-8266112,work_mode,remote,Location: Remote – United States,2026-11-27
 Greenhouse-shipmonk-4907283101,pay_max,125000,"Best-in-class comp: a competitive base salary plus performance commission and accelerators that pay you more for beating targets (OTE range is $67,000 – $125K.",2026-11-17
 Greenhouse-shipmonk-4907283101,pay_min,67000,"Best-in-class comp: a competitive base salary plus performance commission and accelerators that pay you more for beating targets (OTE range is $67,000 – $125K.",2026-11-17
 Greenhouse-shipmonk-4907283101,pay_period,year,"Best-in-class comp: a competitive base salary plus performance commission and accelerators that pay you more for beating targets (OTE range is $67,000 – $125K.",2026-11-17
+Greenhouse-shipmonk-4970926101,work_mode,onsite,This is an on-site role supporting ShipMonk's Pittston fulfillment operations.,2026-11-27
+Greenhouse-shipmonk-4971082101,work_mode,onsite,"ShipMonk | Louisville, Kentucky | Full-time | On-site",2026-11-27
+Greenhouse-shipmonk-4971288101,work_mode,onsite,This is an on-site role based at ShipMonk's Fort Worth fulfillment center:,2026-11-27
+Greenhouse-shipmonk-4986255101,office_days,5,This role is onsite five days a week .,2026-11-27
+Greenhouse-shipmonk-4986255101,work_mode,onsite,This role is onsite five days a week .,2026-11-27
 Greenhouse-shipmonk-5014082101,pay_max,125000,"Best-in-class comp: a competitive base salary plus performance commission and accelerators that pay you more for beating targets (OTE range is $67,000 – $125K.",2026-11-27
 Greenhouse-shipmonk-5014082101,pay_min,67000,"Best-in-class comp: a competitive base salary plus performance commission and accelerators that pay you more for beating targets (OTE range is $67,000 – $125K.",2026-11-27
 Greenhouse-shipmonk-5014082101,pay_period,year,"Best-in-class comp: a competitive base salary plus performance commission and accelerators that pay you more for beating targets (OTE range is $67,000 – $125K.",2026-11-27
@@ -44406,6 +44698,8 @@ Greenhouse-shopmy-5493807008,pay_max,90000,"$70,000 — $90,000 USD",2026-11-27
 Greenhouse-shopmy-5493807008,pay_min,70000,"$70,000 — $90,000 USD",2026-11-27
 Greenhouse-shopmy-5493807008,pay_period,year,"$70,000 — $90,000 USD",2026-11-27
 Greenhouse-shopmy-5493807008,work_mode,remote,Remote-First Culture with an NYC HQ - Some teams may have different location requirements,2026-11-24
+Greenhouse-showpad-8208450,office_days,4,This role requires 4 days in office per week,2026-11-27
+Greenhouse-showpad-8327517,office_days,4,This role requires 4 days in office per week,2026-11-27
 Greenhouse-shunnarahcareers-5127548007,pay_max,65000,"Salary: $55,000-65,000 per year",2026-11-17
 Greenhouse-shunnarahcareers-5127548007,pay_min,55000,"Salary: $55,000-65,000 per year",2026-11-17
 Greenhouse-shunnarahcareers-5127548007,pay_period,year,"Salary: $55,000-65,000 per year",2026-11-17
@@ -46420,6 +46714,7 @@ Greenhouse-spacex-8939698002,pay_min,125000,"Level 1: $125,000 - $150,000",2026-
 Greenhouse-spacex-8939698002,pay_period,year,"Level 1: $125,000 - $150,000",2026-11-27
 Greenhouse-spacex-8940382002,work_mode,hybrid,"This is not a remote or hybrid position and will require relocation if not already local to the Bastrop, TX area",2026-11-27
 Greenhouse-spacex-8940419002,work_mode,onsite,"This position is based in Bastrop, TX and requires being onsite",2026-11-20
+Greenhouse-spacex-8940439002,work_mode,onsite,This position requires being on site - remote work not considered,2026-11-27
 Greenhouse-spacex-8940627002,work_mode,hybrid,"This position is based in Starbase, TX and requires being onsite full-time – hybrid and remote work will not be considered",2026-11-15
 Greenhouse-spacex-8940810002,pay_max,24,Level 1: $22.00 - $24.50,2026-11-27
 Greenhouse-spacex-8940810002,pay_min,22,Level 1: $22.00 - $24.50,2026-11-27
@@ -49879,6 +50174,7 @@ Greenhouse-twistbioscience-8382937,work_mode,onsite,"Onsite, full-time, Monday�
 Greenhouse-twistbioscience-8382945,pay_max,26,$24 — $26 USD,2026-11-27
 Greenhouse-twistbioscience-8382945,pay_min,24,$24 — $26 USD,2026-11-27
 Greenhouse-twistbioscience-8382945,pay_period,hour,$24 — $26 USD,2026-11-27
+Greenhouse-twistbioscience-8395721,work_mode,onsite,"Equipment Engineer (Onsite in Wilsonville, OR)",2026-11-27
 Greenhouse-twistbioscience-8404091,work_mode,onsite,Ability to work on-site at Twist's Portland facility and collaborate across international time zones.,2026-11-21
 Greenhouse-twistbioscience-8411849,pay_max,70000,"$61,000 — $70,000 USD",2026-11-27
 Greenhouse-twistbioscience-8411849,pay_min,61000,"$61,000 — $70,000 USD",2026-11-27
@@ -53686,6 +53982,7 @@ Greenhouse-wppmedia-5469547008,work_mode,hybrid,"That's why we’ve adopted a hy
 Greenhouse-wppmedia-5469549008,work_mode,hybrid,"That's why we’ve adopted a hybrid approach, with teams in the office around four days a week.",2026-11-15
 Greenhouse-wppmedia-5480137008,work_mode,hybrid,That's why we’ve adopted a hybrid approach.,2026-11-15
 Greenhouse-wppmedia-5493389008,work_mode,hybrid,"That's why we’ve adopted a hybrid approach, with teams in the office around four days a week.",2026-11-24
+Greenhouse-wppmedia-5495509008,work_mode,hybrid,"That's why we’ve adopted a hybrid approach, with teams in the office around four days a week.",2026-11-27
 Greenhouse-wrike-4716971005,work_mode,hybrid,Hybrid Working Model,2026-11-13
 Greenhouse-wundermanthompson-7877985002,work_mode,hybrid,"That's why we’ve adopted a hybrid approach, with teams in the office an average of four days a week.",2026-11-15
 Greenhouse-wundermanthompson-7969017002,work_mode,hybrid,"That's why we’ve adopted a hybrid approach, with teams in the office an average of four days a week.",2026-11-15
@@ -53701,6 +53998,7 @@ Greenhouse-wundermanthompson-8745739002,work_mode,hybrid,"That's why we’ve ado
 Greenhouse-wundermanthompson-8772622002,work_mode,hybrid,"That's why we’ve adopted a hybrid approach, with teams in the office an average of four days a week.",2026-11-15
 Greenhouse-wundermanthompson-8829781002,work_mode,hybrid,"That's why we’ve adopted a hybrid approach, with teams in the office an average of four days a week.",2026-11-15
 Greenhouse-wundermanthompson-8849735002,work_mode,hybrid,"That's why we’ve adopted a hybrid approach, with teams in the office an average of four days a week.",2026-11-15
+Greenhouse-wundermanthompson-8874156002,work_mode,hybrid,Hybrid working: 3 days per week in the London office / 2 days remote,2026-11-27
 Greenhouse-wundermanthompson-8883340002,work_mode,hybrid,"That's why we’ve adopted a hybrid approach, with teams in the office an average of four days a week.",2026-11-15
 Greenhouse-wundermanthompson-8920653002,work_mode,hybrid,"That's why we’ve adopted a hybrid approach, with teams in the office an average of four days a week.",2026-11-15
 Greenhouse-wundermanthompson-8935808002,work_mode,hybrid,"That's why we’ve adopted a hybrid approach, with teams in the office an average of four days a week.",2026-11-15
@@ -54227,6 +54525,7 @@ Greenhouse-zscaler-5283494007,pay_min,101500,"$101,500 — $145,000 USD",2026-11
 Greenhouse-zscaler-5283494007,pay_period,year,"$101,500 — $145,000 USD",2026-11-25
 Greenhouse-zscaler-5283494007,work_mode,hybrid,"This is a Hybrid role for Santa Clara, CA, reporting to the Sr Manager, Software Development Engineering in the Engineering department.",2026-11-21
 Greenhouse-zuora-8243462,work_mode,hybrid,"Work arrangement: This is a hybrid working role with an expectation of 3 days per week in our London office to foster collaboration, learning and success!",2026-11-13
+Greenhouse-zuora-8384226,work_mode,hybrid,"Work arrangement: This is a hybrid working role with an expectation of 3 days per week in our London office to foster collaboration, learning and success!",2026-11-27
 Greenhouse-zyngacareers-6212933004,work_mode,hybrid,Hybrid working model: we ask you to come to our Barcelona office at least 2 days per week,2026-11-15
 Greenhouse-zyngacareers-6217991004,work_mode,hybrid,Hybrid working model: we ask you to come to our Barcelona office at least 2 days per week,2026-11-15
 Greenhouse-zyngacareers-6227960004,work_mode,hybrid,Ability to work hybrid from the Gram Games London office at least two days a week.,2026-11-15
@@ -54663,6 +54962,7 @@ Jibe-jobs-aon-com-113763,work_mode,hybrid,"Are you passionate about understandin
 Jibe-jobs-aon-com-113798,start_date,2027-09,"Commercial Risk & Reinsurance Broking Apprenticeship Start date: 27th September 2027 Applications close: 25 January 2027 Please be aware we may close earlier if we receive the quantity, quality & variety of applications required.",2026-11-23
 Jibe-jobs-aon-com-113885,start_date,2027-09,"Commercial Risk Claims Apprenticeship 2027 Start date: 27th September 2027 Applications close: 25th January 2027 Please be aware we may close earlier if we receive the quantity, quality & variety of applications required.",2026-11-23
 Jibe-jobs-aon-com-113933,work_mode,hybrid,"Job Title- IND Analyst I - TS-Ops Solution Line- TS‐ Talent Solutions Position type- Full Time Work Location- Gurgaon Working style- Hybrid Cab Facility- Yes Shift Time – 12PM to 9PM or 8AM to 5PM People Manager role: No Required education and certifications critical for the role- Graduate (Except technical graduates) Required years of experience – 0-1 year of relevant experience AON IS IN THE BUSINESS OF BETTER DECISIONS At Aon, we shape decisions for the better to protect and enrich the lives of people around the world.",2026-11-23
+Jibe-jobs-aon-com-114362,work_mode,hybrid,This role is open to 50/50 hybrid working model from our Kraków office and is offered on a full-time employment contract.,2026-11-27
 Jibe-jobs-aon-com-93105,pay_max,163200,"Compensation The salary range for this position is $96,500 - $163,200 annually.",2026-11-27
 Jibe-jobs-aon-com-93105,pay_min,96500,"Compensation The salary range for this position is $96,500 - $163,200 annually.",2026-11-27
 Jibe-jobs-aon-com-93105,pay_period,year,"Compensation The salary range for this position is $96,500 - $163,200 annually.",2026-11-27
@@ -55184,6 +55484,7 @@ Lever-getwingapp-0eab6414-7886-46b9-a023-ab3c2814f9c4,pay_period,year,Salary Pac
 Lever-getwingapp-12b0f25a-f9f4-44e8-ac97-63fd4ea6154c,work_mode,remote,Location: 100% Remote,2026-11-13
 Lever-getwingapp-6280db51-b402-4c94-8b10-90875af8c0c3,work_mode,remote,Location: Fully Remote,2026-11-13
 Lever-getwingapp-749ebeca-a4aa-4351-9634-edddfd485f1a,work_mode,remote,Location: Fully Remote,2026-11-13
+Lever-jobgether-a7ab2e54-c791-4161-82cf-096181fd100a,work_mode,remote,"You will work in a remote-first, collaborative startup environment that values initiative, adaptability, and continuous improvement.",2026-11-27
 Lever-lessen-1697fd72-a65d-4860-856a-04f97b249d43,pay_max,27,Pay range starting at $24 hr - $27 hr.,2026-11-21
 Lever-lessen-1697fd72-a65d-4860-856a-04f97b249d43,pay_min,24,Pay range starting at $24 hr - $27 hr.,2026-11-21
 Lever-lessen-1697fd72-a65d-4860-856a-04f97b249d43,pay_period,hour,Pay range starting at $24 hr - $27 hr.,2026-11-21
@@ -56470,6 +56771,8 @@ Oracle-iaziqy-fa-ocs-oraclecloud-com-CX-1-303758,class_year,2027,", Business Adm
 Oracle-iaziqy-fa-ocs-oraclecloud-com-CX-1-304349,pay_max,95159,"For Dallas, TX-based roles: The total annualized on-target earnings (OTE) for this position is USD $90,833-$95,159.",2026-11-27
 Oracle-iaziqy-fa-ocs-oraclecloud-com-CX-1-304349,pay_min,90833,"For Dallas, TX-based roles: The total annualized on-target earnings (OTE) for this position is USD $90,833-$95,159.",2026-11-27
 Oracle-iaziqy-fa-ocs-oraclecloud-com-CX-1-304349,pay_period,year,"For Dallas, TX-based roles: The total annualized on-target earnings (OTE) for this position is USD $90,833-$95,159.",2026-11-27
+Oracle-iaziqy-fa-ocs-oraclecloud-com-CX-1-304608,sponsorship,yes,Work authorization in UK - No visa sponsorship is available for internships,2026-11-27
+Oracle-iaziqy-fa-ocs-oraclecloud-com-CX-1-304608,start_date,2027-02,Available to start on 1st of Feb 2027 and work full time for 6 months,2026-11-27
 Oracle-iaziqy-fa-ocs-oraclecloud-com-CX-1-304772,class_year,2027,", Business Administration, Economics, Marketing, Operations, Data Analytics, or related fields) with a graduation by October 2027, or recently graduated (less than 6 months).",2026-11-17
 Oracle-iaziqy-fa-ocs-oraclecloud-com-CX-1-304983,class_year,2028,Currently enrolled in a Bachelor's or Master's (including MBA) program with an expected graduation date between December 2027 and June 2028,2026-11-18
 Oracle-iaziqy-fa-ocs-oraclecloud-com-CX-1-305137,work_mode,hybrid,"Ability to work 30 hours a week for 12 months in a hybrid capacity (Tuesday, Wednesday, and Thursday in-office).",2026-11-18
@@ -56711,12 +57014,12 @@ Oracle-jpmc-fa-oraclecloud-com-CX-1001-210806793,class_year,2028,"Currently enro
 Oracle-jpmc-fa-oraclecloud-com-CX-1001-210806793,work_mode,hybrid,Full-time employment offers may be extended upon successful completion of the program within our hybrid work model.,2026-11-12
 Oracle-jpmc-fa-oraclecloud-com-CX-1001-210807257,work_mode,hybrid,"Familiarity with project delivery approaches such as agile, waterfall, or hybrid methodologies and with basic project artifacts such as plans, status reports, action logs, risk and issue logs, and stakeholder maps.",2026-11-12
 Oracle-jpmc-fa-oraclecloud-com-CX-1001-210807923,class_year,2028,"Currently enrolled in a PhD or MS program in Computer Science, Electrical Engineering, Mathematics, Operations Research or a related quantitative field, with an expected graduation date between December 2027 and August 2028",2026-11-17
-Oracle-jpmc-fa-oraclecloud-com-CX-1001-210811409,sponsorship,no,We do not offer any type of employment-based immigration sponsorship for this program.,2026-11-25
+Oracle-jpmc-fa-oraclecloud-com-CX-1001-210811409,sponsorship,no,We do not offer any type of employment-based immigration sponsorship for this program.,2026-11-27
 Oracle-jpmc-fa-oraclecloud-com-CX-1001-210811409,start_date,2027-06,"Cohort Start Date: June 7, 2027",2026-11-24
 Oracle-jpmc-fa-oraclecloud-com-CX-1001-210811687,class_year,2029,"Pursuing a Bachelor’s degree with an expected graduation date between December 2028 and June 2029, or pursuing a Master’s degree",2026-11-24
-Oracle-jpmc-fa-oraclecloud-com-CX-1001-210811687,sponsorship,no,We do not offer any type of employment-based immigration sponsorship for this program.,2026-11-25
+Oracle-jpmc-fa-oraclecloud-com-CX-1001-210811687,sponsorship,no,We do not offer any type of employment-based immigration sponsorship for this program.,2026-11-27
 Oracle-jpmc-fa-oraclecloud-com-CX-1001-210811687,start_date,2027-06,"Cohort Start Date: June 7, 2027",2026-11-24
-Oracle-jpmc-fa-oraclecloud-com-CX-1001-210811859,sponsorship,no,We do not offer any type of employment-based immigration sponsorship for this program.,2026-11-25
+Oracle-jpmc-fa-oraclecloud-com-CX-1001-210811859,sponsorship,no,We do not offer any type of employment-based immigration sponsorship for this program.,2026-11-27
 Oracle-jpmc-fa-oraclecloud-com-CX-1001-210811859,start_date,2027-06,"Cohort Start Date: June 7, 2027",2026-11-24
 P-Design-Verification-Intern-RISC-V-Processor-Development-Summer-2027-JR-2604040,pay_max,40,$20.00 - $40.00,2026-11-27
 P-Design-Verification-Intern-RISC-V-Processor-Development-Summer-2027-JR-2604040,pay_min,20,$20.00 - $40.00,2026-11-27
@@ -56975,6 +57278,7 @@ Sitemap-https-careers-amgen-com-sitemap-xml-job-99677707648,work_mode,hybrid,"Fl
 Sitemap-https-careers-amgen-com-sitemap-xml-job-99694375392,work_mode,hybrid,"Support project management and coordination for the SEA Bone-X Series 2026, consisting of 4 hybrid scientific meetings hosted by SEA countries (HK, TH, SG, MY) with 1–2 satellite sites per meeting across SEA markets.",2026-11-17
 Sitemap-https-careers-amgen-com-sitemap-xml-job-99808049216,pay_period,year,The expected annual salary range for this role in the U.S.,2026-11-22
 Sitemap-https-careers-amgen-com-sitemap-xml-job-99856557248,work_mode,remote,"Starting in 2021, Amgen initiated a company-wide virtual-first way of working with an option to be fully remote or partially onsite, thus allowing geographic flexibility.",2026-11-17
+Sitemap-https-careers-loreal-com-sitemap-xml-job-36074423488,work_mode,hybrid,Work-life balance: Benefit from flexible working hours and a hybrid work model.,2026-11-27
 Sitemap-https-careers-loreal-com-sitemap-xml-job-42699966656,sponsorship,no,No immigration support/sponsorship offered for this role.,2026-11-22
 Sitemap-https-careers-loreal-com-sitemap-xml-job-42699966784,pay_max,45,"Base Hourly Pay Range: $29.00 - $45.00 ( The actual compensation will depend on a variety of job-related factors which may include shift differential, geographic location, work experience, education, and skill level)",2026-11-27
 Sitemap-https-careers-loreal-com-sitemap-xml-job-42699966784,pay_min,29,"Base Hourly Pay Range: $29.00 - $45.00 ( The actual compensation will depend on a variety of job-related factors which may include shift differential, geographic location, work experience, education, and skill level)",2026-11-27
@@ -57362,8 +57666,12 @@ SmartRecruiters-AECOM2-744000163758379,sponsorship,no,Sponsorship for US work au
 SmartRecruiters-AECOM2-744000163758379,start_date,2027-05,This position is expected to begin in May 2027.,2026-11-25
 SmartRecruiters-AECOM2-744000163758429,sponsorship,no,Sponsorship for US work authorization is not available for this position now or in the future.,2026-11-27
 SmartRecruiters-AECOM2-744000163758429,start_date,2027-05,This position is expected to begin in May 2027.,2026-11-25
+SmartRecruiters-AECOM2-744000163765679,sponsorship,no,Sponsorship for US work authorization is not available for this position now or in the future.,2026-11-27
 SmartRecruiters-AECOM2-744000163765679,start_date,2027-05,This position is expected to begin in May 2027.,2026-11-27
 SmartRecruiters-AECOM2-744000163769529,start_date,2027-05,"These are newly created positions expected to start in January or May 2027 , for a 6- or 12-month term .",2026-11-27
+SmartRecruiters-AECOM2-744000163776609,work_mode,onsite,"This will be an on-site position at our offices in Fort Worth, Texas.",2026-11-27
+SmartRecruiters-AECOM2-744000163776630,work_mode,onsite,"This will be an on-site position at our offices in Austin, Texas.",2026-11-27
+SmartRecruiters-AECOM2-744000163776659,work_mode,onsite,"This will be an on-site position at our offices in El Paso, Texas.",2026-11-27
 SmartRecruiters-AECOM2-744000163923369,start_date,2027-05,The role is expected to start in May 2027 .,2026-11-27
 SmartRecruiters-AFRY-744000133994509,work_mode,hybrid,We will operate a hybrid working environment.,2026-11-15
 SmartRecruiters-AFRY-744000143498334,work_mode,hybrid,We will operate a hybrid working environment.,2026-11-15
@@ -57408,6 +57716,7 @@ SmartRecruiters-AWPSafety-744000160928919,pay_period,hour,Compensation : $22.00 
 SmartRecruiters-AccorCorpo-744000154011070,start_date,2027-02,"The People & Culture team department is seeking a talented and dynamic Global employer branding & D&I Assistant (6 months internship starting on January/February 2027 to support the VP Talent acquisition & Employer branding & D&I Sofitel Legend, Sofitel, MGallery & Emblems in executing social media policies and enhancing our P&C and D&I campaigns.",2026-11-15
 SmartRecruiters-AccorCorpo-744000158490429,start_date,2027-01,This 6-month internship is expected to start in January 2027.,2026-11-15
 SmartRecruiters-AccorCorpo-744000163645734,start_date,2027-01,6-month internship starting on 4 January 2027.,2026-11-25
+SmartRecruiters-AccorCorpo-744000163966002,work_mode,hybrid,Hybrid working with 2 days WFH and 3 days in the office,2026-11-27
 SmartRecruiters-AccorHotel-744000155217285,start_date,2027-02,Starting date: February 2027 | Minimum 6 months,2026-11-15
 SmartRecruiters-AccorHotel-744000155995198,start_date,2027-02,Expected start date: February 2027,2026-11-15
 SmartRecruiters-AccorHotel-744000156001829,start_date,2027-02,Expected Start Date: February 2027.,2026-11-15
@@ -57670,6 +57979,15 @@ SmartRecruiters-AlphabeInsightInc-744000162540725,pay_period,year,"Competitive A
 SmartRecruiters-AlphabeInsightInc-744000162775559,pay_max,35000,"Earn between $31,000 and $35,000 annually.",2026-11-21
 SmartRecruiters-AlphabeInsightInc-744000162775559,pay_min,31000,"Earn between $31,000 and $35,000 annually.",2026-11-21
 SmartRecruiters-AlphabeInsightInc-744000162775559,pay_period,year,"Earn between $31,000 and $35,000 annually.",2026-11-21
+SmartRecruiters-AlphabeInsightInc-744000164091184,pay_max,55000,"Competitive Salary: $50,000 – $55,000 annually.",2026-11-27
+SmartRecruiters-AlphabeInsightInc-744000164091184,pay_min,50000,"Competitive Salary: $50,000 – $55,000 annually.",2026-11-27
+SmartRecruiters-AlphabeInsightInc-744000164091184,pay_period,year,"Competitive Salary: $50,000 – $55,000 annually.",2026-11-27
+SmartRecruiters-AlphabeInsightInc-744000164091779,pay_max,55000,"Competitive Salary: $50,000 – $55,000 annually.",2026-11-27
+SmartRecruiters-AlphabeInsightInc-744000164091779,pay_min,50000,"Competitive Salary: $50,000 – $55,000 annually.",2026-11-27
+SmartRecruiters-AlphabeInsightInc-744000164091779,pay_period,year,"Competitive Salary: $50,000 – $55,000 annually.",2026-11-27
+SmartRecruiters-AlphabeInsightInc-744000164092149,pay_max,55000,"Competitive Salary: $50,000 – $55,000 annually.",2026-11-27
+SmartRecruiters-AlphabeInsightInc-744000164092149,pay_min,50000,"Competitive Salary: $50,000 – $55,000 annually.",2026-11-27
+SmartRecruiters-AlphabeInsightInc-744000164092149,pay_period,year,"Competitive Salary: $50,000 – $55,000 annually.",2026-11-27
 SmartRecruiters-AlterSolutions-743999994940735,work_mode,hybrid,Available to work in a hybrid working model in Lisbon.,2026-11-15
 SmartRecruiters-AlterSolutions-744000048280585,work_mode,hybrid,"Work model: Hybrid, Warsaw",2026-11-15
 SmartRecruiters-AngloAmericanDeBeersGroup-744000162433814,class_year,2026,Finished high school with a minimum Year 10 certificate or completed Year 12 (graduating in 2026),2026-11-19
@@ -57696,6 +58014,9 @@ SmartRecruiters-Ayming-744000160186725,work_mode,hybrid,#LI-HYBRID,2026-11-15
 SmartRecruiters-Ayming-744000160187689,work_mode,hybrid,#LI-HYBRID,2026-11-15
 SmartRecruiters-Ayming-744000161249865,work_mode,hybrid,#LI-HYBRID,2026-11-15
 SmartRecruiters-Ayming-744000162537718,work_mode,hybrid,#LI-HYBRID,2026-11-19
+SmartRecruiters-Ayming-744000163981273,work_mode,hybrid,#LI-HYBRID,2026-11-27
+SmartRecruiters-Ayming-744000163982079,work_mode,hybrid,#LI-HYBRID,2026-11-27
+SmartRecruiters-Ayming-744000163993009,work_mode,hybrid,#LI-HYBRID,2026-11-27
 SmartRecruiters-BEUMERGroup1-744000152769273,start_date,2027-01,Start date: January 2027,2026-11-15
 SmartRecruiters-Bertelsmann-Jobs-744000138182349,pay_max,38,Salary Range: $24 - $38 hourly (based on course requirements & level of education).,2026-11-27
 SmartRecruiters-Bertelsmann-Jobs-744000138182349,pay_min,24,Salary Range: $24 - $38 hourly (based on course requirements & level of education).,2026-11-27
@@ -58050,6 +58371,7 @@ SmartRecruiters-Inetum2-744000135765169,work_mode,hybrid,"( Hybrid work , with 2
 SmartRecruiters-Inetum2-744000139227749,work_mode,hybrid,A hybrid work model (2-3 days a week in Porto ).,2026-11-15
 SmartRecruiters-Inetum2-744000158797217,work_mode,hybrid,"Based in São Miguel Island, Azores , this internship offers a hybrid working model and the opportunity to apply your academic knowledge in a real-world environment while building valuable technical and professional skills.",2026-11-15
 SmartRecruiters-Inetum2-744000161444130,work_mode,hybrid,🏢 Hybrid working model in Lisbon,2026-11-15
+SmartRecruiters-Inetum2-744000164081619,work_mode,hybrid,🏢 Hybrid working model in Lisbon,2026-11-27
 SmartRecruiters-InformaGroupPlc-744000135170699,work_mode,hybrid,Minimum 4 working days per week; flexible working schedule and hybrid working model can be further discussed,2026-11-15
 SmartRecruiters-InformaGroupPlc-744000160567618,start_date,2027-02,"This internship opportunity is available for 5 to 6 months, starting on February 1st, 2027.",2026-11-15
 SmartRecruiters-InformaGroupPlc-744000161790195,start_date,2027-02,"This internship opportunity is available for 5 to 6 months, starting on February 1st, 2027.",2026-11-17
@@ -58501,6 +58823,7 @@ SmartRecruiters-LinkedIn3-744000162628808,pay_period,hour,The pay range for this
 SmartRecruiters-LinkedIn3-744000162628808,work_mode,hybrid,"The work location of this role is hybrid, meaning it will be performed both from home and from a LinkedIn office on select days, as determined by the business needs of the team.",2026-11-20
 SmartRecruiters-LinkedIn3-744000163482754,work_mode,hybrid,"The work location of this role is hybrid, meaning it will be performed both from home and from a LinkedIn office on select days, as determined by the business needs of the team.",2026-11-24
 SmartRecruiters-LinkedIn3-744000163736664,work_mode,hybrid,"The work location of this role is hybrid, meaning it will be performed both from home and from a LinkedIn office on select days, as determined by the business needs of the team.",2026-11-25
+SmartRecruiters-LinkedIn3-744000163991306,work_mode,hybrid,"The work location of this role is hybrid, meaning it will be performed both from home and from a LinkedIn office on select days, as determined by the business needs of the team.",2026-11-27
 SmartRecruiters-METROMAKRO-744000150068139,work_mode,hybrid,• Hybrid work - we offer 8 home office days/month,2026-11-15
 SmartRecruiters-METROMAKRO-744000162091189,start_date,2027-04,Start date: March/ April 2027,2026-11-17
 SmartRecruiters-MSXInternational-3743990013491711,work_mode,hybrid,Hybrid (Roma/Milano),2026-11-15
@@ -58550,6 +58873,8 @@ SmartRecruiters-MedHealth3-744000161727109,class_year,2026,"If you're graduating
 SmartRecruiters-MedHealth3-744000161727199,class_year,2026,"If you're graduating in 2026 and looking for a workplace where you feel supported, valued, mentored, celebrated (and occasionally fed snacks?) Congratulations, you’ve found your people.",2026-11-17
 SmartRecruiters-MedHealth3-744000161727379,class_year,2026,"If you're graduating in 2026 and looking for a workplace where you feel supported, valued, mentored, celebrated (and occasionally fed snacks?) Congratulations, you’ve found your people.",2026-11-17
 SmartRecruiters-MedHealth3-744000163564799,class_year,2027,Real Therapy Solutions is recruiting now for the 2027 Graduate Program and we’re excited to hear from Occupational Therapy students graduating in 2026 and ready to commence their careers with us in 2027!,2026-11-25
+SmartRecruiters-MedHealth3-744000163960289,class_year,2026,"If you're graduating in 2026 and looking for a workplace where you feel supported, valued, mentored, celebrated (and occasionally fed snacks?) Congratulations, you’ve found your people.",2026-11-27
+SmartRecruiters-MedHealth3-744000163966050,class_year,2026,"If you're graduating in 2026 and looking for a workplace where you feel supported, valued, mentored, celebrated (and occasionally fed snacks?) Congratulations.",2026-11-27
 SmartRecruiters-Miratech1-744000158461296,work_mode,remote,Work From Anywhere Culture: make the most of the flexibility that comes with remote work.,2026-11-15
 SmartRecruiters-Miratech1-744000158462494,work_mode,remote,Work From Anywhere Culture: make the most of the flexibility that comes with remote work.,2026-11-15
 SmartRecruiters-Miratech1-744000158801506,work_mode,remote,Work From Anywhere Culture: make the most of the flexibility that comes with remote work.,2026-11-15
@@ -58866,12 +59191,15 @@ SmartRecruiters-Netcompany1-744000160819959,work_mode,hybrid,The opportunity to 
 SmartRecruiters-Netcompany1-744000160840439,work_mode,hybrid,Hybrid working model,2026-11-15
 SmartRecruiters-Netcompany1-744000161742029,work_mode,hybrid,Hybrid working model,2026-11-17
 SmartRecruiters-Netcompany1-744000162145210,work_mode,hybrid,Hybrid working model,2026-11-17
+SmartRecruiters-Netcompany1-744000164013745,work_mode,hybrid,The opportunity to work in a modern environment & in a hybrid working model,2026-11-27
+SmartRecruiters-Netcompany1-744000164018789,work_mode,hybrid,The opportunity to work in a modern environment & in a hybrid working model,2026-11-27
 SmartRecruiters-Nexthink-744000159392102,work_mode,hybrid,"🏡 Hybrid work model balancing office and remote work, with a structured approach for new hires to foster connections and onboarding.",2026-11-15
 SmartRecruiters-Nexthink-744000159632929,work_mode,hybrid,"🏡 Hybrid work model balancing office and remote work, with a structured approach for new hires to foster connections and onboarding.",2026-11-15
 SmartRecruiters-Nexthink-744000161297979,work_mode,hybrid,#Li-Hybrid,2026-11-15
 SmartRecruiters-Nexthink-744000162081131,work_mode,hybrid,"🏡 Hybrid work model balancing office and remote work, with a structured approach for new hires to foster connections and onboarding.",2026-11-17
 SmartRecruiters-Nexthink-744000162671595,work_mode,onsite,This is a fully on-site role requiring daily presence in the office.,2026-11-20
 SmartRecruiters-Nexthink-744000162689809,work_mode,hybrid,#Li-Hybrid,2026-11-20
+SmartRecruiters-Nexthink-744000164002589,work_mode,onsite,This is a fully on-site role requiring daily presence in the office.,2026-11-27
 SmartRecruiters-NielsenIQ-744000150655059,office_days,3,Hybrid work structure (2-3 days a week in the office),2026-11-15
 SmartRecruiters-NielsenIQ-744000150655059,work_mode,hybrid,Hybrid work structure (2-3 days a week in the office),2026-11-15
 SmartRecruiters-NielsenIQ-744000155179240,work_mode,hybrid,Flexible working hours and hybrid work options,2026-11-15
@@ -59333,6 +59661,10 @@ SmartRecruiters-UniversityHealthNetwork-744000162565648,start_date,2026-12,"Star
 SmartRecruiters-UniversityHealthNetwork-744000162586537,work_mode,hybrid,A hybrid work environment that fosters collaboration and teamwork.,2026-11-19
 SmartRecruiters-UniversityHealthNetwork-744000162586679,work_mode,hybrid,A hybrid work environment that fosters collaboration and teamwork.,2026-11-19
 SmartRecruiters-UniversityHealthNetwork-744000162596139,work_mode,hybrid,A hybrid work environment that fosters collaboration and teamwork.,2026-11-20
+SmartRecruiters-UniversityHealthNetwork-744000164055497,pay_max,27,Wage Range: $25.93 - $27.45 per hour.,2026-11-27
+SmartRecruiters-UniversityHealthNetwork-744000164055497,pay_min,25,Wage Range: $25.93 - $27.45 per hour.,2026-11-27
+SmartRecruiters-UniversityHealthNetwork-744000164055497,pay_period,hour,Wage Range: $25.93 - $27.45 per hour.,2026-11-27
+SmartRecruiters-UniversityHealthNetwork-744000164055497,start_date,2026-12,"Start date will be in December 2026, in alignment with operational readiness, anticipated patient volumes, and the phased implementation of RCC services, and are subject to change based on operational requirements.",2026-11-27
 SmartRecruiters-UpEducation-6000000001548368,pay_max,85000,"$80,000-$85,000 Full Time Equivalent + superannuation | Vehicle Allowance $17,000 FTE, pro rata | includes fuel and eTag costs",2026-11-27
 SmartRecruiters-UpEducation-6000000001548368,pay_min,80000,"$80,000-$85,000 Full Time Equivalent + superannuation | Vehicle Allowance $17,000 FTE, pro rata | includes fuel and eTag costs",2026-11-27
 SmartRecruiters-UpEducation-6000000001548368,pay_period,year,"$80,000-$85,000 Full Time Equivalent + superannuation | Vehicle Allowance $17,000 FTE, pro rata | includes fuel and eTag costs",2026-11-27
@@ -59594,6 +59926,8 @@ SmartRecruiters-alten-744000137503019,work_mode,hybrid,On Site: Hybrid,2026-11-1
 SmartRecruiters-alten-744000155280457,work_mode,onsite,On Site: Fully onsite,2026-11-12
 SmartRecruiters-alten-744000158467259,work_mode,onsite,On Site: Fully onsite,2026-11-12
 SmartRecruiters-alten-744000159586849,work_mode,onsite,On Site: Fully onsite,2026-11-12
+SmartRecruiters-alten-744000164079765,work_mode,onsite,On Site: Fully onsite,2026-11-27
+SmartRecruiters-alten-744000164079859,work_mode,hybrid,On Site: Hybrid,2026-11-27
 SmartRecruiters-averydennison-744000143915149,pay_max,29,The hourly salary for this position is $25.50 - $29 /hour based off where you are at academically.,2026-11-27
 SmartRecruiters-averydennison-744000143915149,pay_min,25,The hourly salary for this position is $25.50 - $29 /hour based off where you are at academically.,2026-11-27
 SmartRecruiters-averydennison-744000143915149,pay_period,hour,The hourly salary for this position is $25.50 - $29 /hour based off where you are at academically.,2026-11-27
@@ -59975,6 +60309,8 @@ SmartRecruiters-boschgroup-744000163631520,work_mode,hybrid,Hybrid collaboration
 SmartRecruiters-boschgroup-744000163717769,start_date,2027-07,Expected Start Date: July 2027,2026-11-25
 SmartRecruiters-boschgroup-744000163863339,work_mode,hybrid,"Work Routine: Our team works in a hybrid model, which means you will work flexibly from our Reutlingen location, our Stuttgart-Feuerbach campus and from home.",2026-11-27
 SmartRecruiters-boschgroup-744000163869889,start_date,2027-07,Expected Start Date: July 2027,2026-11-27
+SmartRecruiters-boschgroup-744000163954739,start_date,2027-02,Available to start in January & February 2027.,2026-11-27
+SmartRecruiters-boschgroup-744000163991439,start_date,2027-07,Expected Start Date: July 2027,2026-11-27
 SmartRecruiters-canva-6000000001589970,office_days,3,This hybrid role requires 3 days per week onsite.,2026-11-20
 SmartRecruiters-canva-6000000001589970,work_mode,hybrid,This hybrid role requires 3 days per week onsite.,2026-11-19
 SmartRecruiters-cityofphiladelphia-744000146469759,pay_max,75000,Salary: $70k-$75k,2026-11-27
@@ -60669,6 +61005,9 @@ USAJOBS-graduates-894092400,pay_period,year,"Pay: $57,736 to $111,087 PA",2026-1
 USAJOBS-graduates-894106400,pay_max,98671,"Pay: $62,729 to $98,671 PA",2026-11-27
 USAJOBS-graduates-894106400,pay_min,62729,"Pay: $62,729 to $98,671 PA",2026-11-27
 USAJOBS-graduates-894106400,pay_period,year,"Pay: $62,729 to $98,671 PA",2026-11-27
+USAJOBS-graduates-894152900,pay_max,133142,"Pay: $58,193 to $133,142 PA",2026-11-27
+USAJOBS-graduates-894152900,pay_min,58193,"Pay: $58,193 to $133,142 PA",2026-11-27
+USAJOBS-graduates-894152900,pay_period,year,"Pay: $58,193 to $133,142 PA",2026-11-27
 USAJOBS-graduates-894167900,pay_max,80003,"Pay: $80,003 to $80,003 PA",2026-11-27
 USAJOBS-graduates-894167900,pay_min,80003,"Pay: $80,003 to $80,003 PA",2026-11-27
 USAJOBS-graduates-894167900,pay_period,year,"Pay: $80,003 to $80,003 PA",2026-11-27
@@ -60681,6 +61020,15 @@ USAJOBS-graduates-894233000,pay_period,year,"Pay: $58,193 to $92,541 PA",2026-11
 USAJOBS-graduates-894277000,pay_max,59031,"Pay: $45,409 to $59,031 PA",2026-11-27
 USAJOBS-graduates-894277000,pay_min,45409,"Pay: $45,409 to $59,031 PA",2026-11-27
 USAJOBS-graduates-894277000,pay_period,year,"Pay: $45,409 to $59,031 PA",2026-11-27
+USAJOBS-graduates-894370800,pay_max,80243,"Pay: $50,460 to $80,243 PA",2026-11-27
+USAJOBS-graduates-894370800,pay_min,50460,"Pay: $50,460 to $80,243 PA",2026-11-27
+USAJOBS-graduates-894370800,pay_period,year,"Pay: $50,460 to $80,243 PA",2026-11-27
+USAJOBS-graduates-894417600,pay_max,134195,"Pay: $103,225 to $134,195 PA",2026-11-27
+USAJOBS-graduates-894417600,pay_min,103225,"Pay: $103,225 to $134,195 PA",2026-11-27
+USAJOBS-graduates-894417600,pay_period,year,"Pay: $103,225 to $134,195 PA",2026-11-27
+USAJOBS-graduates-894439600,pay_max,138370,"Pay: $106,437 to $138,370 PA",2026-11-27
+USAJOBS-graduates-894439600,pay_min,106437,"Pay: $106,437 to $138,370 PA",2026-11-27
+USAJOBS-graduates-894439600,pay_period,year,"Pay: $106,437 to $138,370 PA",2026-11-27
 USAJOBS-gs5-9-723111900,pay_max,133964,"Pay: $76,726 to $133,964 PA",2026-11-27
 USAJOBS-gs5-9-723111900,pay_min,76726,"Pay: $76,726 to $133,964 PA",2026-11-27
 USAJOBS-gs5-9-723111900,pay_period,year,"Pay: $76,726 to $133,964 PA",2026-11-27
@@ -65358,6 +65706,9 @@ USAJOBS-student-894200500,pay_period,year,"Pay: $73,992 to $116,387 PA",2026-11-
 USAJOBS-student-894396600,pay_max,49417,"Pay: $38,011 to $49,417 PA",2026-11-27
 USAJOBS-student-894396600,pay_min,38011,"Pay: $38,011 to $49,417 PA",2026-11-27
 USAJOBS-student-894396600,pay_period,year,"Pay: $38,011 to $49,417 PA",2026-11-27
+USAJOBS-student-894429800,pay_max,21,Pay: $17 to $21 PH,2026-11-27
+USAJOBS-student-894429800,pay_min,17,Pay: $17 to $21 PH,2026-11-27
+USAJOBS-student-894429800,pay_period,hour,Pay: $17 to $21 PH,2026-11-27
 University-2027-Summer-Games-Systems-Engineer-Intern-Ft-Walton-Beach-FL-R0248388,work_mode,hybrid,"Hybrid : If this position is listed as hybrid, you will be expected to work from a Booz Allen or customer facility, in alignment with your leadership's expectations and the needs of the role.",2026-11-11
 VIDIAExternalCareerSite-Corporate-Development-MBA-Intern-Summer-2027-JR2029532-1,deadline,2026-11-14,"Applications for this job will be accepted at least until November 14, 2026.",2026-11-12
 VIDIAExternalCareerSite-Corporate-Development-MBA-Intern-Summer-2027-JR2029532-1,pay_max,94,The expected hourly rate for this position is 38 USD – 94 USD.,2026-11-12
@@ -67035,6 +67386,8 @@ ayjobs-com-bilh-External-Healthcare-Navigator-Co-Op-Starts-January-2027-JR105289
 ayjobs-com-bilh-External-NEU-Student-Co-op-Clinical-Research-Center-Lab-JR106240,pay_max,24,$15.00 - $24.04,2026-11-27
 ayjobs-com-bilh-External-NEU-Student-Co-op-Clinical-Research-Center-Lab-JR106240,pay_min,15,$15.00 - $24.04,2026-11-27
 ayjobs-com-bilh-External-NEU-Student-Co-op-Clinical-Research-Center-Lab-JR106240,pay_period,hour,$15.00 - $24.04,2026-11-27
+ayjobs-com-blackline-BlackLineCareers-Business-Development-Representative-001982,office_days,3,"Candidates must be able to accommodate a hybrid work schedule, which includes working on-site three days per week from our office in Reforma, Mexico City.",2026-11-27
+ayjobs-com-blackline-BlackLineCareers-Business-Development-Representative-001982,work_mode,hybrid,"Candidates must be able to accommodate a hybrid work schedule, which includes working on-site three days per week from our office in Reforma, Mexico City.",2026-11-27
 ayjobs-com-bloomenergy-BloomEnergyCareers-Automation-Engineering-Intern-JR-25265,class_year,2028,Must be graduating between spring 2027 and summer 2028,2026-11-15
 ayjobs-com-bloomenergy-BloomEnergyCareers-Automation-Engineering-Intern-JR-25265,pay_max,50,The pay range for this position $36 - $50 per hour.,2026-11-27
 ayjobs-com-bloomenergy-BloomEnergyCareers-Automation-Engineering-Intern-JR-25265,pay_min,36,The pay range for this position $36 - $50 per hour.,2026-11-27
@@ -74282,6 +74635,7 @@ yworkdayjobs-com-barr-BarrCareers-Internship-Structural-Engineer-Hybrid-R-102316
 yworkdayjobs-com-barr-BarrCareers-Internship-Structural-Engineer-Hybrid-R-102316,pay_min,22,Compensation : Anticipated range of $22.66–$30.46 hourly.,2026-11-27
 yworkdayjobs-com-barr-BarrCareers-Internship-Structural-Engineer-Hybrid-R-102316,pay_period,hour,Compensation : Anticipated range of $22.66–$30.46 hourly.,2026-11-27
 yworkdayjobs-com-barr-BarrCareers-Internship-Structural-Engineer-Hybrid-R-102316,work_mode,hybrid,Hybrid: a hybrid work arrangement may be considered for this position.,2026-11-15
+yworkdayjobs-com-blackline-BlackLineCareers-Application-Support-Analyst-1-001948,work_mode,hybrid,"This is a hybrid role (3 days in-office, 2 days working from home) in our centrally located offices in Reforma, free daily meals, snacks and other perks provided!",2026-11-27
 yworkdayjobs-com-bloomenergy-BloomEnergyCareers-Customer-Success-Intern-JR-25370,class_year,2028,Must be graduating between spring 2027 and summer 2028,2026-11-15
 yworkdayjobs-com-bloomenergy-BloomEnergyCareers-Customer-Success-Intern-JR-25370,pay_max,34,$31.25 - $34.25,2026-11-27
 yworkdayjobs-com-bloomenergy-BloomEnergyCareers-Customer-Success-Intern-JR-25370,pay_min,31,$31.25 - $34.25,2026-11-27
