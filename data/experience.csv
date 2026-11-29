@@ -2558,6 +2558,7 @@ Ashby:clera:d6fdbda6-ddff-4ab0-8c06-c36816fc4bd3,5,"- At least 5 years of experi
 Ashby:clera:d85752f4-94d1-43af-acfa-562bd201cd77,3,- At least 3 years of experience building and delivering production software systems.
 Ashby:clera:d974b112-1d29-484a-91f2-d5642883f127,1,"- A completed bachelor's or master's degree and 1 to 3 years of experience in a fast-paced environment such as a startup, consulting firm, or venture capital firm."
 Ashby:clera:da39db6c-323b-487d-80bb-655eefd22d77,0,"- 0 to 3 years of research or engineering experience, with an early PhD or research-minded undergraduate background."
+Ashby:clera:dd00c033-94da-4e4d-a6ae-b9702bfef1c3,2,"- At least 2 years of high-output experience in recruiting, sales, engineering, or a similar fast-paced role."
 Ashby:clera:dfebf483-60cd-401d-8b8b-7758cbd3a3a2,2,- At least 2 years of software engineering experience building production systems.
 Ashby:clera:e09b7f6c-392c-452c-9345-bf0a6101cfbf,2,- Required: 2–7 years of professional software engineering experience (not a new grad).
 Ashby:clera:e6d1175f-f837-4492-a6c0-495d7298b680,5,- At least 5 years of backend or full-stack engineering experience building production systems.
@@ -3289,7 +3290,6 @@ Ashby:embedding-vc:62e711eb-183a-48ad-a022-4f016400e4c0,1,"- 1 to 4 years of exp
 Ashby:embedding-vc:778637f7-cf85-4d17-8e05-aab7847f91e5,3,"- 3+ years of hands-on ML engineering, or strong research experience with production-quality code, with a record of shipping deep learning models."
 Ashby:embedding-vc:930fea63-4fcb-4b84-96ec-9aa5da111329,4,"• PhD degree in Machine Learning, Robotics, or related field, or Master's degree with 4+ years of relevant experience."
 Ashby:embedding-vc:b49531ff-4850-4bab-8fbf-72a8ec299e60,2,- 2+ years of full-stack engineering experience shipping production software.
-Ashby:embedding-vc:c7556b13-3332-4541-b0ec-42872eda7b51,6,"- 6+ years of software engineering experience, including at least 2 years focused on LLM applications."
 Ashby:embedding-vc:da05ed4d-0071-48f5-b293-a3da86108c58,2,"- 2–3 years of BDR/SDR experience, ideally in B2B SaaS, hardware, or enterprise sales."
 Ashby:embedding-vc:e5cc6c69-27a2-4fe1-992e-7246c1130515,1,"- 1 - 4 years of experience in UI/UX design or a related role, with shipped work you can walk us through."
 Ashby:emora-health:175a9c16-89de-4b74-b2c4-07d118791c3e,2,"- 2+ years of experience working with children, adolescents, and/or young adults."
@@ -4337,7 +4337,6 @@ Ashby:hinge-health:b2688bb6-cc2c-45eb-8ff0-a0fcdadb811f,3,"- Current license or 
 Ashby:hinge-health:cddc4afb-bc36-46d9-a9ba-72fe9b447686,3,"- At least 3 years of clinical experience as an RD, including digestive health and Medical Nutrition Therapy—for example, IBS, IBD, GERD, gastroparesis, FODMAP and elimination diets, food allergies, or food intolerances."
 Ashby:hinge-health:d43aa6aa-5efe-4f67-a745-1be877513e78,3,"- 3+ years of post-licensure clinical experience in outpatient neurology or primary care, treating adults with migraine and other headache disorders."
 Ashby:hinge-health:ec8780e4-0545-4ea2-9cb0-79ef6f0bcc8a,5,- Bachelor degree and at least 5 years work experience.
-Ashby:hinge-health:f5fd84a2-54a0-4dba-a8a8-28849c7ef222,1,The role would be ideal for an applicant with at least 1 year of software and/or hardware troubleshooting experience with exposure to and/or focus on product RMA processes.
 Ashby:hinge-health:fa14efef-6111-42ec-982c-8581d849a5b5,2,"- 2+ years of experience in healthcare administration, care coordination, patient access, medical-office operations, or a related clinical or administrative healthcare setting."
 Ashby:hinge-health:fb03220d-5551-42ed-8b5b-45a7ebba2005,3,"- 3+ years of experience in technical program management, product operations, or a related engineering role"
 Ashby:hinge-health:ff980fc6-e957-4ce1-b406-c6b8ca6e8f47,3,- Bachelor degree and at least 3 years of work experience.
@@ -5662,6 +5661,7 @@ Ashby:medraai:f1c3a0b6-1f65-4640-8be9-39841c32198e,3,- Master's degree + 3 years
 Ashby:megazone:f6137aee-7d4c-4acd-9d8d-20ef24eaf2ed,3,- 3–5 years of professional software or platform engineering experience – any cloud
 Ashby:melius:5cafa79d-483c-43c4-8d1e-24fc82085dfa,2,"- 2–5 years of experience in B2B SaaS sales, ideally in an Account Executive or closing role."
 Ashby:melius:81327edd-deb1-4ba3-8ceb-407fbb5c16d7,1,"- 1–3 years of experience in sales development, business development, or a customer-facing role at a high-growth startup or SaaS company."
+Ashby:mend-io:0f8cf12e-f48b-4b8d-9b5b-3f16d9564256,2,"- Successful experience in Sales or as a Business Development Representative (BDR) in a software or SaaS company, with at least 2 years of experience in a BDR role."
 Ashby:mend-io:80dd007f-ae6e-4eaa-800a-76a561813a2f,4,"- At least 4 years of experience in application support for a SaaS or software product, with hands-on debugging of the product itself (logs, configuration, APIs, integrations)."
 Ashby:mend-io:b547cdda-cb78-46b7-a602-394157466bdd,2,"- 2-5 years of total sales experience, ideally including time in a BDR/SDR role before moving into a full-cycle closing role"
 Ashby:menlosecurity:1e66ab15-6dae-4a0a-b575-e751d92b71c9,5,- 5+ years of software engineering experience building distributed backend systems or high-throughput microservices.
@@ -6016,7 +6016,6 @@ Ashby:newtonx:1cfc2bb3-a875-439e-ad2c-dca00040cb80,0,- 0 - 3 years of profession
 Ashby:newtonx:e525f6c1-0707-4d6e-816a-e83f47a43c7e,2,- 2+ years of experience working across various People domains (e.
 Ashby:newtonx:edfd5276-5b9a-4d2a-9179-9bab79d38bd3,0,- 0 - 2 years of professional work experience
 Ashby:nexxen:2c291707-eb72-439f-881c-ea33a2394e2d,3,- 3+ years of hands-on experience building production AI systems.
-Ashby:nexxen:9cad4e73-b325-4eda-a856-7d1cda4e6292,3,"- 3-5 years of experience in FP&A, Financial Planning, Budget Control, or a Finance Business Partner role."
 Ashby:nexxen:bd64bb60-c922-4d37-91f7-0bd390f2105f,1,"- 1–4 years of sales experience, preferably in advertising, media, ad tech, or a related field."
 Ashby:nightfall-ai:084baf9b-70ad-498d-8474-c656efdf4cad,5,- 5+ years of experience
 Ashby:nightfall-ai:0d5a4878-1584-42af-8475-8a6f3d54c4ce,5,- Minimum 5+ years of related work experience.
@@ -7658,7 +7657,6 @@ Ashby:salmon-group:34eaf81e-1279-44d9-b638-d3816adadae4,3,"- 3+ years of softwar
 Ashby:salmon-group:510be75f-cfde-4956-acdf-473ea8a6e0fa,3,- 3+ years of hands-on card dispute and chargeback experience.
 Ashby:salmon-group:551a3c44-f673-4ae2-8fe4-05450488eea3,4,- 4+ years of Android development experience with Kotlin
 Ashby:salmon-group:7c919be6-6555-48d3-aeea-e3f22933a640,1,"· At least 1–2 years of experience in administration, operations, collections, or customer support."
-Ashby:salmon-group:8d352e87-3c90-4f1f-9a78-aa8a7b3780f4,3,"- Minimum 3 years of experience in risk management, internal audit, compliance, or a related function within a bank or financial institution."
 Ashby:salmon-group:bd416001-f17b-4baa-b6cb-345eaa05cfce,3,- With at least 3 years of relevant experience in a banking industry
 Ashby:salmon-group:bfd77b6a-a575-4a8e-b241-5169e0e8e761,3,"- 3+ years of hands-on card reconciliation experience, including card settlement."
 Ashby:salmon-group:c78cc27d-763e-4145-9b50-e401adb51bf9,1,"- Strong junior or entry-level mid sales trainer profile, with at least 1 year of experience as a sales trainer."
@@ -8836,6 +8834,7 @@ Ashby:writer:b4116df9-b351-4d91-bf9f-27fb6e2811c5,3,- 3-5+ years of hands-on exp
 Ashby:writer:ce86adec-e8ce-4bbf-a706-43795a982de6,3,- 3+ years of professional software engineering experience with strong proficiency (3+ years) in Python in production environments
 Ashby:writer:dcf1819e-6890-434f-8b72-8493bc35a7d2,5,"- Over 5 years of hands-on experience in technical SaaS roles, with at least 3 years specifically in solutions architecture, technical consulting, or technical account management"
 Ashby:writer:ea812f51-27ed-4d9a-892f-c6f7f0411e32,5,"- 5-8+ years of quota-carrying strategic SaaS sales experience, ideally in high-growth or complex value based sales motion"
+Ashby:xds:2b0b2fa9-05c8-4ed4-9b42-2f7924b65291,10,"- 10+ years of progressive accounting experience, including ownership of the close and financial statement preparation"
 Ashby:xero:a739d7b6-a36e-4ae7-a5b5-57c85586ba5b,3,"- You bring 3+ years of experience as an admin assistant, team coordinator, office administrator or in a similar role where getting the details right matters."
 Ashby:xero:de66e942-0596-4038-91f0-b2d328a7463d,3,"- You bring 3+ years of experience as an admin assistant, team coordinator, office administrator or in a similar role where getting the details right matters."
 Ashby:yondr:1b6423fc-e6a8-4bd1-bf2c-d3375c1f9255,5,- 5+ years of professional sales experience with a track record of meeting or exceeding sales goals.
@@ -9946,6 +9945,7 @@ Greenhouse:agoda:8280925,3,At least 3 years of demonstrable experience coordinat
 Greenhouse:agoda:8336162,5,"As an Oracle Fusion Functional Consultant, you will be a key member of our team, using your 5+ years of experience to design, implement, and manage systems and processes controls that drive our Finance functions."
 Greenhouse:agoda:8336183,5,"As an Oracle Technical Specialist, you will be a hands-on member of OTS, using your 5+ years of Oracle Fusion technical experience to design, build, and support solutions across our Oracle stack."
 Greenhouse:agoda:8349335,2,"2–4 years of experience in corporate treasury operations, cash management, banking operations, or payment-operations within a bank, payment institution, or multinational corporate — Korea experience strongly preferred."
+Greenhouse:agoda:8377186,0,0-4 years’ experience working in business development or execution role preferred
 Greenhouse:agoda:8385013,5,"5-8 years’ experience in Accounts Payable Accounting or related field, with prior supervisory or team leadership experience preferred."
 Greenhouse:agoda:8404913,3,Minimum 3 years of experience in legal operations or a similar role in process improvement/project management.
 Greenhouse:aidashinc:4244928009,0,"0–2 years of experience in business development, sales, or a similar customer-facing role [Fresh graduates with strong communication skills, a competitive mindset, and a demonstrated drive to succeed are also encouraged "
@@ -10575,7 +10575,6 @@ Greenhouse:aloyoga:6159772004,1,"1+ years prior work experience in a client-cent
 Greenhouse:aloyoga:6159932004,1,"1+ years prior work experience in a client-centric, sales & operational environment"
 Greenhouse:aloyoga:6159958004,1,"1+ years prior work experience in a client-centric, sales & operational environment"
 Greenhouse:aloyoga:6159984004,1,"1+ years prior work experience in a client-centric, sales & operational environment"
-Greenhouse:aloyoga:6160010004,1,"1+ years prior work experience in a client-centric, sales & operational environment"
 Greenhouse:aloyoga:6160036004,1,"1+ years prior work experience in a client-centric, sales & operational environment"
 Greenhouse:aloyoga:6160062004,1,"1+ years prior work experience in a client-centric, sales & operational environment"
 Greenhouse:aloyoga:6160088004,1,"1+ years prior work experience in a client-centric, sales & operational environment"
@@ -10812,6 +10811,7 @@ Greenhouse:altentechnologyusa:5211917007,3,"A minimum of 3 years of experience i
 Greenhouse:altentechnologyusa:5212023007,4,"4-7 years of experience supporting aerospace, defense, or other highly regulated engineering programs."
 Greenhouse:altentechnologyusa:5221607007,3,"3+ years of experience coordinating tooling, manufacturing, engineering, or production-related projects."
 Greenhouse:altentechnologyusa:5221953007,3,3-5 years of experience in automotive sheet metal development or related area.
+Greenhouse:altentechnologyusa:5228498007,3,"Minimum 3 years of experience in manufacturing engineering, industrial engineering, process improvement, operations engineering, or production environments."
 Greenhouse:altentechnologyusa:5228607007,3,3 to 5 years of automotive experience
 Greenhouse:altentechnologyusa:5228747007,1,"1-3 years Engineering Recruiting experience, preferably in Engineering or other highly technical fields"
 Greenhouse:altentechnologyusa:5235450007,8,At least 8 years of professional experience in automotive systems engineering.
@@ -12226,7 +12226,6 @@ Greenhouse:appnovation:8937272002,1,"1-2 years of Project Management experience,
 Greenhouse:appnovation:8937389002,2,At least 2 years of experience in systems design and development
 Greenhouse:appodeal:5412202008,7,"Minimum of 7-10 years of progressive accounting experience, including at least 2 years in a supervisory or management role."
 Greenhouse:appsflyer:8394076002,3,"3+ years of experience in Application Security, Penetration Testing, or Product Security in a SaaS company"
-Greenhouse:appsflyer:8469417002,3,3+ years of development experience with a passion for excellence
 Greenhouse:appsflyer:8537441002,3,3+ years of development experience with a passion for excellence
 Greenhouse:appsflyer:8557844002,3,3+ years of development experience with a passion for excellence
 Greenhouse:appsflyer:8622261002,7,"7+ years of experience in security architecture, cloud/infrastructure security, application security, or DevSecOps roles."
@@ -12243,7 +12242,6 @@ Greenhouse:appsflyer:8928119002,6,"6+ years or more of experience in full-cycle 
 Greenhouse:appsflyer:8944605002,2,2+ years of Salesforce experience (Salesforce certification preferred)
 Greenhouse:appsflyer:8951220002,2,2+ years’ experience in an SDR/BDR role
 Greenhouse:appsflyer:8951255002,2,"2+ years of SDR experience, preferably within SaaS or high-tech environments."
-Greenhouse:appsflyer:8957960002,3,"3-5 years of software engineering experience, building and operating production systems, including distributed systems and microservice architectures."
 Greenhouse:appspace:6223561004,2,2+ years experience with an intranet product.
 Greenhouse:appspace:6228311004,2,2+ years of relevant business development experience
 Greenhouse:appspace:6238019004,2,2+ years experience with an intranet product.
@@ -17747,7 +17745,6 @@ Greenhouse:cybersheath:5473521008,0,0-3 years' experience working in a Security 
 Greenhouse:cybersheath:5476059008,3,3 to 5 years of experience with IT procurement or purchasing for an MSP and/or supporting MSPs at an IT Distributor or Value-Added Reseller
 Greenhouse:cymulate:4578153101,5,"5+ years of cybersecurity, enterprise software, or SaaS sales experience."
 Greenhouse:cymulate:4959326101,5,"• 5+ years of pre-sales/sales engineering experience in cybersecurity, delivering solutions to C-level executives at strategic/enterprise accounts"
-Greenhouse:cymulate:4963955101,5,"5+ years of cybersecurity, enterprise software, or SaaS sales experience."
 Greenhouse:cymulate:4964262101,5,"• 5+ years of pre-sales/sales engineering experience in cybersecurity, delivering solutions to C-level executives at strategic/enterprise accounts"
 Greenhouse:cypresscreekrenewables:7927673,3,"3-4+ years of experience PV maintenance, including PV DC operations, AC medium voltage systems, network communications and monitoring"
 Greenhouse:cypresscreekrenewables:8180722,3,3-6 years of professional software engineering experience with backend development in Python.
@@ -18122,6 +18119,8 @@ Greenhouse:decimainternational:4726456006,5,"At least 5 years of experience on d
 Greenhouse:decimainternational:4726473006,2,2 to 3 years of experience on data center projects.
 Greenhouse:decimainternational:4726477006,5,"At least 5 years of experience on data center projects, including participation in at least one Integrated Systems Test."
 Greenhouse:decimainternational:4726481006,2,2 to 3 years of experience on data center projects.
+Greenhouse:decimainternational:4729113006,10,10 to 15 years of experience in data center development projects within contractor or consulting environments.
+Greenhouse:decimainternational:4729115006,3,"3–5 years of experience in contract administration, contracts coordination, or commercial support on construction or infrastructure projects."
 Greenhouse:decimainternational:4729421006,1,1+ years of experience in a data center environment is a must
 Greenhouse:deepintent:5987259004,1,"1+ years of professional experience designing, building, and operating configurable data pipelines handling high-volume and high-velocity datasets."
 Greenhouse:deepintent:6204899004,2,2+ years of experience in a Site Reliability Engineer role or similar.
@@ -22921,7 +22920,6 @@ Greenhouse:internaljobsatlush:8314975,1,Minimum 1 year of experience in:
 Greenhouse:internaljobsatlush:8318551,3,Minimum of 3 years’ progressive leadership and people management experience.
 Greenhouse:internaljobsatlush:8319754,1,Minimum 1 year of experience in:
 Greenhouse:internaljobsatlush:8319834,1,Minimum 1 year of experience in:
-Greenhouse:internaljobsatlush:8322422,1,Minimum 1 year of experience in:
 Greenhouse:internaljobsatlush:8324858,1,Minimum 1 year of experience in:
 Greenhouse:internaljobsatlush:8325802,1,Minimum 1 year of experience in:
 Greenhouse:internaljobsatlush:8329165,1,Minimum 1 year of experience in:
@@ -24716,7 +24714,6 @@ Greenhouse:lucidmotors:5239267007,2,"2-5 years of experience as an automotive se
 Greenhouse:lucidmotors:5239693007,8,"Generally, required 8+ years of related experience"
 Greenhouse:lucidmotors:5239856007,2,"4–5 years of experience in an HR generalist, HR assistant, HR operations, or compliance focused role, or 2+ years of experience with a Bachelors degree."
 Greenhouse:lucidmotors:5240127007,2,"4–5 years of experience in an HR generalist, HR assistant, HR operations, or compliance focused role, or 2+ years of experience with a Bachelors degree."
-Greenhouse:lucidmotors:5240648007,3,3+ years of experience in automotive manufacturing.
 Greenhouse:lucidmotors:5242351007,5,"Generally, requires 8+ years of relevant experience for an NVH Technical Specialist and 5+ years of relevant experience for a Senior NVH Engineer."
 Greenhouse:lucidmotors:5242818007,3,Bachelor's degree in Electrical Engineering and at least 3-5 years of hardware testing experience; automotive experience is a plus.
 Greenhouse:lucidmotors:5249928007,5,"5+ years of experience in automotive manufacturing, production engineering, systems integration, diagnostics, or quality."
@@ -24911,7 +24908,6 @@ Greenhouse:lush:8312484,1,Minimum 1 year of experience in:
 Greenhouse:lush:8314974,1,Minimum 1 year of experience in:
 Greenhouse:lush:8319753,1,Minimum 1 year of experience in:
 Greenhouse:lush:8319833,1,Minimum 1 year of experience in:
-Greenhouse:lush:8322421,1,Minimum 1 year of experience in:
 Greenhouse:lush:8324857,1,Minimum 1 year of experience in:
 Greenhouse:lush:8329164,1,Minimum 1 year of experience in:
 Greenhouse:lush:8330639,1,Minimum 1 year of experience in:
@@ -27446,7 +27442,6 @@ Greenhouse:onemedical:8417402,1,At least 1 year of experience in a high touch cu
 Greenhouse:onemedical:8417477,1,At least 1 year of experience in high touch customer or patient facing roles
 Greenhouse:onemedical:8417486,1,At least 1 year of experience in high touch customer or patient facing roles
 Greenhouse:onemedical:8417794,1,At least 1 year of experience in high touch customer or patient facing roles
-Greenhouse:onemedical:8417840,1,At least 1 year of experience in high touch customer or patient facing roles
 Greenhouse:onemedical:8418154,1,At least 1 year of experience in high touch customer or patient facing roles
 Greenhouse:onemedical:8421173,2,At least 2 years of primary care experience required.
 Greenhouse:onenergy:4248328009,2,"• 2+ years of hands-on network engineering experience in project-based, industrial, utility, or field-deployment environments."
@@ -27998,6 +27993,7 @@ Greenhouse:payoneer:8392384,2,"2-3 years of experience in B2B sales, telesales, 
 Greenhouse:payoneer:8395708,3,At least 3 years of relevant treasury/ finance experience
 Greenhouse:payoneer:8401763,2,"2–3 years of experience in Account Management, Business Development, or a similar commercial role."
 Greenhouse:payoneer:8414116,2,"• At least 2 years of hands-on experience with Flows, including screen flows and record-triggered F lows"
+Greenhouse:payoneer:8416431,4,4+ years of experience in backend engineering in C# or Node.
 Greenhouse:payoneer:8418744,3,3+ years of related experience with a bachelor’s degree in data or business analytics.
 Greenhouse:paypay:4088155004,6,"6+ years of professional software engineering experience, including at least 3 years at a product-based company."
 Greenhouse:paypay:4089251004,1,"At least 1 year of industry experience with VueJS (preferred), or React."
@@ -30801,6 +30797,7 @@ Greenhouse:sambanovasystems:6195125004,5,"5+ years of experience as an Executive
 Greenhouse:sambanovasystems:6255456004,0,0-1+ years experience
 Greenhouse:samsara:7311741,1,Preferred 1+ years experience working with customers in a pre-sales or support capacity
 Greenhouse:samsara:7311761,1,Preferred 1+ years experience working with customers in a pre-sales or support capacity
+Greenhouse:samsara:7423809,5,"5+ years of experience in a full-cycle, closing sales role"
 Greenhouse:samsara:7516554,1,1+ years of experience in a closing sales role
 Greenhouse:samsara:7608969,2,"2+ years experience in a full-cycle, closing sales role"
 Greenhouse:samsara:7609057,2,"2+ years experience in a full-cycle, closing sales role"
@@ -30819,6 +30816,7 @@ Greenhouse:samsara:7679100,5,"5+ years experience in a full-cycle, closing sales
 Greenhouse:samsara:7818248,5,"5+ years experience in a full-cycle, closing sales role with Enterprise customers"
 Greenhouse:samsara:7848351,1,Preferred 1+ years experience working with customers in a pre-sales or support capacity
 Greenhouse:samsara:7848363,1,Preferred 1+ years experience working with customers in a pre-sales or support capacity
+Greenhouse:samsara:7848428,2,"2+ years experience working with customers in a pre-sales, customer success, or customer/product support capacity"
 Greenhouse:samsara:7848459,2,"2+ years experience working with customers in a pre-sales, customer success, or customer/product support capacity"
 Greenhouse:samsara:7848486,5,"5+ years of experience working with customers in a pre-sales technical role, customer success, or customer/product support capacity (Sales Engineer, Systems Engineer, Solutions Engineer, etc."
 Greenhouse:samsara:7848497,5,"5+ years of experience working with customers in a pre-sales technical role, customer success, or customer/product support capacity (Sales Engineer, Systems Engineer, Solutions Engineer, etc."
@@ -30833,14 +30831,23 @@ Greenhouse:samsara:7982331,2,2+ years of direct experience selling in AI-based c
 Greenhouse:samsara:7982336,2,2+ years of direct experience selling in AI-based commercial models (e.
 Greenhouse:samsara:7992889,4,4+ years of professional software engineering experience in production environments.
 Greenhouse:samsara:8024110,3,"3+ years of software engineering or technical experience, with at least 1 year working hands-on with LLMs or AI agents in a production environment"
+Greenhouse:samsara:8042135,5,"5+ years experience in a full-cycle, closing sales role with Enterprise customers"
 Greenhouse:samsara:8095469,5,"5+ years experience in a full-cycle, closing sales role with Enterprise customers"
 Greenhouse:samsara:8099250,5,"5+ years experience in a full-cycle, closing sales role"
 Greenhouse:samsara:8141959,4,4+ years experience in a data engineering-focused role.
+Greenhouse:samsara:8148274,2,"2+ years experience working with customers in a pre-sales, customer success, or customer/product support capacity"
 Greenhouse:samsara:8148303,2,"2+ years experience working with customers in a pre-sales, customer success, or customer/product support capacity"
+Greenhouse:samsara:8148328,2,"2+ years experience working with customers in a pre-sales, customer success, or customer/product support capacity"
 Greenhouse:samsara:8162024,1,1+ years of experience in a closing sales role
 Greenhouse:samsara:8162025,1,1+ years of experience in a closing sales role
 Greenhouse:samsara:8162034,1,1+ years of experience in a closing sales role
+Greenhouse:samsara:8170578,5,"5+ years experience in a full-cycle, closing sales role with Enterprise customers"
+Greenhouse:samsara:8186048,5,"5+ years of experience in a full-cycle, closing sales role"
+Greenhouse:samsara:8198243,2,"Minimum of 2+ years experience in a full-cycle, closing sales role"
+Greenhouse:samsara:8202839,7,"7+ years of complex, full-cycle Enterprise sales experience, the majority spent selling into large, strategic (Enterprise Select+ / Fortune 500-caliber) accounts"
 Greenhouse:samsara:8202872,3,"3+ years of complex, full-cycle Enterprise or SaaS sales experience"
+Greenhouse:samsara:8205120,2,"Minimum of 2+ years experience in a full-cycle, closing sales role"
+Greenhouse:samsara:8205132,2,"Minimum of 2+ years experience in a full-cycle, closing sales role"
 Greenhouse:samsara:8205198,2,"Minimum of 2+ years experience in a full-cycle, closing sales role"
 Greenhouse:samsara:8223645,3,"3+ years of professional software engineering experience building, shipping, and operating reliable customer-facing production systems."
 Greenhouse:samsara:8236004,2,"2-4+ years of experience in a senior Customer Success, account management, or strategic consulting role."
@@ -31587,7 +31594,6 @@ Greenhouse:similarweb:6931305,2,At least 2 years experience with SQL/pySpark for
 Greenhouse:similarweb:7865837,3,Has a minimum of 3 years experience in sales/ business development/ or consulting
 Greenhouse:similarweb:7972320,4,"Has at least 4 years of software or data engineering development experience in one or more of the following programming languages: Python , Java , or Scala ."
 Greenhouse:similarweb:8205093,1,1+ years of outbound SDR experience preferred
-Greenhouse:similarweb:8303116,1,At least 1 year of relevant experience as an Employee Experience Specialist and/or HR Administrator – advantage for experience in the high-tech industry.
 Greenhouse:similarweb:8406123,2,At least 2 years previous experience working as a data analyst.
 Greenhouse:similarweb:8413487,2,"At least 2 years of experience in developing front-end/mobile (Well-known frameworks- React, Vue, etc."
 Greenhouse:simplisafe:8224006,1,1+ years of relevant industry experience (internships or co-ops count).
@@ -34419,7 +34425,6 @@ Greenhouse:standishmanagement:4747303005,2,2+ years of public accounting experie
 Greenhouse:standishmanagement:4751930005,3,Minimum 3-4 years of public accounting experience or equivalent
 Greenhouse:standishmanagement:4751933005,3,Minimum 3-4 years of public accounting experience or equivalent
 Greenhouse:standishmanagement:4755521005,3,At least 3 years' experience in fund administration or similar
-Greenhouse:standishmanagement:4755870005,2,2+ years of public accounting experience or equivalent
 Greenhouse:standishmanagement:4757775005,3,"A Compliance Officer candidate must have 3-7 years of compliance and regulatory experience in the Investment Advisers Act and federal securities laws, as well as strong working knowledge of the private fund industry and "
 Greenhouse:star-catcher:4326578009,3,"Bachelor’s degree and 3+ years of recruiting experience, including full life cycle recruiting, from sourcing to closing candidates and working within an ATS to source and manage candidates."
 Greenhouse:star-catcher:4335988009,1,"1–2 years of experience in a role involving purchasing, inventory management, logistics, or high-volume administrative coordination."
@@ -35107,7 +35112,6 @@ Greenhouse:summittherapeutics:4462175009,6,"6+ years of relevant experience in m
 Greenhouse:summittherapeutics:4462904009,6,"Minimum of 6+ years of paralegal experience, preferably in an in-house legal department."
 Greenhouse:summittherapeutics:4519034009,5,Minimum of 5+ years’ experience with contract database management (preferably using Agiloft) or working in legal services under an attorney or lawyer in the corporate legal department
 Greenhouse:sumologic:8392471,3,"3+ years of quota-carrying experience selling B2B applications; on-demand/SaaS, IT Infrastructure Management or Cloud Security offerings"
-Greenhouse:sumologic:8415608,2,2+ years’ experience in a similar role or related technical field
 Greenhouse:sumologic:8415651,2,"Experience: 2+ years of hands-on experience in software engineering,"
 Greenhouse:sumup:8364212002,4,"More than 4 years of experience building internal platforms consumed by other teams, in a Data, Platform, or Software Engineering role"
 Greenhouse:sumup:8874270002,1,"B2B Field Sales Experience: At least 1 year of new business field sales experience within sectors such as telecoms, energy, tech, waste, security, or F&B, with a proven track record of hitting targets and selling directl"
@@ -40524,7 +40528,6 @@ Greenhouse:toshibaglobalcommercesolutions:5231472007,4,Bachelor’s degree in ge
 Greenhouse:toshibaglobalcommercesolutions:5232521007,3,3+ years of professional software development experience.
 Greenhouse:toshibaglobalcommercesolutions:5234988007,1,"1-3 years experience in talent acquisition, particularly in a fast-paced, tech-focused environment."
 Greenhouse:toshibaglobalcommercesolutions:5238673007,2,High School Diploma with 2+ years’ experience in an Electronics field
-Greenhouse:toshibaglobalcommercesolutions:5243872007,4,"High School Diploma with 4+ years of related experience, IT/Technical degree or certificate preferred"
 Greenhouse:toshibaglobalcommercesolutions:5249434007,5,5 + years of software engineering experience with a focus on distributed systems.
 Greenhouse:toshibaglobalcommercesolutions:5257247007,2,2-4 years of experience in a business analyst or similar role (internships and co-ops count)
 Greenhouse:toshibaglobalcommercesolutions:5261416007,5,Must have 5+ years - Experience as a Technical Business Analyst
@@ -41181,7 +41184,7 @@ Greenhouse:unframe:4949806101,5,5 + years of hands-on software-engineering exper
 Greenhouse:unframe:5010242101,5,5 + years of hands-on software-engineering experience.
 Greenhouse:unframe:5010248101,5,5 + years of hands-on software-engineering experience.
 Greenhouse:unframe:5025153101,5,5 + years of hands-on software-engineering experience.
-Greenhouse:unframe:5032551101,4,"4+ years of experience in software engineering, data science, machine learning, or research roles (including relevant academic experience)."
+Greenhouse:unframe:5032551101,2,"2+ years of experience in software engineering, data science, machine learning, or research roles (including relevant academic experience)."
 Greenhouse:unframe:5036373101,5,5+ years of software engineering experience.
 Greenhouse:unitedfirm:6946968002,4,Minimum of 4+ years direct Google Ads experience with tangible results
 Greenhouse:unitedfirm:8015688002,1,1–2 years of experience representing applicants in workers' compensation cases preferred
@@ -43371,7 +43374,6 @@ Greenhouse:wizinc:4692217006,7,"7 years of experience in SaaS or security sales,
 Greenhouse:wizinc:4692874006,5,5+ years of hands-on experience in security or security research.
 Greenhouse:wizinc:4693950006,6,6+ years of experience in security or threat research in which you conducted deep research with actionable conclusions and impacts.
 Greenhouse:wizinc:4700523006,10,"10+ years of experience in SaaS or security sales, selling to Major accounts, including Fortune 100 accounts."
-Greenhouse:wizinc:4701311006,3,"At least 3 years of experience in a technical writing role documenting complex technical products, cloud platforms, and/or developer tools."
 Greenhouse:wizinc:4704730006,7,7+ years of experience in security engineering or security operations work in cloud environments.
 Greenhouse:wizinc:4707177006,7,7+ years of experience in security engineering or security operations work in cloud environments.
 Greenhouse:wizinc:4707178006,7,7+ years of experience in security engineering or security operations work in cloud environments.
@@ -43393,6 +43395,7 @@ Greenhouse:wizinc:4726277006,3,"Minimum of 3 years of experience as a FinOps Eng
 Greenhouse:wizinc:4727893006,5,"5 years of experience in Accounts Receivable, Billing, and Collections in a corporate environment."
 Greenhouse:wizinc:4728260006,10,"10+ years of experience in SaaS or security sales, selling to large BFSI accounts in West India region"
 Greenhouse:wizinc:4728309006,3,"3 years of experience working with Mid-Enterprise customers in a solutions engineering, sales engineering, or technical customer-facing role."
+Greenhouse:wizinc:4732446006,1,"1 year of relevant experience as an office coordinator, receptionist, or in a customer facing role."
 Greenhouse:wms:8764831002,2,"Minimum 2 years of leasing, sales, or hospitality experience preferred."
 Greenhouse:wms:8925071002,2,"Minimum 2 years of leasing, sales, or hospitality experience preferred."
 Greenhouse:wms:8939389002,2,"Minimum 2 years of leasing, sales, or hospitality experience preferred."
@@ -43403,7 +43406,6 @@ Greenhouse:wolt:8155294,1,"1-2 years of experience in account development, sales
 Greenhouse:wolt:8171321,3,"3+ years of experience in a sales role, ideally within media, e-commerce, or trade marketing"
 Greenhouse:wolt:8176407,4,"4+ years of production experience in frontend development, with a strong focus on React."
 Greenhouse:wolt:8221269,3,"Around 3-5 years of experience in operations, learning and development, process enablement, customer support or a similar field."
-Greenhouse:wolt:8323413,6,"6+ years of experience in enterprise sales, strategic partnerships, business development or a similar commercial role, ideally with large retail, consumer, technology or platform businesses."
 Greenhouse:wolt:8355816,2,"2–3 years of experience in retail, e-commerce, logistics or a similar job where you worked with stores, shops or business partners; experience as a store or shift manager is just as welcome."
 Greenhouse:wolt:8355912,1,"Have 1–3 years of experience in sourcing, procurement, category management, or a related commercial or operations role with supplier or contract exposure."
 Greenhouse:wolt:8377764,3,"At least 3 years of experience in HR operations, personnel administration or an HR generalist role, including practical experience with Romanian employment processes."
@@ -43962,7 +43964,6 @@ Greenhouse:zocdoc:8213942,2,2+ years of work experience
 Greenhouse:zocdoc:8247074,2,2+ years experience in a progressively responsible technical support or helpdesk role
 Greenhouse:zocdoc:8255994,2,"2–4 years of experience in office administration, workplace operations, facilities coordination, hospitality, or a similar role."
 Greenhouse:zocdoc:8325400,1,At least 1 year of experience in sales and/or healthcare
-Greenhouse:zocdoc:8335345,2,"REQUIREMENTS: Bachelor’s degree or foreign equivalent in Business Analytics, Engineering (any), Math or related; and 2 years of experience in the job offered or a related quantitative occupation."
 Greenhouse:zocdoc:8346116,2,"2-4 years of experience with API monitoring, system health checks, and integration and network troubleshooting."
 Greenhouse:zocdoc:8347471,2,At least 2 years of work experience
 Greenhouse:zone5technologies:5251620008,10,"Experience: 10+ years of experience in electrical engineering, with at least 5 years in UAS or aerospace systems."
@@ -44356,6 +44357,7 @@ Jibe:jobs.aon.com:102583,5,"Skills and experience that will lead to success: Mus
 Jibe:jobs.aon.com:102584,5,"Skills and experience that will lead to success 5-10+ years of experience in insurance, consulting or enterprise products and/or services Demonstrated capability to adhere to and champion a successful sales process Curre"
 Jibe:jobs.aon.com:102935,10,Study data (both internal and external) that will help develop customer insights that are unique and useful to meet their needs You Bring Knowledge and Expertise Required Experience: Minimum of 10 years’ experience in Re
 Jibe:jobs.aon.com:103432,2,Establish and monitor loss and expense reserves within authority level Complete reports timely and accurately in compliance with company guidelines Initiate management review of cases with potential to exceed authority l
+Jibe:jobs.aon.com:103482,3,"Skills and experience that will lead to success 3–6 years of experience in IT with exposure to application portfolio management, service management, or IT governance Hands-on experience as a ServiceNow Administrator incl"
 Jibe:jobs.aon.com:103489,1,1-3 years experience in customer service/call center/sales and service supporting multiple insurance products and/or financial services products.
 Jibe:jobs.aon.com:103497,5,"What makes this opportunity different? ¡Aon offers you flexible work with a hybrid methodology, you can work from the comfort of your home as well as in the office where you will meet a team that lives in a warm and frie"
 Jibe:jobs.aon.com:103633,10,Requirements: Minimum 10+ years of wealth management experience (other or additional experience will be considered).
@@ -44565,7 +44567,6 @@ Jibe:jobs.statefarm.com:43198,1,We are seeking SOFTWARE ENGINEERS who have 1-4 y
 Jibe:jobs.statefarm.com:43815,5,"5+ years of experience in insurance, financial services or sales leadership, showcasing strong expertise and a genuine passion for the insurance and financial services industry."
 Jibe:jobs.statefarm.com:44628,2,"Previous Experience required 2-15 years of civil trial litigation and jury trial experience preferably in the practice areas of insurance defense, medical malpractice, personal injury, or workers compensation"
 Jibe:jobs.statefarm.com:45054,5,"5+ years of experience in insurance, financial services or sales leadership, showcasing strong expertise and a genuine passion for the insurance and financial services industry."
-Jibe:jobs.statefarm.com:46077,5,"5+ years of civil litigation experience, preferably in insurance defense including experience handling No Fault/PIP, Bodily Injury, and Premises Liability litigation"
 Jibe:jobs.statefarm.com:46174,2,2-5 years of recent civil defense litigation secretarial experience preferably in insurance defense or personal injury
 Jibe:jobs.statefarm.com:46193,2,"2-5 years of recent civil defense litigation secretarial experience preferably in insurance defense, personal injury or Bodily Injury preferred"
 Jibe:jobs.statefarm.com:46503,3,"Minimum of 3 years of relevant litigation experience, preferably in insurance defense, medical malpractice, personal injury, or workers’ compensation."
@@ -45844,7 +45845,6 @@ Sitemap:https://careers.loreal.com/sitemap.xml|/job/:46343084288,2,2 years of sa
 Sitemap:https://careers.loreal.com/sitemap.xml|/job/:46343084352,2,2 years of sales experience
 Sitemap:https://careers.loreal.com/sitemap.xml|/job/:46343084416,2,2 years of sales experience
 Sitemap:https://careers.loreal.com/sitemap.xml|/job/:46343084480,2,2 years of sales experience
-Sitemap:https://careers.loreal.com/sitemap.xml|/job/:46464068608,1,"Minimum 1 year manufacturing, processing and mixing experience"
 Sitemap:https://careers.loreal.com/sitemap.xml|/job/:46496787392,5,"•5 to 7 years of retail management experience, with at least 3 to 5 years managing multiple retailers/store locations with broad geographic scope."
 Sitemap:https://careers.loreal.com/sitemap.xml|/job/:46496787456,5,"•5 to 7 years of retail management experience, with at least 3 to 5 years managing multiple retailers/store locations with broad geographic scope."
 Sitemap:https://careers.loreal.com/sitemap.xml|/job/:46496787520,5,"•5 to 7 years of retail management experience, with at least 3 to 5 years managing multiple retailers/store locations with broad geographic scope."
