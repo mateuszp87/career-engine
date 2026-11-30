@@ -31,6 +31,7 @@ export default function Privacy() {
       <ul>
         <li><strong>Gmail or Outlook mail (read only):</strong> to find emails about your applications, like interview invites and decisions, and update your tracker. We open only messages that match job-application patterns, keep only the fact we found (company, status, date, interview time), and do not store message bodies.</li>
         <li><strong>Google or Outlook Calendar:</strong> to see when you are busy (not what your events are) so we can suggest free time, and to add events you choose to add.</li>
+          <li><strong>A private calendar link (optional, any calendar):</strong> if you paste one, we read only start and end times so GradRise and work blocks stay off your busy times. Event names, places and notes are dropped the moment the file is read. Unlink it any time on the Calendar page.</li>
       </ul>
       <p>GradRise&apos;s use and transfer of information received from Google APIs adheres to the <a href="https://developers.google.com/terms/api-services-user-data-policy">Google API Services User Data Policy</a>, including the Limited Use requirements. We do not use Google data for ads, do not sell it, do not let people read it except to fix a problem you ask us to fix, and do not use it to train AI models. Microsoft data is handled the same way. You can disconnect at any time in your Google or Microsoft account settings.</p>
 

@@ -1,9 +1,10 @@
 "use client";
 import PageHeader from "@/components/PageHeader";
 import Link from "next/link";
-import { useEffect, useMemo, useState } from "react";
+import { useCallback, useEffect, useMemo, useState } from "react";
 import { PlanBlocks } from "@/components/GooglePanel";
 import WorkBlocks from "@/components/WorkBlocks";
+import BusyCheck, { type Span } from "@/components/BusyCheck";
 import RecruitingTimeline from "@/components/RecruitingTimeline";
 import type { Playbook } from "@/lib/playbooks";
 import ItemEditor, { isMade } from "./ItemEditor";
@@ -178,10 +179,26 @@ export default function CalendarView({ seasons, pathNames, firms = [], books = [
   const hidden = everything.filter((i) => i.hidden);
   const [editing, setEditing] = useState<CalItem | null>(null);
   const [showHidden, setShowHidden] = useState(false);
+  // From an email's "Move or remove" link: open that item right away
+  const [gone, setGone] = useState(false);
+  useEffect(() => {
+    const id = new URLSearchParams(location.search).get("edit");
+    if (!id || !everything.length) return; // wait until the calendar has loaded
+    const i = everything.find((x) => x.id === id);
+    history.replaceState(null, "", location.pathname);
+    // eslint-disable-next-line react-hooks/set-state-in-effect -- one-time open from a link
+    if (i && !i.hidden) setEditing(i); else setGone(true);
+  }, [everything]);
   // Keep the student's version of an item: replace it if it's stored, add a copy if GradRise made it
   const put = (i: CalItem) => setCal((cur) => cur.some((c) => c.id === i.id) ? cur.map((c) => (c.id === i.id ? i : c)) : [...cur, i]);
   const change = (i: CalItem) => { put({ ...i, moved: i.kind !== "custom" ? true : undefined }); setEditing(null); };
   const hide = (i: CalItem) => { if (i.kind === "custom") setCal((cur) => cur.filter((c) => c.id !== i.id)); else put({ ...i, hidden: true }); setEditing(null); };
+  const [busy, setBusy] = useState<Span[]>([]);
+  const onBusy = useCallback((b: Span[]) => setBusy(b), []);
+  const moveTo = (i: CalItem, s: number, e: number) => {
+    const d = new Date(s), day = `${d.getFullYear()}-${String(d.getMonth() + 1).padStart(2, "0")}-${String(d.getDate()).padStart(2, "0")}`;
+    put({ ...i, date: day, start: new Date(s).toISOString(), end: new Date(e).toISOString(), moved: i.kind !== "custom" ? true : undefined });
+  };
   const reset = (i: CalItem) => { setCal((cur) => cur.filter((c) => c.id !== i.id)); setEditing(null); };
   const restore = (i: CalItem) => (isMade(i.id) && !i.moved ? reset(i) : put({ ...i, hidden: undefined }));
   const move = (id: string, date: string) => { const i = all.find((x) => x.id === id); if (i && i.date !== date) put({ ...i, date, moved: i.kind !== "custom" ? true : undefined, ...(i.start ? shiftTime(i, date) : {}) }); };
@@ -208,6 +225,7 @@ export default function CalendarView({ seasons, pathNames, firms = [], books = [
           <div className="flex rounded-xl border border-line bg-card p-0.5">{(["month", "list"] as const).map((v) => <button key={v} onClick={() => setView(v)} className={`rounded-lg px-3 py-1.5 text-sm font-semibold capitalize ${view === v ? "bg-accent-soft text-accent" : "text-muted"}`}>{v}</button>)}</div>
           <button className="btn" onClick={download}>Download .ics</button>
         </>} /></div>
+      {gone && <div className="panel flex items-center justify-between gap-3 p-4 text-sm"><span>That one is already off your calendar, so it won&apos;t show up in your email again.</span><button className="text-muted hover:text-ink" onClick={() => setGone(false)}>OK</button></div>}
       {!profile && <div className="panel p-4 text-sm"><Link href="/onboarding" className="link">Set up your paths</Link> to get networking windows on your calendar.</div>}
 
       <WorkBlocks />
@@ -259,8 +277,9 @@ export default function CalendarView({ seasons, pathNames, firms = [], books = [
         <input className="input min-w-[200px] flex-1" placeholder="Add your own: coffee chat, career fair, HireVue due…" value={draft.title} onChange={(e) => setDraft({ ...draft, title: e.target.value })} onKeyDown={(e) => e.key === "Enter" && addCustom()} />
         <button className="btn btn-primary" onClick={addCustom}>Add</button>
       </div>
+      <BusyCheck items={all} onMove={moveTo} onBusy={onBusy} />
       <PlanBlocks />
-      {editing && <ItemEditor key={editing.id} item={editing} onClose={() => setEditing(null)} onSave={change} onHide={hide} onReset={isMade(editing.id) ? reset : undefined} />}
+      {editing && <ItemEditor key={editing.id} item={editing} busy={busy} onClose={() => setEditing(null)} onSave={change} onHide={hide} onReset={isMade(editing.id) ? reset : undefined} />}
     </div>
   );
 }

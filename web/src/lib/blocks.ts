@@ -86,7 +86,9 @@ const SLOT: Record<BlockTime, { days: number[]; h: number; m: number }> = {
 };
 
 // Open slots over the next `days` days, at most one block a day, never in the next 6 hours
-export function openSlots(s: Required<BlockSettings>, now: Date, taken: string[], avoid: string[], days = 7) {
+// isFree: checks the student's real calendar. If their usual time is taken, try an hour later, then earlier.
+const NUDGE = [0, 60, 120, -60, -90];
+export function openSlots(s: Required<BlockSettings>, now: Date, taken: string[], avoid: string[], days = 7, isFree: (startIso: string) => boolean = () => true) {
   const takenDays = new Set(taken.map((t) => dayIn(t, s.tz)));
   const out: string[] = [];
   for (let i = 0; i <= days; i++) {
@@ -94,8 +96,10 @@ export function openSlots(s: Required<BlockSettings>, now: Date, taken: string[]
     if (takenDays.has(day)) continue;
     const [y, mo, d] = day.split("-").map(Number);
     const dow = new Date(Date.UTC(y, mo - 1, d)).getUTCDay();
-    const opts = s.times.map((t) => SLOT[t]).filter((x) => x.days.includes(dow)).map((x) => zoned(y, mo - 1, d, x.h, x.m, s.tz))
-      .filter((iso) => Date.parse(iso) > now.getTime() + 6 * 3600000 && !avoid.includes(iso)).sort();
+    const opts = s.times.map((t) => SLOT[t]).filter((x) => x.days.includes(dow))
+      .flatMap((x) => NUDGE.map((n, k) => ({ k, iso: zoned(y, mo - 1, d, x.h + Math.floor((x.m + n) / 60), ((x.m + n) % 60 + 60) % 60, s.tz) })))
+      .filter(({ iso }) => Date.parse(iso) > now.getTime() + 6 * 3600000 && !avoid.includes(iso) && isFree(iso))
+      .sort((a, b) => a.k - b.k || a.iso.localeCompare(b.iso)).map((o) => o.iso);
     if (opts.length) out.push(opts[0]);
   }
   return out;

@@ -14,7 +14,7 @@ import { PROFILE_DEFAULTS, type Application, type CalItem, type Contact } from "
 import { EMPTY_FILTERS, type Company, type Job, type Path, type Profile, type Season } from "../src/lib/types";
 import { headsUp } from "../src/lib/openings";
 import { digestEmail } from "../src/lib/digestEmail";
-import { myPlaybooks, reminded, timeline } from "../src/lib/playbooks";
+import { myPlaybooks, timeline } from "../src/lib/playbooks";
 
 const SB = process.env.SUPABASE_URL ?? "", KEY = process.env.SUPABASE_SERVICE_KEY ?? "", RESEND = process.env.RESEND_API_KEY ?? "";
 const DRY = !!process.env.DRY_RUN, ONLY = (process.env.ONLY_EMAIL ?? "").toLowerCase();
@@ -40,7 +40,8 @@ async function sb<T>(p: string, init?: RequestInit): Promise<T> {
   return (t ? JSON.parse(t) : null) as T;
 }
 
-interface Settings { freq?: "daily" | "weekly" | "off" }
+type Section = "new" | "closing" | "today" | "timeline" | "big" | "soon";
+interface Settings { freq?: "daily" | "weekly" | "off"; skip?: Section[]; max?: number }
 interface Row { user_id: string; key: string; value: unknown }
 
 async function main() {
@@ -83,7 +84,7 @@ async function main() {
       // Roles and companies this student hid from their feed stay out of their email too
       const hid = (v["ce.hide"] as { jobs?: string[]; companies?: string[] }) ?? {};
       const hidJobs = new Set(hid.jobs ?? []), hidCos = new Set(hid.companies ?? []);
-      const fresh = profile ? jobs
+      let fresh = profile ? jobs
         .filter((j) => j.firstSeen > since && j.freshness !== "repost" && !savedIds.has(j.id) && !hidJobs.has(j.id) && !hidCos.has(j.companySlug) && passes(j, filters, ctx, new Date()))
         .map((j) => score(j, ctx))
         .filter((s) => s.group === "Strong match" || s.group === "Your paths, other cities")
@@ -93,7 +94,7 @@ async function main() {
         .slice(0, 8) : [];
 
       // Saved roles inside their closing window
-      const closing = apps.filter((a) => a.stage === "Saved").flatMap((a) => {
+      let closing = apps.filter((a) => a.stage === "Saved").flatMap((a) => {
         const stated = a.closes || (a.est?.c === "high" ? a.est.d : "");
         if (stated && stated >= todayPT && stated <= addDays(todayPT, 7)) return [{ a, when: stated === todayPT ? "Closes today" : `Closes ${nice(stated)}`, how: "Date from the posting." }];
         if (!stated && a.est?.c === "medium" && a.est.d <= addDays(todayPT, 10)) return [{ a, when: `Likely closes around ${nice(a.est.d)}`, how: a.est.why }];
@@ -103,27 +104,41 @@ async function main() {
 
       // Today's plan: apply days, interviews, follow-ups, networking nudges due today, and tomorrow's interviews
       const all = calendarItems((v["ce.cal"] as CalItem[]) ?? [], profile, (v["ce.contacts"] as Contact[]) ?? [], seasons, names, todayPT, false, firms, books, (v["ce.timing"] as never) ?? {});
-      const todo = all.filter((i) => (i.date === todayPT && i.kind !== "season" && (!i.id.startsWith("net:") || weekdayPT === "Mon")) || (i.kind === "interview" && i.date === addDays(todayPT, 1))).slice(0, 8);
+      let todo = all.filter((i) => (i.date === todayPT && i.kind !== "season" && (!i.id.startsWith("net:") || weekdayPT === "Mon")) || (i.kind === "interview" && i.date === addDays(todayPT, 1))).slice(0, 8);
 
       // Mondays: new student roles at big firms this week, and companies/paths that usually open soon
       const monday = weekdayPT === "Mon";
       const follow = new Set((profile?.companies ?? []).map((c) => c.toLowerCase()));
       const shown = new Set(fresh.map((j) => j.id));
-      const big = monday && profile ? jobs
+      let big = monday && profile ? jobs
         .filter((j) => j.level && j.firstSeen > addDays(todayPT, -7) && j.freshness !== "repost" && !shown.has(j.id) && !savedIds.has(j.id) && !hidJobs.has(j.id) && !hidCos.has(j.companySlug)
           && (companies[j.companySlug]?.known || follow.has(j.company.toLowerCase())) && passes(j, filters, ctx, new Date()))
         .map((j) => score(j, ctx)).sort((a, b) => b.fit - a.fit).slice(0, 6) : [];
-      // Recruiting timeline: at most 2 steps, Mondays and Thursdays for daily readers, every weekly email
+      // Recruiting timeline, read from the student's own calendar so anything they moved shows its new day and
+      // anything they took off never comes back here. Mondays and Thursdays for daily readers, every weekly email.
       const dow = new Date(`${todayPT}T12:00:00Z`).getUTCDay();
       const weeklyReader = (due.find((r) => r.user_id === uid)?.value as Settings)?.freq === "weekly";
-      const soon = new Date(Date.parse(`${todayPT}T12:00:00Z`) + 14 * 86400000).toISOString().slice(0, 10);
-      const coming = weeklyReader || dow === 1 || dow === 4
-        ? reminded(myPlaybooks(profile, (v["ce.timing"] as never) ?? {}, books, todayPT), (v["ce.timing"] as never) ?? {}).flatMap((m) => timeline(m, todayPT).map((s) => ({ m, s })))
-            .filter(({ s }) => (s.status === "next" && s.start <= soon) || (s.status === "now" && s.phase.step === "apply"))
-            .sort((a, b) => a.s.start.localeCompare(b.s.start)).slice(0, 2)
-            .map(({ m, s }) => ({ field: m.pb.name, title: s.phase.title, tip: s.phase.tip, now: s.status === "now", start: s.start, end: s.end }))
+      const soon = addDays(todayPT, 14);
+      const steps = new Map(myPlaybooks(profile, (v["ce.timing"] as never) ?? {}, books, todayPT).flatMap((m) => timeline(m, todayPT)).map((s) => [s.id, s]));
+      const todoIds = new Set(todo.map((i) => i.id));
+      let coming = weeklyReader || dow === 1 || dow === 4
+        ? all.filter((i) => /^(pb|co):/.test(i.id) && i.date > todayPT && i.date <= soon && !todoIds.has(i.id)).slice(0, 3).map((i) => {
+            const st = steps.get(i.id.split(":").slice(0, 4).join(":"));
+            return { id: i.id, field: st ? st.pb.name : "Company timing", title: i.title, tip: st?.phase.tip ?? "An estimate from past seasons. Check their careers page around then.", now: false, start: i.date, end: i.date };
+          })
         : [];
-      const heads = monday ? headsUp(profile, companies, seasons, (id) => names[id] ?? id, new Date(`${todayPT}T12:00:00Z`)).slice(0, 6) : [];
+      // Opening soon: only companies they follow, never one they hid, and never something already on (or taken off) their calendar
+      const onCal = new Set(((v["ce.cal"] as CalItem[]) ?? []).filter((i) => i.id.startsWith("co:")).map((i) => i.id.split(":")[1]));
+      for (const i of all) if (i.id.startsWith("co:") && i.date <= soon) onCal.add(i.id.split(":")[1]);
+      let heads = monday ? headsUp(profile, companies, seasons, (id) => names[id] ?? id, new Date(`${todayPT}T12:00:00Z`))
+        .filter((h) => h.kind !== "path" && follow.has((h.company ?? "").toLowerCase()) && h.slug && !hidCos.has(h.slug) && !onCal.has(h.slug)).slice(0, 4) : [];
+
+      // Sections the student switched off on their account page
+      const skip = new Set(((due.find((r) => r.user_id === uid)?.value as Settings)?.skip) ?? []);
+      const keep = <T,>(k: Section, xs: T[]) => (skip.has(k) ? [] : xs);
+      const max = Math.min(8, Math.max(2, (due.find((r) => r.user_id === uid)?.value as Settings)?.max ?? 8));
+      fresh = keep("new", fresh).slice(0, max); closing = keep("closing", closing); todo = keep("today", todo);
+      big = keep("big", big); heads = keep("soon", heads); coming = keep("timeline", coming);
 
       if (!fresh.length && !closing.length && !todo.length && !big.length && !heads.length && !coming.length) { skipped++; continue; }
 

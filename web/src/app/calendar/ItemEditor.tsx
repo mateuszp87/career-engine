@@ -4,6 +4,7 @@
 import Link from "next/link";
 import { useEffect, useState } from "react";
 import type { CalItem } from "@/lib/store";
+import { findSlot } from "@/lib/inbox";
 
 // Items GradRise builds fresh every time (from your paths and your Network page); a change is kept as your own copy
 export const isMade = (id: string) => /^(net|open|fu|co):/.test(id);
@@ -24,12 +25,13 @@ export function sourceOf(i: CalItem) {
 const pad = (n: number) => String(n).padStart(2, "0");
 const localTime = (iso?: string) => { if (!iso) return ""; const d = new Date(iso); return `${pad(d.getHours())}:${pad(d.getMinutes())}`; };
 
-export default function ItemEditor({ item, onClose, onSave, onHide, onReset }: {
-  item: CalItem; onClose: () => void; onSave: (i: CalItem) => void; onHide: (i: CalItem) => void; onReset?: (i: CalItem) => void;
+export default function ItemEditor({ item, onClose, onSave, onHide, onReset, busy = [] }: {
+  item: CalItem; onClose: () => void; onSave: (i: CalItem) => void; onHide: (i: CalItem) => void; onReset?: (i: CalItem) => void; busy?: [number, number][];
 }) {
   const [date, setDate] = useState(item.date);
   const [time, setTime] = useState(localTime(item.start));
   const [title, setTitle] = useState(item.title);
+  const [opened] = useState(() => Date.now());
   useEffect(() => {
     const esc = (e: KeyboardEvent) => e.key === "Escape" && onClose();
     window.addEventListener("keydown", esc);
@@ -47,6 +49,14 @@ export default function ItemEditor({ item, onClose, onSave, onHide, onReset }: {
     onSave(next);
   };
   const custom = item.kind === "custom";
+  // Warn when the picked time lands on something already on their own calendar, and offer the next free time
+  const mins = item.start && item.end ? Math.max(15, (Date.parse(item.end) - Date.parse(item.start)) / 60000) : 60;
+  const s0 = time ? new Date(`${date}T${time}`).getTime() : 0;
+  const self = (sp: [number, number]) => item.start && Math.abs(sp[0] - Date.parse(item.start)) < 60000;
+  const others = busy.filter((sp) => !self(sp));
+  const clash = s0 > 0 && others.some(([bs, be]) => bs < s0 + mins * 60000 && be > s0);
+  const free = clash ? findSlot(others, mins, new Date(`${date}T23:00`).getTime() + 86400000, Math.max(opened + 1800000, new Date(`${date}T00:00`).getTime()), 0) : null;
+  const useFree = () => { if (!free) return; const d = new Date(free[0]); setDate(`${d.getFullYear()}-${pad(d.getMonth() + 1)}-${pad(d.getDate())}`); setTime(`${pad(d.getHours())}:${pad(d.getMinutes())}`); };
 
   return (
     <div className="fixed inset-0 z-50 grid place-items-end bg-black/35 sm:place-items-center" onClick={onClose}>
@@ -69,6 +79,12 @@ export default function ItemEditor({ item, onClose, onSave, onHide, onReset }: {
             <input className="input mt-1" type="time" value={time} onChange={(e) => setTime(e.target.value)} />
           </label>
         </div>
+        {clash && (
+          <div className="mt-2 rounded-lg bg-accent-soft/60 px-3 py-2 text-[13.5px]">
+            You already have something on your calendar then.{" "}
+            {free ? <button className="font-semibold text-accent underline" onClick={useFree}>Use {new Date(free[0]).toLocaleString("en-US", { weekday: "short", hour: "numeric", minute: "2-digit" })} instead</button> : "No free time nearby, try another day."}
+          </div>
+        )}
         {time && <button className="mt-1 text-[13px] text-muted hover:text-ink" onClick={() => setTime("")}>Make it all day</button>}
 
         <div className="mt-5 flex gap-2">

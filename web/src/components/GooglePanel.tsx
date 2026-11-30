@@ -14,8 +14,8 @@ import { STAGES, readRaw, today, useApps, useCal, useInbox, type Application, ty
 // The latest saved copy, read at the moment of writing (never one captured when the page opened)
 const fresh = <T,>(key: string) => ((readRaw(key) as T | null) ?? ([] as unknown as T));
 
-type Kind = "google" | "microsoft";
-const P = {
+export type Kind = "google" | "microsoft";
+export const P = {
   google: {
     mailName: "Gmail", calName: "Google Calendar", token: googleToken, connect: connectGoogle,
     mail: (t: string, days: number) => recruitingMail(t, gmailQuery(days)), busy: busyTimes, add: addEvent,
@@ -26,7 +26,7 @@ const P = {
   },
 } as const;
 
-function useConnections() {
+export function useConnections() {
   const [tokens, setTokens] = useState<Record<Kind, string | null>>({ google: null, microsoft: null });
   const [checked, setChecked] = useState(false);
   useEffect(() => {
