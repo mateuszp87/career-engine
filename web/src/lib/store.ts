@@ -53,7 +53,7 @@ function read<T>(key: string, fallback: T): T {
   cache.set(key, { raw, val });
   return val;
 }
-export const SYNC_KEYS = ["ce.profile", "ce.apps", "ce.cal", "ce.contacts", "ce.conn", "ce.seen", "ce.inbox", "ce.goal", "ce.searches", "ce.digest", "ce.blocks", "ce.resumetext", "ce.timing", "ce.hide", "ce.busy"] as const;
+export const SYNC_KEYS = ["ce.profile", "ce.apps", "ce.cal", "ce.contacts", "ce.conn", "ce.seen", "ce.inbox", "ce.goal", "ce.searches", "ce.digest", "ce.blocks", "ce.resumetext", "ce.timing", "ce.hide", "ce.busy", "ce.timingcheck"] as const;
 
 export function readRaw(key: string): unknown {
   try {
@@ -154,6 +154,7 @@ export type DigestSection = "new" | "closing" | "today" | "timeline" | "big" | "
 export const useDigest = () => useStored<{ freq?: DigestFreq; asked?: boolean; skip?: DigestSection[]; max?: number; soonFrom?: "follow" | "fields" | "industries" }>("ce.digest", {});
 // Private link to the student's own calendar, read for busy times only (synced so work blocks can avoid them)
 export const useBusyLink = () => useStored<{ link?: string; added?: string }>("ce.busy", {});
+export const useTimingChecks = () => useStored<Record<string, string>>("ce.timingcheck", {});
 export const useBlockSettings = () => useStored<import("./blocks").BlockSettings>("ce.blocks", {});
 export const usePrevSeen = () => useStored<string>("ce.prevSeen", "");
 

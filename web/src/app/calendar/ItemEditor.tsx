@@ -5,6 +5,7 @@ import Link from "next/link";
 import { useEffect, useState } from "react";
 import type { CalItem } from "@/lib/store";
 import { findSlot } from "@/lib/inbox";
+import { sureOf, SURE } from "@/lib/calitems";
 
 // Items GradRise builds fresh every time (from your paths and your Network page); a change is kept as your own copy
 export const isMade = (id: string) => /^(net|open|fu|co):/.test(id);
@@ -67,6 +68,7 @@ export default function ItemEditor({ item, onClose, onSave, onHide, onReset, bus
           <button onClick={onClose} aria-label="Close" className="-mr-1 -mt-1 grid h-8 w-8 place-items-center rounded-full text-faint hover:bg-sunk hover:text-ink">✕</button>
         </div>
         <p className="mt-1 text-[14px] text-muted">{sourceOf(item)}{item.moved ? " You've changed it." : ""}</p>
+        {sureOf(item) && <p className="mt-2 rounded-lg bg-sunk px-3 py-2 text-[13.5px]"><b>{SURE[sureOf(item)!].label}.</b> <span className="text-muted">{SURE[sureOf(item)!].why}</span></p>}
 
         <label className="mt-4 block text-[14px] font-semibold">What
           <input className="input mt-1" value={title} onChange={(e) => setTitle(e.target.value)} />

@@ -8,7 +8,7 @@
 import fs from "node:fs";
 import path from "node:path";
 import zlib from "node:zlib";
-import { calendarItems, firmTimings } from "../src/lib/calitems";
+import { calendarItems, firmTimings, sureOf, SURE } from "../src/lib/calitems";
 import { makeCtx, passes, score } from "../src/lib/score";
 import { PROFILE_DEFAULTS, type Application, type CalItem, type Contact } from "../src/lib/store";
 import { EMPTY_FILTERS, type Company, type Job, type Path, type Profile, type Season } from "../src/lib/types";
@@ -124,7 +124,8 @@ async function main() {
       let coming = weeklyReader || dow === 1 || dow === 4
         ? all.filter((i) => /^(pb|co):/.test(i.id) && i.date > todayPT && i.date <= soon && !todoIds.has(i.id)).slice(0, 3).map((i) => {
             const st = steps.get(i.id.split(":").slice(0, 4).join(":"));
-            return { id: i.id, field: st ? st.pb.name : "Company timing", title: i.title, tip: st?.phase.tip ?? "An estimate from past seasons. Check their careers page around then.", now: false, start: i.date, end: i.date };
+            const su = sureOf(i);
+            return { id: i.id, sure: su ? SURE[su].label : undefined, field: st ? st.pb.name : "Company timing", title: i.title, tip: st?.phase.tip ?? "An estimate from past seasons. Check their careers page around then.", now: false, start: i.date, end: i.date };
           })
         : [];
       // Opening soon: only companies they follow, never one they hid, and never something already on (or taken off) their calendar
@@ -133,8 +134,9 @@ async function main() {
       // Who counts is the student's choice: companies they follow, plus big names in their fields, plus their industries
       const from = (due.find((r) => r.user_id === uid)?.value as Settings)?.soonFrom ?? "industries";
       const scope = { fields: from !== "follow", industries: from === "industries" ? profile?.industries ?? [] : [] };
-      let heads = monday ? headsUp(profile, companies, seasons, (id) => names[id] ?? id, new Date(`${todayPT}T12:00:00Z`), 45, scope)
-        .filter((h) => h.kind !== "path" && h.slug && !hidCos.has(h.slug) && !onCal.has(h.slug))
+      // Mondays: the full list. Other days: only a company they follow that opened since the last email.
+      let heads = profile ? headsUp(profile, companies, seasons, (id) => names[id] ?? id, new Date(`${todayPT}T12:00:00Z`), 45, scope)
+        .filter((h) => h.kind !== "path" && h.slug && !hidCos.has(h.slug) && !onCal.has(h.slug) && (monday || (h.kind === "opened" && h.date > since && follow.has((h.company ?? "").toLowerCase()))))
         .sort((a, b) => Number(!follow.has((a.company ?? "").toLowerCase())) - Number(!follow.has((b.company ?? "").toLowerCase())) || a.date.localeCompare(b.date)).slice(0, 5) : [];
 
       // Sections the student switched off on their account page

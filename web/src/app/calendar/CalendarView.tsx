@@ -5,10 +5,11 @@ import { useCallback, useEffect, useMemo, useState } from "react";
 import { PlanBlocks } from "@/components/GooglePanel";
 import WorkBlocks from "@/components/WorkBlocks";
 import BusyCheck, { type Span } from "@/components/BusyCheck";
+import TimingCheck from "@/components/TimingCheck";
 import RecruitingTimeline from "@/components/RecruitingTimeline";
 import type { Playbook } from "@/lib/playbooks";
 import ItemEditor, { isMade } from "./ItemEditor";
-import { calendarItems, toICS, type FirmTiming } from "@/lib/calitems";
+import { calendarItems, toICS, sureOf, SURE, type FirmTiming } from "@/lib/calitems";
 import { useUser } from "@/lib/auth";
 import { supabase } from "@/lib/supabase";
 import { addDays, today, useApps, useCal, useContacts, useProfile, useTiming, type CalItem } from "@/lib/store";
@@ -81,6 +82,12 @@ function Subscribe() {
   );
 }
 
+// How sure we are about a date: solid for things we saw, lighter for estimates, dashed for guesses
+export function SureTag({ s }: { s: import("@/lib/calitems").Sure }) {
+  const cls = s === "seen" ? "border-transparent bg-accent-soft text-accent" : s === "researched" ? "border-line text-muted" : "border-dashed border-faint text-faint";
+  return <span title={SURE[s].why} className={`ml-2 inline-block whitespace-nowrap rounded-full border px-2 py-px align-middle text-[11.5px] font-semibold ${cls}`}>{SURE[s].label}</span>;
+}
+
 // ---------- this week's plan: at most 5 things ----------
 function WeeklyPlan({ items }: { items: CalItem[] }) {
   const [apps] = useApps();
@@ -149,7 +156,7 @@ function Month({ items, month, setMonth, onOpen, onMove }: { items: CalItem[]; m
               <div className={`mb-1 inline-grid h-6 w-6 place-items-center rounded-full text-xs font-semibold ${d === t ? "bg-accent text-white" : ""}`}>{Number(d.slice(8))}</div>
               <div className="space-y-0.5">
                 {list.slice(0, 3).map((i) => (
-                  <button key={i.id} title={`${i.title}. Tap to change, or drag to another day.`} draggable
+                  <button key={i.id} title={`${i.title}.${sureOf(i) ? ` ${SURE[sureOf(i)!].label}.` : ""} Tap to change, or drag to another day.`} draggable
                     onDragStart={(e) => { e.dataTransfer.setData("text/plain", i.id); e.dataTransfer.effectAllowed = "move"; }}
                     onClick={() => onOpen(i)}
                     className="block w-full cursor-grab truncate rounded px-1.5 py-0.5 text-left text-[12px] font-medium hover:ring-1 hover:ring-current active:cursor-grabbing" style={{ background: `color-mix(in srgb, ${KIND[i.kind].color} 14%, var(--card))`, color: KIND[i.kind].color }}>
@@ -230,6 +237,7 @@ export default function CalendarView({ seasons, pathNames, firms = [], books = [
 
       <WorkBlocks />
       {books.length > 0 && <RecruitingTimeline books={books} checked={checked} />}
+      <TimingCheck items={all} />
       <div className="grid grid-cols-1 gap-5 xl:grid-cols-2"><WeeklyPlan items={all} /><Subscribe /></div>
 
       <div className="flex flex-wrap items-center gap-x-4 gap-y-1 text-xs text-muted">
@@ -259,7 +267,7 @@ export default function CalendarView({ seasons, pathNames, firms = [], books = [
                   <div key={i.id} className="flex flex-wrap items-center gap-3 px-4 py-3 text-sm">
                     <span className="h-2.5 w-2.5 rounded-full" style={{ background: KIND[i.kind].color }} />
                     <span className="tabular w-24 text-muted">{fmt(i.date, { weekday: "short", month: "short", day: "numeric" })}</span>
-                    <span className="flex-1">{i.jobId && !i.jobId.startsWith("mail-") ? <Link className="hover:text-accent" href={`/jobs/${i.jobId}`}>{i.title}</Link> : i.title}{i.start && <span className="text-muted"> at {timeOf(i)}</span>}{i.where && <span className="text-muted">, {/^https?:/.test(i.where) ? <a className="link" href={i.where} target="_blank" rel="noopener noreferrer">join link</a> : i.where}</span>}</span>
+                    <span className="flex-1">{i.jobId && !i.jobId.startsWith("mail-") ? <Link className="hover:text-accent" href={`/jobs/${i.jobId}`}>{i.title}</Link> : i.title}{i.start && <span className="text-muted"> at {timeOf(i)}</span>}{sureOf(i) && <SureTag s={sureOf(i)!} />}{i.where && <span className="text-muted">, {/^https?:/.test(i.where) ? <a className="link" href={i.where} target="_blank" rel="noopener noreferrer">join link</a> : i.where}</span>}</span>
                     <a className="text-xs text-accent" href={gcal(i)} target="_blank" rel="noopener noreferrer">+ Google</a>
                     <a className="text-xs text-accent" href={outlook(i)} target="_blank" rel="noopener noreferrer">+ Outlook</a>
                     <button className="tap px-2 text-xs font-semibold text-ink hover:text-accent" onClick={() => setEditing(i)}>Edit</button>

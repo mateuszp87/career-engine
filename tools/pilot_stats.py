@@ -119,6 +119,12 @@ if fb:
         out.append(f"- {label(pid(r))}, {r['at'][:10]}: " + " | ".join(bits).replace("\n", " "))
 
 reports = [r for r in rows if r["kind"] == "report" and r["at"][:10] >= start]
+tc = [r for r in rows if r["kind"] == "timing_check" and r["at"][:10] >= start]
+if tc:
+    # Students telling us whether a date we put on their calendar was right: our real accuracy score
+    ans = collections.Counter((r.get("meta") or {}).get("answer", "?") for r in tc)
+    stats["timing"] = dict(total=len(tc), right=ans.get("right", 0), early=ans.get("early", 0), late=ans.get("late", 0), unsure=ans.get("unsure", 0),
+                           misses=[((r.get("meta") or {}).get("what", r.get("job_key", "")), (r.get("meta") or {}).get("answer", "")) for r in tc if (r.get("meta") or {}).get("answer") in ("early", "late")][-8:])
 if reports:
     why = collections.Counter((r.get("meta") or {}).get("reason", "?") for r in reports)
     out += [f"\n## Flagged roles ({len(reports)})\n", ", ".join(f"{k}: {v}" for k, v in why.most_common()), "\n| Role | Reason |\n|---|---|"]

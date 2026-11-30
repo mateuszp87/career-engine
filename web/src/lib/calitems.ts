@@ -95,3 +95,18 @@ export function toICS(items: CalItem[], name = "GradRise") {
   lines.push("END:VCALENDAR");
   return lines.join("\r\n");
 }
+
+// How sure GradRise is about a date, shown on every item it adds, so students always know what they're trusting
+export type Sure = "seen" | "researched" | "guess";
+export const SURE: Record<Sure, { label: string; why: string }> = {
+  seen: { label: "Seen it happen", why: "This date comes straight from the posting or from roles we saw go up." },
+  researched: { label: "Researched estimate", why: "When this field usually recruits, from recent cycles and recruiting sources. Usually right within a few weeks." },
+  guess: { label: "Rough guess", why: "From when this company opened in past seasons. Company dates move a lot, so check their careers page around then." },
+};
+export function sureOf(i: Pick<CalItem, "id" | "title">): Sure | null {
+  if (/^(pb|open|net):/.test(i.id)) return "researched";
+  if (i.id.startsWith("co:")) return "guess";
+  if (i.id.endsWith(":deadline")) return /estimate/i.test(i.title) ? "guess" : "seen";
+  if (i.id.endsWith(":lastcall")) return "seen";
+  return null;
+}

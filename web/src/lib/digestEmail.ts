@@ -18,7 +18,7 @@ const pill = (text: string, [bg, fg]: [string, string]) => `<span style="display
 export interface DigestParts {
   name: string; today: string; weekly: boolean;
   fresh: Scored[]; closing: { a: Application; when: string; how: string }[]; todo: CalItem[]; big: Scored[]; heads: Heads[]; unsub: string;
-  coming?: { id?: string; field: string; title: string; tip: string; now: boolean; start: string; end: string }[];
+  coming?: { id?: string; sure?: string; field: string; title: string; tip: string; now: boolean; start: string; end: string }[];
 }
 
 const edit = (id: string) => `${SITE}/calendar?edit=${encodeURIComponent(id)}`;
@@ -67,7 +67,7 @@ export function digestEmail(p: DigestParts) {
     rows.push(...p.coming.map((c) => `<tr><td style="padding:0 22px 8px"><table role="presentation" width="100%" cellpadding="0" cellspacing="0" style="background:#fff;border:1px solid ${LINE};border-left:4px solid ${MINT};border-radius:12px"><tr><td style="padding:12px 14px">
 <div style="font-size:12px;font-weight:700;color:${MUTED}">${esc(c.field)}</div>
 <div style="font-size:15px;font-weight:700;color:${INK};margin-top:2px">${esc(c.title)}</div>
-<div style="font-size:13px;color:${MUTED};margin-top:2px">${esc(when(c))}</div>
+<div style="font-size:13px;color:${MUTED};margin-top:2px">${esc(when(c))}${c.sure ? ` &middot; ${esc(c.sure)}` : ""}</div>
 <div style="font-size:14px;color:${INK};margin-top:6px">${esc(c.tip)}</div>${c.id ? `<div style="margin-top:8px">${change(c.id)}</div>` : ""}</td></tr></table></td></tr>`));
     text.push("COMING UP ON YOUR CALENDAR", ...p.coming.map((c) => `- ${c.field}: ${c.title} (${when(c)}). ${c.tip}`), "");
   }

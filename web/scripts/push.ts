@@ -1,4 +1,5 @@
-// Phone and browser notifications: new student roles at big firms (and companies you follow) that fit your levels.
+// Phone and browser notifications. First choice: a company you follow (or one in your industries) just opened its
+// student roles for the season. Otherwise: new student roles at big firms and companies you follow that fit your levels.
 // Runs after each job fetch but only sends after the afternoon one: one notification per device a day at most,
 // and only when there's something new since the last one. Devices the browser says are gone (404/410) are removed.
 //
@@ -44,11 +45,14 @@ async function main() {
   let sent = 0, quiet = 0, gone = 0;
 
   const profiles = new Map<string, Profile | null>();
+  const hiddenCos = new Map<string, Set<string>>();
   for (const s of subs) {
     if (s.last_sent && now - Date.parse(s.last_sent) < 20 * 3600e3) { quiet++; continue; }
     if (!profiles.has(s.user_id)) {
-      const rows = await sb<{ value: Profile }[]>(`/rest/v1/user_state?user_id=eq.${s.user_id}&key=eq.ce.profile&select=value`);
-      profiles.set(s.user_id, rows[0]?.value ? { ...PROFILE_DEFAULTS, ...rows[0].value } : null);
+      const rows = await sb<{ key: string; value: unknown }[]>(`/rest/v1/user_state?user_id=eq.${s.user_id}&key=in.(ce.profile,ce.hide)&select=key,value`);
+      const v = Object.fromEntries(rows.map((r) => [r.key, r.value]));
+      profiles.set(s.user_id, v["ce.profile"] ? { ...PROFILE_DEFAULTS, ...(v["ce.profile"] as Profile) } : null);
+      hiddenCos.set(s.user_id, new Set(((v["ce.hide"] as { companies?: string[] } | undefined)?.companies) ?? []));
     }
     const profile = profiles.get(s.user_id);
     if (!profile) { quiet++; continue; }
@@ -57,16 +61,33 @@ async function main() {
     const follow = new Set(profile.companies.map((c) => c.toLowerCase()));
     const ctx = makeCtx(profile, paths, null);
     const filters = { ...EMPTY_FILTERS, levels: profile.levels, hideNoSponsor: !!profile.needsSponsorship, usOnly: profile.usOnly ?? true };
+    const hid = hiddenCos.get(s.user_id) ?? new Set<string>();
     const hits = jobs
-      .filter((j) => j.level && j.firstSeen > since && j.freshness !== "repost" && (companies[j.companySlug]?.known || follow.has(j.company.toLowerCase())) && passes(j, filters, ctx, new Date()))
+      .filter((j) => j.level && j.firstSeen > since && j.freshness !== "repost" && !hid.has(j.companySlug) && (companies[j.companySlug]?.known || follow.has(j.company.toLowerCase())) && passes(j, filters, ctx, new Date()))
       .map((j) => score(j, ctx))
       .filter((x) => x.group)
       .sort((a, b) => b.fit - a.fit);
-    if (!hits.length) { quiet++; continue; }
+    // Season openings: the first student roles of this season showed up since the last notification
+    const levels = (profile.levels.length ? profile.levels : ["intern", "new_grad"]).map((l) => (l === "entry" ? "new_grad" : l));
+    const inds = new Set(profile.industries);
+    const opened = Object.values(companies).flatMap((c) => {
+      if (hid.has(c.slug) || !(follow.has(c.name.toLowerCase()) || (c.known && inds.has((c as { industry?: string }).industry ?? "")))) return [];
+      const o = (c as { openings?: Record<string, { now?: string; allYear?: boolean }> }).openings ?? {};
+      return levels.filter((l) => o[l]?.now && o[l]!.now! >= since && !o[l]!.allYear).map((l) => ({ c, l, mine: follow.has(c.name.toLowerCase()) }));
+    }).sort((a, b) => Number(b.mine) - Number(a.mine));
+    if (!hits.length && !opened.length) { quiet++; continue; }
     const firms = [...new Set(hits.map((h) => h.company))];
-    const title = hits.length === 1 ? `New at ${hits[0].company}` : `${hits.length} new roles at big firms`;
-    const body = hits.length === 1 ? hits[0].title : `${firms.slice(0, 3).join(", ")}${firms.length > 3 ? ` and ${firms.length - 3} more` : ""}. Top match: ${hits[0].title}`;
-    const url = hits.length === 1 ? `/jobs/${hits[0].id}` : "/feed?tab=big";
+    let title = hits.length === 1 ? `New at ${hits[0].company}` : `${hits.length} new roles at big firms`;
+    let body = hits.length === 1 ? hits[0].title : `${firms.slice(0, 3).join(", ")}${firms.length > 3 ? ` and ${firms.length - 3} more` : ""}. Top match: ${hits[0]?.title}`;
+    let url = hits.length === 1 ? `/jobs/${hits[0].id}` : "/feed?tab=big";
+    if (opened.length) {
+      const o = opened[0], word = o.l === "intern" ? "internships" : "new grad roles";
+      const first = hits.find((h) => h.companySlug === o.c.slug) ?? jobs.find((j) => j.companySlug === o.c.slug && j.level === o.l && j.firstSeen > since);
+      const more = [...new Set(opened.slice(1).map((x) => x.c.name))];
+      title = `${o.c.name} ${word} just opened`;
+      body = `The first ones of the season are up. Earlier applications get read first.${more.length ? ` Also opening: ${more.slice(0, 2).join(", ")}${more.length > 2 ? " and more" : ""}.` : ""}`;
+      url = first ? `/jobs/${first.id}` : "/feed";
+    }
     if (DRY) { console.log(`[dry run] ${s.user_id.slice(0, 8)}: ${title} | ${body}`); continue; }
     try {
       await webpush.sendNotification({ endpoint: s.endpoint, keys: { p256dh: s.p256dh, auth: s.auth } }, JSON.stringify({ title, body, url }), { TTL: 12 * 3600 });

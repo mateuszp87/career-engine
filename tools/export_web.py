@@ -360,6 +360,20 @@ def main():
             j["industry"] = fixed_ind[j["company"]]
     print(f"gave {len(fixed_ind)} well-known firms their real industry")
 
+    # Hand-checked industries for the companies students see most (data/industry_fixes.csv). Wins over everything
+    # above. A blank industry means a job board or staffing agency, kept out of industry filters.
+    fix_path = os.path.join(DATA, "industry_fixes.csv")
+    if os.path.exists(fix_path):
+        with open(fix_path, encoding="utf-8") as f:
+            hand = {r["company"]: r["industry"] for r in csv.DictReader(f)}
+        for c in companies.values():
+            if c["name"] in hand:
+                c["industry"] = hand[c["name"]]
+        for j in out_jobs:
+            if j["company"] in hand:
+                j["industry"] = hand[j["company"]]
+        print(f"applied {len(hand)} hand-checked industries")
+
     # Readable company names (slug stays the same, so links don't break)
     texts = {}
     for j in out_jobs:

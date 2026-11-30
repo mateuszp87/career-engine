@@ -120,6 +120,12 @@ def build(s):
 {f'<div style="font-size:14px;color:{INK};margin-top:4px"><b>Liked:</b> {escape(q["liked"])}</div>' if q["liked"] else ""}
 </td></tr></table></td></tr>''' for q in s["feedback"])
         body.append(section(f'Feedback ({len(s["feedback"])})', f'<p style="margin:0 0 10px;font-size:14px;color:{INK}">Would use again: {votes}</p><table role="presentation" width="100%" cellpadding="0" cellspacing="0">{quotes}</table>'))
+    if s.get("timing"):
+        t = s["timing"]; judged = t["right"] + t["early"] + t["late"]
+        score = f'{round(100 * t["right"] / judged)}% about right' if judged else "no verdicts yet"
+        miss = table(["Item", "It was"], [[escape(w[:70]), "earlier than we said" if a == "early" else "later than we said"] for w, a in t["misses"]], ["left", "left"]) if t["misses"] else ""
+        body.append(section(f'Were our dates right? ({t["total"]} answers)', f'<p style="margin:0 0 10px;font-size:14px;color:{INK}"><b>{score}</b> &nbsp; Right {t["right"]} &nbsp; Earlier {t["early"]} &nbsp; Later {t["late"]} &nbsp; Not sure {t["unsure"]}</p>{miss}',
+                            "Students checking dates GradRise put on their calendar. Fix the misses in data/playbooks.json."))
     if s["people_rows"]:
         body.append(section("Most active people", table(["Person", "Days", "Searches", "Jobs opened", "Saved", "Applied"], s["people_rows"][:10]),
                             "Signed-in students show by the start of their email; others are guests."))
