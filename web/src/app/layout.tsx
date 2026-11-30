@@ -10,6 +10,7 @@ import SchoolTheme from "@/components/SchoolTheme";
 import ApplyPrompt from "@/components/ApplyPrompt";
 import ConnectionCheck from "@/components/ConnectionCheck";
 import SavePrompt from "@/components/SavePrompt";
+import HideFromLink from "@/components/HideFromLink";
 import InstallNudge from "@/components/InstallNudge";
 
 // Applies saved school colors before the page paints, so there is no flash of the default colors
@@ -42,6 +43,7 @@ export default function RootLayout({ children }: LayoutProps<"/">) {
         <ConnectionCheck />
         <ApplyPrompt />
         <SavePrompt />
+        <HideFromLink />
         <InstallNudge />
         <main className="min-w-0 lg:peer-data-[side]:pl-[256px]"><div className="mx-auto w-full min-w-0 max-w-[1240px] px-4 pb-24 pt-5 sm:px-6 lg:px-9 lg:pb-12 lg:pt-8">
           {children}

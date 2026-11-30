@@ -151,7 +151,7 @@ export const useGuide = () => useStored<{ hide?: boolean; app?: boolean }>("ce.g
 export const useGoal = () => useStored<number>("ce.goal", 5);
 export type DigestFreq = "daily" | "weekly" | "off";
 export type DigestSection = "new" | "closing" | "today" | "timeline" | "big" | "soon";
-export const useDigest = () => useStored<{ freq?: DigestFreq; asked?: boolean; skip?: DigestSection[]; max?: number }>("ce.digest", {});
+export const useDigest = () => useStored<{ freq?: DigestFreq; asked?: boolean; skip?: DigestSection[]; max?: number; soonFrom?: "follow" | "fields" | "industries" }>("ce.digest", {});
 // Private link to the student's own calendar, read for busy times only (synced so work blocks can avoid them)
 export const useBusyLink = () => useStored<{ link?: string; added?: string }>("ce.busy", {});
 export const useBlockSettings = () => useStored<import("./blocks").BlockSettings>("ce.blocks", {});

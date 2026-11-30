@@ -41,7 +41,7 @@ async function sb<T>(p: string, init?: RequestInit): Promise<T> {
 }
 
 type Section = "new" | "closing" | "today" | "timeline" | "big" | "soon";
-interface Settings { freq?: "daily" | "weekly" | "off"; skip?: Section[]; max?: number }
+interface Settings { freq?: "daily" | "weekly" | "off"; skip?: Section[]; max?: number; soonFrom?: "follow" | "fields" | "industries" }
 interface Row { user_id: string; key: string; value: unknown }
 
 async function main() {
@@ -130,8 +130,12 @@ async function main() {
       // Opening soon: only companies they follow, never one they hid, and never something already on (or taken off) their calendar
       const onCal = new Set(((v["ce.cal"] as CalItem[]) ?? []).filter((i) => i.id.startsWith("co:")).map((i) => i.id.split(":")[1]));
       for (const i of all) if (i.id.startsWith("co:") && i.date <= soon) onCal.add(i.id.split(":")[1]);
-      let heads = monday ? headsUp(profile, companies, seasons, (id) => names[id] ?? id, new Date(`${todayPT}T12:00:00Z`))
-        .filter((h) => h.kind !== "path" && follow.has((h.company ?? "").toLowerCase()) && h.slug && !hidCos.has(h.slug) && !onCal.has(h.slug)).slice(0, 4) : [];
+      // Who counts is the student's choice: companies they follow, plus big names in their fields, plus their industries
+      const from = (due.find((r) => r.user_id === uid)?.value as Settings)?.soonFrom ?? "industries";
+      const scope = { fields: from !== "follow", industries: from === "industries" ? profile?.industries ?? [] : [] };
+      let heads = monday ? headsUp(profile, companies, seasons, (id) => names[id] ?? id, new Date(`${todayPT}T12:00:00Z`), 45, scope)
+        .filter((h) => h.kind !== "path" && h.slug && !hidCos.has(h.slug) && !onCal.has(h.slug))
+        .sort((a, b) => Number(!follow.has((a.company ?? "").toLowerCase())) - Number(!follow.has((b.company ?? "").toLowerCase())) || a.date.localeCompare(b.date)).slice(0, 5) : [];
 
       // Sections the student switched off on their account page
       const skip = new Set(((due.find((r) => r.user_id === uid)?.value as Settings)?.skip) ?? []);

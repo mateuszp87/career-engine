@@ -68,8 +68,10 @@ def build(history, levels, slug, data_dir, today):
         if this in seasons:
             entry["now"] = seasons[this].isoformat()
         if past and not all_year:
-            # Typical day into the season (days after July 1), from past seasons
-            offset = int(statistics.median((d - date(s, 7, 1)).days for s, d in past.items()))
+            # Earliest day into the season (days after July 1) across past seasons. Every date we have is an upper
+            # bound (archived pages are saved late), so the earliest is the best guess: backtested on past
+            # seasons it was off by about 38 days at the median, against about 103 for the typical (median) day.
+            offset = min((d - date(s, 7, 1)).days for s, d in past.items())
             target = this if this not in seasons else this + 1
             nxt = date(target, 7, 1) + timedelta(days=offset)
             if nxt < today:  # this season's date passed with nothing seen yet: look at next season

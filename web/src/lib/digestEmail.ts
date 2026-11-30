@@ -82,9 +82,9 @@ export function digestEmail(p: DigestParts) {
     text.push("BIG FIRMS THIS WEEK", ...big.map((j) => `- ${j.title}, ${j.company} ${SITE}/jobs/${j.id}`), "");
   }
   if (heads.length) {
-    rows.push(head("Opening soon", "Get your resume and outreach ready before these open"));
-    rows.push(`<tr><td style="padding:0 22px 6px"><table role="presentation" width="100%" cellpadding="0" cellspacing="0" style="background:#fff;border:1px solid ${LINE};border-radius:12px">${heads.map((h, n) => `<tr><td style="padding:11px 14px;font-size:14px;color:${INK};${n ? `border-top:1px solid ${LINE}` : ""}">${esc(h.text)}</td></tr>`).join("")}</table></td></tr>`);
-    text.push("OPENING SOON", ...heads.map((h) => `- ${h.text}`), "");
+    rows.push(head("Just opened, or opening soon", `New this season, from company career sites. <a href="${SITE}/account#email" style="color:${BLUE}">Choose which companies</a>`));
+    rows.push(`<tr><td style="padding:0 22px 6px"><table role="presentation" width="100%" cellpadding="0" cellspacing="0" style="background:#fff;border:1px solid ${LINE};border-radius:12px">${heads.map((h, n) => `<tr><td style="padding:11px 14px;font-size:14px;color:${INK};${n ? `border-top:1px solid ${LINE}` : ""}">${esc(h.text)}${h.slug ? `<div style="margin-top:3px"><a href="${SITE}/feed?hideco=${encodeURIComponent(h.slug)}" style="font-size:13px;color:${MUTED}">Not interested in ${esc(h.company ?? "them")}</a></div>` : ""}</td></tr>`).join("")}</table></td></tr>`);
+    text.push("JUST OPENED OR OPENING SOON", ...heads.map((h) => `- ${h.text}`), "");
   }
   text.push(`Open your feed: ${SITE}/feed`, `Choose what's in this email: ${SITE}/account#email`, `Turn off these emails: ${p.unsub}`);
 

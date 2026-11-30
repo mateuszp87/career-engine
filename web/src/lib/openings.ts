@@ -21,7 +21,9 @@ const addDays = (d: Date, n: number) => new Date(d.getTime() + n * 86400000).toI
 
 /** Company openings worth a heads-up for this student, plus path-wide windows that start soon. */
 export function headsUp(profile: Profile | null, companies: Record<string, Company & { openings?: Openings }>, seasons: Season[],
-  pathName: (id: string) => string, today = new Date(), within = 45): Heads[] {
+  pathName: (id: string) => string, today = new Date(), within = 45,
+  // Which companies count: ones you follow always; big names in your fields; any company in your industries
+  scope: { fields?: boolean; industries?: string[] } = { fields: true }): Heads[] {
   if (!profile) return [];
   const iso = today.toISOString().slice(0, 10), until = addDays(today, within), recent = addDays(today, -21);
   const follow = new Set(profile.companies.map((c) => c.toLowerCase()));
@@ -29,16 +31,18 @@ export function headsUp(profile: Profile | null, companies: Record<string, Compa
   const out: Heads[] = [];
   for (const c of Object.values(companies)) {
     const mine = follow.has(c.name.toLowerCase());
-    const onPath = !!c.known && c.paths.some((p) => profile.paths.includes(p));
-    if (!c.openings || (!mine && !onPath)) continue;
+    const onPath = !!scope.fields && !!c.known && c.paths.some((p) => profile.paths.includes(p));
+    const inIndustry = !!scope.industries?.length && scope.industries.includes((c as { industry?: string }).industry ?? "");
+    if (!c.openings || (!mine && !onPath && !inIndustry)) continue;
     for (const lvl of levels) {
       const o = c.openings[lvl as "intern" | "new_grad"];
       if (!o || o.allYear) continue;
-      if (o.now && o.now >= recent && mine)
+      // Fact, not a guess: their student roles started showing up this season, in the last 3 weeks
+      if (o.now && o.now >= recent)
         out.push({ kind: "opened", company: c.name, slug: c.slug, level: lvl, date: o.now, text: `${c.name} ${LEVEL_WORD[lvl]} for this season started showing up ${day(o.now)}.` });
-      else if (o.next && o.next >= iso && o.next <= until && o.n >= (mine ? 1 : 2)) // one season is enough only for companies you follow
+      else if (o.next && o.next >= iso && o.next <= until && mine) // future dates are rough guesses, so only for companies you follow
         out.push({ kind: "soon", company: c.name, slug: c.slug, level: lvl, date: o.next,
-          text: `${c.name} usually opens ${LEVEL_WORD[lvl]} around ${day(o.next)} (based on ${o.n} past season${o.n > 1 ? "s" : ""}).` });
+          text: `${c.name} ${LEVEL_WORD[lvl]} have opened as early as ${day(o.next)} in past seasons. A rough guess, so check their careers page around then.` });
     }
   }
   for (const w of windows(seasons, profile.paths, levels, profile.classYear, today)) {
