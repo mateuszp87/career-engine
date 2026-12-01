@@ -8,12 +8,21 @@ import type { Profile } from "./types";
 export type Step = "prep" | "network" | "apply" | "interview" | "late";
 type When = [number, number] | [number, number, number];
 export interface Phase { step: Step; from: When; to?: When; title: string; tip: string }
-export interface Group { id: string; name: string; default?: boolean; firms: string[]; phases: Phase[]; notes?: Record<string, string> }
+export interface Group { id: string; name: string; default?: boolean; firms: string[]; phases: Phase[]; notes?: Record<string, string>; paths?: string[] }
 export interface Playbook { id: string; name: string; level: "intern" | "new_grad"; paths: string[]; summary: string; groups: Group[]; sources: string[] }
 export interface PlaybookFile { checked: string; playbooks: Playbook[] }
 
 /** What the student chose: which firm groups per playbook, playbooks turned off, and ones added outside their paths. */
-export interface TimingPrefs { groups?: Record<string, string[]>; off?: string[]; extra?: string[]; remind?: string[] }
+export type ItemKind = "ready" | "open" | "closing" | "late";
+export interface TimingPrefs {
+  groups?: Record<string, string[]>; off?: string[]; extra?: string[]; remind?: string[];
+  // How the calendar behaves, all the student's call
+  perWeek?: number;            // most timing items in one week (1 to 3)
+  lead?: number;               // days of warning before applications open (0 = no get-ready item)
+  skip?: ItemKind[];           // kinds of items they don't want
+  quiet?: number[];            // weekdays (0 = Sunday) nothing should land on; items move to the next open day
+  alert?: "none" | "morning" | "daybefore"; // phone alert on their own calendar app, from the live feed
+}
 
 export interface Mine { pb: Playbook; groups: Group[]; year: number; why: "path" | "added" | "follows" }
 export interface TimelineStep { id: string; pb: Playbook; group: Group; phase: Phase; start: string; end: string; status: "done" | "now" | "next" | "later" }
@@ -62,7 +71,8 @@ export function myPlaybooks(profile: Profile | null, prefs: TimingPrefs, all: Pl
     let groups = chosen?.length ? pb.groups.filter((g) => chosen.includes(g.id))
       // Just following a firm brings in only that firm's group, not the whole field
       : why === "follows" ? followed
-      : [...pb.groups.filter((g) => g.default), ...followed.filter((g) => !g.default)];
+      // A group tied to one of their paths (sports inside media, nursing inside healthcare) beats the playbook's default
+      : [...(pb.groups.some((g) => g.paths?.some((p) => profile.paths.includes(p))) ? pb.groups.filter((g) => g.paths?.some((p) => profile.paths.includes(p))) : pb.groups.filter((g) => g.default)), ...followed.filter((g) => !g.default)].filter((g, i, a) => a.indexOf(g) === i);
     if (!groups.length) groups = pb.groups.slice(0, 1);
     // If the main window has already passed this cycle, the next real chance takes over (unless they picked groups)
     const stillOpen = (g: Group) => g.phases.some((ph) => (ph.step === "apply" || ph.step === "late") && at(ph.to ?? ph.from, year, true) >= today);
@@ -93,7 +103,7 @@ export function timeline(m: Mine, today: string): TimelineStep[] {
   return steps;
 }
 
-const SHORT: Record<string, string> = { mbb: "MBB", tier2: "strategy firms", big4: "Big 4", bulge: "big banks", elite: "elite boutiques", middle: "middle-market banks", early: "", later: "later programs", cpg: "big brands", rest: "other firms", general: "other companies" };
+const SHORT: Record<string, string> = { mbb: "MBB", tier2: "strategy firms", big4: "Big 4", bulge: "big banks", elite: "elite boutiques", middle: "middle-market banks", early: "", later: "later programs", cpg: "big brands", rest: "other firms", general: "other companies", big: "big companies", ux: "tech", arch: "studios", fashion: "fashion", studios: "studios", ads: "agencies", sports: "sports", pharma: "pharma and biotech", research: "research programs", ag: "ag and food", rn: "nurse residency", admin: "health admin", esg: "ESG", fellow: "fellowships", jobs: "jobs", repe: "REPE", brokerage: "brokerage", banks: "banks", studio: "studios" };
 const label = (m: Mine, g: Group, follow: string[] = []) => {
   if (m.why === "follows") {
     const firms = g.firms.filter((f) => followsFirm(follow, f));
@@ -116,6 +126,8 @@ const isoWeek = (d: string) => { const t = new Date(`${d}T12:00:00Z`); t.setUTCD
  *  never stacked on today. Everything else (networking stretches, interviews) lives in the timeline, not the calendar. */
 export function playbookItems(profile: Profile | null, prefs: TimingPrefs, all: Playbook[], today: string): CalItem[] {
   const follow = profile?.companies ?? [];
+  const lead = prefs.lead ?? LEAD, skip = new Set(prefs.skip ?? []), cap = Math.min(3, Math.max(1, prefs.perWeek ?? PER_WEEK));
+  const quiet = new Set((prefs.quiet ?? []).filter((d) => d >= 0 && d <= 6));
   const picks: (CalItem & { rank: number })[] = [];
   for (const m of reminded(myPlaybooks(profile, prefs, all, today), prefs)) {
     const steps = timeline(m, today);
@@ -126,31 +138,34 @@ export function playbookItems(profile: Profile | null, prefs: TimingPrefs, all: 
       for (const s of applies) {
         // Open right now and closing within 3 weeks: one heads-up a week before it usually closes
         if (s.start <= today && s.end >= today && s.end <= plus(today, 21)) {
+          if (skip.has("closing") || s.end <= plus(today, 1)) continue; // too late for a heads-up to help
           const when = plus(s.end, -7) > today ? plus(s.end, -7) : plus(today, 1);
           picks.push({ id: `${s.id}:closing`, date: when, title: `${name}: applications usually close around ${monthDay(s.end)}`, kind: "deadline", rank: 0 });
           continue;
         }
         if (s.start <= today) continue;
-        const prep = plus(s.start, -LEAD);
-        if (prep > today) picks.push({ id: `${s.id}:ready`, date: prep, title: `Get ready: ${name} applications open around ${monthDay(s.start)}`, kind: "network", rank: 1 });
-        picks.push({ id: s.id, date: s.start, title: `${name}: applications usually open${s.phase.to ? `, through about ${monthDay(s.end)}` : ""}`, kind: "season", rank: 0 });
+        const prep = plus(s.start, -lead);
+        if (lead > 0 && !skip.has("ready") && prep > today) picks.push({ id: `${s.id}:ready`, date: prep, title: `Get ready: ${name} applications open around ${monthDay(s.start)}`, kind: "network", rank: 1 });
+        if (!skip.has("open")) picks.push({ id: s.id, date: s.start, title: `${name}: applications usually open${s.phase.to ? `, through about ${monthDay(s.end)}` : ""}`, kind: "season", rank: 0 });
         for (const [firm, note] of Object.entries(g.notes ?? {})) {
           if (followsFirm(follow, firm)) picks.push({ id: `${s.id}:${norm(firm)}`, date: s.start, title: `${firm}: ${note}`, kind: "season", rank: 2 });
         }
       }
       // Main window under way or passed? Point to the second chance, once: on the day it starts, or next Monday if it's already open
       const late = mineG.find((s) => s.phase.step === "late" && s.end >= today);
-      if (late && applies.length && applies.every((s) => s.start <= today)) {
+      if (!skip.has("late") && late && applies.length && applies.every((s) => s.start <= today)) {
         const on = late.start > today ? late.start : nextMonday(today);
-        picks.push({ id: late.id, date: on, title: `${name}: ${late.phase.title.toLowerCase()}${late.start <= today ? " is open" : " starts"}, through about ${monthDay(late.end)}`, kind: "season", rank: 1 });
+        picks.push({ id: late.id, date: on, title: `${name}: ${late.phase.title.toLowerCase()}${late.start <= today ? " (open now)" : ""}, through about ${monthDay(late.end)}`, kind: "season", rank: 1 });
       }
     }
   }
-  // At most PER_WEEK a week, keeping opens over get-ready over notes
+  // Nothing on days they keep free: slide to the next open day
+  if (quiet.size && quiet.size < 7) for (const i of picks) { let n = 0; while (quiet.has(new Date(`${i.date}T12:00:00Z`).getUTCDay()) && n++ < 7) i.date = plus(i.date, 1); }
+  // At most their weekly number, keeping opens over get-ready over notes
   const perWeek = new Map<string, number>();
   return picks.sort((a, b) => a.date.localeCompare(b.date) || a.rank - b.rank).filter((i) => {
     const w = isoWeek(i.date), n = perWeek.get(w) ?? 0;
-    if (n >= PER_WEEK) return false;
+    if (n >= cap) return false;
     perWeek.set(w, n + 1);
     return true;
   }).map(({ rank: _r, ...i }) => { void _r; return i; });

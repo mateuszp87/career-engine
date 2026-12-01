@@ -6,6 +6,7 @@ import { PlanBlocks } from "@/components/GooglePanel";
 import WorkBlocks from "@/components/WorkBlocks";
 import BusyCheck, { type Span } from "@/components/BusyCheck";
 import TimingCheck from "@/components/TimingCheck";
+import CalendarControls from "@/components/CalendarControls";
 import RecruitingTimeline from "@/components/RecruitingTimeline";
 import type { Playbook } from "@/lib/playbooks";
 import ItemEditor, { isMade } from "./ItemEditor";
@@ -237,6 +238,7 @@ export default function CalendarView({ seasons, pathNames, firms = [], books = [
 
       <WorkBlocks />
       {books.length > 0 && <RecruitingTimeline books={books} checked={checked} />}
+      {books.length > 0 && <CalendarControls books={books} />}
       <TimingCheck items={all} />
       <div className="grid grid-cols-1 gap-5 xl:grid-cols-2"><WeeklyPlan items={all} /><Subscribe /></div>
 

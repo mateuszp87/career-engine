@@ -76,7 +76,7 @@ export function calendarItems(cal: CalItem[], profile: Profile | null, contacts:
     .sort((a, b) => a.date.localeCompare(b.date) || (a.start ?? "").localeCompare(b.start ?? ""));
 }
 
-export function toICS(items: CalItem[], name = "GradRise") {
+export function toICS(items: CalItem[], name = "GradRise", alert: "none" | "morning" | "daybefore" = "none") {
   const esc = (s: string) => s.replace(/[\\,;]/g, (m) => `\\${m}`).replace(/\n/g, "\\n");
   const stamp = new Date().toISOString().replace(/[-:]/g, "").slice(0, 15) + "Z";
   const lines = ["BEGIN:VCALENDAR", "VERSION:2.0", "PRODID:-//GradRise//EN", "CALSCALE:GREGORIAN", "METHOD:PUBLISH",
@@ -90,7 +90,10 @@ export function toICS(items: CalItem[], name = "GradRise") {
       ? [`DTSTART:${utc(i.start)}`, `DTEND:${utc(i.end ?? new Date(new Date(i.start).getTime() + 3600000).toISOString())}`, "TRANSP:OPAQUE"]
       : [`DTSTART;VALUE=DATE:${d}`, `DTEND;VALUE=DATE:${next}`, "TRANSP:TRANSPARENT"];
     lines.push("BEGIN:VEVENT", `UID:${i.id.replace(/[^\w:.-]/g, "_")}@gradrise.app`, `DTSTAMP:${stamp}`, ...when,
-      `SUMMARY:${esc(i.title)}`, ...(i.where ? [`LOCATION:${esc(i.where)}`] : []), `CATEGORIES:${i.kind}`, "END:VEVENT");
+      `SUMMARY:${esc(i.title)}`, ...(i.where ? [`LOCATION:${esc(i.where)}`] : []), `CATEGORIES:${i.kind}`,
+      // A phone alert from their own calendar app, if they asked for one: 9am that day, or 9am the day before
+      ...(alert !== "none" && !i.start && sureOf(i) ? ["BEGIN:VALARM", "ACTION:DISPLAY", `DESCRIPTION:${esc(i.title)}`, `TRIGGER:${alert === "morning" ? "PT9H" : "-PT15H"}`, "END:VALARM"] : []),
+      "END:VEVENT");
   }
   lines.push("END:VCALENDAR");
   return lines.join("\r\n");

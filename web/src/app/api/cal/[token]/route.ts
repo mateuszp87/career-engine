@@ -16,7 +16,7 @@ export async function GET(_req: Request, ctx: RouteContext<"/api/cal/[token]">) 
   if (!data || !Object.keys(data).length) return new Response("Not found", { status: 404 });
   const names = Object.fromEntries(paths().map((p) => [p.id, p.name]));
   const items = calendarItems((data["ce.cal"] as never) ?? [], (data["ce.profile"] as never) ?? null, (data["ce.contacts"] as never) ?? [], seasons(), names, undefined, false, firmTimings(companies()), playbooks().playbooks, (data["ce.timing"] as never) ?? {});
-  return new Response(toICS(items, "GradRise"), {
+  return new Response(toICS(items, "GradRise", ((data["ce.timing"] as { alert?: "none" | "morning" | "daybefore" } | undefined)?.alert) ?? "none"), {
     headers: { "Content-Type": "text/calendar; charset=utf-8", "Cache-Control": "public, max-age=1800", "Content-Disposition": 'inline; filename="career-engine.ics"' },
   });
 }

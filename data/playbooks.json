@@ -1,1865 +1,4376 @@
 {
-  "about": "Recruiting playbooks: when each field (and firm group inside it) usually preps, networks, opens, interviews and has a second chance. Estimates from the last cycles, written by hand from career-center and recruiting-guide sources, re-checked twice a year. Dates are [yearOffset, month, day]: for internships the offset is from the internship summer (the summer before senior year); for new grad roles it's from the graduation year.",
-  "checked": "2026-11-25",
-  "playbooks": [
+ "about": "Recruiting playbooks: when each field (and firm group inside it) usually preps, networks, opens, interviews and has a second chance. Estimates from the last cycles, written by hand from career-center and recruiting-guide sources, re-checked twice a year. Dates are [yearOffset, month, day]: for internships the offset is from the internship summer (the summer before senior year); for new grad roles it's from the graduation year.",
+ "checked": "2026-11-30",
+ "playbooks": [
+  {
+   "id": "consulting-intern",
+   "name": "Consulting internships",
+   "level": "intern",
+   "paths": [
+    "mgmt_consulting",
+    "big4_advisory",
+    "gtm_strategy",
+    "corp_strategy"
+   ],
+   "summary": "McKinsey, Bain and BCG moved early: their deadlines for the summer before senior year now land in spring of sophomore year. Second-tier and Big 4 consulting open the summer after sophomore year.",
+   "groups": [
     {
-      "id": "consulting-intern",
-      "name": "Consulting internships",
-      "level": "intern",
-      "paths": [
-        "mgmt_consulting",
-        "big4_advisory",
-        "gtm_strategy",
-        "corp_strategy"
-      ],
-      "summary": "McKinsey, Bain and BCG moved early: their deadlines for the summer before senior year now land in spring of sophomore year. Second-tier and Big 4 consulting open the summer after sophomore year.",
-      "groups": [
-        {
-          "id": "mbb",
-          "name": "McKinsey, Bain and BCG",
-          "default": true,
-          "firms": [
-            "McKinsey",
-            "Bain & Company",
-            "Bain",
-            "Boston Consulting Group",
-            "BCG"
-          ],
-          "phases": [
-            {
-              "step": "prep",
-              "from": [
-                -2,
-                9
-              ],
-              "title": "Start case prep",
-              "tip": "Learn the basic frameworks and case math, and write your 'why consulting' answer. Case in Point is a good first book."
-            },
-            {
-              "step": "network",
-              "from": [
-                -2,
-                10
-              ],
-              "to": [
-                -1,
-                2
-              ],
-              "title": "Network with consultants",
-              "tip": "Two coffee chats a month with alumni at these firms. Go to info sessions and note who you talked to."
-            },
-            {
-              "step": "apply",
-              "from": [
-                -1,
-                2,
-                15
-              ],
-              "to": [
-                -1,
-                3,
-                29
-              ],
-              "title": "Applications open",
-              "tip": "Deadlines were late March last cycle (McKinsey and Bain's first round Mar 29). Have your resume reviewed before Feb."
-            },
-            {
-              "step": "interview",
-              "from": [
-                -1,
-                4
-              ],
-              "to": [
-                -1,
-                7
-              ],
-              "title": "Online tests and case interviews",
-              "tip": "McKinsey Solve, BCG Casey, Bain's screen, then 2 rounds of cases. Do 3 or more cases a week with a partner."
-            },
-            {
-              "step": "late",
-              "from": [
-                -1,
-                8
-              ],
-              "to": [
-                -1,
-                9
-              ],
-              "title": "Second chance",
-              "tip": "Bain has a second deadline in late August, and BCG has run later rounds. Missed it? Apply here."
-            }
-          ],
-          "notes": {
-            "McKinsey": "Moved to match banking: all summer 2027 interviews were done by summer 2026.",
-            "Bain": "Two US deadlines: late March and late August.",
-            "BCG": "Deadlines ran April to early July last cycle."
-          }
-        },
-        {
-          "id": "tier2",
-          "name": "Oliver Wyman, Kearney, L.E.K., Accenture Strategy and other strategy firms",
-          "firms": [
-            "Oliver Wyman",
-            "Kearney",
-            "L.E.K.",
-            "LEK",
-            "Accenture",
-            "Strategy&",
-            "Roland Berger",
-            "ZS Associates",
-            "Huron",
-            "AlixPartners",
-            "Simon-Kucher",
-            "Putnam",
-            "Booz Allen"
-          ],
-          "phases": [
-            {
-              "step": "prep",
-              "from": [
-                -1,
-                3
-              ],
-              "title": "Start case prep",
-              "tip": "Frameworks and case math now, so cases feel normal by summer."
-            },
-            {
-              "step": "network",
-              "from": [
-                -1,
-                4
-              ],
-              "to": [
-                -1,
-                6
-              ],
-              "title": "Network and case",
-              "tip": "Coffee chats with people at these firms and 2 cases a week. This is what gets your resume pulled."
-            },
-            {
-              "step": "apply",
-              "from": [
-                -1,
-                7
-              ],
-              "to": [
-                -1,
-                9
-              ],
-              "title": "Applications open",
-              "tip": "Most open in July and August and review as they come in, so apply in the first two weeks."
-            },
-            {
-              "step": "interview",
-              "from": [
-                -1,
-                9
-              ],
-              "to": [
-                -1,
-                11
-              ],
-              "title": "Case interviews",
-              "tip": "First and final rounds, usually 1 to 2 cases each plus fit questions."
-            },
-            {
-              "step": "late",
-              "from": [
-                -1,
-                12
-              ],
-              "to": [
-                0,
-                2
-              ],
-              "title": "Second chance",
-              "tip": "Smaller strategy firms and corporate strategy teams keep hiring into winter."
-            }
-          ]
-        },
-        {
-          "id": "big4",
-          "name": "Deloitte, EY-Parthenon, PwC and KPMG consulting",
-          "firms": [
-            "Deloitte",
-            "EY",
-            "EY-Parthenon",
-            "PwC",
-            "KPMG"
-          ],
-          "phases": [
-            {
-              "step": "network",
-              "from": [
-                -1,
-                5
-              ],
-              "to": [
-                -1,
-                8
-              ],
-              "title": "Meet the firms",
-              "tip": "Go to their campus events and info sessions; Big 4 recruiters remember who showed up."
-            },
-            {
-              "step": "apply",
-              "from": [
-                -1,
-                8
-              ],
-              "to": [
-                -1,
-                10
-              ],
-              "title": "Applications open",
-              "tip": "Deloitte Strategy & Operations ran September to October last cycle."
-            },
-            {
-              "step": "interview",
-              "from": [
-                -1,
-                9
-              ],
-              "to": [
-                -1,
-                11
-              ],
-              "title": "Interviews",
-              "tip": "A video screen, then one or two rounds with a case or behavioral focus."
-            },
-            {
-              "step": "late",
-              "from": [
-                -1,
-                11
-              ],
-              "to": [
-                0,
-                2
-              ],
-              "title": "Second chance",
-              "tip": "Big 4 practices stay open into winter."
-            }
-          ]
-        }
-      ],
-      "sources": [
-        "https://careerdesign.dartmouth.edu/blog/2026/03/09/adjusting-to-the-new-recruiting-cycle/",
-        "https://careers.tufts.edu/blog/2026/03/06/mbb-2026-application-deadlines-mckinsey-bain-bcg/",
-        "https://mckelveyconnect.washu.edu/blog/2026/06/11/consulting-recruiting-timeline-when-things-actually-happen/",
-        "https://miamioh.edu/fsb/student-resources/career-development/recruitment-timelines.html"
-      ]
+     "id": "mbb",
+     "name": "McKinsey, Bain and BCG",
+     "default": true,
+     "firms": [
+      "McKinsey",
+      "Bain & Company",
+      "Bain",
+      "Boston Consulting Group",
+      "BCG"
+     ],
+     "phases": [
+      {
+       "step": "prep",
+       "from": [
+        -2,
+        9
+       ],
+       "title": "Start case prep",
+       "tip": "Learn the basic frameworks and case math, and write your 'why consulting' answer. Case in Point is a good first book."
+      },
+      {
+       "step": "network",
+       "from": [
+        -2,
+        10
+       ],
+       "to": [
+        -1,
+        2
+       ],
+       "title": "Network with consultants",
+       "tip": "Two coffee chats a month with alumni at these firms. Go to info sessions and note who you talked to."
+      },
+      {
+       "step": "apply",
+       "from": [
+        -1,
+        2,
+        15
+       ],
+       "to": [
+        -1,
+        3,
+        29
+       ],
+       "title": "Applications open",
+       "tip": "Deadlines were late March last cycle (McKinsey and Bain's first round Mar 29). Have your resume reviewed before Feb."
+      },
+      {
+       "step": "interview",
+       "from": [
+        -1,
+        4
+       ],
+       "to": [
+        -1,
+        7
+       ],
+       "title": "Online tests and case interviews",
+       "tip": "McKinsey Solve, BCG Casey, Bain's screen, then 2 rounds of cases. Do 3 or more cases a week with a partner."
+      },
+      {
+       "step": "late",
+       "from": [
+        -1,
+        8
+       ],
+       "to": [
+        -1,
+        9
+       ],
+       "title": "Second chance",
+       "tip": "Bain has a second deadline in late August, and BCG has run later rounds. Missed it? Apply here."
+      }
+     ],
+     "notes": {
+      "McKinsey": "Moved to match banking: all summer 2027 interviews were done by summer 2026.",
+      "Bain": "Two US deadlines: late March and late August.",
+      "BCG": "Deadlines ran April to early July last cycle."
+     }
     },
     {
-      "id": "consulting-new-grad",
-      "name": "Consulting, full-time",
-      "level": "new_grad",
-      "paths": [
-        "mgmt_consulting",
-        "big4_advisory",
-        "gtm_strategy",
-        "corp_strategy"
-      ],
-      "summary": "Most full-time consulting offers come from internships. Without one, full-time recruiting runs the summer and fall before senior year ends.",
-      "groups": [
-        {
-          "id": "mbb",
-          "name": "McKinsey, Bain and BCG",
-          "default": true,
-          "firms": [
-            "McKinsey",
-            "Bain & Company",
-            "Bain",
-            "Boston Consulting Group",
-            "BCG"
-          ],
-          "phases": [
-            {
-              "step": "prep",
-              "from": [
-                -1,
-                3
-              ],
-              "title": "Start case prep",
-              "tip": "Three months of steady casing before applications is the usual runway."
-            },
-            {
-              "step": "network",
-              "from": [
-                -1,
-                4
-              ],
-              "to": [
-                -1,
-                7
-              ],
-              "title": "Network with consultants",
-              "tip": "Alumni coffee chats over the summer; ask how they recruited full-time."
-            },
-            {
-              "step": "apply",
-              "from": [
-                -1,
-                7
-              ],
-              "to": [
-                -1,
-                9
-              ],
-              "title": "Full-time applications open",
-              "tip": "Apply early; interviews follow within weeks."
-            },
-            {
-              "step": "interview",
-              "from": [
-                -1,
-                9
-              ],
-              "to": [
-                -1,
-                11
-              ],
-              "title": "Case interviews",
-              "tip": "Offers usually land before Thanksgiving or in early December."
-            }
-          ]
-        },
-        {
-          "id": "rest",
-          "name": "Second-tier and Big 4 consulting",
-          "firms": [
-            "Oliver Wyman",
-            "Kearney",
-            "L.E.K.",
-            "Accenture",
-            "Deloitte",
-            "EY",
-            "EY-Parthenon",
-            "PwC",
-            "KPMG",
-            "ZS Associates",
-            "Huron"
-          ],
-          "phases": [
-            {
-              "step": "network",
-              "from": [
-                -1,
-                6
-              ],
-              "to": [
-                -1,
-                8
-              ],
-              "title": "Network and case",
-              "tip": "Coffee chats and 2 cases a week."
-            },
-            {
-              "step": "apply",
-              "from": [
-                -1,
-                8
-              ],
-              "to": [
-                -1,
-                10
-              ],
-              "title": "Full-time applications open",
-              "tip": "Most open late summer and review as they come in."
-            },
-            {
-              "step": "late",
-              "from": [
-                -1,
-                11
-              ],
-              "to": [
-                0,
-                3
-              ],
-              "title": "Second chance",
-              "tip": "Plenty of firms keep hiring analysts into spring."
-            }
-          ]
-        }
-      ],
-      "sources": [
-        "https://mckelveyconnect.washu.edu/blog/2026/06/11/consulting-recruiting-timeline-when-things-actually-happen/",
-        "https://miamioh.edu/fsb/student-resources/career-development/recruitment-timelines.html"
-      ]
+     "id": "tier2",
+     "name": "Oliver Wyman, Kearney, L.E.K., Accenture Strategy and other strategy firms",
+     "firms": [
+      "Oliver Wyman",
+      "Kearney",
+      "L.E.K.",
+      "LEK",
+      "Accenture",
+      "Strategy&",
+      "Roland Berger",
+      "ZS Associates",
+      "Huron",
+      "AlixPartners",
+      "Simon-Kucher",
+      "Putnam",
+      "Booz Allen"
+     ],
+     "phases": [
+      {
+       "step": "prep",
+       "from": [
+        -1,
+        3
+       ],
+       "title": "Start case prep",
+       "tip": "Frameworks and case math now, so cases feel normal by summer."
+      },
+      {
+       "step": "network",
+       "from": [
+        -1,
+        4
+       ],
+       "to": [
+        -1,
+        6
+       ],
+       "title": "Network and case",
+       "tip": "Coffee chats with people at these firms and 2 cases a week. This is what gets your resume pulled."
+      },
+      {
+       "step": "apply",
+       "from": [
+        -1,
+        7
+       ],
+       "to": [
+        -1,
+        9
+       ],
+       "title": "Applications open",
+       "tip": "Most open in July and August and review as they come in, so apply in the first two weeks."
+      },
+      {
+       "step": "interview",
+       "from": [
+        -1,
+        9
+       ],
+       "to": [
+        -1,
+        11
+       ],
+       "title": "Case interviews",
+       "tip": "First and final rounds, usually 1 to 2 cases each plus fit questions."
+      },
+      {
+       "step": "late",
+       "from": [
+        -1,
+        12
+       ],
+       "to": [
+        0,
+        2
+       ],
+       "title": "Second chance",
+       "tip": "Smaller strategy firms and corporate strategy teams keep hiring into winter."
+      }
+     ]
     },
     {
-      "id": "banking-intern",
-      "name": "Banking and markets internships",
-      "level": "intern",
-      "paths": [
-        "ib",
-        "restructuring",
-        "lev_fin",
-        "sales_trading",
-        "equity_research",
-        "corp_banking"
-      ],
-      "summary": "Banking recruits 15 to 18 months before the internship. Elite boutiques open first (fall of sophomore year), bulge brackets in winter, middle-market banks run into spring.",
-      "groups": [
-        {
-          "id": "bulge",
-          "name": "Goldman, JPMorgan, Morgan Stanley, BofA, Citi and other big banks",
-          "default": true,
-          "firms": [
-            "Goldman Sachs",
-            "JPMorgan",
-            "J.P. Morgan",
-            "JPMorgan Chase",
-            "Morgan Stanley",
-            "Bank of America",
-            "Citi",
-            "Citigroup",
-            "Barclays",
-            "Deutsche Bank",
-            "UBS",
-            "Wells Fargo"
-          ],
-          "phases": [
-            {
-              "step": "prep",
-              "from": [
-                -2,
-                6
-              ],
-              "title": "Start technicals",
-              "tip": "Accounting and how the three statements link, then valuation: enterprise value, multiples, DCF."
-            },
-            {
-              "step": "network",
-              "from": [
-                -2,
-                7
-              ],
-              "to": [
-                -2,
-                11
-              ],
-              "title": "Network with bankers",
-              "tip": "Weekly calls with alumni in banking. Turn warm contacts into referrals before applications open."
-            },
-            {
-              "step": "apply",
-              "from": [
-                -2,
-                12
-              ],
-              "to": [
-                -1,
-                2
-              ],
-              "title": "Applications open",
-              "tip": "Apply in the first 48 hours. Watch your email and spam for HireVue invites; they expire in 3 to 7 days."
-            },
-            {
-              "step": "interview",
-              "from": [
-                -1,
-                1
-              ],
-              "to": [
-                -1,
-                4
-              ],
-              "title": "HireVues and superdays",
-              "tip": "Technicals plus 'walk me through your resume' and 'why this bank'."
-            },
-            {
-              "step": "late",
-              "from": [
-                -1,
-                4
-              ],
-              "to": [
-                -1,
-                8
-              ],
-              "title": "Second chance",
-              "tip": "Middle-market banks and late postings stay open into summer."
-            }
-          ],
-          "notes": {
-            "Goldman Sachs": "Last cycle the summer analyst window closed about two weeks after it opened.",
-            "JPMorgan": "Opened around December and reviewed as they came in.",
-            "Morgan Stanley": "US banking applications ran from about Jan 1 to mid-February.",
-            "Citi": "Main summer applications ran December to January."
-          }
-        },
-        {
-          "id": "elite",
-          "name": "Evercore, Lazard, PJT, Centerview, Moelis, Perella Weinberg",
-          "firms": [
-            "Evercore",
-            "Lazard",
-            "PJT Partners",
-            "PJT",
-            "Centerview",
-            "Moelis",
-            "Perella Weinberg",
-            "Guggenheim",
-            "Qatalyst"
-          ],
-          "phases": [
-            {
-              "step": "prep",
-              "from": [
-                -2,
-                5
-              ],
-              "title": "Start technicals",
-              "tip": "These open first, so your technicals need to be solid by early fall."
-            },
-            {
-              "step": "network",
-              "from": [
-                -2,
-                6
-              ],
-              "to": [
-                -2,
-                9
-              ],
-              "title": "Network with bankers",
-              "tip": "Boutiques are small; one good alum conversation can get you a first round."
-            },
-            {
-              "step": "apply",
-              "from": [
-                -2,
-                9
-              ],
-              "to": [
-                -2,
-                11
-              ],
-              "title": "Applications open",
-              "tip": "Portals opened September to November last cycle. A first round can lead straight into a superday."
-            },
-            {
-              "step": "interview",
-              "from": [
-                -2,
-                10
-              ],
-              "to": [
-                -1,
-                1
-              ],
-              "title": "Interviews",
-              "tip": "Offers by mid-January last cycle."
-            }
-          ]
-        },
-        {
-          "id": "middle",
-          "name": "Houlihan Lokey, William Blair, Jefferies, Baird, Harris Williams, Piper Sandler and other middle-market banks",
-          "firms": [
-            "Houlihan Lokey",
-            "William Blair",
-            "Jefferies",
-            "Baird",
-            "Harris Williams",
-            "Piper Sandler",
-            "Lincoln International",
-            "Raymond James",
-            "Stifel",
-            "RBC",
-            "BMO",
-            "KeyBanc",
-            "Truist",
-            "Lazard Middle Market"
-          ],
-          "phases": [
-            {
-              "step": "network",
-              "from": [
-                -2,
-                8
-              ],
-              "to": [
-                -1,
-                1
-              ],
-              "title": "Network with bankers",
-              "tip": "Regional offices hire from nearby schools; reach out to alumni in your target city."
-            },
-            {
-              "step": "apply",
-              "from": [
-                -2,
-                11
-              ],
-              "to": [
-                -1,
-                4
-              ],
-              "title": "Applications open",
-              "tip": "Posts after the big banks and stays open from winter into spring."
-            },
-            {
-              "step": "late",
-              "from": [
-                -1,
-                4
-              ],
-              "to": [
-                -1,
-                8
-              ],
-              "title": "Second chance",
-              "tip": "Late postings and smaller banks keep hiring into summer."
-            }
-          ]
-        }
-      ],
-      "sources": [
-        "https://prospectrockpartners.com/the-class-of-2029-investment-banking-recruiting-guide-bank-by-bank-timelines-deadlines-and-strategy-for-summer-2028-internships/",
-        "https://www.extern.com/post/finance-internships-summer-2028-guide",
-        "https://ocs.yale.edu/blog/2026/09/28/investment-banking-2027-summer-internship-overview-for-sophomores/"
-      ]
-    },
-    {
-      "id": "banking-new-grad",
-      "name": "Banking, full-time",
-      "level": "new_grad",
-      "paths": [
-        "ib",
-        "restructuring",
-        "lev_fin",
-        "sales_trading",
-        "equity_research",
-        "corp_banking"
-      ],
-      "summary": "Almost all full-time analyst spots go to returning interns. The open full-time roles and off-cycle hiring show up in the fall of senior year.",
-      "groups": [
-        {
-          "id": "all",
-          "name": "All banks",
-          "default": true,
-          "firms": [],
-          "phases": [
-            {
-              "step": "network",
-              "from": [
-                -1,
-                6
-              ],
-              "to": [
-                -1,
-                9
-              ],
-              "title": "Network for full-time spots",
-              "tip": "Ask alumni which groups have open full-time seats after the intern class."
-            },
-            {
-              "step": "apply",
-              "from": [
-                -1,
-                8
-              ],
-              "to": [
-                -1,
-                11
-              ],
-              "title": "Full-time applications open",
-              "tip": "Open roles are few; apply the week they post."
-            },
-            {
-              "step": "late",
-              "from": [
-                -1,
-                12
-              ],
-              "to": [
-                0,
-                5
-              ],
-              "title": "Second chance",
-              "tip": "Middle-market banks and boutiques hire off-cycle through spring."
-            }
-          ]
-        }
-      ],
-      "sources": [
-        "https://miamioh.edu/fsb/student-resources/career-development/recruitment-timelines.html"
-      ]
-    },
-    {
-      "id": "buyside-intern",
-      "name": "Buy-side internships",
-      "level": "intern",
-      "paths": [
-        "asset_mgmt",
-        "hedge_fund",
-        "pe",
-        "wealth_mgmt"
-      ],
-      "summary": "Big asset managers and hedge funds recruit on the banking clock, roughly December to February of sophomore year. Vanguard, PIMCO and Fidelity's main program come later.",
-      "groups": [
-        {
-          "id": "early",
-          "name": "BlackRock, JPMorgan and Goldman asset management, Citadel, Point72, Blackstone, KKR",
-          "default": true,
-          "firms": [
-            "BlackRock",
-            "Citadel",
-            "Point72",
-            "Balyasny",
-            "Millennium",
-            "Blackstone",
-            "KKR",
-            "Bain Capital",
-            "Ares",
-            "General Atlantic",
-            "Apollo",
-            "Bridgewater"
-          ],
-          "phases": [
-            {
-              "step": "prep",
-              "from": [
-                -2,
-                7
-              ],
-              "title": "Start investing prep",
-              "tip": "Pick two stocks you can pitch, learn the three statements and basic valuation."
-            },
-            {
-              "step": "network",
-              "from": [
-                -2,
-                9
-              ],
-              "to": [
-                -2,
-                12
-              ],
-              "title": "Network on the buy side",
-              "tip": "Alumni at funds; ask what their summer analysts actually do."
-            },
-            {
-              "step": "apply",
-              "from": [
-                -2,
-                12
-              ],
-              "to": [
-                -1,
-                2
-              ],
-              "title": "Applications open",
-              "tip": "Citadel opened in October, Point72 in December, BlackRock and Blackstone in January last cycle."
-            },
-            {
-              "step": "interview",
-              "from": [
-                -1,
-                1
-              ],
-              "to": [
-                -1,
-                4
-              ],
-              "title": "Interviews",
-              "tip": "Stock pitches, markets questions and technicals."
-            }
-          ]
-        },
-        {
-          "id": "later",
-          "name": "Vanguard, PIMCO, Fidelity and other later programs",
-          "firms": [
-            "Vanguard",
-            "PIMCO",
-            "Fidelity",
-            "T. Rowe Price",
-            "Capital Group",
-            "Wellington",
-            "Franklin Templeton",
-            "Invesco",
-            "Nuveen"
-          ],
-          "phases": [
-            {
-              "step": "network",
-              "from": [
-                -1,
-                3
-              ],
-              "to": [
-                -1,
-                6
-              ],
-              "title": "Network on the buy side",
-              "tip": "These programs value a real interest in markets; a stock pitch helps."
-            },
-            {
-              "step": "apply",
-              "from": [
-                -1,
-                5
-              ],
-              "to": [
-                -1,
-                10
-              ],
-              "title": "Applications open",
-              "tip": "Vanguard opened May to June, PIMCO in August and Fidelity's main program in September last cycle."
-            }
-          ]
-        }
-      ],
-      "sources": [
-        "https://www.extern.com/post/finance-internships-summer-2028-guide"
-      ]
-    },
-    {
-      "id": "quant-intern",
-      "name": "Quant internships",
-      "level": "intern",
-      "paths": [
-        "quant"
-      ],
-      "summary": "Trading firms open in July and August and fill fast, with most offers signed by mid-October.",
-      "groups": [
-        {
-          "id": "all",
-          "name": "Jane Street, Citadel, SIG, Optiver, IMC, Hudson River, Two Sigma, DE Shaw",
-          "default": true,
-          "firms": [
-            "Jane Street",
-            "Citadel",
-            "Citadel Securities",
-            "SIG",
-            "Susquehanna",
-            "Optiver",
-            "IMC",
-            "IMC Trading",
-            "Hudson River Trading",
-            "Two Sigma",
-            "D. E. Shaw",
-            "DE Shaw",
-            "Jump Trading",
-            "Five Rings",
-            "DRW",
-            "Akuna"
-          ],
-          "phases": [
-            {
-              "step": "prep",
-              "from": [
-                -2,
-                9
-              ],
-              "title": "Start probability and mental math",
-              "tip": "Probability to competition level and Python or C++ to a working level."
-            },
-            {
-              "step": "network",
-              "from": [
-                -1,
-                1
-              ],
-              "to": [
-                -1,
-                5
-              ],
-              "title": "Discovery days and competitions",
-              "tip": "SIG, IMC and Hudson River discovery days, and IMC Prosperity. They're how firms spot people early."
-            },
-            {
-              "step": "prep",
-              "from": [
-                -1,
-                5
-              ],
-              "title": "Get ready for online tests",
-              "tip": "Online tests arrive days after you apply. Most firms let you apply to one track per season."
-            },
-            {
-              "step": "apply",
-              "from": [
-                -1,
-                7
-              ],
-              "to": [
-                -1,
-                8
-              ],
-              "title": "Applications open",
-              "tip": "Jane Street was live by mid-July, Citadel in early August. Apply in the first two weeks."
-            },
-            {
-              "step": "interview",
-              "from": [
-                -1,
-                8
-              ],
-              "to": [
-                -1,
-                10
-              ],
-              "title": "Interviews and offers",
-              "tip": "Jane Street's slots were full by late October."
-            }
-          ],
-          "notes": {
-            "Optiver": "You can't reapply for 8 months after a test or interview, so apply prepared."
-          }
-        }
-      ],
-      "sources": [
-        "https://www.extern.com/post/quant-internships-summer-2028-guide"
-      ]
-    },
-    {
-      "id": "quant-new-grad",
-      "name": "Quant, full-time",
-      "level": "new_grad",
-      "paths": [
-        "quant"
-      ],
-      "summary": "Full-time runs on the same summer clock as internships.",
-      "groups": [
-        {
-          "id": "all",
-          "name": "Trading firms",
-          "default": true,
-          "firms": [],
-          "phases": [
-            {
-              "step": "prep",
-              "from": [
-                -1,
-                5
-              ],
-              "title": "Get ready for online tests",
-              "tip": "Probability, mental math and coding."
-            },
-            {
-              "step": "apply",
-              "from": [
-                -1,
-                7
-              ],
-              "to": [
-                -1,
-                9
-              ],
-              "title": "Applications open",
-              "tip": "Apply in the first two weeks."
-            },
-            {
-              "step": "interview",
-              "from": [
-                -1,
-                8
-              ],
-              "to": [
-                -1,
-                11
-              ],
-              "title": "Interviews and offers",
-              "tip": "Most offers are out by November."
-            }
-          ]
-        }
-      ],
-      "sources": [
-        "https://www.extern.com/post/quant-internships-summer-2028-guide"
-      ]
-    },
-    {
-      "id": "pm-intern",
-      "name": "Product management internships",
-      "level": "intern",
-      "paths": [
-        "product_mgmt",
-        "product_marketing"
-      ],
-      "summary": "Big tech PM internships open August to October of junior year, and the windows are short. Google's lasted about two weeks.",
-      "groups": [
-        {
-          "id": "tech",
-          "name": "Google, Microsoft, Amazon, Salesforce, Adobe, Apple and other tech companies",
-          "default": true,
-          "firms": [
-            "Google",
-            "Microsoft",
-            "Amazon",
-            "Salesforce",
-            "Adobe",
-            "Apple",
-            "Meta",
-            "Uber",
-            "LinkedIn",
-            "Intuit",
-            "Atlassian",
-            "Capital One",
-            "Block",
-            "Square",
-            "Robinhood",
-            "Spotify",
-            "Palantir",
-            "Stripe"
-          ],
-          "phases": [
-            {
-              "step": "prep",
-              "from": [
-                -1,
-                3
-              ],
-              "title": "Build product proof",
-              "tip": "Two or three product teardowns and one small side project you can talk through."
-            },
-            {
-              "step": "network",
-              "from": [
-                -1,
-                5
-              ],
-              "to": [
-                -1,
-                7
-              ],
-              "title": "Network with PMs",
-              "tip": "Alumni PMs; ask how they'd improve the product they work on and what interviews felt like."
-            },
-            {
-              "step": "apply",
-              "from": [
-                -1,
-                8
-              ],
-              "to": [
-                -1,
-                10
-              ],
-              "title": "Applications open",
-              "tip": "Microsoft posts from mid-August, Amazon August to September, Google about two weeks in late September."
-            },
-            {
-              "step": "interview",
-              "from": [
-                -1,
-                9
-              ],
-              "to": [
-                -1,
-                11
-              ],
-              "title": "Product interviews",
-              "tip": "Product sense, estimation and behavioral questions; practice with mock interviews."
-            }
-          ],
-          "notes": {
-            "Google": "The US APM intern window ran about two weeks in late September last cycle.",
-            "Microsoft": "First- and second-year students can apply through the Explore program."
-          }
-        }
-      ],
-      "sources": [
-        "https://www.extern.com/post/product-management-internships-summer-2027-guide"
-      ]
-    },
-    {
-      "id": "pm-new-grad",
-      "name": "Product management, full-time",
-      "level": "new_grad",
-      "paths": [
-        "product_mgmt",
-        "product_marketing"
-      ],
-      "summary": "APM programs open late summer of senior year and close in a few weeks.",
-      "groups": [
-        {
-          "id": "tech",
-          "name": "APM and rotational PM programs",
-          "default": true,
-          "firms": [
-            "Google",
-            "Meta",
-            "Microsoft",
-            "Uber",
-            "Stripe",
-            "Salesforce",
-            "LinkedIn"
-          ],
-          "phases": [
-            {
-              "step": "prep",
-              "from": [
-                -1,
-                5
-              ],
-              "title": "Build product proof",
-              "tip": "Teardowns and one project; practice product sense questions."
-            },
-            {
-              "step": "apply",
-              "from": [
-                -1,
-                8
-              ],
-              "to": [
-                -1,
-                10
-              ],
-              "title": "APM applications open",
-              "tip": "Windows are short; set alerts in August."
-            },
-            {
-              "step": "interview",
-              "from": [
-                -1,
-                9
-              ],
-              "to": [
-                -1,
-                12
-              ],
-              "title": "Product interviews",
-              "tip": "Product sense, estimation, behavioral."
-            }
-          ]
-        }
-      ],
-      "sources": [
-        "https://www.extern.com/post/product-management-internships-summer-2027-guide"
-      ]
-    },
-    {
-      "id": "tech-intern",
-      "name": "Tech internships",
-      "level": "intern",
-      "paths": [
-        "software_eng",
-        "data_science",
-        "data_eng",
-        "data_analytics",
-        "ml_eng"
-      ],
-      "summary": "Big tech opens August to October; most postings land in September and October. Smaller companies keep posting into spring.",
-      "groups": [
-        {
-          "id": "all",
-          "name": "Tech companies",
-          "default": true,
-          "firms": [],
-          "phases": [
-            {
-              "step": "prep",
-              "from": [
-                -1,
-                5
-              ],
-              "title": "Start interview practice",
-              "tip": "A problem a day over the summer, plus one project you can explain end to end."
-            },
-            {
-              "step": "apply",
-              "from": [
-                -1,
-                8
-              ],
-              "to": [
-                -1,
-                11
-              ],
-              "title": "Applications open",
-              "tip": "Peak is September and October. Apply in the first week a posting goes up."
-            },
-            {
-              "step": "interview",
-              "from": [
-                -1,
-                9
-              ],
-              "to": [
-                -1,
-                12
-              ],
-              "title": "Interviews",
-              "tip": "Online tests, then technical rounds."
-            },
-            {
-              "step": "late",
-              "from": [
-                0,
-                1
-              ],
-              "to": [
-                0,
-                4
-              ],
-              "title": "Second wave",
-              "tip": "Startups and mid-size companies post a lot in January to April."
-            }
-          ]
-        }
-      ],
-      "sources": [
-        "https://miamioh.edu/fsb/student-resources/career-development/recruitment-timelines.html"
-      ]
-    },
-    {
-      "id": "tech-new-grad",
-      "name": "Tech and BizOps, full-time",
-      "level": "new_grad",
-      "paths": [
-        "software_eng",
-        "data_science",
-        "data_eng",
-        "data_analytics",
-        "bizops",
-        "strat_fin",
-        "gtm_strategy",
-        "business_analyst"
-      ],
-      "summary": "Tech companies post new grad roles from late summer through fall of senior year. Startups hire all year.",
-      "groups": [
-        {
-          "id": "all",
-          "name": "Tech companies",
-          "default": true,
-          "firms": [],
-          "phases": [
-            {
-              "step": "prep",
-              "from": [
-                -1,
-                6
-              ],
-              "title": "Get your stories ready",
-              "tip": "Resume set, two or three results you can talk through, and a target list of 20 companies."
-            },
-            {
-              "step": "apply",
-              "from": [
-                -1,
-                8
-              ],
-              "to": [
-                -1,
-                11
-              ],
-              "title": "New grad roles open",
-              "tip": "Most post August to November and review as they come in."
-            },
-            {
-              "step": "late",
-              "from": [
-                0,
-                1
-              ],
-              "to": [
-                0,
-                5
-              ],
-              "title": "Second wave",
-              "tip": "Startups and smaller teams post through spring."
-            }
-          ]
-        }
-      ],
-      "sources": [
-        "https://miamioh.edu/fsb/student-resources/career-development/recruitment-timelines.html"
-      ]
-    },
-    {
-      "id": "corpfin-intern",
-      "name": "Corporate finance internships",
-      "level": "intern",
-      "paths": [
-        "fpa",
-        "strat_fin",
-        "rotational_program",
-        "corp_accounting",
-        "treasury"
-      ],
-      "summary": "Big-company finance internships and leadership programs recruit in the fall of junior year.",
-      "groups": [
-        {
-          "id": "all",
-          "name": "Fortune 500 finance programs",
-          "default": true,
-          "firms": [],
-          "phases": [
-            {
-              "step": "network",
-              "from": [
-                -1,
-                8
-              ],
-              "to": [
-                -1,
-                10
-              ],
-              "title": "Career fairs and info sessions",
-              "tip": "Fall career fairs are where these programs recruit. Bring a one-page resume."
-            },
-            {
-              "step": "apply",
-              "from": [
-                -1,
-                9
-              ],
-              "to": [
-                -1,
-                12
-              ],
-              "title": "Applications open",
-              "tip": "Many close before Thanksgiving."
-            },
-            {
-              "step": "late",
-              "from": [
-                0,
-                1
-              ],
-              "to": [
-                0,
-                3
-              ],
-              "title": "Second wave",
-              "tip": "Mid-size companies post corporate finance internships November to February."
-            }
-          ]
-        }
-      ],
-      "sources": [
-        "https://miamioh.edu/fsb/student-resources/career-development/recruitment-timelines.html"
-      ]
-    },
-    {
-      "id": "corpfin-new-grad",
-      "name": "Corporate finance, full-time",
-      "level": "new_grad",
-      "paths": [
-        "fpa",
-        "strat_fin",
-        "rotational_program",
-        "corp_dev",
-        "corp_accounting",
-        "treasury"
-      ],
-      "summary": "Finance leadership and rotational programs recruit early in senior fall; many close before Thanksgiving.",
-      "groups": [
-        {
-          "id": "all",
-          "name": "Fortune 500 finance programs",
-          "default": true,
-          "firms": [],
-          "phases": [
-            {
-              "step": "network",
-              "from": [
-                -1,
-                7
-              ],
-              "to": [
-                -1,
-                9
-              ],
-              "title": "Career fairs and info sessions",
-              "tip": "Fall fairs and info sessions. Recruiters remember the people who came by twice."
-            },
-            {
-              "step": "apply",
-              "from": [
-                -1,
-                8
-              ],
-              "to": [
-                -1,
-                11
-              ],
-              "title": "Program applications open",
-              "tip": "Apply early in the window; many close before Thanksgiving."
-            },
-            {
-              "step": "late",
-              "from": [
-                -1,
-                12
-              ],
-              "to": [
-                0,
-                4
-              ],
-              "title": "Second chance",
-              "tip": "Direct-hire finance roles post through spring."
-            }
-          ]
-        }
-      ],
-      "sources": [
-        "https://miamioh.edu/fsb/student-resources/career-development/recruitment-timelines.html"
-      ]
-    },
-    {
-      "id": "marketing-intern",
-      "name": "Marketing and brand internships",
-      "level": "intern",
-      "paths": [
-        "brand_marketing",
-        "marketing_analytics",
-        "merchandising",
-        "growth_marketing",
-        "social_content",
-        "corp_comms"
-      ],
-      "summary": "Big consumer brands (P&G, Nike, General Mills, L'Oreal, Target) recruit August to October of junior year. Most other marketing internships post January to May.",
-      "groups": [
-        {
-          "id": "cpg",
-          "name": "P&G, Nike, PepsiCo, General Mills, L'Oreal, Target and other big consumer brands",
-          "default": true,
-          "firms": [
-            "Procter & Gamble",
-            "P&G",
-            "Nike",
-            "PepsiCo",
-            "General Mills",
-            "Unilever",
-            "Kraft Heinz",
-            "L'Oreal",
-            "L'Oréal",
-            "Target",
-            "Walmart",
-            "Clorox",
-            "Colgate",
-            "Mars",
-            "Nestle",
-            "Kimberly-Clark",
-            "adidas",
-            "Columbia Sportswear"
-          ],
-          "phases": [
-            {
-              "step": "network",
-              "from": [
-                -1,
-                5
-              ],
-              "to": [
-                -1,
-                8
-              ],
-              "title": "Network with brand teams",
-              "tip": "Alumni in brand roles; ask about a campaign they ran and what they measured."
-            },
-            {
-              "step": "apply",
-              "from": [
-                -1,
-                8
-              ],
-              "to": [
-                -1,
-                10
-              ],
-              "title": "Applications open",
-              "tip": "P&G posted September 30 last cycle and reviews as they come in. Apply in the first two weeks."
-            },
-            {
-              "step": "interview",
-              "from": [
-                -1,
-                9
-              ],
-              "to": [
-                -1,
-                11
-              ],
-              "title": "Interviews",
-              "tip": "Behavioral and 'tell me about a brand you'd fix'."
-            }
-          ],
-          "notes": {
-            "PepsiCo": "Marketing internships are MBA-only; undergrads should look at sales, supply chain or brand licensing.",
-            "Nike": "Undergrad postings open August to October; design roles close fastest."
-          }
-        },
-        {
-          "id": "general",
-          "name": "Agencies, startups and other companies",
-          "firms": [],
-          "phases": [
-            {
-              "step": "network",
-              "from": [
-                -1,
-                11
-              ],
-              "to": [
-                0,
-                1
-              ],
-              "title": "Network and build a portfolio",
-              "tip": "A few posts, a campaign or an analysis you can show."
-            },
-            {
-              "step": "apply",
-              "from": [
-                0,
-                1
-              ],
-              "to": [
-                0,
-                5
-              ],
-              "title": "Applications open",
-              "tip": "January to May is the busiest posting stretch."
-            }
-          ]
-        }
-      ],
-      "sources": [
-        "https://www.extern.com/post/retail-cpg-internships-summer-2027-guide",
-        "https://miamioh.edu/fsb/student-resources/career-development/recruitment-timelines.html"
-      ]
-    },
-    {
-      "id": "marketing-new-grad",
-      "name": "Marketing and brand, full-time",
-      "level": "new_grad",
-      "paths": [
-        "brand_marketing",
-        "marketing_analytics",
-        "merchandising",
-        "growth_marketing",
-        "social_content",
-        "corp_comms",
-        "product_marketing"
-      ],
-      "summary": "Big brands hire full-time in the fall of senior year, mostly from interns; everyone else posts through spring.",
-      "groups": [
-        {
-          "id": "all",
-          "name": "Consumer brands and marketing teams",
-          "default": true,
-          "firms": [],
-          "phases": [
-            {
-              "step": "apply",
-              "from": [
-                -1,
-                8
-              ],
-              "to": [
-                -1,
-                11
-              ],
-              "title": "Big-brand full-time roles open",
-              "tip": "Associate brand manager and rotational marketing programs post in the fall."
-            },
-            {
-              "step": "late",
-              "from": [
-                0,
-                1
-              ],
-              "to": [
-                0,
-                5
-              ],
-              "title": "Spring wave",
-              "tip": "Agencies, startups and smaller brands hire through spring."
-            }
-          ]
-        }
-      ],
-      "sources": [
-        "https://miamioh.edu/fsb/student-resources/career-development/recruitment-timelines.html"
-      ]
-    },
-    {
-      "id": "accounting-intern",
-      "name": "Audit and tax internships",
-      "level": "intern",
-      "paths": [
-        "audit",
-        "tax"
-      ],
-      "summary": "Big 4 run leadership programs for freshmen and sophomores, then recruit the real internships in the summer and fall of junior year.",
-      "groups": [
-        {
-          "id": "big4",
-          "name": "Deloitte, PwC, EY, KPMG and the big regional firms",
-          "default": true,
-          "firms": [
-            "Deloitte",
-            "PwC",
-            "EY",
-            "KPMG",
-            "Grant Thornton",
-            "RSM",
-            "BDO",
-            "Crowe",
-            "Baker Tilly",
-            "Moss Adams",
-            "CLA"
-          ],
-          "phases": [
-            {
-              "step": "network",
-              "from": [
-                -2,
-                8
-              ],
-              "to": [
-                -1,
-                2
-              ],
-              "title": "Leadership programs",
-              "tip": "Sophomore and freshman leadership programs are the main way into Big 4 internships. Apply in the fall."
-            },
-            {
-              "step": "network",
-              "from": [
-                -1,
-                3
-              ],
-              "to": [
-                -1,
-                7
-              ],
-              "title": "Meet the firms",
-              "tip": "Accounting society events and firm socials. Recruiters track who they've met."
-            },
-            {
-              "step": "apply",
-              "from": [
-                -1,
-                7
-              ],
-              "to": [
-                -1,
-                9
-              ],
-              "title": "Applications open",
-              "tip": "Some Big 4 roles post in July; peak interviews are August and September."
-            },
-            {
-              "step": "interview",
-              "from": [
-                -1,
-                8
-              ],
-              "to": [
-                -1,
-                10
-              ],
-              "title": "Interviews and offers",
-              "tip": "Offers mostly go out in October."
-            },
-            {
-              "step": "late",
-              "from": [
-                0,
-                1
-              ],
-              "to": [
-                0,
-                2
-              ],
-              "title": "Second chance",
-              "tip": "Late postings show up in January and February."
-            }
-          ]
-        }
-      ],
-      "sources": [
-        "https://miamioh.edu/fsb/student-resources/career-development/recruitment-timelines.html"
-      ]
-    },
-    {
-      "id": "accounting-new-grad",
-      "name": "Audit and tax, full-time",
-      "level": "new_grad",
-      "paths": [
-        "audit",
-        "tax"
-      ],
-      "summary": "Most full-time offers convert from internships in early fall; open roles post August to November.",
-      "groups": [
-        {
-          "id": "big4",
-          "name": "Accounting firms",
-          "default": true,
-          "firms": [],
-          "phases": [
-            {
-              "step": "apply",
-              "from": [
-                -1,
-                8
-              ],
-              "to": [
-                -1,
-                11
-              ],
-              "title": "Full-time applications open",
-              "tip": "Interviews and offers run September and October."
-            },
-            {
-              "step": "late",
-              "from": [
-                0,
-                1
-              ],
-              "to": [
-                0,
-                3
-              ],
-              "title": "Second chance",
-              "tip": "Regional firms and industry accounting roles post through spring."
-            }
-          ]
-        }
-      ],
-      "sources": [
-        "https://miamioh.edu/fsb/student-resources/career-development/recruitment-timelines.html"
-      ]
-    },
-    {
-      "id": "sales-new-grad",
-      "name": "Sales, full-time",
-      "level": "new_grad",
-      "paths": [
-        "sales_dev",
-        "account_exec",
-        "customer_success",
-        "bd_partnerships"
-      ],
-      "summary": "Sales hires all year, but big tech sales programs post in the fall of senior year and most SDR roles hire January to May for a summer start.",
-      "groups": [
-        {
-          "id": "all",
-          "name": "Tech and sales teams",
-          "default": true,
-          "firms": [
-            "Salesforce",
-            "Oracle",
-            "Google",
-            "Microsoft",
-            "LinkedIn",
-            "Adobe",
-            "ServiceNow",
-            "Workday"
-          ],
-          "phases": [
-            {
-              "step": "network",
-              "from": [
-                -1,
-                8
-              ],
-              "to": [
-                -1,
-                11
-              ],
-              "title": "Network with reps",
-              "tip": "Talk to SDRs and AEs; ask what their first 90 days looked like. It doubles as interview prep."
-            },
-            {
-              "step": "apply",
-              "from": [
-                -1,
-                9
-              ],
-              "to": [
-                -1,
-                11
-              ],
-              "title": "Big sales programs open",
-              "tip": "Salesforce, Oracle and other big programs recruit in the fall."
-            },
-            {
-              "step": "apply",
-              "from": [
-                0,
-                1
-              ],
-              "to": [
-                0,
-                5
-              ],
-              "title": "SDR hiring season",
-              "tip": "Most startups hire January to May for a June or July start. Apply weekly."
-            }
-          ]
-        }
-      ],
-      "sources": [
-        "https://miamioh.edu/fsb/student-resources/career-development/recruitment-timelines.html"
-      ]
-    },
-    {
-      "id": "econ-new-grad",
-      "name": "Economic consulting, full-time",
-      "level": "new_grad",
-      "paths": [
-        "econ_consulting"
-      ],
-      "summary": "Analyst classes at Cornerstone, Analysis Group, CRA and others recruit early in senior fall.",
-      "groups": [
-        {
-          "id": "all",
-          "name": "Cornerstone, Analysis Group, CRA, Compass Lexecon, Brattle, NERA",
-          "default": true,
-          "firms": [
-            "Cornerstone Research",
-            "Analysis Group",
-            "Charles River Associates",
-            "CRA",
-            "Compass Lexecon",
-            "Brattle",
-            "NERA",
-            "Bates White",
-            "Keystone"
-          ],
-          "phases": [
-            {
-              "step": "network",
-              "from": [
-                -1,
-                6
-              ],
-              "to": [
-                -1,
-                8
-              ],
-              "title": "Network and polish",
-              "tip": "Econ and stats coursework matter most; have a clean writing sample."
-            },
-            {
-              "step": "apply",
-              "from": [
-                -1,
-                8
-              ],
-              "to": [
-                -1,
-                10
-              ],
-              "title": "Applications open",
-              "tip": "Most analyst classes open late summer and fill by late fall."
-            }
-          ]
-        }
-      ],
-      "sources": [
-        "https://miamioh.edu/fsb/student-resources/career-development/recruitment-timelines.html"
-      ]
+     "id": "big4",
+     "name": "Deloitte, EY-Parthenon, PwC and KPMG consulting",
+     "firms": [
+      "Deloitte",
+      "EY",
+      "EY-Parthenon",
+      "PwC",
+      "KPMG"
+     ],
+     "phases": [
+      {
+       "step": "network",
+       "from": [
+        -1,
+        5
+       ],
+       "to": [
+        -1,
+        8
+       ],
+       "title": "Meet the firms",
+       "tip": "Go to their campus events and info sessions; Big 4 recruiters remember who showed up."
+      },
+      {
+       "step": "apply",
+       "from": [
+        -1,
+        8
+       ],
+       "to": [
+        -1,
+        10
+       ],
+       "title": "Applications open",
+       "tip": "Deloitte Strategy & Operations ran September to October last cycle."
+      },
+      {
+       "step": "interview",
+       "from": [
+        -1,
+        9
+       ],
+       "to": [
+        -1,
+        11
+       ],
+       "title": "Interviews",
+       "tip": "A video screen, then one or two rounds with a case or behavioral focus."
+      },
+      {
+       "step": "late",
+       "from": [
+        -1,
+        11
+       ],
+       "to": [
+        0,
+        2
+       ],
+       "title": "Second chance",
+       "tip": "Big 4 practices stay open into winter."
+      }
+     ]
     }
-  ]
+   ],
+   "sources": [
+    "https://careerdesign.dartmouth.edu/blog/2026/03/09/adjusting-to-the-new-recruiting-cycle/",
+    "https://careers.tufts.edu/blog/2026/03/06/mbb-2026-application-deadlines-mckinsey-bain-bcg/",
+    "https://mckelveyconnect.washu.edu/blog/2026/06/11/consulting-recruiting-timeline-when-things-actually-happen/",
+    "https://miamioh.edu/fsb/student-resources/career-development/recruitment-timelines.html"
+   ]
+  },
+  {
+   "id": "consulting-new-grad",
+   "name": "Consulting, full-time",
+   "level": "new_grad",
+   "paths": [
+    "mgmt_consulting",
+    "big4_advisory",
+    "gtm_strategy",
+    "corp_strategy"
+   ],
+   "summary": "Most full-time consulting offers come from internships. Without one, full-time recruiting runs the summer and fall before senior year ends.",
+   "groups": [
+    {
+     "id": "mbb",
+     "name": "McKinsey, Bain and BCG",
+     "default": true,
+     "firms": [
+      "McKinsey",
+      "Bain & Company",
+      "Bain",
+      "Boston Consulting Group",
+      "BCG"
+     ],
+     "phases": [
+      {
+       "step": "prep",
+       "from": [
+        -1,
+        3
+       ],
+       "title": "Start case prep",
+       "tip": "Three months of steady casing before applications is the usual runway."
+      },
+      {
+       "step": "network",
+       "from": [
+        -1,
+        4
+       ],
+       "to": [
+        -1,
+        7
+       ],
+       "title": "Network with consultants",
+       "tip": "Alumni coffee chats over the summer; ask how they recruited full-time."
+      },
+      {
+       "step": "apply",
+       "from": [
+        -1,
+        7
+       ],
+       "to": [
+        -1,
+        9
+       ],
+       "title": "Full-time applications open",
+       "tip": "Apply early; interviews follow within weeks."
+      },
+      {
+       "step": "interview",
+       "from": [
+        -1,
+        9
+       ],
+       "to": [
+        -1,
+        11
+       ],
+       "title": "Case interviews",
+       "tip": "Offers usually land before Thanksgiving or in early December."
+      }
+     ]
+    },
+    {
+     "id": "rest",
+     "name": "Second-tier and Big 4 consulting",
+     "firms": [
+      "Oliver Wyman",
+      "Kearney",
+      "L.E.K.",
+      "Accenture",
+      "Deloitte",
+      "EY",
+      "EY-Parthenon",
+      "PwC",
+      "KPMG",
+      "ZS Associates",
+      "Huron"
+     ],
+     "phases": [
+      {
+       "step": "network",
+       "from": [
+        -1,
+        6
+       ],
+       "to": [
+        -1,
+        8
+       ],
+       "title": "Network and case",
+       "tip": "Coffee chats and 2 cases a week."
+      },
+      {
+       "step": "apply",
+       "from": [
+        -1,
+        8
+       ],
+       "to": [
+        -1,
+        10
+       ],
+       "title": "Full-time applications open",
+       "tip": "Most open late summer and review as they come in."
+      },
+      {
+       "step": "late",
+       "from": [
+        -1,
+        11
+       ],
+       "to": [
+        0,
+        3
+       ],
+       "title": "Second chance",
+       "tip": "Plenty of firms keep hiring analysts into spring."
+      }
+     ]
+    }
+   ],
+   "sources": [
+    "https://mckelveyconnect.washu.edu/blog/2026/06/11/consulting-recruiting-timeline-when-things-actually-happen/",
+    "https://miamioh.edu/fsb/student-resources/career-development/recruitment-timelines.html"
+   ]
+  },
+  {
+   "id": "banking-intern",
+   "name": "Banking and markets internships",
+   "level": "intern",
+   "paths": [
+    "ib",
+    "restructuring",
+    "lev_fin",
+    "sales_trading",
+    "equity_research",
+    "corp_banking",
+    "valuation_advisory",
+    "commercial_banking",
+    "credit_ratings",
+    "energy_commodities",
+    "capital_raising"
+   ],
+   "summary": "Banking recruits 15 to 18 months before the internship. Elite boutiques open first (fall of sophomore year), bulge brackets in winter, middle-market banks run into spring.",
+   "groups": [
+    {
+     "id": "bulge",
+     "name": "Goldman, JPMorgan, Morgan Stanley, BofA, Citi and other big banks",
+     "default": true,
+     "firms": [
+      "Goldman Sachs",
+      "JPMorgan",
+      "J.P. Morgan",
+      "JPMorgan Chase",
+      "Morgan Stanley",
+      "Bank of America",
+      "Citi",
+      "Citigroup",
+      "Barclays",
+      "Deutsche Bank",
+      "UBS",
+      "Wells Fargo"
+     ],
+     "phases": [
+      {
+       "step": "prep",
+       "from": [
+        -2,
+        6
+       ],
+       "title": "Start technicals",
+       "tip": "Accounting and how the three statements link, then valuation: enterprise value, multiples, DCF."
+      },
+      {
+       "step": "network",
+       "from": [
+        -2,
+        7
+       ],
+       "to": [
+        -2,
+        11
+       ],
+       "title": "Network with bankers",
+       "tip": "Weekly calls with alumni in banking. Turn warm contacts into referrals before applications open."
+      },
+      {
+       "step": "apply",
+       "from": [
+        -2,
+        12
+       ],
+       "to": [
+        -1,
+        2
+       ],
+       "title": "Applications open",
+       "tip": "Apply in the first 48 hours. Watch your email and spam for HireVue invites; they expire in 3 to 7 days."
+      },
+      {
+       "step": "interview",
+       "from": [
+        -1,
+        1
+       ],
+       "to": [
+        -1,
+        4
+       ],
+       "title": "HireVues and superdays",
+       "tip": "Technicals plus 'walk me through your resume' and 'why this bank'."
+      },
+      {
+       "step": "late",
+       "from": [
+        -1,
+        4
+       ],
+       "to": [
+        -1,
+        8
+       ],
+       "title": "Second chance",
+       "tip": "Middle-market banks and late postings stay open into summer."
+      }
+     ],
+     "notes": {
+      "Goldman Sachs": "Last cycle the summer analyst window closed about two weeks after it opened.",
+      "JPMorgan": "Opened around December and reviewed as they came in.",
+      "Morgan Stanley": "US banking applications ran from about Jan 1 to mid-February.",
+      "Citi": "Main summer applications ran December to January."
+     }
+    },
+    {
+     "id": "elite",
+     "name": "Evercore, Lazard, PJT, Centerview, Moelis, Perella Weinberg",
+     "firms": [
+      "Evercore",
+      "Lazard",
+      "PJT Partners",
+      "PJT",
+      "Centerview",
+      "Moelis",
+      "Perella Weinberg",
+      "Guggenheim",
+      "Qatalyst"
+     ],
+     "phases": [
+      {
+       "step": "prep",
+       "from": [
+        -2,
+        5
+       ],
+       "title": "Start technicals",
+       "tip": "These open first, so your technicals need to be solid by early fall."
+      },
+      {
+       "step": "network",
+       "from": [
+        -2,
+        6
+       ],
+       "to": [
+        -2,
+        9
+       ],
+       "title": "Network with bankers",
+       "tip": "Boutiques are small; one good alum conversation can get you a first round."
+      },
+      {
+       "step": "apply",
+       "from": [
+        -2,
+        9
+       ],
+       "to": [
+        -2,
+        11
+       ],
+       "title": "Applications open",
+       "tip": "Portals opened September to November last cycle. A first round can lead straight into a superday."
+      },
+      {
+       "step": "interview",
+       "from": [
+        -2,
+        10
+       ],
+       "to": [
+        -1,
+        1
+       ],
+       "title": "Interviews",
+       "tip": "Offers by mid-January last cycle."
+      }
+     ]
+    },
+    {
+     "id": "middle",
+     "name": "Houlihan Lokey, William Blair, Jefferies, Baird, Harris Williams, Piper Sandler and other middle-market banks",
+     "firms": [
+      "Houlihan Lokey",
+      "William Blair",
+      "Jefferies",
+      "Baird",
+      "Harris Williams",
+      "Piper Sandler",
+      "Lincoln International",
+      "Raymond James",
+      "Stifel",
+      "RBC",
+      "BMO",
+      "KeyBanc",
+      "Truist",
+      "Lazard Middle Market"
+     ],
+     "phases": [
+      {
+       "step": "network",
+       "from": [
+        -2,
+        8
+       ],
+       "to": [
+        -1,
+        1
+       ],
+       "title": "Network with bankers",
+       "tip": "Regional offices hire from nearby schools; reach out to alumni in your target city."
+      },
+      {
+       "step": "apply",
+       "from": [
+        -2,
+        11
+       ],
+       "to": [
+        -1,
+        4
+       ],
+       "title": "Applications open",
+       "tip": "Posts after the big banks and stays open from winter into spring."
+      },
+      {
+       "step": "late",
+       "from": [
+        -1,
+        4
+       ],
+       "to": [
+        -1,
+        8
+       ],
+       "title": "Second chance",
+       "tip": "Late postings and smaller banks keep hiring into summer."
+      }
+     ]
+    }
+   ],
+   "sources": [
+    "https://prospectrockpartners.com/the-class-of-2029-investment-banking-recruiting-guide-bank-by-bank-timelines-deadlines-and-strategy-for-summer-2028-internships/",
+    "https://www.extern.com/post/finance-internships-summer-2028-guide",
+    "https://ocs.yale.edu/blog/2026/09/28/investment-banking-2027-summer-internship-overview-for-sophomores/"
+   ]
+  },
+  {
+   "id": "banking-new-grad",
+   "name": "Banking, full-time",
+   "level": "new_grad",
+   "paths": [
+    "ib",
+    "restructuring",
+    "lev_fin",
+    "sales_trading",
+    "equity_research",
+    "corp_banking",
+    "valuation_advisory",
+    "commercial_banking",
+    "credit_ratings",
+    "energy_commodities",
+    "capital_raising"
+   ],
+   "summary": "Almost all full-time analyst spots go to returning interns. The open full-time roles and off-cycle hiring show up in the fall of senior year.",
+   "groups": [
+    {
+     "id": "all",
+     "name": "All banks",
+     "default": true,
+     "firms": [],
+     "phases": [
+      {
+       "step": "network",
+       "from": [
+        -1,
+        6
+       ],
+       "to": [
+        -1,
+        9
+       ],
+       "title": "Network for full-time spots",
+       "tip": "Ask alumni which groups have open full-time seats after the intern class."
+      },
+      {
+       "step": "apply",
+       "from": [
+        -1,
+        8
+       ],
+       "to": [
+        -1,
+        11
+       ],
+       "title": "Full-time applications open",
+       "tip": "Open roles are few; apply the week they post."
+      },
+      {
+       "step": "late",
+       "from": [
+        -1,
+        12
+       ],
+       "to": [
+        0,
+        5
+       ],
+       "title": "Second chance",
+       "tip": "Middle-market banks and boutiques hire off-cycle through spring."
+      }
+     ]
+    }
+   ],
+   "sources": [
+    "https://miamioh.edu/fsb/student-resources/career-development/recruitment-timelines.html"
+   ]
+  },
+  {
+   "id": "buyside-intern",
+   "name": "Buy-side internships",
+   "level": "intern",
+   "paths": [
+    "asset_mgmt",
+    "hedge_fund",
+    "pe",
+    "wealth_mgmt",
+    "fund_ops",
+    "investor_relations",
+    "private_credit"
+   ],
+   "summary": "Big asset managers and hedge funds recruit on the banking clock, roughly December to February of sophomore year. Vanguard, PIMCO and Fidelity's main program come later.",
+   "groups": [
+    {
+     "id": "early",
+     "name": "BlackRock, JPMorgan and Goldman asset management, Citadel, Point72, Blackstone, KKR",
+     "default": true,
+     "firms": [
+      "BlackRock",
+      "Citadel",
+      "Point72",
+      "Balyasny",
+      "Millennium",
+      "Blackstone",
+      "KKR",
+      "Bain Capital",
+      "Ares",
+      "General Atlantic",
+      "Apollo",
+      "Bridgewater"
+     ],
+     "phases": [
+      {
+       "step": "prep",
+       "from": [
+        -2,
+        7
+       ],
+       "title": "Start investing prep",
+       "tip": "Pick two stocks you can pitch, learn the three statements and basic valuation."
+      },
+      {
+       "step": "network",
+       "from": [
+        -2,
+        9
+       ],
+       "to": [
+        -2,
+        12
+       ],
+       "title": "Network on the buy side",
+       "tip": "Alumni at funds; ask what their summer analysts actually do."
+      },
+      {
+       "step": "apply",
+       "from": [
+        -2,
+        12
+       ],
+       "to": [
+        -1,
+        2
+       ],
+       "title": "Applications open",
+       "tip": "Citadel opened in October, Point72 in December, BlackRock and Blackstone in January last cycle."
+      },
+      {
+       "step": "interview",
+       "from": [
+        -1,
+        1
+       ],
+       "to": [
+        -1,
+        4
+       ],
+       "title": "Interviews",
+       "tip": "Stock pitches, markets questions and technicals."
+      }
+     ]
+    },
+    {
+     "id": "later",
+     "name": "Vanguard, PIMCO, Fidelity and other later programs",
+     "firms": [
+      "Vanguard",
+      "PIMCO",
+      "Fidelity",
+      "T. Rowe Price",
+      "Capital Group",
+      "Wellington",
+      "Franklin Templeton",
+      "Invesco",
+      "Nuveen"
+     ],
+     "phases": [
+      {
+       "step": "network",
+       "from": [
+        -1,
+        3
+       ],
+       "to": [
+        -1,
+        6
+       ],
+       "title": "Network on the buy side",
+       "tip": "These programs value a real interest in markets; a stock pitch helps."
+      },
+      {
+       "step": "apply",
+       "from": [
+        -1,
+        5
+       ],
+       "to": [
+        -1,
+        10
+       ],
+       "title": "Applications open",
+       "tip": "Vanguard opened May to June, PIMCO in August and Fidelity's main program in September last cycle."
+      }
+     ]
+    }
+   ],
+   "sources": [
+    "https://www.extern.com/post/finance-internships-summer-2028-guide"
+   ]
+  },
+  {
+   "id": "quant-intern",
+   "name": "Quant internships",
+   "level": "intern",
+   "paths": [
+    "quant"
+   ],
+   "summary": "Trading firms open in July and August and fill fast, with most offers signed by mid-October.",
+   "groups": [
+    {
+     "id": "all",
+     "name": "Jane Street, Citadel, SIG, Optiver, IMC, Hudson River, Two Sigma, DE Shaw",
+     "default": true,
+     "firms": [
+      "Jane Street",
+      "Citadel",
+      "Citadel Securities",
+      "SIG",
+      "Susquehanna",
+      "Optiver",
+      "IMC",
+      "IMC Trading",
+      "Hudson River Trading",
+      "Two Sigma",
+      "D. E. Shaw",
+      "DE Shaw",
+      "Jump Trading",
+      "Five Rings",
+      "DRW",
+      "Akuna"
+     ],
+     "phases": [
+      {
+       "step": "prep",
+       "from": [
+        -2,
+        9
+       ],
+       "title": "Start probability and mental math",
+       "tip": "Probability to competition level and Python or C++ to a working level."
+      },
+      {
+       "step": "network",
+       "from": [
+        -1,
+        1
+       ],
+       "to": [
+        -1,
+        5
+       ],
+       "title": "Discovery days and competitions",
+       "tip": "SIG, IMC and Hudson River discovery days, and IMC Prosperity. They're how firms spot people early."
+      },
+      {
+       "step": "prep",
+       "from": [
+        -1,
+        5
+       ],
+       "title": "Get ready for online tests",
+       "tip": "Online tests arrive days after you apply. Most firms let you apply to one track per season."
+      },
+      {
+       "step": "apply",
+       "from": [
+        -1,
+        7
+       ],
+       "to": [
+        -1,
+        8
+       ],
+       "title": "Applications open",
+       "tip": "Jane Street was live by mid-July, Citadel in early August. Apply in the first two weeks."
+      },
+      {
+       "step": "interview",
+       "from": [
+        -1,
+        8
+       ],
+       "to": [
+        -1,
+        10
+       ],
+       "title": "Interviews and offers",
+       "tip": "Jane Street's slots were full by late October."
+      }
+     ],
+     "notes": {
+      "Optiver": "You can't reapply for 8 months after a test or interview, so apply prepared."
+     }
+    }
+   ],
+   "sources": [
+    "https://www.extern.com/post/quant-internships-summer-2028-guide"
+   ]
+  },
+  {
+   "id": "quant-new-grad",
+   "name": "Quant, full-time",
+   "level": "new_grad",
+   "paths": [
+    "quant"
+   ],
+   "summary": "Full-time runs on the same summer clock as internships.",
+   "groups": [
+    {
+     "id": "all",
+     "name": "Trading firms",
+     "default": true,
+     "firms": [],
+     "phases": [
+      {
+       "step": "prep",
+       "from": [
+        -1,
+        5
+       ],
+       "title": "Get ready for online tests",
+       "tip": "Probability, mental math and coding."
+      },
+      {
+       "step": "apply",
+       "from": [
+        -1,
+        7
+       ],
+       "to": [
+        -1,
+        9
+       ],
+       "title": "Applications open",
+       "tip": "Apply in the first two weeks."
+      },
+      {
+       "step": "interview",
+       "from": [
+        -1,
+        8
+       ],
+       "to": [
+        -1,
+        11
+       ],
+       "title": "Interviews and offers",
+       "tip": "Most offers are out by November."
+      }
+     ]
+    }
+   ],
+   "sources": [
+    "https://www.extern.com/post/quant-internships-summer-2028-guide"
+   ]
+  },
+  {
+   "id": "pm-intern",
+   "name": "Product management internships",
+   "level": "intern",
+   "paths": [
+    "product_mgmt",
+    "product_marketing",
+    "product_ops"
+   ],
+   "summary": "Big tech PM internships open August to October of junior year, and the windows are short. Google's lasted about two weeks.",
+   "groups": [
+    {
+     "id": "tech",
+     "name": "Google, Microsoft, Amazon, Salesforce, Adobe, Apple and other tech companies",
+     "default": true,
+     "firms": [
+      "Google",
+      "Microsoft",
+      "Amazon",
+      "Salesforce",
+      "Adobe",
+      "Apple",
+      "Meta",
+      "Uber",
+      "LinkedIn",
+      "Intuit",
+      "Atlassian",
+      "Capital One",
+      "Block",
+      "Square",
+      "Robinhood",
+      "Spotify",
+      "Palantir",
+      "Stripe"
+     ],
+     "phases": [
+      {
+       "step": "prep",
+       "from": [
+        -1,
+        3
+       ],
+       "title": "Build product proof",
+       "tip": "Two or three product teardowns and one small side project you can talk through."
+      },
+      {
+       "step": "network",
+       "from": [
+        -1,
+        5
+       ],
+       "to": [
+        -1,
+        7
+       ],
+       "title": "Network with PMs",
+       "tip": "Alumni PMs; ask how they'd improve the product they work on and what interviews felt like."
+      },
+      {
+       "step": "apply",
+       "from": [
+        -1,
+        8
+       ],
+       "to": [
+        -1,
+        10
+       ],
+       "title": "Applications open",
+       "tip": "Microsoft posts from mid-August, Amazon August to September, Google about two weeks in late September."
+      },
+      {
+       "step": "interview",
+       "from": [
+        -1,
+        9
+       ],
+       "to": [
+        -1,
+        11
+       ],
+       "title": "Product interviews",
+       "tip": "Product sense, estimation and behavioral questions; practice with mock interviews."
+      }
+     ],
+     "notes": {
+      "Google": "The US APM intern window ran about two weeks in late September last cycle.",
+      "Microsoft": "First- and second-year students can apply through the Explore program."
+     }
+    }
+   ],
+   "sources": [
+    "https://www.extern.com/post/product-management-internships-summer-2027-guide"
+   ]
+  },
+  {
+   "id": "pm-new-grad",
+   "name": "Product management, full-time",
+   "level": "new_grad",
+   "paths": [
+    "product_mgmt",
+    "product_marketing",
+    "product_ops"
+   ],
+   "summary": "APM programs open late summer of senior year and close in a few weeks.",
+   "groups": [
+    {
+     "id": "tech",
+     "name": "APM and rotational PM programs",
+     "default": true,
+     "firms": [
+      "Google",
+      "Meta",
+      "Microsoft",
+      "Uber",
+      "Stripe",
+      "Salesforce",
+      "LinkedIn"
+     ],
+     "phases": [
+      {
+       "step": "prep",
+       "from": [
+        -1,
+        5
+       ],
+       "title": "Build product proof",
+       "tip": "Teardowns and one project; practice product sense questions."
+      },
+      {
+       "step": "apply",
+       "from": [
+        -1,
+        8
+       ],
+       "to": [
+        -1,
+        10
+       ],
+       "title": "APM applications open",
+       "tip": "Windows are short; set alerts in August."
+      },
+      {
+       "step": "interview",
+       "from": [
+        -1,
+        9
+       ],
+       "to": [
+        -1,
+        12
+       ],
+       "title": "Product interviews",
+       "tip": "Product sense, estimation, behavioral."
+      }
+     ]
+    }
+   ],
+   "sources": [
+    "https://www.extern.com/post/product-management-internships-summer-2027-guide"
+   ]
+  },
+  {
+   "id": "tech-intern",
+   "name": "Tech internships",
+   "level": "intern",
+   "paths": [
+    "software_eng",
+    "data_science",
+    "data_eng",
+    "data_analytics",
+    "ml_eng",
+    "it_cyber",
+    "solutions_eng"
+   ],
+   "summary": "Big tech opens August to October; most postings land in September and October. Smaller companies keep posting into spring.",
+   "groups": [
+    {
+     "id": "all",
+     "name": "Tech companies",
+     "default": true,
+     "firms": [],
+     "phases": [
+      {
+       "step": "prep",
+       "from": [
+        -1,
+        5
+       ],
+       "title": "Start interview practice",
+       "tip": "A problem a day over the summer, plus one project you can explain end to end."
+      },
+      {
+       "step": "apply",
+       "from": [
+        -1,
+        8
+       ],
+       "to": [
+        -1,
+        11
+       ],
+       "title": "Applications open",
+       "tip": "Peak is September and October. Apply in the first week a posting goes up."
+      },
+      {
+       "step": "interview",
+       "from": [
+        -1,
+        9
+       ],
+       "to": [
+        -1,
+        12
+       ],
+       "title": "Interviews",
+       "tip": "Online tests, then technical rounds."
+      },
+      {
+       "step": "late",
+       "from": [
+        0,
+        1
+       ],
+       "to": [
+        0,
+        4
+       ],
+       "title": "Second wave",
+       "tip": "Startups and mid-size companies post a lot in January to April."
+      }
+     ]
+    }
+   ],
+   "sources": [
+    "https://miamioh.edu/fsb/student-resources/career-development/recruitment-timelines.html"
+   ]
+  },
+  {
+   "id": "tech-new-grad",
+   "name": "Tech and BizOps, full-time",
+   "level": "new_grad",
+   "paths": [
+    "software_eng",
+    "data_science",
+    "data_eng",
+    "data_analytics",
+    "bizops",
+    "strat_fin",
+    "gtm_strategy",
+    "business_analyst",
+    "it_cyber",
+    "solutions_eng",
+    "ml_eng"
+   ],
+   "summary": "Tech companies post new grad roles from late summer through fall of senior year. Startups hire all year.",
+   "groups": [
+    {
+     "id": "all",
+     "name": "Tech companies",
+     "default": true,
+     "firms": [],
+     "phases": [
+      {
+       "step": "prep",
+       "from": [
+        -1,
+        6
+       ],
+       "title": "Get your stories ready",
+       "tip": "Resume set, two or three results you can talk through, and a target list of 20 companies."
+      },
+      {
+       "step": "apply",
+       "from": [
+        -1,
+        8
+       ],
+       "to": [
+        -1,
+        11
+       ],
+       "title": "New grad roles open",
+       "tip": "Most post August to November and review as they come in."
+      },
+      {
+       "step": "late",
+       "from": [
+        0,
+        1
+       ],
+       "to": [
+        0,
+        5
+       ],
+       "title": "Second wave",
+       "tip": "Startups and smaller teams post through spring."
+      }
+     ]
+    }
+   ],
+   "sources": [
+    "https://miamioh.edu/fsb/student-resources/career-development/recruitment-timelines.html"
+   ]
+  },
+  {
+   "id": "corpfin-intern",
+   "name": "Corporate finance internships",
+   "level": "intern",
+   "paths": [
+    "fpa",
+    "strat_fin",
+    "rotational_program",
+    "corp_accounting",
+    "treasury",
+    "bizops",
+    "business_analyst",
+    "corp_dev"
+   ],
+   "summary": "Big-company finance internships and leadership programs recruit in the fall of junior year.",
+   "groups": [
+    {
+     "id": "all",
+     "name": "Fortune 500 finance programs",
+     "default": true,
+     "firms": [],
+     "phases": [
+      {
+       "step": "network",
+       "from": [
+        -1,
+        8
+       ],
+       "to": [
+        -1,
+        10
+       ],
+       "title": "Career fairs and info sessions",
+       "tip": "Fall career fairs are where these programs recruit. Bring a one-page resume."
+      },
+      {
+       "step": "apply",
+       "from": [
+        -1,
+        9
+       ],
+       "to": [
+        -1,
+        12
+       ],
+       "title": "Applications open",
+       "tip": "Many close before Thanksgiving."
+      },
+      {
+       "step": "late",
+       "from": [
+        0,
+        1
+       ],
+       "to": [
+        0,
+        3
+       ],
+       "title": "Second wave",
+       "tip": "Mid-size companies post corporate finance internships November to February."
+      }
+     ]
+    }
+   ],
+   "sources": [
+    "https://miamioh.edu/fsb/student-resources/career-development/recruitment-timelines.html"
+   ]
+  },
+  {
+   "id": "corpfin-new-grad",
+   "name": "Corporate finance, full-time",
+   "level": "new_grad",
+   "paths": [
+    "fpa",
+    "strat_fin",
+    "rotational_program",
+    "corp_dev",
+    "corp_accounting",
+    "treasury"
+   ],
+   "summary": "Finance leadership and rotational programs recruit early in senior fall; many close before Thanksgiving.",
+   "groups": [
+    {
+     "id": "all",
+     "name": "Fortune 500 finance programs",
+     "default": true,
+     "firms": [],
+     "phases": [
+      {
+       "step": "network",
+       "from": [
+        -1,
+        7
+       ],
+       "to": [
+        -1,
+        9
+       ],
+       "title": "Career fairs and info sessions",
+       "tip": "Fall fairs and info sessions. Recruiters remember the people who came by twice."
+      },
+      {
+       "step": "apply",
+       "from": [
+        -1,
+        8
+       ],
+       "to": [
+        -1,
+        11
+       ],
+       "title": "Program applications open",
+       "tip": "Apply early in the window; many close before Thanksgiving."
+      },
+      {
+       "step": "late",
+       "from": [
+        -1,
+        12
+       ],
+       "to": [
+        0,
+        4
+       ],
+       "title": "Second chance",
+       "tip": "Direct-hire finance roles post through spring."
+      }
+     ]
+    }
+   ],
+   "sources": [
+    "https://miamioh.edu/fsb/student-resources/career-development/recruitment-timelines.html"
+   ]
+  },
+  {
+   "id": "marketing-intern",
+   "name": "Marketing and brand internships",
+   "level": "intern",
+   "paths": [
+    "brand_marketing",
+    "marketing_analytics",
+    "merchandising",
+    "growth_marketing",
+    "social_content",
+    "corp_comms",
+    "marketing_ops"
+   ],
+   "summary": "Big consumer brands (P&G, Nike, General Mills, L'Oreal, Target) recruit August to October of junior year. Most other marketing internships post January to May.",
+   "groups": [
+    {
+     "id": "cpg",
+     "name": "P&G, Nike, PepsiCo, General Mills, L'Oreal, Target and other big consumer brands",
+     "default": true,
+     "firms": [
+      "Procter & Gamble",
+      "P&G",
+      "Nike",
+      "PepsiCo",
+      "General Mills",
+      "Unilever",
+      "Kraft Heinz",
+      "L'Oreal",
+      "L'Oréal",
+      "Target",
+      "Walmart",
+      "Clorox",
+      "Colgate",
+      "Mars",
+      "Nestle",
+      "Kimberly-Clark",
+      "adidas",
+      "Columbia Sportswear"
+     ],
+     "phases": [
+      {
+       "step": "network",
+       "from": [
+        -1,
+        5
+       ],
+       "to": [
+        -1,
+        8
+       ],
+       "title": "Network with brand teams",
+       "tip": "Alumni in brand roles; ask about a campaign they ran and what they measured."
+      },
+      {
+       "step": "apply",
+       "from": [
+        -1,
+        8
+       ],
+       "to": [
+        -1,
+        10
+       ],
+       "title": "Applications open",
+       "tip": "P&G posted September 30 last cycle and reviews as they come in. Apply in the first two weeks."
+      },
+      {
+       "step": "interview",
+       "from": [
+        -1,
+        9
+       ],
+       "to": [
+        -1,
+        11
+       ],
+       "title": "Interviews",
+       "tip": "Behavioral and 'tell me about a brand you'd fix'."
+      }
+     ],
+     "notes": {
+      "PepsiCo": "Marketing internships are MBA-only; undergrads should look at sales, supply chain or brand licensing.",
+      "Nike": "Undergrad postings open August to October; design roles close fastest."
+     }
+    },
+    {
+     "id": "general",
+     "name": "Agencies, startups and other companies",
+     "firms": [],
+     "phases": [
+      {
+       "step": "network",
+       "from": [
+        -1,
+        11
+       ],
+       "to": [
+        0,
+        1
+       ],
+       "title": "Network and build a portfolio",
+       "tip": "A few posts, a campaign or an analysis you can show."
+      },
+      {
+       "step": "apply",
+       "from": [
+        0,
+        1
+       ],
+       "to": [
+        0,
+        5
+       ],
+       "title": "Applications open",
+       "tip": "January to May is the busiest posting stretch."
+      }
+     ]
+    }
+   ],
+   "sources": [
+    "https://www.extern.com/post/retail-cpg-internships-summer-2027-guide",
+    "https://miamioh.edu/fsb/student-resources/career-development/recruitment-timelines.html"
+   ]
+  },
+  {
+   "id": "marketing-new-grad",
+   "name": "Marketing and brand, full-time",
+   "level": "new_grad",
+   "paths": [
+    "brand_marketing",
+    "marketing_analytics",
+    "merchandising",
+    "growth_marketing",
+    "social_content",
+    "corp_comms",
+    "product_marketing",
+    "marketing_ops"
+   ],
+   "summary": "Big brands hire full-time in the fall of senior year, mostly from interns; everyone else posts through spring.",
+   "groups": [
+    {
+     "id": "all",
+     "name": "Consumer brands and marketing teams",
+     "default": true,
+     "firms": [],
+     "phases": [
+      {
+       "step": "apply",
+       "from": [
+        -1,
+        8
+       ],
+       "to": [
+        -1,
+        11
+       ],
+       "title": "Big-brand full-time roles open",
+       "tip": "Associate brand manager and rotational marketing programs post in the fall."
+      },
+      {
+       "step": "late",
+       "from": [
+        0,
+        1
+       ],
+       "to": [
+        0,
+        5
+       ],
+       "title": "Spring wave",
+       "tip": "Agencies, startups and smaller brands hire through spring."
+      }
+     ]
+    }
+   ],
+   "sources": [
+    "https://miamioh.edu/fsb/student-resources/career-development/recruitment-timelines.html"
+   ]
+  },
+  {
+   "id": "accounting-intern",
+   "name": "Audit and tax internships",
+   "level": "intern",
+   "paths": [
+    "audit",
+    "tax",
+    "internal_audit"
+   ],
+   "summary": "Big 4 run leadership programs for freshmen and sophomores, then recruit the real internships in the summer and fall of junior year.",
+   "groups": [
+    {
+     "id": "big4",
+     "name": "Deloitte, PwC, EY, KPMG and the big regional firms",
+     "default": true,
+     "firms": [
+      "Deloitte",
+      "PwC",
+      "EY",
+      "KPMG",
+      "Grant Thornton",
+      "RSM",
+      "BDO",
+      "Crowe",
+      "Baker Tilly",
+      "Moss Adams",
+      "CLA"
+     ],
+     "phases": [
+      {
+       "step": "network",
+       "from": [
+        -2,
+        8
+       ],
+       "to": [
+        -1,
+        2
+       ],
+       "title": "Leadership programs",
+       "tip": "Sophomore and freshman leadership programs are the main way into Big 4 internships. Apply in the fall."
+      },
+      {
+       "step": "network",
+       "from": [
+        -1,
+        3
+       ],
+       "to": [
+        -1,
+        7
+       ],
+       "title": "Meet the firms",
+       "tip": "Accounting society events and firm socials. Recruiters track who they've met."
+      },
+      {
+       "step": "apply",
+       "from": [
+        -1,
+        7
+       ],
+       "to": [
+        -1,
+        9
+       ],
+       "title": "Applications open",
+       "tip": "Some Big 4 roles post in July; peak interviews are August and September."
+      },
+      {
+       "step": "interview",
+       "from": [
+        -1,
+        8
+       ],
+       "to": [
+        -1,
+        10
+       ],
+       "title": "Interviews and offers",
+       "tip": "Offers mostly go out in October."
+      },
+      {
+       "step": "late",
+       "from": [
+        0,
+        1
+       ],
+       "to": [
+        0,
+        2
+       ],
+       "title": "Second chance",
+       "tip": "Late postings show up in January and February."
+      }
+     ]
+    }
+   ],
+   "sources": [
+    "https://miamioh.edu/fsb/student-resources/career-development/recruitment-timelines.html"
+   ]
+  },
+  {
+   "id": "accounting-new-grad",
+   "name": "Audit and tax, full-time",
+   "level": "new_grad",
+   "paths": [
+    "audit",
+    "tax",
+    "internal_audit"
+   ],
+   "summary": "Most full-time offers convert from internships in early fall; open roles post August to November.",
+   "groups": [
+    {
+     "id": "big4",
+     "name": "Accounting firms",
+     "default": true,
+     "firms": [],
+     "phases": [
+      {
+       "step": "apply",
+       "from": [
+        -1,
+        8
+       ],
+       "to": [
+        -1,
+        11
+       ],
+       "title": "Full-time applications open",
+       "tip": "Interviews and offers run September and October."
+      },
+      {
+       "step": "late",
+       "from": [
+        0,
+        1
+       ],
+       "to": [
+        0,
+        3
+       ],
+       "title": "Second chance",
+       "tip": "Regional firms and industry accounting roles post through spring."
+      }
+     ]
+    }
+   ],
+   "sources": [
+    "https://miamioh.edu/fsb/student-resources/career-development/recruitment-timelines.html"
+   ]
+  },
+  {
+   "id": "sales-new-grad",
+   "name": "Sales, full-time",
+   "level": "new_grad",
+   "paths": [
+    "sales_dev",
+    "account_exec",
+    "customer_success",
+    "bd_partnerships",
+    "revops",
+    "sales_enablement",
+    "solutions_eng"
+   ],
+   "summary": "Sales hires all year, but big tech sales programs post in the fall of senior year and most SDR roles hire January to May for a summer start.",
+   "groups": [
+    {
+     "id": "all",
+     "name": "Tech and sales teams",
+     "default": true,
+     "firms": [
+      "Salesforce",
+      "Oracle",
+      "Google",
+      "Microsoft",
+      "LinkedIn",
+      "Adobe",
+      "ServiceNow",
+      "Workday"
+     ],
+     "phases": [
+      {
+       "step": "network",
+       "from": [
+        -1,
+        8
+       ],
+       "to": [
+        -1,
+        11
+       ],
+       "title": "Network with reps",
+       "tip": "Talk to SDRs and AEs; ask what their first 90 days looked like. It doubles as interview prep."
+      },
+      {
+       "step": "apply",
+       "from": [
+        -1,
+        9
+       ],
+       "to": [
+        -1,
+        11
+       ],
+       "title": "Big sales programs open",
+       "tip": "Salesforce, Oracle and other big programs recruit in the fall."
+      },
+      {
+       "step": "apply",
+       "from": [
+        0,
+        1
+       ],
+       "to": [
+        0,
+        5
+       ],
+       "title": "SDR hiring season",
+       "tip": "Most startups hire January to May for a June or July start. Apply weekly."
+      }
+     ]
+    }
+   ],
+   "sources": [
+    "https://miamioh.edu/fsb/student-resources/career-development/recruitment-timelines.html"
+   ]
+  },
+  {
+   "id": "econ-new-grad",
+   "name": "Economic consulting, full-time",
+   "level": "new_grad",
+   "paths": [
+    "econ_consulting",
+    "econ_research"
+   ],
+   "summary": "Analyst classes at Cornerstone, Analysis Group, CRA and others recruit early in senior fall.",
+   "groups": [
+    {
+     "id": "all",
+     "name": "Cornerstone, Analysis Group, CRA, Compass Lexecon, Brattle, NERA",
+     "default": true,
+     "firms": [
+      "Cornerstone Research",
+      "Analysis Group",
+      "Charles River Associates",
+      "CRA",
+      "Compass Lexecon",
+      "Brattle",
+      "NERA",
+      "Bates White",
+      "Keystone"
+     ],
+     "phases": [
+      {
+       "step": "network",
+       "from": [
+        -1,
+        6
+       ],
+       "to": [
+        -1,
+        8
+       ],
+       "title": "Network and polish",
+       "tip": "Econ and stats coursework matter most; have a clean writing sample."
+      },
+      {
+       "step": "apply",
+       "from": [
+        -1,
+        8
+       ],
+       "to": [
+        -1,
+        10
+       ],
+       "title": "Applications open",
+       "tip": "Most analyst classes open late summer and fill by late fall."
+      }
+     ]
+    }
+   ],
+   "sources": [
+    "https://miamioh.edu/fsb/student-resources/career-development/recruitment-timelines.html"
+   ]
+  },
+  {
+   "id": "engineering-intern",
+   "name": "Engineering internships",
+   "level": "intern",
+   "paths": [
+    "eng_other",
+    "civil_eng",
+    "hardware_eng",
+    "mech_eng",
+    "manufacturing_eng",
+    "robotics",
+    "chem_eng",
+    "aero_eng",
+    "biomed_eng",
+    "env_eng"
+   ],
+   "summary": "Two peaks. Big aerospace, auto, chip and medical device companies hire at fall career fairs (August to November). Mid-size firms, plants and startups hire January to May. Environmental and civil lean spring.",
+   "groups": [
+    {
+     "id": "big",
+     "name": "Big companies (aerospace, auto, chips, med devices)",
+     "default": true,
+     "firms": [
+      "SpaceX",
+      "Tesla",
+      "Boeing",
+      "Lockheed Martin",
+      "Northrop Grumman",
+      "General Motors",
+      "Ford",
+      "Intel",
+      "Medtronic",
+      "Honeywell",
+      "GE Aerospace",
+      "Raytheon",
+      "Apple"
+     ],
+     "phases": [
+      {
+       "step": "prep",
+       "from": [
+        -1,
+        7
+       ],
+       "title": "Get your resume and projects ready",
+       "tip": "Put your best project or club build at the top with numbers (weight, cost, tolerance). Make a list of 15 companies from your fair's employer list."
+      },
+      {
+       "step": "apply",
+       "from": [
+        -1,
+        8
+       ],
+       "title": "Career fair and applications season",
+       "tip": "Apply online before the fair, then go talk to them. Many fill by October, so apply the week roles post.",
+       "to": [
+        -1,
+        11
+       ]
+      },
+      {
+       "step": "interview",
+       "from": [
+        -1,
+        9
+       ],
+       "title": "Interviews",
+       "tip": "Expect behavioral plus a technical walkthrough of a project. Know every number on your resume.",
+       "to": [
+        -1,
+        12
+       ]
+      },
+      {
+       "step": "late",
+       "from": [
+        0,
+        1
+       ],
+       "title": "Second wave",
+       "tip": "Big companies reopen spots in January. Keep applying.",
+       "to": [
+        0,
+        3
+       ]
+      }
+     ],
+     "paths": [
+      "mech_eng",
+      "aero_eng",
+      "hardware_eng",
+      "robotics",
+      "biomed_eng",
+      "chem_eng",
+      "manufacturing_eng",
+      "eng_other"
+     ]
+    },
+    {
+     "id": "rest",
+     "name": "Mid-size firms, plants, civil and environmental",
+     "default": false,
+     "firms": [],
+     "phases": [
+      {
+       "step": "prep",
+       "from": [
+        -1,
+        11
+       ],
+       "title": "Get your resume ready",
+       "tip": "Add your fall coursework projects. Look up local firms, plants and engineering consultancies."
+      },
+      {
+       "step": "apply",
+       "from": [
+        0,
+        1
+       ],
+       "title": "Spring hiring season",
+       "tip": "Most mid-size and civil or environmental firms post January to April. Go to the spring fair.",
+       "to": [
+        0,
+        4
+       ]
+      },
+      {
+       "step": "late",
+       "from": [
+        0,
+        4
+       ],
+       "title": "Last call",
+       "tip": "Startups and smaller plants hire into May for summer starts.",
+       "to": [
+        0,
+        5
+       ]
+      }
+     ],
+     "paths": [
+      "civil_eng",
+      "env_eng"
+     ]
+    }
+   ],
+   "sources": [
+    "https://ocs.yale.edu/industry-hiring-timelines/",
+    "https://career.cornell.edu/resources/recruiting-timeline-by-career-pathways/",
+    "https://ocs.yale.edu/resources/a-mechanical-engineering-career-guide/"
+   ]
+  },
+  {
+   "id": "engineering-new-grad",
+   "name": "Engineering, full-time",
+   "level": "new_grad",
+   "paths": [
+    "eng_other",
+    "civil_eng",
+    "hardware_eng",
+    "mech_eng",
+    "manufacturing_eng",
+    "robotics",
+    "chem_eng",
+    "aero_eng",
+    "biomed_eng",
+    "env_eng"
+   ],
+   "summary": "Most offers for spring grads happen in the fall of senior year, often from internships. There's a real second push January to April, and smaller companies hire right up to graduation.",
+   "groups": [
+    {
+     "id": "all",
+     "name": "Engineering employers",
+     "default": true,
+     "firms": [],
+     "phases": [
+      {
+       "step": "prep",
+       "from": [
+        -1,
+        7
+       ],
+       "title": "Update your resume with your internship",
+       "tip": "Lead with what you built or fixed this summer, with numbers. Ask your manager about a return offer."
+      },
+      {
+       "step": "apply",
+       "from": [
+        -1,
+        9
+       ],
+       "title": "Fall career fair season",
+       "tip": "The biggest wave. Apply online, then meet them at the fair.",
+       "to": [
+        -1,
+        11
+       ]
+      },
+      {
+       "step": "apply",
+       "from": [
+        0,
+        1
+       ],
+       "title": "Spring hiring push",
+       "tip": "Manufacturing, auto, energy and civil firms hire strong into spring.",
+       "to": [
+        0,
+        4
+       ]
+      },
+      {
+       "step": "late",
+       "from": [
+        0,
+        5
+       ],
+       "title": "Just-in-time hiring",
+       "tip": "Smaller firms hire for immediate starts around graduation.",
+       "to": [
+        0,
+        8
+       ]
+      }
+     ]
+    }
+   ],
+   "sources": [
+    "https://ocs.yale.edu/industry-hiring-timelines/",
+    "https://career.cornell.edu/resources/recruiting-timeline-by-career-pathways/"
+   ]
+  },
+  {
+   "id": "ops-intern",
+   "name": "Operations and supply chain internships",
+   "level": "intern",
+   "paths": [
+    "ops_supply_chain",
+    "procurement",
+    "customer_ops",
+    "program_mgmt",
+    "pricing"
+   ],
+   "summary": "Big retailers, manufacturers and logistics companies hire supply chain and ops interns in the fall, a year ahead. Smaller companies and warehouses hire in spring.",
+   "groups": [
+    {
+     "id": "big",
+     "name": "Big retailers, manufacturers and logistics",
+     "default": true,
+     "firms": [
+      "Amazon",
+      "Target",
+      "PepsiCo",
+      "Procter & Gamble",
+      "Walmart",
+      "Home Depot",
+      "DHL",
+      "UPS",
+      "Johnson & Johnson",
+      "Tesla"
+     ],
+     "phases": [
+      {
+       "step": "prep",
+       "from": [
+        -1,
+        7
+       ],
+       "title": "Get ready for fall recruiting",
+       "tip": "Write 2 stories about fixing a process or a schedule (STAR format). These programs test behavioral answers."
+      },
+      {
+       "step": "apply",
+       "from": [
+        -1,
+        8
+       ],
+       "title": "Applications open",
+       "tip": "Target, Amazon, PepsiCo, P&G and others post in early fall and fill fast.",
+       "to": [
+        -1,
+        11
+       ]
+      },
+      {
+       "step": "late",
+       "from": [
+        0,
+        1
+       ],
+       "title": "Second wave",
+       "tip": "Spots reopen in January at big companies.",
+       "to": [
+        0,
+        3
+       ]
+      }
+     ]
+    },
+    {
+     "id": "rest",
+     "name": "Mid-size companies and startups",
+     "default": false,
+     "firms": [],
+     "phases": [
+      {
+       "step": "apply",
+       "from": [
+        0,
+        1
+       ],
+       "title": "Spring hiring",
+       "tip": "Most smaller companies post January to April.",
+       "to": [
+        0,
+        4
+       ]
+      }
+     ]
+    }
+   ],
+   "sources": [
+    "https://ocs.yale.edu/industry-hiring-timelines/",
+    "https://career.cornell.edu/resources/recruiting-timeline-by-career-pathways/"
+   ]
+  },
+  {
+   "id": "ops-new-grad",
+   "name": "Operations and supply chain, full-time",
+   "level": "new_grad",
+   "paths": [
+    "ops_supply_chain",
+    "procurement",
+    "customer_ops",
+    "program_mgmt",
+    "pricing"
+   ],
+   "summary": "Rotational and leadership programs in ops and supply chain open July to September of senior year and close by November. Retail and healthcare programs run into February; everyone else hires in spring.",
+   "groups": [
+    {
+     "id": "all",
+     "name": "Operations employers",
+     "default": true,
+     "firms": [],
+     "phases": [
+      {
+       "step": "prep",
+       "from": [
+        -1,
+        7
+       ],
+       "title": "Get ready for leadership programs",
+       "tip": "Practice STAR stories: a time you led, fixed a process, and handled a conflict."
+      },
+      {
+       "step": "apply",
+       "from": [
+        -1,
+        8
+       ],
+       "title": "Leadership programs open",
+       "tip": "Most close by November. Apply the week they post.",
+       "to": [
+        -1,
+        11
+       ]
+      },
+      {
+       "step": "apply",
+       "from": [
+        -1,
+        12
+       ],
+       "title": "Retail and healthcare programs",
+       "tip": "A second wave of programs, mostly closed by early February.",
+       "to": [
+        0,
+        2
+       ]
+      },
+      {
+       "step": "late",
+       "from": [
+        0,
+        3
+       ],
+       "title": "Spring hiring",
+       "tip": "Analyst and coordinator roles at smaller companies hire close to graduation.",
+       "to": [
+        0,
+        6
+       ]
+      }
+     ]
+    }
+   ],
+   "sources": [
+    "https://ocs.yale.edu/industry-hiring-timelines/",
+    "https://career.cornell.edu/resources/recruiting-timeline-by-career-pathways/"
+   ]
+  },
+  {
+   "id": "people-intern",
+   "name": "HR and people internships",
+   "level": "intern",
+   "paths": [
+    "people_hr",
+    "people_analytics"
+   ],
+   "summary": "Corporate HR internships at big companies recruit September to March. Smaller companies and other sectors hire closer to summer.",
+   "groups": [
+    {
+     "id": "all",
+     "name": "HR teams",
+     "default": true,
+     "firms": [],
+     "phases": [
+      {
+       "step": "apply",
+       "from": [
+        -1,
+        9
+       ],
+       "title": "Corporate HR internships open",
+       "tip": "Big company programs post in the fall. Apply early; they fill as they go.",
+       "to": [
+        0,
+        3
+       ]
+      },
+      {
+       "step": "late",
+       "from": [
+        0,
+        3
+       ],
+       "title": "Smaller companies",
+       "tip": "Startups and smaller orgs hire people interns in spring.",
+       "to": [
+        0,
+        5
+       ]
+      }
+     ]
+    }
+   ],
+   "sources": [
+    "https://career.cornell.edu/resources/recruiting-timeline-by-career-pathways/"
+   ]
+  },
+  {
+   "id": "people-new-grad",
+   "name": "HR and people, full-time",
+   "level": "new_grad",
+   "paths": [
+    "people_hr",
+    "people_analytics"
+   ],
+   "summary": "HR leadership programs at big companies recruit August and September of senior year. Other HR roles hire as needed, closer to graduation.",
+   "groups": [
+    {
+     "id": "all",
+     "name": "HR teams",
+     "default": true,
+     "firms": [],
+     "phases": [
+      {
+       "step": "network",
+       "from": [
+        -1,
+        6
+       ],
+       "title": "Talk to HR program alumni",
+       "tip": "Ask what the rotations were and what the interviews tested.",
+       "to": [
+        -1,
+        8
+       ]
+      },
+      {
+       "step": "apply",
+       "from": [
+        -1,
+        8
+       ],
+       "title": "HR leadership programs open",
+       "tip": "Short window. Apply in the first weeks.",
+       "to": [
+        -1,
+        10
+       ]
+      },
+      {
+       "step": "late",
+       "from": [
+        0,
+        2
+       ],
+       "title": "Other HR roles",
+       "tip": "Coordinator, recruiting and HR generalist roles post closer to graduation.",
+       "to": [
+        0,
+        6
+       ]
+      }
+     ]
+    }
+   ],
+   "sources": [
+    "https://career.cornell.edu/resources/recruiting-timeline-by-career-pathways/",
+    "https://ocs.yale.edu/industry-hiring-timelines/"
+   ]
+  },
+  {
+   "id": "advisory-intern",
+   "name": "Tech, risk and HR consulting internships",
+   "level": "intern",
+   "paths": [
+    "tech_consulting",
+    "hr_consulting",
+    "risk_compliance",
+    "fraud_trust_safety"
+   ],
+   "summary": "Big 4 advisory, Accenture and similar firms recruit in the fall of junior year, alongside accounting. Bank risk programs follow bank timing.",
+   "groups": [
+    {
+     "id": "big4",
+     "name": "Big 4 advisory, Accenture and consulting firms",
+     "default": true,
+     "firms": [
+      "Deloitte",
+      "PwC",
+      "EY",
+      "KPMG",
+      "Accenture",
+      "Protiviti",
+      "Mercer",
+      "Aon",
+      "WTW",
+      "Guidehouse"
+     ],
+     "phases": [
+      {
+       "step": "network",
+       "from": [
+        -1,
+        6
+       ],
+       "title": "Network with advisory teams",
+       "tip": "Go to their summer leadership programs and info sessions. Ask which group you'd join.",
+       "to": [
+        -1,
+        8
+       ]
+      },
+      {
+       "step": "apply",
+       "from": [
+        -1,
+        8
+       ],
+       "title": "Applications open",
+       "tip": "Most close by October.",
+       "to": [
+        -1,
+        10
+       ]
+      },
+      {
+       "step": "late",
+       "from": [
+        0,
+        1
+       ],
+       "title": "Second chance",
+       "tip": "Some groups reopen in January.",
+       "to": [
+        0,
+        3
+       ]
+      }
+     ],
+     "paths": [
+      "tech_consulting",
+      "hr_consulting",
+      "fraud_trust_safety"
+     ]
+    },
+    {
+     "id": "banks",
+     "name": "Bank and insurer risk programs",
+     "default": false,
+     "firms": [
+      "JPMorgan Chase",
+      "Goldman Sachs",
+      "Morgan Stanley",
+      "Citi",
+      "Wells Fargo",
+      "Bank of America",
+      "Capital One"
+     ],
+     "phases": [
+      {
+       "step": "apply",
+       "from": [
+        -1,
+        7
+       ],
+       "title": "Risk and compliance programs open",
+       "tip": "Banks post these with their summer analyst programs. Apply early.",
+       "to": [
+        -1,
+        10
+       ]
+      }
+     ],
+     "paths": [
+      "risk_compliance"
+     ]
+    }
+   ],
+   "sources": [
+    "https://ocs.yale.edu/industry-hiring-timelines/",
+    "https://miamioh.edu/fsb/student-resources/career-development/recruitment-timelines.html"
+   ]
+  },
+  {
+   "id": "advisory-new-grad",
+   "name": "Tech, risk and HR consulting, full-time",
+   "level": "new_grad",
+   "paths": [
+    "tech_consulting",
+    "hr_consulting",
+    "risk_compliance",
+    "fraud_trust_safety"
+   ],
+   "summary": "Most full-time offers come from internships. Open roles post late summer and fall of senior year, with a smaller spring wave.",
+   "groups": [
+    {
+     "id": "all",
+     "name": "Advisory and risk teams",
+     "default": true,
+     "firms": [],
+     "phases": [
+      {
+       "step": "apply",
+       "from": [
+        -1,
+        8
+       ],
+       "title": "Full-time applications open",
+       "tip": "Big 4, Accenture and bank risk programs recruit in the fall.",
+       "to": [
+        -1,
+        11
+       ]
+      },
+      {
+       "step": "late",
+       "from": [
+        0,
+        1
+       ],
+       "title": "Spring wave",
+       "tip": "Smaller firms and backfills post January to April.",
+       "to": [
+        0,
+        4
+       ]
+      }
+     ]
+    }
+   ],
+   "sources": [
+    "https://ocs.yale.edu/industry-hiring-timelines/"
+   ]
+  },
+  {
+   "id": "actuarial-intern",
+   "name": "Actuarial and insurance internships",
+   "level": "intern",
+   "paths": [
+    "insurance_actuarial"
+   ],
+   "summary": "Fall is the main window: late August through October, with most career fairs in September. Some roles open around January when budgets land.",
+   "groups": [
+    {
+     "id": "all",
+     "name": "Insurers and actuarial firms",
+     "default": true,
+     "firms": [
+      "State Farm",
+      "Allstate",
+      "Progressive",
+      "Travelers",
+      "Liberty Mutual",
+      "Milliman",
+      "Aon",
+      "WTW",
+      "Nationwide",
+      "MetLife"
+     ],
+     "phases": [
+      {
+       "step": "prep",
+       "from": [
+        -1,
+        6
+       ],
+       "title": "Pass an exam if you can",
+       "tip": "One exam passed (P or FM) makes you competitive for most internships. Put it at the top of your resume."
+      },
+      {
+       "step": "apply",
+       "from": [
+        -1,
+        8
+       ],
+       "title": "Main application season",
+       "tip": "Apply to 10 a week in September. Many fill before October.",
+       "to": [
+        -1,
+        10
+       ]
+      },
+      {
+       "step": "late",
+       "from": [
+        0,
+        1
+       ],
+       "title": "Off-cycle wave",
+       "tip": "Some companies post in January when budgets are approved.",
+       "to": [
+        0,
+        3
+       ]
+      }
+     ]
+    }
+   ],
+   "sources": [
+    "https://www.coachingactuaries.com/blog/insights/when-should-you-start-applying-for-actuarial-jobs"
+   ]
+  },
+  {
+   "id": "actuarial-new-grad",
+   "name": "Actuarial and insurance, full-time",
+   "level": "new_grad",
+   "paths": [
+    "insurance_actuarial"
+   ],
+   "summary": "Entry-level actuarial roles recruit in the fall of senior year, late August to October. Two exams passed opens most doors.",
+   "groups": [
+    {
+     "id": "all",
+     "name": "Insurers and actuarial firms",
+     "default": true,
+     "firms": [],
+     "phases": [
+      {
+       "step": "apply",
+       "from": [
+        -1,
+        8
+       ],
+       "title": "Main application season",
+       "tip": "Career fairs and screens happen in September. Apply early; reviews are rolling.",
+       "to": [
+        -1,
+        10
+       ]
+      },
+      {
+       "step": "late",
+       "from": [
+        0,
+        1
+       ],
+       "title": "Off-cycle wave",
+       "tip": "More roles post when new budgets land in January.",
+       "to": [
+        0,
+        4
+       ]
+      }
+     ]
+    }
+   ],
+   "sources": [
+    "https://www.coachingactuaries.com/blog/insights/when-should-you-start-applying-for-actuarial-jobs"
+   ]
+  },
+  {
+   "id": "realestate-intern",
+   "name": "Real estate internships",
+   "level": "intern",
+   "paths": [
+    "real_estate",
+    "re_finance"
+   ],
+   "summary": "Real estate private equity and real estate banking follow finance timing: summer and fall of junior year. Brokerage, development and property firms hire mostly in spring through networking.",
+   "groups": [
+    {
+     "id": "repe",
+     "name": "Real estate PE, REITs and RE banking",
+     "default": true,
+     "firms": [
+      "Blackstone",
+      "Brookfield",
+      "Starwood Capital",
+      "Hines",
+      "Prologis",
+      "CBRE Investment Management",
+      "JLL",
+      "Morgan Stanley"
+     ],
+     "phases": [
+      {
+       "step": "network",
+       "from": [
+        -1,
+        4
+       ],
+       "title": "Network with real estate investors",
+       "tip": "Coffee chats with alumni at REPE firms and REITs. Learn a basic real estate model (cap rates, NOI).",
+       "to": [
+        -1,
+        8
+       ]
+      },
+      {
+       "step": "apply",
+       "from": [
+        -1,
+        7
+       ],
+       "title": "Applications open",
+       "tip": "Larger firms open in summer and fall for the next summer.",
+       "to": [
+        -1,
+        10
+       ]
+      }
+     ]
+    },
+    {
+     "id": "brokerage",
+     "name": "Brokerage, development and property",
+     "default": false,
+     "firms": [
+      "CBRE",
+      "JLL",
+      "Cushman & Wakefield",
+      "Colliers",
+      "Newmark",
+      "Marcus & Millichap"
+     ],
+     "phases": [
+      {
+       "step": "network",
+       "from": [
+        -1,
+        10
+       ],
+       "title": "Network locally",
+       "tip": "Most of these roles come from networking. Reach out to brokers and developers in your city.",
+       "to": [
+        0,
+        2
+       ]
+      },
+      {
+       "step": "apply",
+       "from": [
+        0,
+        1
+       ],
+       "title": "Spring hiring",
+       "tip": "Most internships fill January to May.",
+       "to": [
+        0,
+        5
+       ]
+      }
+     ]
+    }
+   ],
+   "sources": [
+    "https://career.cornell.edu/resources/recruiting-timeline-by-career-pathways/",
+    "https://connections.villanova.edu/resources/recruiting-process-real-estate/"
+   ]
+  },
+  {
+   "id": "realestate-new-grad",
+   "name": "Real estate, full-time",
+   "level": "new_grad",
+   "paths": [
+    "real_estate",
+    "re_finance"
+   ],
+   "summary": "Big firms run leadership programs that recruit in early fall of senior year. Most other real estate jobs fill as needed from October to May, mostly through networking.",
+   "groups": [
+    {
+     "id": "all",
+     "name": "Real estate firms",
+     "default": true,
+     "firms": [],
+     "phases": [
+      {
+       "step": "apply",
+       "from": [
+        -1,
+        9
+       ],
+       "title": "Leadership programs open",
+       "tip": "CBRE, JLL and similar firms recruit early fall.",
+       "to": [
+        -1,
+        11
+       ]
+      },
+      {
+       "step": "network",
+       "from": [
+        -1,
+        10
+       ],
+       "title": "Network for the rest",
+       "tip": "Most full-time real estate jobs come from networking, not postings.",
+       "to": [
+        0,
+        3
+       ]
+      },
+      {
+       "step": "late",
+       "from": [
+        0,
+        1
+       ],
+       "title": "Rolling hiring",
+       "tip": "Analyst and associate roles fill as needed through spring.",
+       "to": [
+        0,
+        5
+       ]
+      }
+     ]
+    }
+   ],
+   "sources": [
+    "https://career.cornell.edu/resources/recruiting-timeline-by-career-pathways/",
+    "https://connections.villanova.edu/resources/recruiting-process-real-estate/"
+   ]
+  },
+  {
+   "id": "design-intern",
+   "name": "Design internships",
+   "level": "intern",
+   "paths": [
+    "product_design",
+    "graphic_design",
+    "architecture",
+    "fashion",
+    "arts_culture"
+   ],
+   "summary": "Product and UX design at big tech posts August to October, like engineering. Architecture and most studios hire January to April. Fashion runs September to March.",
+   "groups": [
+    {
+     "id": "ux",
+     "name": "Product and UX design at tech companies",
+     "default": true,
+     "firms": [
+      "Google",
+      "Meta",
+      "Microsoft",
+      "Adobe",
+      "Figma",
+      "Airbnb",
+      "Amazon",
+      "Apple",
+      "Salesforce"
+     ],
+     "phases": [
+      {
+       "step": "prep",
+       "from": [
+        -1,
+        6
+       ],
+       "title": "Get your portfolio ready",
+       "tip": "Two or three case studies that show your process, not just final screens. This is what gets you the interview."
+      },
+      {
+       "step": "apply",
+       "from": [
+        -1,
+        8
+       ],
+       "title": "Big tech design internships open",
+       "tip": "Google, Meta and others post in late summer and fill fast.",
+       "to": [
+        -1,
+        10
+       ]
+      },
+      {
+       "step": "late",
+       "from": [
+        0,
+        1
+       ],
+       "title": "Second wave",
+       "tip": "Smaller tech companies and startups hire design interns in spring.",
+       "to": [
+        0,
+        3
+       ]
+      }
+     ],
+     "paths": [
+      "product_design"
+     ]
+    },
+    {
+     "id": "arch",
+     "name": "Architecture and design studios",
+     "default": false,
+     "firms": [],
+     "phases": [
+      {
+       "step": "prep",
+       "from": [
+        -1,
+        11
+       ],
+       "title": "Update your portfolio",
+       "tip": "Include studio work and a short process page."
+      },
+      {
+       "step": "apply",
+       "from": [
+        0,
+        1
+       ],
+       "title": "Spring hiring",
+       "tip": "Larger firms recruit first; smaller firms later.",
+       "to": [
+        0,
+        4
+       ]
+      }
+     ],
+     "paths": [
+      "architecture",
+      "graphic_design",
+      "arts_culture"
+     ]
+    },
+    {
+     "id": "fashion",
+     "name": "Fashion and luxury",
+     "default": false,
+     "firms": [
+      "LVMH",
+      "Kering",
+      "Ralph Lauren",
+      "Nike",
+      "Tapestry",
+      "PVH"
+     ],
+     "phases": [
+      {
+       "step": "apply",
+       "from": [
+        -1,
+        9
+       ],
+       "title": "Applications open",
+       "tip": "Big fashion houses post in the fall; smaller brands into spring.",
+       "to": [
+        0,
+        3
+       ]
+      }
+     ],
+     "paths": [
+      "fashion"
+     ]
+    }
+   ],
+   "sources": [
+    "https://career.cornell.edu/resources/recruiting-timeline-by-career-pathways/",
+    "https://ocs.yale.edu/industry-hiring-timelines/",
+    "https://google.com/about/careers/applications/jobs/results/100798001798095558-user-experience-design-intern-bsms-summer-2027"
+   ]
+  },
+  {
+   "id": "design-new-grad",
+   "name": "Design, full-time",
+   "level": "new_grad",
+   "paths": [
+    "product_design",
+    "graphic_design",
+    "architecture",
+    "fashion",
+    "arts_culture"
+   ],
+   "summary": "Tech design roles post with tech hiring in the fall of senior year. Architecture, studios and fashion mostly hire January to August, close to start dates.",
+   "groups": [
+    {
+     "id": "ux",
+     "name": "Product and UX design at tech companies",
+     "default": true,
+     "firms": [
+      "Google",
+      "Meta",
+      "Microsoft",
+      "Adobe",
+      "Figma",
+      "Airbnb",
+      "Amazon",
+      "Apple"
+     ],
+     "phases": [
+      {
+       "step": "apply",
+       "from": [
+        -1,
+        8
+       ],
+       "title": "Tech design roles open",
+       "tip": "New grad design programs post in late summer and early fall.",
+       "to": [
+        -1,
+        11
+       ]
+      }
+     ],
+     "paths": [
+      "product_design"
+     ]
+    },
+    {
+     "id": "studio",
+     "name": "Architecture, studios and fashion",
+     "default": false,
+     "firms": [],
+     "phases": [
+      {
+       "step": "apply",
+       "from": [
+        0,
+        1
+       ],
+       "title": "Spring and summer hiring",
+       "tip": "Most hire close to start dates. Keep your portfolio current and apply weekly.",
+       "to": [
+        0,
+        8
+       ]
+      }
+     ],
+     "paths": [
+      "graphic_design",
+      "architecture",
+      "fashion",
+      "arts_culture"
+     ]
+    }
+   ],
+   "sources": [
+    "https://career.cornell.edu/resources/recruiting-timeline-by-career-pathways/",
+    "https://ocs.yale.edu/industry-hiring-timelines/"
+   ]
+  },
+  {
+   "id": "media-intern",
+   "name": "Media, entertainment and sports internships",
+   "level": "intern",
+   "paths": [
+    "film_video",
+    "writing_editorial",
+    "media_business",
+    "sports_business",
+    "advertising",
+    "event_marketing"
+   ],
+   "summary": "Big studios, networks and talent agencies post as early as November for the next summer. Ad agencies recruit in the fall. Sports teams and most media hire later, into spring, and lean on networking.",
+   "groups": [
+    {
+     "id": "studios",
+     "name": "Studios, networks and agencies",
+     "default": true,
+     "firms": [
+      "NBCUniversal",
+      "Disney",
+      "Paramount",
+      "Warner Bros. Discovery",
+      "Netflix",
+      "CAA",
+      "WME",
+      "UTA",
+      "Sony",
+      "Universal Music Group"
+     ],
+     "phases": [
+      {
+       "step": "network",
+       "from": [
+        -1,
+        9
+       ],
+       "title": "Network with people in the industry",
+       "tip": "Most of these roles come through people. Reach out to alumni and go to panels.",
+       "to": [
+        -1,
+        11
+       ]
+      },
+      {
+       "step": "apply",
+       "from": [
+        -1,
+        11
+       ],
+       "title": "Big studio programs open",
+       "tip": "NBCUniversal, Disney, Paramount and talent agencies post November to January.",
+       "to": [
+        0,
+        1
+       ]
+      },
+      {
+       "step": "late",
+       "from": [
+        0,
+        2
+       ],
+       "title": "Smaller companies",
+       "tip": "Production companies and smaller media hire in spring.",
+       "to": [
+        0,
+        4
+       ]
+      }
+     ],
+     "paths": [
+      "film_video",
+      "media_business",
+      "writing_editorial"
+     ]
+    },
+    {
+     "id": "ads",
+     "name": "Ad agencies and PR",
+     "default": false,
+     "firms": [
+      "WPP",
+      "Omnicom",
+      "Publicis",
+      "Dentsu",
+      "Interpublic",
+      "Edelman"
+     ],
+     "phases": [
+      {
+       "step": "apply",
+       "from": [
+        -1,
+        9
+       ],
+       "title": "Agency programs open",
+       "tip": "Big agencies run fall recruiting for summer roles.",
+       "to": [
+        -1,
+        11
+       ]
+      },
+      {
+       "step": "late",
+       "from": [
+        0,
+        2
+       ],
+       "title": "Second wave",
+       "tip": "Smaller agencies and in-house teams hire February to April.",
+       "to": [
+        0,
+        4
+       ]
+      }
+     ],
+     "paths": [
+      "advertising",
+      "event_marketing"
+     ]
+    },
+    {
+     "id": "sports",
+     "name": "Teams, leagues and sports brands",
+     "default": false,
+     "firms": [
+      "NBA",
+      "NFL",
+      "MLB",
+      "NHL",
+      "MLS",
+      "Nike",
+      "Fanatics",
+      "ESPN"
+     ],
+     "phases": [
+      {
+       "step": "network",
+       "from": [
+        -1,
+        10
+       ],
+       "title": "Network and cold email",
+       "tip": "Sports hiring is later and mostly off campus. Expect to send a lot of emails.",
+       "to": [
+        0,
+        2
+       ]
+      },
+      {
+       "step": "apply",
+       "from": [
+        0,
+        1
+       ],
+       "title": "Main hiring",
+       "tip": "Teams and leagues post most internships in winter and spring.",
+       "to": [
+        0,
+        4
+       ]
+      }
+     ],
+     "paths": [
+      "sports_business"
+     ]
+    }
+   ],
+   "sources": [
+    "https://career.cornell.edu/resources/recruiting-timeline-by-career-pathways/",
+    "https://ocs.yale.edu/industry-hiring-timelines/",
+    "https://www.kellogg.northwestern.edu/news/blog/2021/12/15/sports-business-recruiting/"
+   ]
+  },
+  {
+   "id": "media-new-grad",
+   "name": "Media, entertainment and sports, full-time",
+   "level": "new_grad",
+   "paths": [
+    "film_video",
+    "writing_editorial",
+    "media_business",
+    "sports_business",
+    "advertising",
+    "event_marketing"
+   ],
+   "summary": "Studio and agency programs recruit November to February of senior year. Most other media, sports and editorial jobs post close to graduation and fill well into spring.",
+   "groups": [
+    {
+     "id": "all",
+     "name": "Media and sports employers",
+     "default": true,
+     "firms": [],
+     "phases": [
+      {
+       "step": "apply",
+       "from": [
+        -1,
+        9
+       ],
+       "title": "Ad agency entry programs",
+       "tip": "Big agencies run fall recruiting.",
+       "to": [
+        -1,
+        11
+       ]
+      },
+      {
+       "step": "apply",
+       "from": [
+        -1,
+        11
+       ],
+       "title": "Studio and network programs",
+       "tip": "NBCUniversal, Disney and agencies post November to February.",
+       "to": [
+        0,
+        2
+       ]
+      },
+      {
+       "step": "late",
+       "from": [
+        0,
+        3
+       ],
+       "title": "Spring hiring",
+       "tip": "Most other media and sports roles post close to graduation.",
+       "to": [
+        0,
+        6
+       ]
+      }
+     ]
+    }
+   ],
+   "sources": [
+    "https://career.cornell.edu/resources/recruiting-timeline-by-career-pathways/",
+    "https://ocs.yale.edu/industry-hiring-timelines/"
+   ]
+  },
+  {
+   "id": "science-intern",
+   "name": "Science and research internships",
+   "level": "intern",
+   "paths": [
+    "life_sci_research",
+    "physical_sci",
+    "clinical_research",
+    "agriculture_food"
+   ],
+   "summary": "Big pharma and biotech internships open August to October with deadlines into January. Summer research programs (like REUs) take applications October to February. Startups and labs hire into spring.",
+   "groups": [
+    {
+     "id": "pharma",
+     "name": "Pharma, biotech and medtech",
+     "default": true,
+     "firms": [
+      "Genentech",
+      "Amgen",
+      "Pfizer",
+      "Merck",
+      "Johnson & Johnson",
+      "Gilead",
+      "Eli Lilly",
+      "AbbVie",
+      "Medtronic",
+      "Thermo Fisher"
+     ],
+     "phases": [
+      {
+       "step": "apply",
+       "from": [
+        -1,
+        8
+       ],
+       "title": "Big company internships open",
+       "tip": "Apply early; deadlines run October to January.",
+       "to": [
+        -1,
+        11
+       ]
+      },
+      {
+       "step": "late",
+       "from": [
+        0,
+        1
+       ],
+       "title": "Mid-size and startups",
+       "tip": "Smaller biotechs and startups post January to April.",
+       "to": [
+        0,
+        4
+       ]
+      }
+     ],
+     "paths": [
+      "life_sci_research",
+      "clinical_research",
+      "physical_sci"
+     ]
+    },
+    {
+     "id": "research",
+     "name": "Summer research programs and labs",
+     "default": false,
+     "firms": [],
+     "phases": [
+      {
+       "step": "prep",
+       "from": [
+        -1,
+        9
+       ],
+       "title": "Ask professors for letters",
+       "tip": "Research programs need 2 letters. Ask a month before deadlines."
+      },
+      {
+       "step": "apply",
+       "from": [
+        -1,
+        10
+       ],
+       "title": "Research program applications",
+       "tip": "Most summer programs close January and February; offers come February to April.",
+       "to": [
+        0,
+        2
+       ]
+      }
+     ]
+    },
+    {
+     "id": "ag",
+     "name": "Agriculture and food",
+     "default": false,
+     "firms": [
+      "Cargill",
+      "Corteva",
+      "Syngenta",
+      "Bayer",
+      "ADM",
+      "Tyson Foods"
+     ],
+     "phases": [
+      {
+       "step": "apply",
+       "from": [
+        -1,
+        9
+       ],
+       "title": "Applications open",
+       "tip": "Ag and food companies recruit September to March.",
+       "to": [
+        0,
+        3
+       ]
+      }
+     ],
+     "paths": [
+      "agriculture_food"
+     ]
+    }
+   ],
+   "sources": [
+    "https://ocs.yale.edu/industry-hiring-timelines/",
+    "https://career.cornell.edu/resources/recruiting-timeline-by-career-pathways/"
+   ]
+  },
+  {
+   "id": "science-new-grad",
+   "name": "Science and research, full-time",
+   "level": "new_grad",
+   "paths": [
+    "life_sci_research",
+    "physical_sci",
+    "clinical_research",
+    "agriculture_food"
+   ],
+   "summary": "Structured programs at big pharma and biotech recruit August to October of senior year. Research, lab and clinical research roles hire on a rolling basis, heaviest in spring.",
+   "groups": [
+    {
+     "id": "all",
+     "name": "Science employers",
+     "default": true,
+     "firms": [],
+     "phases": [
+      {
+       "step": "apply",
+       "from": [
+        -1,
+        8
+       ],
+       "title": "Structured programs open",
+       "tip": "Big pharma, biotech and national labs post late summer and fall.",
+       "to": [
+        -1,
+        11
+       ]
+      },
+      {
+       "step": "late",
+       "from": [
+        0,
+        1
+       ],
+       "title": "Lab and clinical research roles",
+       "tip": "Research assistant and clinical research coordinator roles post as needed. Apply weekly in spring.",
+       "to": [
+        0,
+        6
+       ]
+      }
+     ]
+    }
+   ],
+   "sources": [
+    "https://ocs.yale.edu/industry-hiring-timelines/",
+    "https://career.cornell.edu/resources/recruiting-timeline-by-career-pathways/"
+   ]
+  },
+  {
+   "id": "healthcare-intern",
+   "name": "Healthcare internships",
+   "level": "intern",
+   "paths": [
+    "healthcare_clinical",
+    "healthcare_admin"
+   ],
+   "summary": "Most healthcare internships and nursing externships post November to March. Hospitals and smaller organizations hire later.",
+   "groups": [
+    {
+     "id": "all",
+     "name": "Hospitals and health organizations",
+     "default": true,
+     "firms": [],
+     "phases": [
+      {
+       "step": "apply",
+       "from": [
+        -1,
+        11
+       ],
+       "title": "Applications open",
+       "tip": "Health systems post summer internships and externships in winter.",
+       "to": [
+        0,
+        3
+       ]
+      },
+      {
+       "step": "late",
+       "from": [
+        0,
+        3
+       ],
+       "title": "Second wave",
+       "tip": "Smaller hospitals and clinics hire closer to summer.",
+       "to": [
+        0,
+        5
+       ]
+      }
+     ]
+    }
+   ],
+   "sources": [
+    "https://career.cornell.edu/resources/recruiting-timeline-by-career-pathways/",
+    "https://ocs.yale.edu/industry-hiring-timelines/"
+   ]
+  },
+  {
+   "id": "healthcare-new-grad",
+   "name": "Healthcare, full-time and nurse residencies",
+   "level": "new_grad",
+   "paths": [
+    "healthcare_clinical",
+    "healthcare_admin"
+   ],
+   "summary": "Nurse residency programs want applications 6 to 9 months before you graduate, so spring grads apply in the fall of senior year. Health admin programs recruit August to October; other roles hire year-round.",
+   "groups": [
+    {
+     "id": "rn",
+     "name": "Nurse residency programs",
+     "default": true,
+     "firms": [
+      "Kaiser Permanente",
+      "HCA Healthcare",
+      "Providence",
+      "Sutter Health",
+      "AdventHealth",
+      "Mayo Clinic"
+     ],
+     "phases": [
+      {
+       "step": "prep",
+       "from": [
+        -1,
+        8
+       ],
+       "title": "Pick your residency programs",
+       "tip": "Check each hospital's cohort dates. Most have a summer cohort for May and June grads."
+      },
+      {
+       "step": "apply",
+       "from": [
+        -1,
+        9
+       ],
+       "title": "Residency applications",
+       "tip": "Apply 6 to 9 months before graduation.",
+       "to": [
+        -1,
+        12
+       ]
+      },
+      {
+       "step": "late",
+       "from": [
+        0,
+        1
+       ],
+       "title": "Later cohorts",
+       "tip": "Some hospitals run fall cohorts and post more spots in spring.",
+       "to": [
+        0,
+        4
+       ]
+      }
+     ],
+     "paths": [
+      "healthcare_clinical"
+     ]
+    },
+    {
+     "id": "admin",
+     "name": "Health admin and health tech",
+     "default": false,
+     "firms": [],
+     "phases": [
+      {
+       "step": "apply",
+       "from": [
+        -1,
+        8
+       ],
+       "title": "Structured programs open",
+       "tip": "Payors, health systems and health tech run fall programs.",
+       "to": [
+        -1,
+        10
+       ]
+      },
+      {
+       "step": "late",
+       "from": [
+        0,
+        1
+       ],
+       "title": "Rolling hiring",
+       "tip": "Most other healthcare roles post year-round, busiest in spring.",
+       "to": [
+        0,
+        5
+       ]
+      }
+     ],
+     "paths": [
+      "healthcare_admin"
+     ]
+    }
+   ],
+   "sources": [
+    "https://novanthealth.org/medical-education/residency-programs/nurse-residency/timeline",
+    "https://ocs.yale.edu/industry-hiring-timelines/"
+   ]
+  },
+  {
+   "id": "impact-intern",
+   "name": "Education, nonprofit and policy internships",
+   "level": "intern",
+   "paths": [
+    "education_programs",
+    "nonprofit",
+    "psych_social",
+    "esg",
+    "public_policy"
+   ],
+   "summary": "Bigger nonprofits and think tanks open applications in the fall; most nonprofit and policy internships post November to April. ESG roles in finance and consulting follow those industries' earlier timing.",
+   "groups": [
+    {
+     "id": "all",
+     "name": "Nonprofits, schools and think tanks",
+     "default": true,
+     "firms": [],
+     "phases": [
+      {
+       "step": "apply",
+       "from": [
+        -1,
+        11
+       ],
+       "title": "Applications open",
+       "tip": "Larger organizations post in fall; most post through spring.",
+       "to": [
+        0,
+        4
+       ]
+      }
+     ],
+     "paths": [
+      "education_programs",
+      "nonprofit",
+      "psych_social",
+      "public_policy"
+     ]
+    },
+    {
+     "id": "esg",
+     "name": "ESG at finance and consulting firms",
+     "default": false,
+     "firms": [],
+     "phases": [
+      {
+       "step": "apply",
+       "from": [
+        -1,
+        8
+       ],
+       "title": "ESG programs open",
+       "tip": "These follow finance and consulting timing in early fall.",
+       "to": [
+        -1,
+        10
+       ]
+      }
+     ],
+     "paths": [
+      "esg"
+     ]
+    }
+   ],
+   "sources": [
+    "https://career.cornell.edu/resources/recruiting-timeline-by-career-pathways/",
+    "https://ocs.yale.edu/industry-hiring-timelines/"
+   ]
+  },
+  {
+   "id": "impact-new-grad",
+   "name": "Education, nonprofit and policy, full-time",
+   "level": "new_grad",
+   "paths": [
+    "education_programs",
+    "nonprofit",
+    "psych_social",
+    "esg",
+    "public_policy"
+   ],
+   "summary": "Teach For America and fellowships have early deadlines starting in the fall of senior year. Most nonprofit, school and think-tank jobs post January to April, close to start dates.",
+   "groups": [
+    {
+     "id": "fellow",
+     "name": "Teach For America and fellowships",
+     "default": true,
+     "firms": [
+      "Teach For America",
+      "City Year",
+      "AmeriCorps"
+     ],
+     "phases": [
+      {
+       "step": "prep",
+       "from": [
+        -1,
+        8
+       ],
+       "title": "Pick your fellowships",
+       "tip": "Note every deadline. Earlier deadlines usually mean more spots."
+      },
+      {
+       "step": "apply",
+       "from": [
+        -1,
+        9
+       ],
+       "title": "Early deadlines",
+       "tip": "Teach For America's first deadline is in late October.",
+       "to": [
+        -1,
+        10
+       ]
+      },
+      {
+       "step": "late",
+       "from": [
+        0,
+        1
+       ],
+       "title": "Final deadlines",
+       "tip": "Later rounds and most fellowships close by March.",
+       "to": [
+        0,
+        3
+       ]
+      }
+     ],
+     "paths": [
+      "education_programs"
+     ]
+    },
+    {
+     "id": "jobs",
+     "name": "Nonprofits, schools and think tanks",
+     "default": false,
+     "firms": [],
+     "phases": [
+      {
+       "step": "apply",
+       "from": [
+        0,
+        1
+       ],
+       "title": "Main hiring",
+       "tip": "Most jobs post 1 to 2 months before they start. Apply weekly.",
+       "to": [
+        0,
+        5
+       ]
+      }
+     ],
+     "paths": [
+      "nonprofit",
+      "psych_social",
+      "public_policy",
+      "esg"
+     ]
+    }
+   ],
+   "sources": [
+    "https://careers.uw.edu/blog/2026/10/15/teach-for-america-corps-ignite-applications-open/",
+    "https://ocs.yale.edu/industry-hiring-timelines/",
+    "https://career.cornell.edu/resources/recruiting-timeline-by-career-pathways/"
+   ]
+  },
+  {
+   "id": "hospitality-new-grad",
+   "name": "Hospitality and travel, full-time",
+   "level": "new_grad",
+   "paths": [
+    "hospitality",
+    "aviation_ops"
+   ],
+   "summary": "Most hospitality hiring is just in time, in spring, for summer starts. Big hotel groups' management programs post earlier, so check them in the fall.",
+   "groups": [
+    {
+     "id": "all",
+     "name": "Hotels, travel and airlines",
+     "default": true,
+     "firms": [
+      "Marriott",
+      "Hilton",
+      "Hyatt",
+      "IHG",
+      "Delta",
+      "United",
+      "Alaska Airlines"
+     ],
+     "phases": [
+      {
+       "step": "apply",
+       "from": [
+        -1,
+        9
+       ],
+       "title": "Management programs",
+       "tip": "Check big hotel groups and airlines for fall postings.",
+       "to": [
+        -1,
+        12
+       ]
+      },
+      {
+       "step": "apply",
+       "from": [
+        0,
+        2
+       ],
+       "title": "Main hiring",
+       "tip": "Most roles hire in spring for summer starts.",
+       "to": [
+        0,
+        5
+       ]
+      }
+     ]
+    }
+   ],
+   "sources": [
+    "https://career.cornell.edu/resources/recruiting-timeline-by-career-pathways/"
+   ]
+  },
+  {
+   "id": "hospitality-intern",
+   "name": "Hospitality and travel internships",
+   "level": "intern",
+   "paths": [
+    "hospitality",
+    "aviation_ops"
+   ],
+   "summary": "Hiring is just in time, mostly in spring for summer starts.",
+   "groups": [
+    {
+     "id": "all",
+     "name": "Hotels, travel and airlines",
+     "default": true,
+     "firms": [],
+     "phases": [
+      {
+       "step": "apply",
+       "from": [
+        0,
+        1
+       ],
+       "title": "Spring hiring",
+       "tip": "Apply January to April for summer roles.",
+       "to": [
+        0,
+        4
+       ]
+      }
+     ]
+    }
+   ],
+   "sources": [
+    "https://career.cornell.edu/resources/recruiting-timeline-by-career-pathways/"
+   ]
+  },
+  {
+   "id": "legal-new-grad",
+   "name": "Legal, paralegal and analyst programs, full-time",
+   "level": "new_grad",
+   "paths": [
+    "legal"
+   ],
+   "summary": "Big law firm paralegal and analyst programs hire in two waves: August to November, then a final wave December to February. Smaller firms hire paralegals year-round.",
+   "groups": [
+    {
+     "id": "all",
+     "name": "Law firms",
+     "default": true,
+     "firms": [
+      "Davis Polk",
+      "Skadden",
+      "Paul Weiss",
+      "Proskauer",
+      "Mintz",
+      "Kobre & Kim"
+     ],
+     "phases": [
+      {
+       "step": "apply",
+       "from": [
+        -1,
+        8
+       ],
+       "title": "First wave",
+       "tip": "Big firms like Davis Polk recruit now for June starts.",
+       "to": [
+        -1,
+        11
+       ]
+      },
+      {
+       "step": "late",
+       "from": [
+        -1,
+        12
+       ],
+       "title": "Final wave",
+       "tip": "The last round for private firms.",
+       "to": [
+        0,
+        2
+       ]
+      },
+      {
+       "step": "late",
+       "from": [
+        0,
+        3
+       ],
+       "title": "Year-round hiring",
+       "tip": "Smaller firms and legal aid hire as needed.",
+       "to": [
+        0,
+        6
+       ]
+      }
+     ]
+    }
+   ],
+   "sources": [
+    "https://ocs.yale.edu/industry-hiring-timelines/",
+    "https://www.davispolk.com/careers/paralegals"
+   ]
+  },
+  {
+   "id": "legal-intern",
+   "name": "Legal internships",
+   "level": "intern",
+   "paths": [
+    "legal"
+   ],
+   "summary": "Most legal internships target law students, so undergrad roles are fewer. They post January to May, and public interest groups hire in waves from August.",
+   "groups": [
+    {
+     "id": "all",
+     "name": "Law firms and legal groups",
+     "default": true,
+     "firms": [],
+     "phases": [
+      {
+       "step": "apply",
+       "from": [
+        0,
+        1
+       ],
+       "title": "Applications open",
+       "tip": "Public interest groups and some firms hire undergrads in spring.",
+       "to": [
+        0,
+        5
+       ]
+      }
+     ]
+    }
+   ],
+   "sources": [
+    "https://career.cornell.edu/resources/recruiting-timeline-by-career-pathways/",
+    "https://ocs.yale.edu/industry-hiring-timelines/"
+   ]
+  },
+  {
+   "id": "vc-intern",
+   "name": "Venture capital internships",
+   "level": "intern",
+   "paths": [
+    "vc",
+    "growth_eq"
+   ],
+   "summary": "Structured VC internships recruit August to December. Most funds hire whenever a need comes up, so networking matters more than timing.",
+   "groups": [
+    {
+     "id": "all",
+     "name": "VC and growth funds",
+     "default": true,
+     "firms": [],
+     "phases": [
+      {
+       "step": "network",
+       "from": [
+        -1,
+        5
+       ],
+       "title": "Network and show your thinking",
+       "tip": "Write short takes on startups or markets you like and share them with investors.",
+       "to": [
+        -1,
+        9
+       ]
+      },
+      {
+       "step": "apply",
+       "from": [
+        -1,
+        8
+       ],
+       "title": "Structured programs open",
+       "tip": "Bigger platforms recruit in the fall.",
+       "to": [
+        -1,
+        12
+       ]
+      },
+      {
+       "step": "late",
+       "from": [
+        0,
+        1
+       ],
+       "title": "Ad hoc hiring",
+       "tip": "Smaller funds hire as needed. Keep in touch with the people you met.",
+       "to": [
+        0,
+        5
+       ]
+      }
+     ]
+    }
+   ],
+   "sources": [
+    "https://ocs.yale.edu/industry-hiring-timelines/",
+    "https://venturecapitalcareers.com/blog/venture-capital-recruiting-timeline"
+   ]
+  },
+  {
+   "id": "startup-new-grad",
+   "name": "Startups, VC and crypto, full-time",
+   "level": "new_grad",
+   "paths": [
+    "startup_generalist",
+    "chief_of_staff",
+    "crypto",
+    "vc",
+    "growth_eq"
+   ],
+   "summary": "Startups hire close to start dates, mostly January to April of senior year. A few VC firms post analyst and platform roles in spring. Referrals matter most.",
+   "groups": [
+    {
+     "id": "all",
+     "name": "Startups and funds",
+     "default": true,
+     "firms": [],
+     "phases": [
+      {
+       "step": "network",
+       "from": [
+        -1,
+        10
+       ],
+       "title": "Build relationships",
+       "tip": "Talk to founders and early employees. Ask for referrals once you've talked.",
+       "to": [
+        0,
+        2
+       ]
+      },
+      {
+       "step": "apply",
+       "from": [
+        0,
+        1
+       ],
+       "title": "Main hiring",
+       "tip": "Rolling startup hiring. Apply weekly.",
+       "to": [
+        0,
+        4
+       ]
+      },
+      {
+       "step": "late",
+       "from": [
+        0,
+        5
+       ],
+       "title": "Urgent openings",
+       "tip": "Startups often hire for immediate starts in summer.",
+       "to": [
+        0,
+        8
+       ]
+      }
+     ]
+    }
+   ],
+   "sources": [
+    "https://ocs.yale.edu/industry-hiring-timelines/",
+    "https://career.cornell.edu/resources/recruiting-timeline-by-career-pathways/"
+   ]
+  },
+  {
+   "id": "buyside-new-grad",
+   "name": "Asset management, wealth and investing, full-time",
+   "level": "new_grad",
+   "paths": [
+    "asset_mgmt",
+    "hedge_fund",
+    "pe",
+    "wealth_mgmt",
+    "fund_ops",
+    "investor_relations",
+    "private_credit"
+   ],
+   "summary": "Most full-time offers convert from junior summer internships. Asset managers and wealth firms post remaining analyst programs in the fall of senior year; few PE firms hire undergrads straight out.",
+   "groups": [
+    {
+     "id": "all",
+     "name": "Investment firms",
+     "default": true,
+     "firms": [
+      "BlackRock",
+      "Vanguard",
+      "Fidelity",
+      "PIMCO",
+      "T. Rowe Price",
+      "Wellington Management",
+      "Morgan Stanley",
+      "Goldman Sachs",
+      "J.P. Morgan"
+     ],
+     "phases": [
+      {
+       "step": "apply",
+       "from": [
+        -1,
+        8
+       ],
+       "title": "Full-time analyst programs",
+       "tip": "Front-office roles recruit in the fall of senior year. Apply in the first weeks.",
+       "to": [
+        -1,
+        10
+       ]
+      },
+      {
+       "step": "late",
+       "from": [
+        0,
+        1
+       ],
+       "title": "Rolling hiring",
+       "tip": "Wealth management, fund operations and smaller firms hire on demand through spring.",
+       "to": [
+        0,
+        5
+       ]
+      }
+     ]
+    }
+   ],
+   "sources": [
+    "https://ocs.yale.edu/industry-hiring-timelines/"
+   ]
+  },
+  {
+   "id": "sales-intern",
+   "name": "Sales internships",
+   "level": "intern",
+   "paths": [
+    "sales_dev",
+    "account_exec",
+    "customer_success",
+    "bd_partnerships",
+    "revops",
+    "sales_enablement"
+   ],
+   "summary": "Big tech sales internships post in the fall, a year ahead. Startups and smaller companies hire sales interns in spring.",
+   "groups": [
+    {
+     "id": "all",
+     "name": "Tech and sales teams",
+     "default": true,
+     "firms": [
+      "Salesforce",
+      "Oracle",
+      "Google",
+      "Microsoft",
+      "LinkedIn",
+      "Adobe",
+      "ServiceNow",
+      "Workday"
+     ],
+     "phases": [
+      {
+       "step": "apply",
+       "from": [
+        -1,
+        8
+       ],
+       "title": "Big sales internships open",
+       "tip": "Salesforce, Oracle and others recruit in the fall.",
+       "to": [
+        -1,
+        11
+       ]
+      },
+      {
+       "step": "late",
+       "from": [
+        0,
+        1
+       ],
+       "title": "Spring hiring",
+       "tip": "Startups post sales internships January to April.",
+       "to": [
+        0,
+        4
+       ]
+      }
+     ]
+    }
+   ],
+   "sources": [
+    "https://miamioh.edu/fsb/student-resources/career-development/recruitment-timelines.html",
+    "https://career.cornell.edu/resources/recruiting-timeline-by-career-pathways/"
+   ]
+  },
+  {
+   "id": "econ-intern",
+   "name": "Economic consulting internships",
+   "level": "intern",
+   "paths": [
+    "econ_consulting",
+    "econ_research"
+   ],
+   "summary": "Economic consulting firms recruit like consulting boutiques: September to December of junior year.",
+   "groups": [
+    {
+     "id": "all",
+     "name": "Economic consulting firms",
+     "default": true,
+     "firms": [
+      "Analysis Group",
+      "Cornerstone Research",
+      "Charles River Associates",
+      "NERA",
+      "Compass Lexecon",
+      "Brattle Group"
+     ],
+     "phases": [
+      {
+       "step": "prep",
+       "from": [
+        -1,
+        8
+       ],
+       "title": "Brush up on stats and Excel",
+       "tip": "Interviews test data skills and a short case. Know your regression basics."
+      },
+      {
+       "step": "apply",
+       "from": [
+        -1,
+        9
+       ],
+       "title": "Applications open",
+       "tip": "Boutiques post in the fall and fill on a rolling basis.",
+       "to": [
+        -1,
+        12
+       ]
+      }
+     ]
+    }
+   ],
+   "sources": [
+    "https://ocs.yale.edu/industry-hiring-timelines/"
+   ]
+  },
+  {
+   "id": "startup-intern",
+   "name": "Startup and crypto internships",
+   "level": "intern",
+   "paths": [
+    "startup_generalist",
+    "chief_of_staff",
+    "crypto"
+   ],
+   "summary": "Startups hire interns November to May, peaking in spring. Hiring is less structured, so referrals matter most.",
+   "groups": [
+    {
+     "id": "all",
+     "name": "Startups",
+     "default": true,
+     "firms": [],
+     "phases": [
+      {
+       "step": "network",
+       "from": [
+        -1,
+        10
+       ],
+       "title": "Reach out to founders",
+       "tip": "Short, specific emails about what you'd help with get answers.",
+       "to": [
+        0,
+        1
+       ]
+      },
+      {
+       "step": "apply",
+       "from": [
+        0,
+        1
+       ],
+       "title": "Main hiring",
+       "tip": "Peak hiring is in spring. Apply weekly.",
+       "to": [
+        0,
+        5
+       ]
+      }
+     ]
+    }
+   ],
+   "sources": [
+    "https://career.cornell.edu/resources/recruiting-timeline-by-career-pathways/",
+    "https://ocs.yale.edu/industry-hiring-timelines/"
+   ]
+  }
+ ]
 }
