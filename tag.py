@@ -56,14 +56,14 @@ RULES = [
     ("revops", r"revenue operations|\brevops\b|sales operations|\bsales ops\b|deal desk|sales strategy (&|and) operations|gtm operations"),
     ("program_mgmt", r"program (manager|coordinator|analyst|associate)|project (manager|coordinator|analyst|associate)|\bpmo\b|technical program"),
     ("ops_supply_chain", r"supply chain|procurement|logistics|sourcing|purchasing|demand planning|inventory|fulfillment|operations (analyst|associate|intern|specialist|coordinator|rotational)|business operations analyst"),
-    ("sales_dev", r"\bsdr\b|\bbdr\b|(sales|business|account|market) development rep|sales development|inside sales|lead development"),
+    ("sales_dev", r"\bsdr\b|\bbdr\b|\b(m|l)dr\b|(sales|business|account|market|growth|lead) development (rep|representative|associate|specialist|executive)|sales development|account development (rep|representative|executive|associate|specialist)|inside sales|lead generation (rep|representative|specialist|associate)|outbound (sales|rep)"),
     ("account_exec", r"account executive|sales trainee|\bae\b|sales (representative|associate|intern|executive|specialist)|\bseller\b|territory (manager|rep)|sales consultant"),
     ("bd_partnerships", r"business development(?! rep)|\bpartnerships?\b|alliances|\bbd (associate|analyst|manager)|channel (manager|sales)"),
     ("customer_success", r"customer success|account manag|client (success|associate|partner)|relationship manager(?!.*bank)|onboarding (specialist|manager)|implementation (manager|specialist)"),
     ("solutions_eng", r"solutions? (engineer|consultant|architect)|sales engineer|pre-?sales|forward deployed"),
     ("sales_enablement", r"enablement"),
     ("product_marketing", r"product marketing|\bpmm\b"),
-    ("growth_marketing", r"growth (market|manager|associate|analyst)|performance market|lifecycle|paid (media|social|search)|acquisition market|\bseo\b|\bsem\b|demand gen|user acquisition|crm market|email market"),
+    ("growth_marketing", r"growth (market|manager|associate|analyst)|performance market|(?<!trade )(?<!facilities )lifecycle (market|manager|specialist|associate|analyst|marketing)|paid (media|social|search)|acquisition market|\bseo\b|\bsem\b|demand gen|user acquisition|crm market|email market"),
     ("marketing_ops", r"marketing operations|marketing automation|\bmops\b"),
     ("marketing_analytics", r"consumer insights|market research|marketing analyt|insights (analyst|manager)|customer insights"),
     ("brand_marketing", r"brand (manag|market|associate|strateg)|marketing (coordinator|associate|intern|specialist|manager|rotational|analyst)|associate marketing manager"),
@@ -81,7 +81,7 @@ RULES = [
     ("fraud_trust_safety", r"fraud|trust (&|and) safety|\bt&s\b|content moderat|risk operations|integrity|disputes"),
     ("risk_compliance", r"compliance|\baml\b|\bkyc\b|\bbsa\b|risk (analyst|manag|associate|intern|officer|specialist)|regulatory|sanctions|model risk|credit risk|market risk|operational risk"),
     ("insurance_actuarial", r"actuar|underwrit(?!.*credit)|claims (adjuster|analyst|specialist)|insurance (analyst|associate)"),
-    ("real_estate", r"leasing|property manag|real estate|asset manager.*(property|real estate)|development (analyst|associate)(?!.*business)|brokerage"),
+    ("real_estate", r"leasing|property manag|real estate|asset manager.*(property|real estate)|(real estate|land|property|multifamily|residential) development|development (analyst|associate|manager)(?=.*(real estate|property|land|multifamily|acquisitions))|real estate brokerage|commercial brokerage|cre\b"),
     ("software_eng", r"software (engineer|developer|development)|\bswe\b|(front|back)[- ]?end|full[- ]?stack|\bdeveloper\b|mobile engineer|(ios|android) engineer|platform engineer|infrastructure engineer|site reliability|\bsre\b|devops"),
     ("it_cyber", r"\bit (analyst|specialist|support|technician|intern)|security (analyst|engineer|operations)|cyber|help ?desk|systems? (administrator|analyst)|network (engineer|administrator)|desktop support"),
     ("people_analytics", r"people analytics|compensation (analyst|specialist)|\bhris\b|workforce planning|hr data"),
@@ -121,7 +121,7 @@ FEDERAL = [
 ]
 RULES[:0] = FEDERAL
 RULES += [
-    ("rotational_program", r"rotational|rotation program|leadership development program|\bldp\b|\bfldp\b|\b(analyst|associate|leadership|finance|management) development program"),
+    ("rotational_program", r"rotational|rotation program|leadership development (program|associate|analyst)|\bldp\b|\bfldp\b|\b(analyst|associate|leadership|finance|management) development program"),
     ("business_analyst", r"\bbusiness (systems |intelligence |process )?analyst"),
     ("product_ops", r"product operations|product ops|launch operations"),
     ("corp_comms", r"\bcommunications (associate|coordinator|specialist|manager|intern|analyst|lead)|public relations|\bpr (associate|coordinator|intern|specialist)|media relations|corporate communications"),
@@ -187,12 +187,34 @@ INTERN = re.compile(r"\b(intern(ship)?s?|co-?op|summer (analyst|associate|financ
 NEWGRAD = re.compile(r"\b(new ?grad(uate)?s?|university grad(uate)?|campus(?! (recruit|sourc|relations|program manager))|early[- ]career|entry[- ]level|graduate (program|scheme|trainee)|"
                      r"rotational|leadership development|development program|analyst program|associate program|class of 20\d\d|"
                      r"recent grad(uate)?s?|(summer |fall )?20(2[6-9]) (full[- ]time|analyst|associate|graduates?|grads?|start)|trainee|fellowship)\b", re.I)
-ENTRY = re.compile(r"\b(sdr|bdr|(sales|business|account|market) development rep(resentative)?|associate account executive|"
-                   r"junior|jr\.?|analyst,? (i|1)|associate,? (i|1)|level (i|1)|entry)\b", re.I)
+ENTRY = re.compile(r"\b(sdr|bdr|(sales|business|account|market|lead|growth) development (rep(resentative)?|associate|specialist|executive|consultant)|"
+                   r"(sales|business|account|market) development(?! (engineer|manager|director|lead))|inside sales (rep(resentative)?|associate|specialist|consultant|account executive)?|"
+                   r"associate account (executive|manager)|junior|jr\.?|analyst,? (i|1)|associate,? (i|1)|engineer,? (i|1)|level (i|1)|entry)\b", re.I)
 SENIOR = re.compile(r"\b(senior|sr\.?|staff|principal|lead|manager|director|head of|vp|vice president|chief|executive director|"
-                    r"managing director|partner|counsel|architect|expert|specialist ii|ii|iii|iv)\b", re.I)
+                    r"managing director|partner|counsel|architect|expert|experienced|lateral|iii|iv)\b", re.I)
+# "Analyst II", "SDR II": usually 1 to 3 years in. Not hidden, shown as a stretch.
+LEVEL_TWO = re.compile(r"\b(ii|2)\s*(\(|,|-|$)|\b(ii|level 2)\b", re.I)
 SENIOR_OK = re.compile(r"assistant manager|associate manager|account manager|chief of staff|associate product manager|"
-                       r"leadership development|intern", re.I)
+                       r"leadership development|lead development|lead generation|lead gen\b|intern", re.I)
+
+# Titles that are usually open to new grads even when the posting doesn't say how many years it wants.
+# Only counted when the title also maps to a career path, so a retail cashier or a hospital aide doesn't slip in.
+ENTRY_TYPE = re.compile(r"\b(representative|rep|coordinator|analyst|associate|assistant|specialist|trainee|junior|apprentice|"
+                        r"associate consultant|consultant|account executive|recruiter|sourcer|copywriter|designer|engineer (i|1))\b", re.I)
+NOT_CAREER = re.compile(r"\b(part[- ]time|seasonal|retail|store|cashier|warehouse|driver|cdl|technician|mechanic|medical assistant|"
+                        r"patient|caregiver|nurse aide|\bcna\b|housekeep|cook|chef|server|barista|bartender|dishwasher|security officer|"
+                        r"guard|custodian|janitor|cleaner|crew member|team member|teller|bank teller|stocker|picker|packer|loader|"
+                        r"forklift|laborer|installer|delivery|courier|merchandiser|lifeguard|pharmacy tech|dental|phlebotom|therapist|"
+                        r"inventory associate|flow associate|fulfillment associate|insurance agent|in-home sales|"
+                        r"physician|surgeon|attorney|professor|teacher assistant|substitute|tutor|nanny|temporary|temp\b|prn|per diem|"
+                        r"veterinar\w*|occupational therapy|cota|physical therapy assistant|freelance|ai trainer|field service|"
+                        r"(?<!associate account )(?<!inside )sales associate|retail associate|store associate|associate,? [a-z ]*at [A-Z]?)\b", re.I)
+# Above entry level even with no years given: banking and investing "Associate" (the rung after analyst), and
+# account executive titles for bigger or harder books of business. Shown as a stretch, not as entry.
+ABOVE_ENTRY = re.compile(r"\b(enterprise|expansion|strategic|mid[- ]market|major|key|named|founding|global|senior|commercial) account executive|"
+                         r"account executive\W+(\w+\W+)?(enterprise|expansion|strategic|mid[- ]market|major|key|named|global|commercial)\b|"
+                         r"^(investment banking|private equity|m&a|equity research|leveraged finance|restructuring|corporate development) associate\b|"
+                         r"\bassociate,? (investment banking|private equity|m&a|leveraged finance|restructuring)\b", re.I)
 
 TERM = re.compile(r"\b(summer|fall|autumn|winter|spring)\s*(?:'|20)?(\d{2})\b|\b(20\d\d)\s+(summer|fall|winter|spring)\b|"
                   r"\b(q[1-4])\s*20(\d\d)\b|\boff-?cycle\b", re.I)
@@ -283,15 +305,23 @@ def degree_of(title):
     return ""
 
 
+ADR = re.compile(r"\badr\b", re.I)
+ADR_NOT_SALES = re.compile(r"engineer|security|detection|response|architect|developer|analyst", re.I)
+is_adr = lambda t: bool(ADR.search(t or "")) and not ADR_NOT_SALES.search(t or "")
+
+
 def level_of(title):
     t = title or ""
     if INTERN.search(t):
         return "intern"
+    # An explicit "New Grad" or "Early Career" label wins over a "II" or similar in the same title
+    if NEWGRAD.search(t) and not re.search(r"\b(senior|sr\.?|director|vp|vice president|head of|principal|staff)\b", t, re.I):
+        return "new_grad"
     if SENIOR.search(t) and not SENIOR_OK.search(t):
         return ""
     if NEWGRAD.search(t):
         return "new_grad"
-    if ENTRY.search(t):
+    if ENTRY.search(t) or is_adr(t):
         return "entry"
     return ""
 
@@ -324,7 +354,11 @@ def paths_of(title, dept, company_paths):
     found = []
     # Clerical titles take their field from the title alone: a "Billing Clerk" in an M&A department isn't banking
     clerical = re.search(r"\b(clerk|receptionist|administrative|admin assistant|front desk|data entry|mailroom|courier|file clerk)\b", title or "", re.I)
-    for text in ((title or "",) if clerical else (title or "", dept or "")):
+    # A title that names its own kind of work ("Designer", "Salesforce Administrator", "CPU intern") keeps it:
+    # the department only fills in for titles like "Analyst" or "Associate" that say nothing on their own
+    own_work = re.search(r"\b(engineer\w*|developer|designer|administrator|scientist|technician|architect|cpu|asic|firmware|"
+                         r"nurse|pharmac\w*|teacher|counsel|attorney|recruit\w*|accountant|designer|writer|editor|chef|driver)\b", title or "", re.I)
+    for text in ((title or "",) if clerical or own_work else (title or "", dept or "")):
         for pid, rx in COMPILED:
             if pid not in found and rx.search(text):
                 found.append(pid)
@@ -341,6 +375,8 @@ def paths_of(title, dept, company_paths):
     # A sales development rep selling to banks is a sales job: "Business Development Representative - Banking & Wealth"
     if re.search(r"business development rep|sales development|\b(sdr|bdr)\b|account executive", title or "", re.I):
         found = [f for f in found if f not in ("wealth_mgmt", "commercial_banking", "ib", "asset_mgmt", "pe")] or found
+    if is_adr(title) and "sales_dev" not in found:
+        found.insert(0, "sales_dev")
     if "eng_other" in found and len(found) > 1:
         found = [f for f in found if f != "eng_other"]  # a specific field beats the catch-all
     if not found and GENERIC.match(title or "") and company_paths:
@@ -348,7 +384,7 @@ def paths_of(title, dept, company_paths):
     return found[:3]
 
 
-def reach_of(level, title, degree, years):
+def reach_of(level, title, degree, years, paths=""):
     """How gettable a role is straight out of school.
     student: built for students (intern / new grad / program) and asks 0-1 years or says nothing
     open:    no student label, but asks 0-1 years
@@ -358,12 +394,19 @@ def reach_of(level, title, degree, years):
     if degree in ("MBA", "PhD"):
         return "reach" if level else ""
     if level:
-        if years is None or years <= 1:
+        if years is None:
+            return "stretch" if LEVEL_TWO.search(title or "") else "student"
+        if years <= 1:
             return "student"
         return "stretch" if years <= 3 else "reach"
     if SENIOR.search(title or "") and not SENIOR_OK.search(title or ""):
         return ""
     if years is None:
+        # Years not stated: a usual entry title in a real career path is shown, marked "experience not stated"
+        if paths and ENTRY_TYPE.search(title or "") and not NOT_CAREER.search(title or ""):
+            return "stretch" if LEVEL_TWO.search(title or "") or ABOVE_ENTRY.search(title or "") else "open"
+        return ""
+    if NOT_CAREER.search(title or ""):
         return ""
     if years <= 1:
         return "open"
@@ -416,7 +459,7 @@ def main():
              "term": t_of(r["title"]),
              "class_year": c_of(r["title"], l_of(r["title"]) or fed_level(r["department"]))}
         t["years"] = e["years"] if e else ""
-        t["reach"] = reach_of(t["level"], r["title"], t["degree"], int(e["years"]) if e else None)
+        t["reach"] = reach_of(t["level"], r["title"], t["degree"], int(e["years"]) if e else None, t["paths"])
         tags.append(t)
         if t["level"]:
             student.append({**{k: r[k] for k in ("company", "title", "location", "first_seen", "posted", "url")}, **t})

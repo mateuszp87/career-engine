@@ -96,7 +96,7 @@ export async function POST(req: Request) {
     if (parsed?.words.length && s.parts.search === 0 && !parsed.paths.length && !titleWords.length && !phrases.length) continue;
     if ((body.mode === "feed" || body.bigFirms) && !s.group) continue; // big firms: still only roles that fit your paths or companies
     // The feed only shows the levels and class year you picked; a search can still find anything
-    if (body.mode === "feed" && profile?.levels?.length && !profile.levels.includes(levelOf(j))) continue;
+    if (body.mode === "feed" && profile?.levels?.length && !profile.levels.includes(levelOf(j)) && !(levelOf(j) === "entry" && profile.levels.includes("new_grad"))) continue;
     if (body.mode === "feed" && profile?.classYear && j.classYear && j.classYear !== profile.classYear) continue;
     rows.push(s);
   }
@@ -120,7 +120,8 @@ export async function POST(req: Request) {
           || (b.firstPosted || b.firstSeen).localeCompare(a.firstPosted || a.firstSeen),
   );
   rows = rows.filter((r) => {
-    const k = `${r.company}|${r.title.replace(/[\s\-–—|,(].*$/, "").toLowerCase().slice(0, 60)}|${r.level}`;
+    // Same company, same title before any location or team suffix ("SDR - Austin", "SDR (Remote)"), same level
+    const k = `${r.company}|${r.title.toLowerCase().replace(/\s+[-–—|]\s+.*$|\s*[,(].*$/, "").replace(/\s+/g, " ").trim().slice(0, 80)}|${r.level}`;
     if (seen.has(k)) return false;
     seen.add(k);
     return true;

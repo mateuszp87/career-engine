@@ -19,7 +19,7 @@ export function ReachBadge({ reach, years }: { reach: Scored["reach"]; years?: s
     <span className="chip" title={r.help} style={{ color: REACH_COLOR[reach], background: "color-mix(in srgb, currentColor 9%, var(--card))" }}>
       <span className="h-1.5 w-1.5 rounded-full" style={{ background: "currentColor" }} />
       {r.label}
-      {years !== undefined && years !== "" && <span className="opacity-80">({years === "0" ? "no experience" : `${years}+ yrs`})</span>}
+      {years !== undefined && years !== "" ? <span className="opacity-80">({years === "0" ? "no experience" : `${years}+ yrs`})</span> : reach === "open" ? <span className="opacity-80">(years not stated)</span> : null}
     </span>
   );
 }

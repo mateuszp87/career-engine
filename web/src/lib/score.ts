@@ -304,14 +304,17 @@ export function score(job: Job, ctx: Ctx): Scored {
   const cy = job.classYear;
   const mine = profile?.classYear ?? "";
   const lvl = levelOf(job);
-  if (!levels.includes(lvl) || (cy && mine && cy !== mine)) parts.level = 0;
+  // For a student, "new grad" and "entry level" are the same job hunt
+  if (!(levels.includes(lvl) || (lvl === "entry" && levels.includes("new_grad"))) || (cy && mine && cy !== mine)) parts.level = 0;
   else if (cy && cy === mine) {
     parts.level = 15;
     reasons.push(`hiring the class of ${cy}`);
   } else parts.level = job.level ? 10.5 : 7.5; // a role that says intern / new grad / entry beats one we only guess is open to students
   if (job.reach === "stretch") parts.level = Math.min(parts.level, 3);
   if (job.reach === "reach") parts.level = 0;
-  if (job.reach === "open") reasons.push(job.years === "0" ? "asks for no prior experience" : `asks for ${job.years} year of experience`);
+  if (job.reach === "open" && job.years !== "") reasons.push(job.years === "0" ? "asks for no prior experience" : `asks for ${job.years} year of experience`);
+  // No student label and no years stated: an entry-type title we include, scored a little below ones that say so
+  if (job.reach === "open" && job.years === "") parts.level = Math.min(parts.level, 6);
 
   // Eligibility: only what the posting actually says
   const sponsor = job.facts?.sponsorship?.[0];
@@ -421,7 +424,7 @@ export function passes(job: Job, f: Filters, ctx: Ctx, today = new Date()): bool
     if (!(job.countries ?? []).some((c) => f.countries.includes(c)) && !(f.includeRemote && job.region === "Remote" && f.countries.includes("United States"))) return false;
   } else if (f.usOnly && !US.has(job.region) && job.region !== "") return false;
   if (f.undergradOnly && job.degree) return false;
-  if (f.levels.length && !f.levels.includes(levelOf(job))) return false;
+  if (f.levels.length && !f.levels.includes(levelOf(job)) && !(levelOf(job) === "entry" && f.levels.includes("new_grad"))) return false;
   if (f.reach?.length && !f.reach.includes(job.reach)) return false;
   if (f.hideNoSponsor && job.facts?.sponsorship?.[0] === "no") return false;
   if (f.paths.length) {
