@@ -5,6 +5,7 @@ import { CloseChip, daysLeft } from "@/components/JobCard";
 import { noteApply, useMarkApplied } from "@/components/ApplyPrompt";
 import { useDomains } from "@/lib/useDomains";
 import EmailUpdates from "@/components/EmailUpdates";
+import FinishSetup from "@/components/FinishSetup";
 import Link from "next/link";
 import { useEffect, useState } from "react";
 import SplitList from "@/components/SplitList";
@@ -80,6 +81,7 @@ export default function Feed({ asOf }: { info?: PathInfo; asOf: string }) {
       <PageHeader title="Jobs"
         sub={<>Ranked by fit to your paths, cities, and class. Updated {/^\d{4}-/.test(asOf) ? new Date(`${asOf.slice(0, 10)}T12:00`).toLocaleDateString("en-US", { month: "short", day: "numeric" }) : asOf}.{fresh > 0 && <b className="ml-1 font-semibold text-ink">{fresh} new since you last looked.</b>}</>} />
 
+      <FinishSetup />
       <div className="mb-5 flex flex-wrap items-center justify-between gap-3">
         <div className="tabbar max-w-full overflow-x-auto" role="tablist" aria-label="Jobs">
           {TABS.map(([v, label, n, icon]) => (
@@ -187,7 +189,7 @@ export default function Feed({ asOf }: { info?: PathInfo; asOf: string }) {
           <section className="panel p-5">
             <h3 className="flex items-center gap-2.5"><span className="icon-chip h-9 w-9"><Icon name="calendar" className="h-[18px] w-[18px]" /></span>Work blocks</h3>
             <p className="mt-2 text-[15px] text-muted">Get calendar invites for a few short sessions a week to apply and follow up.</p>
-            <Link href="/calendar#work-blocks" className="btn mt-3 w-full">Set up work blocks</Link>
+            <Link href="/calendar?tab=settings#work-blocks" className="btn mt-3 w-full">Set up work blocks</Link>
           </section>
         </aside>
       </div>

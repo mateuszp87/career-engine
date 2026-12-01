@@ -17,7 +17,7 @@ export default function GetStarted() {
     { icon: "sliders", title: "Set up your search", text: "Paths, cities and class year.", href: "/onboarding", cta: "Edit", done: true },
     { icon: "bookmark", title: "Save 3 roles", text: apps.length ? `${Math.min(apps.length, 3)} of 3 saved. Deadlines go on your calendar.` : "Their deadlines go on your calendar.", href: "/feed", cta: "Find roles", done: apps.length >= 3 },
     { icon: "doc", title: "Grade your resume", text: "A score, and the exact lines to fix.", href: "/resume", cta: "Upload it", done: !!resume },
-    { icon: "calendar", title: "Turn on work blocks", text: "Calendar invites to apply and follow up.", href: "/calendar#work-blocks", cta: "Turn on", done: !!blocks.on },
+    { icon: "calendar", title: "Turn on work blocks", text: "Calendar invites to apply and follow up.", href: "/calendar?tab=settings#work-blocks", cta: "Turn on", done: !!blocks.on },
     { icon: "bolt", title: "Get the app", text: "On your phone and your laptop.", href: "/app", cta: "Install", done: installed || !!guide.app, onGo: () => setGuide({ ...guide, app: true }) },
   ];
   const done = steps.filter((s) => s.done).length;

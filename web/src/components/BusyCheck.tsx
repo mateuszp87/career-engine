@@ -114,7 +114,7 @@ export default function BusyCheck({ items, onMove, onBusy }: { items: CalItem[];
         <div className="space-y-2">
           {!open ? (
             <div className="flex flex-wrap items-center gap-2">
-              {checked && (["google", "microsoft"] as const).filter((k) => !tokens[k]).map((k) => <button key={k} className="btn" onClick={() => P[k].connect("/calendar")}>Connect {P[k].calName}</button>)}
+              {checked && (["google", "microsoft"] as const).filter((k) => !tokens[k]).map((k) => <button key={k} className="btn" onClick={() => P[k].connect("/calendar?tab=settings")}>Connect {P[k].calName}</button>)}
               <button className="btn" onClick={() => setOpen(true)}>Use a calendar link (Apple, school, any)</button>
             </div>
           ) : (

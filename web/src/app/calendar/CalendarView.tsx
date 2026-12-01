@@ -58,7 +58,7 @@ function Subscribe() {
   }, [user]);
   if (!ready || !enabled) return null;
   if (!user) return (
-    <section className="panel flex flex-wrap items-center justify-between gap-3 p-5">
+    <section className="panel flex flex-wrap items-center justify-between gap-3 p-5" id="subscribe">
       <div><h2>Put this on your real calendar</h2><p className="text-sm text-muted">Sign in to get a private calendar link for Google, Apple, or Outlook that updates on its own.</p></div>
       <Link href="/account" className="btn btn-primary">Sign in</Link>
     </section>
@@ -66,7 +66,7 @@ function Subscribe() {
   const https = token ? `${location.origin}/api/cal/${token}.ics` : "";
   const webcal = https.replace(/^https?:/, "webcal:");
   return (
-    <section className="panel space-y-3 p-5">
+    <section className="panel space-y-3 p-5" id="subscribe">
       <div><h2>Put this on your real calendar</h2>
         <p className="text-sm text-muted">Subscribe once. Deadlines, interviews, apply days, follow-ups, and networking windows show up in your calendar app and keep updating. Works with Google, Apple, Outlook, and any app that takes a calendar link. Google refreshes subscribed calendars every several hours.</p></div>
       {token ? (
@@ -174,6 +174,8 @@ function Month({ items, month, setMonth, onOpen, onMove }: { items: CalItem[]; m
   );
 }
 
+type Tab = "calendar" | "timeline" | "settings";
+
 export default function CalendarView({ seasons, pathNames, firms = [], books = [], checked = "" }: { seasons: Season[]; pathNames: Record<string, string>; firms?: FirmTiming[]; books?: Playbook[]; checked?: string }) {
   const [timing] = useTiming();
   const [profile] = useProfile();
@@ -185,6 +187,16 @@ export default function CalendarView({ seasons, pathNames, firms = [], books = [
   const everything = useMemo(() => calendarItems(cal, profile, contacts, seasons, pathNames, today(), true, firms, books, timing), [cal, profile, contacts, seasons, pathNames, firms, books, timing]);
   const all = useMemo(() => everything.filter((i) => !i.hidden), [everything]);
   const hidden = everything.filter((i) => i.hidden);
+  // Three tabs, each doing one job. The tab lives in the URL so links (email, work-block invites) land on the right one.
+  const [tab, setTabState] = useState<Tab>("calendar");
+  useEffect(() => {
+    const q = new URLSearchParams(location.search).get("tab"), h = location.hash.slice(1);
+    const t: Tab | null = q === "timeline" || q === "settings" || q === "calendar" ? q : ["work-blocks", "controls", "busy", "subscribe"].includes(h) ? "settings" : h === "timeline" ? "timeline" : null;
+    // eslint-disable-next-line react-hooks/set-state-in-effect -- read the tab from the link once
+    if (t) setTabState(t);
+    if (h) setTimeout(() => document.getElementById(h)?.scrollIntoView({ block: "start" }), 60);
+  }, []);
+  const setTab = (t: Tab) => { setTabState(t); const u = new URL(location.href); if (t === "calendar") u.searchParams.delete("tab"); else u.searchParams.set("tab", t); u.hash = ""; history.replaceState(null, "", u); window.scrollTo({ top: 0 }); };
   const [editing, setEditing] = useState<CalItem | null>(null);
   const [showHidden, setShowHidden] = useState(false);
   // From an email's "Move or remove" link: open that item right away
@@ -226,22 +238,21 @@ export default function CalendarView({ seasons, pathNames, firms = [], books = [
     setDraft({ date: today(), title: "" });
   };
 
+  const TABS: [Tab, string][] = [["calendar", "My calendar"], ["timeline", "My timeline"], ["settings", "Settings"]];
   return (
     <div className="space-y-5">
-      <div><PageHeader title="Calendar" sub="When your fields recruit, what to do before each step, and your deadlines and follow-ups, timed to your class."
-        actions={<>
-          <div className="flex rounded-xl border border-line bg-card p-0.5">{(["month", "list"] as const).map((v) => <button key={v} onClick={() => setView(v)} className={`rounded-lg px-3 py-1.5 text-sm font-semibold capitalize ${view === v ? "bg-accent-soft text-accent" : "text-muted"}`}>{v}</button>)}</div>
-          <button className="btn" onClick={download}>Download .ics</button>
-        </>} /></div>
+      <div><PageHeader title="Calendar" sub="Your deadlines, follow-ups and recruiting dates, timed to your class. You decide what goes on it."
+        actions={tab === "calendar" ? <div className="flex rounded-xl border border-line bg-card p-0.5">{(["month", "list"] as const).map((v) => <button key={v} onClick={() => setView(v)} className={`rounded-lg px-3 py-1.5 text-sm font-semibold capitalize ${view === v ? "bg-accent-soft text-accent" : "text-muted"}`}>{v}</button>)}</div> : undefined} /></div>
+      <div role="tablist" aria-label="Calendar sections" className="flex gap-1 overflow-x-auto border-b border-line">
+        {TABS.map(([t, label]) => <button key={t} role="tab" aria-selected={tab === t} onClick={() => setTab(t)}
+          className={`-mb-px whitespace-nowrap border-b-2 px-3.5 py-2.5 text-[15px] font-semibold ${tab === t ? "border-accent text-ink" : "border-transparent text-muted hover:text-ink"}`}>{label}</button>)}
+      </div>
       {gone && <div className="panel flex items-center justify-between gap-3 p-4 text-sm"><span>That one is already off your calendar, so it won&apos;t show up in your email again.</span><button className="text-muted hover:text-ink" onClick={() => setGone(false)}>OK</button></div>}
-      {!profile && <div className="panel p-4 text-sm"><Link href="/onboarding" className="link">Set up your paths</Link> to get networking windows on your calendar.</div>}
+      {!profile && <div className="panel p-4 text-sm"><Link href="/onboarding" className="link">Set up your paths</Link> to get recruiting dates on your calendar.</div>}
 
-      <WorkBlocks />
-      {books.length > 0 && <RecruitingTimeline books={books} checked={checked} />}
-      {books.length > 0 && <CalendarControls books={books} />}
+      {tab === "calendar" && <>
       <TimingCheck items={all} />
-      <div className="grid grid-cols-1 gap-5 xl:grid-cols-2"><WeeklyPlan items={all} /><Subscribe /></div>
-
+      <WeeklyPlan items={all} />
       <div className="flex flex-wrap items-center gap-x-4 gap-y-1 text-xs text-muted">
         {Object.entries(KIND).map(([k, v]) => <span key={k} className="inline-flex items-center gap-1.5"><span className="h-2 w-2 rounded-full" style={{ background: v.color }} />{v.label}</span>)}
         <span className="basis-full text-[13px] text-muted sm:basis-auto sm:ml-auto">Tap anything to move, rename or remove it.<span className="hidden lg:inline"> Or drag it to another day.</span></span>
@@ -287,8 +298,19 @@ export default function CalendarView({ seasons, pathNames, firms = [], books = [
         <input className="input min-w-[200px] flex-1" placeholder="Add your own: coffee chat, career fair, HireVue due…" value={draft.title} onChange={(e) => setDraft({ ...draft, title: e.target.value })} onKeyDown={(e) => e.key === "Enter" && addCustom()} />
         <button className="btn btn-primary" onClick={addCustom}>Add</button>
       </div>
-      <BusyCheck items={all} onMove={moveTo} onBusy={onBusy} />
-      <PlanBlocks />
+      </>}
+
+      {tab === "timeline" && (books.length > 0 ? <RecruitingTimeline books={books} checked={checked} onSettings={() => setTab("settings")} /> : <div className="panel p-6 text-muted">No recruiting timelines loaded.</div>)}
+
+      {tab === "settings" && <>
+        {books.length > 0 && <CalendarControls books={books} />}
+        <Subscribe />
+        <WorkBlocks />
+        <PlanBlocks />
+        <div className="panel flex flex-wrap items-center justify-between gap-3 p-4 text-sm"><span className="text-muted">Want a one-time copy instead of the live link?</span><button className="btn" onClick={download}>Download .ics</button></div>
+      </>}
+      {/* Always mounted so the editor can warn about clashes on any tab */}
+      <div className={tab === "settings" ? "" : "hidden"}><BusyCheck items={all} onMove={moveTo} onBusy={onBusy} /></div>
       {editing && <ItemEditor key={editing.id} item={editing} busy={busy} onClose={() => setEditing(null)} onSave={change} onHide={hide} onReset={isMade(editing.id) ? reset : undefined} />}
     </div>
   );

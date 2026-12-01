@@ -97,6 +97,7 @@ export interface Profile {
   needsSponsorship: boolean;
   usOnly: boolean;
   majors?: string[];
+  quick?: boolean; // made with the two-question start; the feed offers to finish setup once
 }
 
 export interface Filters {

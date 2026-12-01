@@ -123,7 +123,7 @@ tc = [r for r in rows if r["kind"] == "timing_check" and r["at"][:10] >= start]
 if tc:
     # Students telling us whether a date we put on their calendar was right: our real accuracy score
     ans = collections.Counter((r.get("meta") or {}).get("answer", "?") for r in tc)
-    stats["timing"] = dict(total=len(tc), right=ans.get("right", 0), early=ans.get("early", 0), late=ans.get("late", 0), unsure=ans.get("unsure", 0),
+    timing_stats = dict(total=len(tc), right=ans.get("right", 0), early=ans.get("early", 0), late=ans.get("late", 0), unsure=ans.get("unsure", 0),
                            misses=[((r.get("meta") or {}).get("what", r.get("job_key", "")), (r.get("meta") or {}).get("answer", "")) for r in tc if (r.get("meta") or {}).get("answer") in ("early", "late")][-8:])
 if reports:
     why = collections.Counter((r.get("meta") or {}).get("reason", "?") for r in reports)
@@ -201,6 +201,8 @@ stats = dict(
     people_rows=[[html_escape(label(p)), len(active[p]), kinds[p]["search"], kinds[p]["job_open"], kinds[p]["save"], kinds[p]["applied"]]
                  for p in sorted(week, key=lambda p: (-len(active[p]), -sum(kinds[p].values())))],
 )
+if tc:
+    stats["timing"] = timing_stats
 if any(p in ref_of for p in new):
     by = collections.defaultdict(list)
     for p in new:

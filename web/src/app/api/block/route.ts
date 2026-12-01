@@ -16,6 +16,6 @@ export async function GET(req: Request) {
 <body style="font-family:-apple-system,Segoe UI,Roboto,sans-serif;max-width:480px;margin:15vh auto;padding:0 16px;color:#14213d;line-height:1.5">
 <h1 style="font-size:22px">${title ? "Nice. Marked done." : "That link didn't work."}</h1>
 <p>${title ? escape(title) : "It may be old or already removed. You can mark blocks done on your calendar page."}</p>
-<p><a href="https://gradrise.app/calendar#work-blocks" style="color:#2f5bea">See this week's blocks</a></p></body>`,
+<p><a href="https://gradrise.app/calendar?tab=settings#work-blocks" style="color:#2f5bea">See this week's blocks</a></p></body>`,
     { status: title ? 200 : 400, headers: { "Content-Type": "text/html; charset=utf-8", "Cache-Control": "no-store" } });
 }

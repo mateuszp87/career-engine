@@ -42,7 +42,7 @@ function emailFor(b: Block, minutes: number, tz: string, cancel: boolean) {
 <p style="margin:0 0 14px">${minutes} minutes. Say <b>Yes</b> to keep it on your calendar. Say <b>No</b> and we'll find another time.</p>
 <p style="margin:0 0 18px"><a href="${open}" style="display:inline-block;background:#2f5bea;color:#fff;text-decoration:none;font-weight:600;padding:10px 16px;border-radius:10px">Open it</a>
 &nbsp; <a href="${done}" style="color:#2f5bea;font-weight:600">I did it</a></p>
-<p style="font-size:12px;color:#8a94a8">You get these because you turned on work blocks. <a href="${SITE}/calendar" style="color:#8a94a8">Change how many, when, or turn them off</a>.</p></div>`;
+<p style="font-size:12px;color:#8a94a8">You get these because you turned on work blocks. <a href="${SITE}/calendar?tab=settings#work-blocks" style="color:#8a94a8">Change how many, when, or turn them off</a>.</p></div>`;
   return { desc, html, subject: cancel ? `Done, removed: ${b.title}` : `${b.title}, ${when}` };
 }
 

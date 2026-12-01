@@ -18,7 +18,7 @@ const range = (s: TimelineStep) => {
   return s.start === s.end ? f(s.start, true) : `${f(s.start)} to ${f(s.end, true)}`;
 };
 
-export default function RecruitingTimeline({ books, checked }: { books: Playbook[]; checked: string }) {
+export default function RecruitingTimeline({ books, checked, onSettings }: { books: Playbook[]; checked: string; onSettings?: () => void }) {
   const [profile] = useProfile();
   const [prefs, setPrefs] = useTiming();
   const [apps] = useApps();
@@ -46,7 +46,7 @@ export default function RecruitingTimeline({ books, checked }: { books: Playbook
         <span className="text-[13px] text-muted">Estimates from recent cycles, checked {new Date(`${checked}T12:00:00Z`).toLocaleDateString("en-US", { month: "short", year: "numeric", timeZone: "UTC" })}</span>
       </div>
       <p className="mt-1 text-[15px] text-muted">
-        {cy ? `Dated for the class of ${cy}.` : "Add your class year in setup to date these for you."} Only the fields switched on go on your calendar. <a href="#controls" className="link">Choose how much and when</a>.
+        {cy ? `Dated for the class of ${cy}.` : "Add your class year in setup to date these for you."} Only the fields switched on go on your calendar. {onSettings ? <button className="link" onClick={onSettings}>Choose how much and when</button> : <a href="/calendar?tab=settings#controls" className="link">Choose how much and when</a>}.
       </p>
 
       {sugg.map(({ pb, because }) => (

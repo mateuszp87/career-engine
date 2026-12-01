@@ -7,6 +7,7 @@ import { CITIES } from "@/lib/score";
 import { useProfile } from "@/lib/store";
 import type { Level, Path, Profile } from "@/lib/types";
 import ResumeCard from "./ResumeCard";
+import QuickStart from "./QuickStart";
 
 const BLANK: Profile = {
   name: "", school: "", classYear: "", levels: ["new_grad", "entry"], paths: [], showAdjacent: true, cities: [],
@@ -48,13 +49,20 @@ const STEPS = [
 // Wait for the saved profile to load, then start the form from it
 export default function ProfileForm(props: Props) {
   const [saved, setSaved, ready] = useProfile();
-  if (!ready) return null;
-  return <Form {...props} saved={saved} setSaved={setSaved} />;
+  const [full, setFull] = useState(false);
+  // Which step a link asked for (?step=2). Read after mount: on in-app navigation the URL updates after render.
+  const [jump, setJump] = useState<number | null>(null);
+  // eslint-disable-next-line react-hooks/set-state-in-effect -- read the link once
+  useEffect(() => { setJump(Number(new URLSearchParams(location.search).get("step")) || 0); }, []);
+  if (!ready || jump === null) return null;
+  // Brand new: the two-question start. Coming back (or asked for the full setup): the whole form.
+  if (!saved && !full && !jump) return <QuickStart paths={props.paths} base={BLANK} save={setSaved} full={() => setFull(true)} />;
+  return <Form {...props} saved={saved} setSaved={setSaved} start={jump} />;
 }
 
-function Form({ paths, companyNames, industries, saved, setSaved }: Props & { saved: Profile | null; setSaved: (p: Profile) => void }) {
+function Form({ paths, companyNames, industries, saved, setSaved, start = 0 }: Props & { saved: Profile | null; setSaved: (p: Profile) => void; start?: number }) {
   const [p, setP] = useState<Profile>(() => ({ ...BLANK, ...(saved ?? {}) }));
-  const [step, setStep] = useState(0);
+  const [step, setStep] = useState(Math.min(Math.max(0, start), STEPS.length - 1));
   const [pathQ, setPathQ] = useState("");
   const [coQ, setCoQ] = useState("");
   const [majorQ, setMajorQ] = useState("");
@@ -98,7 +106,7 @@ function Form({ paths, companyNames, industries, saved, setSaved }: Props & { sa
 
   const done = [!!p.classYear && p.levels.length > 0, p.paths.length > 0, p.cities.length > 0 || p.remoteOk, !!p.resume || p.industries.length > 0 || p.companies.length > 0];
   const submit = () => {
-    setSaved(p);
+    setSaved({ ...p, quick: undefined });
     router.push("/feed");
   };
   const last = step === STEPS.length - 1;

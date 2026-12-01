@@ -63,7 +63,7 @@ export function digestEmail(p: DigestParts) {
   }
   if (p.coming?.length) {
     const when = (c: NonNullable<DigestParts["coming"]>[number]) => c.now ? `Open now, usually through ${nice(c.end)}` : nice(c.start);
-    rows.push(head("Coming up on your calendar", `Next two weeks. <a href="${SITE}/calendar" style="color:${BLUE}">See your whole timeline</a>`));
+    rows.push(head("Coming up on your calendar", `Next two weeks. <a href="${SITE}/calendar?tab=timeline" style="color:${BLUE}">See your whole timeline</a>`));
     rows.push(...p.coming.map((c) => `<tr><td style="padding:0 22px 8px"><table role="presentation" width="100%" cellpadding="0" cellspacing="0" style="background:#fff;border:1px solid ${LINE};border-left:4px solid ${MINT};border-radius:12px"><tr><td style="padding:12px 14px">
 <div style="font-size:12px;font-weight:700;color:${MUTED}">${esc(c.field)}</div>
 <div style="font-size:15px;font-weight:700;color:${INK};margin-top:2px">${esc(c.title)}</div>
