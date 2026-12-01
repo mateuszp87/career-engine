@@ -200,6 +200,24 @@ export function calForApplied(a: Application): CalItem[] {
 }
 
 
+// Take a role off your saved list (or out of the tracker): the role, plus the reminders GradRise added for it.
+// Real interviews and anything you added yourself stay. Returns what was removed so the page can offer Undo.
+export function useUnsave() {
+  const [, setApps] = useApps();
+  const [, setCal] = useCal();
+  const remove = useCallback((jobId: string) => {
+    let gone: { app?: Application; cal: CalItem[] } = { cal: [] };
+    setApps((cur) => { gone = { ...gone, app: cur.find((a) => a.jobId === jobId) }; return cur.filter((a) => a.jobId !== jobId); });
+    setCal((cur) => { const made = (i: CalItem) => i.jobId === jobId && i.kind !== "interview" && i.kind !== "custom"; gone = { ...gone, cal: cur.filter(made) }; return cur.filter((i) => !made(i)); });
+    return gone;
+  }, [setApps, setCal]);
+  const undo = useCallback((g: { app?: Application; cal: CalItem[] }) => {
+    if (g.app) setApps((cur) => (cur.some((a) => a.jobId === g.app!.jobId) ? cur : [...cur, g.app!]));
+    if (g.cal.length) setCal((cur) => [...cur, ...g.cal.filter((i) => !cur.some((c) => c.id === i.id))]);
+  }, [setApps, setCal]);
+  return { remove, undo };
+}
+
 // Saved searches: what you typed and picked, plus the day you last opened it (for "N new since")
 export interface SavedSearch { id: string; name: string; q: string; filters: Partial<import("./types").Filters>; sort: string; lastOpened: string }
 export const useSearches = () => useStored<SavedSearch[]>("ce.searches", []);

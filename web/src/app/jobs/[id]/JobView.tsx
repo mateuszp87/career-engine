@@ -13,7 +13,7 @@ import { BookmarkIcon, CloseChip, ReachBadge, fitLabel, payOf } from "@/componen
 import { Icon, type IconName } from "@/components/PageHeader";
 import { connectionsAt } from "@/lib/network";
 import { LEVEL_NAMES, levelOf, makeCtx, score } from "@/lib/score";
-import { calForApplied, calForSaved, isApplyReminder, today, useApps, useCal, useConnections, useContacts, useProfile, type Application } from "@/lib/store";
+import { calForApplied, calForSaved, isApplyReminder, today, useApps, useCal, useConnections, useContacts, useProfile, useUnsave, type Application } from "@/lib/store";
 import { windows } from "@/lib/timing";
 import { REACH, type Company, type Job, type Path, type Season } from "@/lib/types";
 
@@ -68,7 +68,10 @@ export default function JobView({ job, company, description, paths, seasons, sim
 
   const base = (): Application => ({ jobId: job.id, company: job.company, title: job.title, url: job.url, closes: deadline, stage: "Saved", savedOn: today(), ...(job.closeEst ? { est: job.closeEst } : {}) });
   const addCal = (items: ReturnType<typeof calForSaved>) => setCal([...cal, ...items.filter((i) => !cal.some((c) => c.id === i.id))]);
-  const save = () => { if (!app) { const a = base(); setApps([...apps, a]); addCal(calForSaved(a, job.closeEst)); } };
+  const { remove: unsave } = useUnsave();
+  // Tap Save again to take it back off (only while it's just saved; applied roles live in the tracker)
+  const save = () => { if (!app) { const a = base(); setApps([...apps, a]); addCal(calForSaved(a, job.closeEst)); } else if (app.stage === "Saved") unsave(job.id); };
+  const locked = !!app && app.stage !== "Saved";
   const applied = () => {
     const a = { ...(app ?? base()), stage: "Applied" as const, appliedOn: today() };
     setApps([...apps.filter((x) => x.jobId !== job.id), a]);
@@ -136,7 +139,7 @@ export default function JobView({ job, company, description, paths, seasons, sim
                 {isApplied
                   ? <Link href="/tracker" className="btn btn-primary !px-6 !py-3 !text-[16.5px]">Open in tracker</Link>
                   : <a href={job.url} target="_blank" rel="noopener noreferrer" onClick={() => noteApply(job)} className="btn btn-primary hidden !px-6 !py-3 !text-[16.5px] sm:inline-flex">Apply on {job.company}&apos;s site<Icon name="out" className="h-[18px] w-[18px]" /></a>}
-                <button className={`btn hidden !py-3 sm:inline-flex ${app ? "!border-transparent !bg-accent-soft !text-accent !opacity-100" : ""}`} onClick={save} disabled={!!app}><BookmarkIcon on={!!app} />{app ? "Saved" : "Save"}</button>
+                <button className={`btn hidden !py-3 sm:inline-flex ${app ? "!border-transparent !bg-accent-soft !text-accent !opacity-100" : ""}`} onClick={save} disabled={locked} aria-pressed={!!app} title={app && !locked ? "Remove from saved" : undefined}><BookmarkIcon on={!!app} />{locked ? "In tracker" : app ? "Saved" : "Save"}</button>
                 {!isApplied && <button className="btn !py-3" onClick={applied}><Icon name="check" className="h-[18px] w-[18px]" />I applied</button>}
                 <ShareRole id={job.id} title={job.title} company={job.company} />
               </div>
@@ -263,7 +266,7 @@ export default function JobView({ job, company, description, paths, seasons, sim
 
       {!isApplied && (
         <div className="fixed inset-x-0 bottom-[62px] z-20 flex gap-2 border-t border-line bg-card/95 px-4 py-2.5 backdrop-blur sm:hidden">
-          <button className="btn !px-3.5" onClick={save} disabled={!!app} aria-label={app ? "Saved" : "Save"}><BookmarkIcon on={!!app} /></button>
+          <button className="btn !px-3.5" onClick={save} disabled={locked} aria-pressed={!!app} aria-label={locked ? "In your tracker" : app ? "Saved. Tap to remove" : "Save"}><BookmarkIcon on={!!app} /></button>
           <ShareRole id={job.id} title={job.title} company={job.company} icon />
           <a href={job.url} target="_blank" rel="noopener noreferrer" onClick={() => noteApply(job)} className="btn btn-primary flex-1">Apply<Icon name="out" className="h-4 w-4" /></a>
         </div>

@@ -20,7 +20,7 @@ const FACTS: [string, string, (v: string) => string][] = [
 
 export default function JobPreview({ job }: { job: Scored; pathName?: string; pathTerm?: string }) {
   const [profile] = useProfile();
-  const { saved, save } = useSave(job);
+  const { saved, toggle, locked } = useSave(job);
   const [extra, setExtra] = useState<{ id: string; company: Company | null; description: string } | null>(null);
   useEffect(() => {
     let live = true;
@@ -59,7 +59,7 @@ export default function JobPreview({ job }: { job: Scored; pathName?: string; pa
           <a href={job.url} target="_blank" rel="noopener noreferrer" className="btn btn-primary !px-5">Apply on company site
             <svg viewBox="0 0 24 24" className="h-3.5 w-3.5" fill="none" stroke="currentColor" strokeWidth="2.2" strokeLinecap="round" strokeLinejoin="round" aria-hidden><path d="M8 16 16 8M9 8h7v7" /></svg>
           </a>
-          <button onClick={save} className={`btn ${saved ? "chip-on" : ""}`} aria-label="Save to tracker"><BookmarkIcon on={!!saved} />{saved ? "Saved" : "Save"}</button>
+          <button onClick={toggle} disabled={locked} aria-pressed={!!saved} title={saved && !locked ? "Remove from saved" : undefined} className={`btn ${saved ? "chip-on" : ""}`} aria-label={locked ? "In your tracker" : saved ? "Saved. Tap to remove" : "Save to tracker"}><BookmarkIcon on={!!saved} />{locked ? "In tracker" : saved ? "Saved" : "Save"}</button>
           <Link href={`/jobs/${job.id}`} className="btn ml-auto">Full page</Link>
         </div>
       </div>

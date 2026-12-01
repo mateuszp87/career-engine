@@ -11,7 +11,7 @@ import { useEffect, useState } from "react";
 import SplitList from "@/components/SplitList";
 import { useSearch } from "@/components/useSearch";
 import type { PathInfo } from "@/lib/lines";
-import { today, useApps, usePrevSeen, useProfile, useSeen, type Application } from "@/lib/store";
+import { today, useApps, usePrevSeen, useProfile, useSeen, useUnsave, type Application } from "@/lib/store";
 import { REACH, type Reach } from "@/lib/types";
 import PushOptIn from "@/components/PushOptIn";
 
@@ -34,6 +34,11 @@ export default function Feed({ asOf }: { info?: PathInfo; asOf: string }) {
   const [apps] = useApps();
   const domains = useDomains();
   const markApplied = useMarkApplied();
+  // Remove a saved or applied role, with Undo for a few seconds
+  const { remove, undo } = useUnsave();
+  const [removed, setRemoved] = useState<{ title: string; g: ReturnType<typeof remove> } | null>(null);
+  useEffect(() => { if (!removed) return; const t = setTimeout(() => setRemoved(null), 7000); return () => clearTimeout(t); }, [removed]);
+  const drop = (a: Application) => setRemoved({ title: `${a.title} at ${a.company}`, g: remove(a.jobId) });
   const { res, loading, error } = useSearch(
     { profile, mode: "feed", filters: { levels: profile?.levels ?? [], reach, hideNoSponsor: false } },
     ready && !!profile,
@@ -160,11 +165,17 @@ export default function Feed({ asOf }: { info?: PathInfo; asOf: string }) {
             </>
           )}
 
-          {view === "saved" && (saved.length ? saved.map((a) => <AppCard key={a.jobId} a={a} domain={domains[a.company.toLowerCase()]} onApplied={() => markApplied(a.jobId)} />) : (
+          {removed && (view === "saved" || view === "applied") && (
+            <div role="status" className="flex items-center gap-3 rounded-xl bg-ink px-4 py-3 text-[14.5px] text-white">
+              <span className="min-w-0 flex-1 truncate">Removed {removed.title}, and its reminders.</span>
+              <button className="font-semibold underline" onClick={() => { undo(removed.g); setRemoved(null); }}>Undo</button>
+            </div>
+          )}
+          {view === "saved" && (saved.length ? saved.map((a) => <AppCard key={a.jobId} a={a} domain={domains[a.company.toLowerCase()]} onApplied={() => markApplied(a.jobId)} onRemove={() => drop(a)} />) : (
             <Empty icon="bookmark" title="Nothing saved yet" text="Save a role and it lands here with its deadline on your calendar. Opening a posting to apply saves it too." action={<button className="btn btn-primary" onClick={() => setView("rec")}>See recommended roles</button>} />
           ))}
 
-          {view === "applied" && (applied.length ? applied.map((a) => <AppCard key={a.jobId} a={a} domain={domains[a.company.toLowerCase()]} />) : (
+          {view === "applied" && (applied.length ? applied.map((a) => <AppCard key={a.jobId} a={a} domain={domains[a.company.toLowerCase()]} onRemove={() => drop(a)} />) : (
             <Empty icon="send" title="No applications yet" text="When you come back from a company's site, we ask if you applied. Say yes and the role moves here." action={<button className="btn btn-primary" onClick={() => setView(saved.length ? "saved" : "rec")}>{saved.length ? "Go to saved roles" : "See recommended roles"}</button>} />
           ))}
         </div>
@@ -212,7 +223,7 @@ const STAGE_COLOR: Record<string, string> = { Saved: "var(--muted)", Applied: "v
 const short = (d: string) => new Date(`${d}T12:00`).toLocaleDateString("en-US", { month: "short", day: "numeric" });
 
 // A saved or applied role. We only kept the basics when it was saved, so this card is lighter than a recommended one.
-function AppCard({ a, domain, onApplied }: { a: Application; domain?: string; onApplied?: () => void }) {
+function AppCard({ a, domain, onApplied, onRemove }: { a: Application; domain?: string; onApplied?: () => void; onRemove: () => void }) {
   const ours = !a.jobId.startsWith("ext-") && !a.jobId.startsWith("mail-");
   const title = <span className="display text-[20px] font-extrabold leading-tight tracking-tight">{a.title}</span>;
   return (
@@ -234,6 +245,7 @@ function AppCard({ a, domain, onApplied }: { a: Application; domain?: string; on
             {a.url && <a href={a.url} target="_blank" rel="noopener noreferrer" onClick={() => noteApply({ id: a.jobId, company: a.company, title: a.title, url: a.url, closes: a.closes, domain })} className="btn btn-primary !px-5">Apply<Icon name="out" className="h-4 w-4" /></a>}
           </>
         ) : <Link href="/tracker" className="btn">Update in tracker</Link>}
+        <button className="btn !px-3" onClick={onRemove} aria-label={`Remove ${a.title} at ${a.company}`} title={a.stage === "Saved" ? "Remove from saved" : "Remove from your applications"}><Icon name="x" className="h-4 w-4" /><span className="sr-only sm:not-sr-only">Remove</span></button>
       </div>
     </article>
   );

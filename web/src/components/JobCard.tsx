@@ -6,7 +6,7 @@ import { Icon, type IconName } from "@/components/PageHeader";
 import type { PathInfo } from "@/lib/lines";
 import { LEVEL_NAMES } from "@/lib/score";
 import { connectionsAt } from "@/lib/network";
-import { calForSaved, today, useApps, useCal, useConnections, useHidden, type Application, type Hidden } from "@/lib/store";
+import { calForSaved, today, useApps, useCal, useConnections, useHidden, useUnsave, type Application, type Hidden } from "@/lib/store";
 import { track } from "@/lib/track";
 import { useState } from "react";
 import { REACH, type Job, type Scored } from "@/lib/types";
@@ -91,7 +91,15 @@ export function useSave(job: Job) {
     setApps([...apps, a]);
     setCal([...cal, ...calForSaved(a, job.closeEst).filter((i) => !cal.some((c) => c.id === i.id))]);
   };
-  return { saved, save };
+  // Tapping Saved again takes it back off, as long as it's only saved. Applied roles are managed in the tracker.
+  const { remove } = useUnsave();
+  const toggle = () => {
+    if (!saved) return save();
+    if (saved.stage !== "Saved") return;
+    remove(job.id);
+  };
+  const locked = !!saved && saved.stage !== "Saved";
+  return { saved, save, toggle, locked };
 }
 
 export function BookmarkIcon({ on }: { on: boolean }) {
@@ -145,7 +153,7 @@ function HiddenBar({ job, hidden, setHidden, onUndo }: { job: Scored; hidden: Hi
 }
 
 export default function JobCard({ job }: { job: Scored; info?: PathInfo; selected?: boolean; onSelect?: (j: Scored) => void }) {
-  const { saved, save } = useSave(job);
+  const { saved, toggle, locked } = useSave(job);
   const [hidden, setHidden] = useHidden();
   const [justHid, setJustHid] = useState(false);
   const isHidden = (hidden.jobs ?? []).includes(job.id) || (hidden.companies ?? []).includes(job.companySlug);
@@ -200,7 +208,7 @@ export default function JobCard({ job }: { job: Scored; info?: PathInfo; selecte
           </div>
 
           <div className="mt-5 flex flex-wrap items-center gap-2 border-t border-line pt-4">
-            <button onClick={save} disabled={!!saved} aria-label={saved ? "Saved" : "Save this role"} className={`btn !px-3.5 ${saved ? "!border-transparent !bg-accent-soft !text-accent !opacity-100" : ""}`}>
+            <button onClick={toggle} disabled={locked} aria-pressed={!!saved} aria-label={locked ? "In your tracker" : saved ? "Saved. Tap to remove" : "Save this role"} title={saved && !locked ? "Remove from saved" : undefined} className={`btn !px-3.5 ${saved ? "!border-transparent !bg-accent-soft !text-accent !opacity-100" : ""}`}>
               <BookmarkIcon on={!!saved} />{saved ? "Saved" : "Save"}
             </button>
             <Link href={`/jobs/${job.id}`} className="btn">Details</Link>

@@ -7,12 +7,12 @@ import { track } from "@/lib/track";
 import type { Job } from "@/lib/types";
 
 export default function RoleTile({ job, from }: { job: Job; from?: string }) {
-  const { saved, save } = useSave(job);
+  const { saved, toggle, locked } = useSave(job);
   return (
     <li className="card lift relative flex flex-col gap-3 p-4">
       <div className="flex items-start justify-between gap-2">
         <Logo name={job.company} domain={job.domain} size={44} />
-        <button onClick={save} disabled={!!saved} aria-label={saved ? "Saved" : `Save ${job.title}`} className={`relative z-10 flex items-center gap-1 rounded-full px-2.5 py-1 text-[13.5px] font-semibold ${saved ? "text-accent" : "text-muted hover:bg-sunk hover:text-ink"}`}>
+        <button onClick={toggle} disabled={locked} aria-pressed={!!saved} title={saved && !locked ? "Remove from saved" : undefined} aria-label={locked ? "In your tracker" : saved ? `Saved. Tap to remove ${job.title}` : `Save ${job.title}`} className={`relative z-10 flex items-center gap-1 rounded-full px-2.5 py-1 text-[13.5px] font-semibold ${saved ? "text-accent" : "text-muted hover:bg-sunk hover:text-ink"}`}>
           <BookmarkIcon on={!!saved} />{saved ? "Saved" : "Save"}
         </button>
       </div>

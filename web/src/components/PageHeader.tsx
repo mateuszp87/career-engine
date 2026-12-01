@@ -28,6 +28,7 @@ export const ICONS = {
   chevron: "M9 5.5l6.5 6.5L9 18.5",
   chart: "M4.5 19.5v-6M10 19.5V8M15.5 19.5v-9M21 19.5V4.5",
   doc: "M6.5 3.5h8l4 4v13h-12zM14.5 3.5v4h4M9.5 12h6M9.5 15.5h6",
+  x: "M6 6l12 12M18 6L6 18",
   sliders: "M4 7h9M17 7h3M4 17h3M11 17h9M15 4.5v5M9 14.5v5",
 } as const;
 export type IconName = keyof typeof ICONS;
