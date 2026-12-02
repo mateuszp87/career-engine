@@ -96,7 +96,7 @@ async function main() {
       const link = (v["ce.busy"] as { link?: string } | undefined)?.link;
       if (link) {
         try { busy = await fetchBusy(link, now.getTime(), now.getTime() + 9 * 86400000); }
-        catch (e) { console.log(`${email}: couldn't read their calendar (${(e as Error).message})`); }
+        catch (e) { console.log(`one student: couldn't read their calendar (${(e as Error).message})`); } // no emails in logs, they can be public
       }
       // A block shows up as its own event once they say Yes, so it never counts as a clash with itself
       const mine = (b: Pick<Block, "starts" | "ends">) => (sp: Span) => Math.abs(sp[0] - Date.parse(b.starts)) < 60000 && Math.abs(sp[1] - Date.parse(b.ends)) < 60000;
@@ -105,7 +105,7 @@ async function main() {
       // 1. Blocks that no longer need doing: they applied, followed up, or removed the role
       for (const b of blocks.filter((b) => active(b) && !wanted.has(b.ref))) {
         const applied = b.ref.startsWith("apply:") && apps.some((a) => `apply:${a.jobId}` === b.ref && a.stage !== "Saved");
-        if (DRY) { console.log(`[dry] ${email}: ${applied ? "done" : "cancel"} ${b.title}`); continue; }
+        if (DRY) { console.log(`[dry] ${email.replace(/^(.).*@/, "$1***@")}: ${applied ? "done" : "cancel"} ${b.title}`); continue; }
         if (future(b)) { await send({ ...b, seq: b.seq + 1 }, email, s, true); cancelled++; }
         await setStatus(b.id, applied ? "done" : "cancelled", b.seq + 1);
       }
@@ -113,7 +113,7 @@ async function main() {
       // 1b. Something new landed on a block that's already out: pull it, and step 3 books it at a free time
       const moved: string[] = [];
       for (const b of blocks.filter((b) => active(b) && wanted.has(b.ref) && future(b) && clash(b))) {
-        if (DRY) { console.log(`[dry] ${email}: ${b.title} at ${whenLabel(b.starts, s.tz)} clashes with their calendar, moving`); continue; }
+        if (DRY) { console.log(`[dry] ${email.replace(/^(.).*@/, "$1***@")}: ${b.title} at ${whenLabel(b.starts, s.tz)} clashes with their calendar, moving`); continue; }
         await send({ ...b, seq: b.seq + 1 }, email, s, true);
         await setStatus(b.id, "replaced", b.seq + 1);
         b.status = "replaced";
@@ -142,7 +142,7 @@ async function main() {
         if (!t) continue;
         used.add(t.ref);
         const ends = new Date(Date.parse(slot) + s.minutes * 60000).toISOString();
-        if (DRY) { console.log(`[dry] ${email}: book "${t.title}" at ${whenLabel(slot, s.tz)}`); continue; }
+        if (DRY) { console.log(`[dry] ${email.replace(/^(.).*@/, "$1***@")}: book "${t.title}" at ${whenLabel(slot, s.tz)}`); continue; }
         const [b] = await sb<Block[]>(`/rest/v1/work_blocks`, { method: "POST", headers: { Prefer: "return=representation" }, body: JSON.stringify({ user_id: uid, ref: t.ref, title: t.title, kind: t.kind, link: t.link, starts: slot, ends }) });
         try {
           await send(b, email, s);

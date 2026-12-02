@@ -131,7 +131,8 @@ if reports:
     out += [f"| https://gradrise.app/jobs/{r['job_key']} | {(r.get('meta') or {}).get('reason', '')} |" for r in reports[-40:]]
 
 text = "\n".join(out)
-print(text)
+# The full report (names, feedback) goes only to the email. Actions logs can be public, so they get counts only.
+print(f"Pilot report built: {len(text.splitlines())} lines. It goes by email only, so no student details land in this log.")
 
 # ---- The same numbers, shaped for the email ----
 import sys

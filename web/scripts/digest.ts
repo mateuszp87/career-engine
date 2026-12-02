@@ -157,7 +157,7 @@ async function main() {
       const subject = fresh.length ? `${fresh.length} new ${fresh.length === 1 ? "role" : "roles"} for you${named}${closing.length ? ` (${closing.length} saved closing soon)` : ""}` : closing.length ? `${closing.length} saved ${closing.length === 1 ? "role closes" : "roles close"} soon` : big.length ? `${big.length} new ${big.length === 1 ? "role" : "roles"} at big firms this week` : todo.length ? "Your plan for today" : "Who's opening soon";
       const weekly = (due.find((r) => r.user_id === uid)?.value as Settings)?.freq === "weekly";
       const { html, text } = digestEmail({ name: profile?.name ?? "", today: todayPT, weekly, fresh, closing, todo, big, heads, coming, unsub: `${SITE}/api/unsubscribe?t=${tok}` });
-      if (DRY) { console.log(`[dry run] ${email}: ${subject}`); continue; }
+      if (DRY) { console.log(`[dry run] ${email.replace(/^(.).*@/, "$1***@")}: ${subject}`); continue; }
       const r = await fetch("https://api.resend.com/emails", {
         method: "POST",
         headers: { Authorization: `Bearer ${RESEND}`, "Content-Type": "application/json" },
