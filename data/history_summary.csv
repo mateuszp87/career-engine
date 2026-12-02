@@ -203,11 +203,20 @@ Checkout Com,solutions_eng,entry,2026,2026-10-27
 Checkout Com,valuation_advisory,entry,2026,2026-10-27
 Clera,(untagged),intern,2026,2026-07-19
 Clera,account_exec,entry,2026,2026-07-19
+Clera,account_exec,intern,2026,2026-08-01
+Clera,bd_partnerships,entry,2026,2026-08-01
+Clera,bizops,intern,2026,2026-11-16
 Clera,brand_marketing,intern,2026,2026-07-19
+Clera,chief_of_staff,entry,2026,2026-09-27
 Clera,chief_of_staff,intern,2026,2026-07-19
 Clera,eng_other,intern,2026,2026-07-19
+Clera,eng_other,new_grad,2026,2026-11-16
+Clera,gtm_strategy,intern,2026,2026-11-16
+Clera,ops_supply_chain,intern,2026,2026-09-27
 Clera,people_hr,intern,2026,2026-07-19
 Clera,sales_dev,entry,2026,2026-07-19
+Clera,startup_generalist,entry,2026,2026-09-27
+Clera,startup_generalist,intern,2026,2026-09-27
 Commure,(untagged),intern,2026,2026-04-22
 Commure,(untagged),new_grad,2026,2026-09-14
 Commure,brand_marketing,intern,2026,2026-04-22
@@ -308,6 +317,48 @@ Epic Games,media_business,intern,2023,2023-01-24
 Epic Games,product_design,intern,2023,2023-02-02
 Epic Games,program_mgmt,intern,2023,2023-01-24
 Epic Games,software_eng,intern,2023,2023-01-24
+FeverUp,(untagged),entry,2024,2024-07-12
+FeverUp,(untagged),entry,2025,2025-04-17
+FeverUp,(untagged),entry,2026,2026-07-16
+FeverUp,(untagged),intern,2024,2024-07-12
+FeverUp,(untagged),intern,2026,2026-07-16
+FeverUp,(untagged),new_grad,2024,2024-10-04
+FeverUp,account_exec,entry,2024,2024-07-12
+FeverUp,advertising,entry,2024,2024-11-03
+FeverUp,arts_culture,intern,2024,2024-07-12
+FeverUp,bd_partnerships,entry,2024,2024-07-12
+FeverUp,bd_partnerships,entry,2025,2025-04-17
+FeverUp,bd_partnerships,intern,2024,2024-07-12
+FeverUp,brand_marketing,entry,2024,2024-07-12
+FeverUp,business_analyst,entry,2025,2025-05-01
+FeverUp,business_analyst,intern,2024,2024-07-12
+FeverUp,corp_accounting,entry,2024,2024-09-07
+FeverUp,corp_comms,entry,2024,2024-10-04
+FeverUp,corp_strategy,intern,2024,2024-07-12
+FeverUp,data_analytics,entry,2024,2024-07-12
+FeverUp,data_analytics,entry,2025,2025-05-01
+FeverUp,data_analytics,intern,2024,2024-07-12
+FeverUp,data_eng,entry,2024,2024-12-01
+FeverUp,data_science,entry,2024,2024-07-12
+FeverUp,eng_other,intern,2025,2025-06-12
+FeverUp,event_marketing,entry,2024,2024-07-12
+FeverUp,event_marketing,intern,2024,2024-07-12
+FeverUp,fpa,entry,2024,2024-09-07
+FeverUp,fraud_trust_safety,intern,2024,2024-07-12
+FeverUp,hospitality,intern,2024,2024-07-12
+FeverUp,legal,intern,2024,2024-08-05
+FeverUp,marketing_analytics,intern,2024,2024-07-12
+FeverUp,ops_supply_chain,entry,2024,2024-07-12
+FeverUp,ops_supply_chain,intern,2024,2024-07-12
+FeverUp,people_hr,intern,2024,2024-09-07
+FeverUp,procurement,entry,2024,2024-07-12
+FeverUp,program_mgmt,intern,2024,2024-07-12
+FeverUp,sales_dev,entry,2024,2024-07-12
+FeverUp,sales_dev,entry,2025,2025-10-05
+FeverUp,sales_dev,entry,2026,2026-07-16
+FeverUp,social_content,entry,2024,2024-10-04
+FeverUp,social_content,intern,2025,2025-07-08
+FeverUp,software_eng,entry,2024,2024-08-05
 Flexport,(untagged),intern,2023,2023-05-25
 Flexport,econ_research,intern,2023,2023-01-27
 Flexport,ops_supply_chain,new_grad,2023,2023-08-01
@@ -321,15 +372,18 @@ GenScript,data_science,intern,2024,2024-06-13
 GenScript,people_hr,intern,2023,2023-11-22
 GenScript,people_hr,intern,2024,2024-01-09
 Getwingapp,(untagged),entry,2025,2025-10-14
-Getwingapp,(untagged),new_grad,2025,2025-07-12
+Getwingapp,(untagged),new_grad,2025,2025-06-23
 Getwingapp,(untagged),new_grad,2026,2026-05-18
+Getwingapp,account_exec,entry,2024,2024-08-16
+Getwingapp,account_exec,entry,2025,2025-06-23
 Getwingapp,advertising,entry,2026,2026-05-18
-Getwingapp,bd_partnerships,new_grad,2025,2025-07-12
-Getwingapp,healthcare_clinical,entry,2025,2025-07-12
+Getwingapp,bd_partnerships,new_grad,2025,2025-06-23
+Getwingapp,healthcare_clinical,entry,2025,2025-06-23
 Getwingapp,it_cyber,entry,2026,2026-05-18
 Getwingapp,ops_supply_chain,entry,2026,2026-05-18
 Getwingapp,real_estate,entry,2026,2026-05-18
-Getwingapp,sales_dev,entry,2025,2025-07-12
+Getwingapp,sales_dev,entry,2024,2024-08-16
+Getwingapp,sales_dev,entry,2025,2025-06-23
 Getwingapp,sales_dev,entry,2026,2026-05-18
 GitLab,sales_dev,entry,2024,2024-07-25
 GitLab,sales_dev,entry,2025,2025-01-13
@@ -453,6 +507,35 @@ LinkedIn Job Wrapping,mgmt_consulting,entry,2026,2026-05-12
 LinkedIn Job Wrapping,mgmt_consulting,intern,2025,2025-07-18
 LinkedIn Job Wrapping,software_eng,entry,2024,2024-09-14
 LinkedIn Job Wrapping,software_eng,intern,2024,2024-09-14
+Lucid Motors,(untagged),intern,2026,2026-06-17
+Lucid Motors,architecture,intern,2025,2025-06-16
+Lucid Motors,asset_mgmt,intern,2026,2026-06-17
+Lucid Motors,audit,intern,2025,2025-03-22
+Lucid Motors,bizops,intern,2026,2026-06-17
+Lucid Motors,corp_accounting,intern,2025,2025-06-16
+Lucid Motors,corp_accounting,intern,2026,2026-06-17
+Lucid Motors,data_analytics,intern,2025,2025-10-11
+Lucid Motors,data_analytics,intern,2026,2026-06-17
+Lucid Motors,data_science,intern,2025,2025-10-11
+Lucid Motors,eng_other,entry,2024,2024-06-21
+Lucid Motors,eng_other,entry,2025,2025-03-22
+Lucid Motors,eng_other,intern,2024,2024-12-17
+Lucid Motors,fpa,intern,2024,2024-12-17
+Lucid Motors,fpa,intern,2025,2025-10-11
+Lucid Motors,hardware_eng,intern,2025,2025-10-11
+Lucid Motors,hardware_eng,intern,2026,2026-03-08
+Lucid Motors,internal_audit,intern,2025,2025-03-22
+Lucid Motors,manufacturing_eng,intern,2024,2024-12-17
+Lucid Motors,mech_eng,entry,2024,2024-06-21
+Lucid Motors,ml_eng,intern,2025,2025-10-11
+Lucid Motors,ops_supply_chain,intern,2024,2024-12-17
+Lucid Motors,ops_supply_chain,intern,2025,2025-10-11
+Lucid Motors,ops_supply_chain,intern,2026,2026-06-17
+Lucid Motors,ops_supply_chain,new_grad,2024,2024-06-21
+Lucid Motors,product_mgmt,intern,2025,2025-10-11
+Lucid Motors,program_mgmt,intern,2024,2024-12-17
+Lucid Motors,program_mgmt,intern,2025,2025-10-11
+Lucid Motors,software_eng,intern,2026,2026-06-17
 Metropolis,(untagged),intern,2025,2025-05-14
 Metropolis,(untagged),new_grad,2023,2023-04-08
 Metropolis,data_science,intern,2023,2023-04-08
@@ -682,6 +765,7 @@ Rocket Lab,aero_eng,intern,2026,2026-06-21
 Rocket Lab,bd_partnerships,intern,2023,2023-03-07
 Rocket Lab,bd_partnerships,intern,2025,2025-05-12
 Rocket Lab,bd_partnerships,intern,2026,2026-02-17
+Rocket Lab,corp_accounting,intern,2023,2023-02-01
 Rocket Lab,eng_other,entry,2023,2023-01-30
 Rocket Lab,eng_other,entry,2024,2024-05-23
 Rocket Lab,eng_other,entry,2025,2025-12-23
@@ -690,6 +774,8 @@ Rocket Lab,eng_other,intern,2023,2023-01-30
 Rocket Lab,eng_other,intern,2024,2024-05-23
 Rocket Lab,eng_other,intern,2025,2025-07-08
 Rocket Lab,eng_other,intern,2026,2026-09-14
+Rocket Lab,fpa,intern,2023,2023-02-01
+Rocket Lab,hardware_eng,entry,2023,2023-02-01
 Rocket Lab,manufacturing_eng,intern,2024,2024-05-23
 Rocket Lab,manufacturing_eng,intern,2025,2025-05-12
 Rocket Lab,mech_eng,intern,2025,2025-07-08
@@ -699,6 +785,7 @@ Rocket Lab,ops_supply_chain,intern,2024,2024-10-10
 Rocket Lab,ops_supply_chain,intern,2025,2025-01-18
 Rocket Lab,ops_supply_chain,intern,2026,2026-06-21
 Rocket Lab,risk_compliance,intern,2026,2026-01-29
+Rocket Lab,software_eng,entry,2023,2023-02-01
 Sezzle,(untagged),intern,2023,2023-03-23
 Sezzle,(untagged),intern,2025,2025-06-13
 Sezzle,(untagged),intern,2026,2026-03-16
@@ -721,6 +808,7 @@ Sezzle,eng_other,intern,2026,2026-03-16
 Sezzle,esg,intern,2023,2023-04-04
 Sezzle,fpa,intern,2023,2023-04-04
 Sezzle,fraud_trust_safety,intern,2025,2025-10-06
+Sezzle,fraud_trust_safety,intern,2026,2026-11-17
 Sezzle,ops_supply_chain,intern,2023,2023-10-03
 Sezzle,ops_supply_chain,intern,2025,2025-10-06
 Sezzle,ops_supply_chain,intern,2026,2026-01-30
@@ -772,6 +860,8 @@ Skydio,robotics,intern,2026,2026-05-28
 Skydio,software_eng,intern,2026,2026-05-28
 Snowflake,(untagged),intern,2025,2025-08-15
 Snowflake,(untagged),intern,2026,2026-01-01
+Snowflake,account_exec,entry,2026,2026-11-17
+Snowflake,bd_partnerships,entry,2026,2026-11-17
 Snowflake,bd_partnerships,intern,2025,2025-04-07
 Snowflake,brand_marketing,intern,2025,2025-04-07
 Snowflake,brand_marketing,intern,2026,2026-02-25
@@ -801,7 +891,9 @@ Sunsrce,(untagged),entry,2023,2023-01-06
 Sunsrce,(untagged),entry,2025,2025-05-28
 Sunsrce,(untagged),intern,2024,2024-03-01
 Sunsrce,(untagged),intern,2025,2025-05-28
+Sunsrce,account_exec,entry,2024,2024-05-28
 Sunsrce,account_exec,new_grad,2023,2023-01-06
+Sunsrce,account_exec,new_grad,2024,2024-05-28
 Sunsrce,account_exec,new_grad,2025,2025-09-07
 Sunsrce,account_exec,new_grad,2026,2026-02-17
 Sunsrce,customer_success,new_grad,2023,2023-01-06
@@ -883,3 +975,10 @@ Verkada,sales_dev,entry,2025,2025-07-01
 Verkada,software_eng,intern,2024,2024-01-10
 Verkada,software_eng,new_grad,2024,2024-01-10
 Verkada,strat_fin,intern,2024,2024-01-10
+Woven Care,(untagged),intern,2024,2024-10-13
+Woven Care,(untagged),intern,2025,2025-02-11
+Woven Care,(untagged),intern,2026,2026-06-12
+memoryBlue,account_exec,entry,2025,2025-01-27
+memoryBlue,account_exec,intern,2025,2025-01-27
+memoryBlue,sales_dev,entry,2025,2025-01-27
+memoryBlue,sales_dev,intern,2025,2025-01-27
