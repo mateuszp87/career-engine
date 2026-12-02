@@ -66,10 +66,21 @@ export default function StatsView() {
 
   const s = useMemo(() => {
     if (!events) return null;
+    // Before Dec 1 we counted Google's crawler: it opens one job page and leaves within seconds, hundreds at a
+    // time. A device whose whole history is under 10 seconds of just loading pages is left out (and counted).
+    const span = new Map<string, { a: number; b: number; acted: boolean }>();
+    for (const r of events) {
+      const k = r.anon_id ?? "?", t = Date.parse(r.at), x = span.get(k) ?? { a: t, b: t, acted: false };
+      x.a = Math.min(x.a, t); x.b = Math.max(x.b, t);
+      if (!["visit", "page", "job_open"].includes(r.kind) || r.user_id) x.acted = true;
+      span.set(k, x);
+    }
+    const crawler = new Set([...span.entries()].filter(([, x]) => !x.acted && x.b - x.a < 10000).map(([k]) => k));
+    const evs = events.filter((r) => !crawler.has(r.anon_id ?? "?"));
     const names = new Map(people.map((p) => [p.id, p.name]));
     const emailOn = new Set(people.filter((p) => p.email_on).map((p) => p.id));
     const acct = new Map<string, string>();
-    for (const r of events) if (r.user_id && r.anon_id && !acct.has(r.anon_id)) acct.set(r.anon_id, r.user_id);
+    for (const r of evs) if (r.user_id && r.anon_id && !acct.has(r.anon_id)) acct.set(r.anon_id, r.user_id);
     const pid = (r: Ev) => r.user_id ?? (r.anon_id && acct.get(r.anon_id)) ?? `g:${r.anon_id ?? "?"}`;
     const label = (p: string) => (p.startsWith("g:") ? `guest ${p.slice(2, 8)}` : names.get(p) ?? p.slice(0, 8));
     const today = PT(new Date().toISOString()), start = addD(today, -(days - 1));
@@ -77,7 +88,7 @@ export default function StatsView() {
     const kinds = new Map<string, Map<string, number>>(), day1 = new Set<string>(), ref = new Map<string, string>();
     const pages = new Map<string, Set<string>>(), dailyP = new Map<string, Set<string>>();
     const fb: Ev[] = [], tc: Ev[] = [], flags: Ev[] = [];
-    for (const r of events) {
+    for (const r of evs) {
       const p = pid(r), d = PT(r.at);
       if (!first.has(p)) first.set(p, d);
       last.set(p, r.at);
@@ -110,7 +121,7 @@ export default function StatsView() {
     const rows = inRange.map((p) => ({ p, name: label(p), first: first.get(p)!, days: active.get(p)!.size, last: last.get(p)!, saves: kinds.get(p)?.get("save") ?? 0, opens: kinds.get(p)?.get("job_open") ?? 0, applied: kinds.get(p)?.get("applied") ?? 0, email: emailOn.has(p) }))
       .sort((a, b) => b.days - a.days || b.last.localeCompare(a.last));
     const ans = (a: string) => tc.filter((r) => r.meta?.answer === a).length;
-    return { inRange, fresh, signed, cohort, back, multi, daily, refs, rows, fb, tc, flags, pages, hit, day1, ans, accounts: people.length, emailOnN: emailOn.size };
+    return { hidden: crawler.size, inRange, fresh, signed, cohort, back, multi, daily, refs, rows, fb, tc, flags, pages, hit, day1, ans, accounts: people.length, emailOnN: emailOn.size };
   }, [events, people, days]);
 
   if (!ready) return null;
@@ -125,7 +136,7 @@ export default function StatsView() {
   return (
     <div className="space-y-5">
       <div className="flex flex-wrap items-end justify-between gap-3">
-        <div><h1 className="!text-[28px]">How students use GradRise</h1><p className="text-[14.5px] text-muted">Live from the database, updated {loadedAt}. Each device counts as one person until it signs in. Your own visits count too.</p></div>
+        <div><h1 className="!text-[28px]">How students use GradRise</h1><p className="text-[14.5px] text-muted">Live from the database, updated {loadedAt}. Each browser counts as one person until it signs in, so one student on a laptop and a phone counts twice. Your own visits count too.{s.hidden ? ` Left out: ${s.hidden} one-page visits under 10 seconds with no taps, mostly Google's crawler.` : ""}</p></div>
         <div className="flex items-center gap-2">
           <div className="flex rounded-xl border border-line bg-card p-0.5">{[[7, "7 days"], [30, "30 days"], [365, "All"]].map(([d, l]) => <button key={d} onClick={() => setDays(d as number)} className={`rounded-lg px-3 py-1.5 text-sm font-semibold ${days === d ? "bg-accent-soft text-accent" : "text-muted"}`}>{l}</button>)}</div>
           <button className="btn" onClick={load}>Refresh</button>

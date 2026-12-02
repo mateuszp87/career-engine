@@ -55,6 +55,17 @@ pid = lambda r: r["user_id"] or acct.get(r["anon_id"]) or "g:" + (r["anon_id"] o
 label = lambda p: "guest " + p[2:8] if p.startswith("g:") else names.get(p, p[:8])
 
 rows = [r for r in rows if r["anon_id"] not in SKIP_ANON]
+# Search crawlers (Google runs page code like a browser) used to count as people: one job page, gone in seconds,
+# hundreds at once. A device whose whole history is under 10 seconds of only loading pages is left out.
+_span = {}
+for r in rows:
+    k = r["anon_id"] or "?"
+    t = datetime.fromisoformat(r["at"].replace("Z", "+00:00"))
+    a, b, acted = _span.get(k, (t, t, False))
+    _span[k] = (min(a, t), max(b, t), acted or r["kind"] not in ("visit", "page", "job_open") or bool(r["user_id"]))
+_crawl = {k for k, (a, b, acted) in _span.items() if not acted and (b - a).total_seconds() < 10}
+rows = [r for r in rows if (r["anon_id"] or "?") not in _crawl]
+CRAWLER_VISITS = len(_crawl)
 first, active, kinds, saved_day1 = {}, collections.defaultdict(set), collections.defaultdict(collections.Counter), set()
 for r in rows:
     p, d = pid(r), r["at"][:10]
@@ -75,7 +86,7 @@ lo, hi = day(now - timedelta(days=14)), day(now - timedelta(days=7))
 cohort = [p for p, d in first.items() if lo <= d < hi]
 came_back = [p for p in cohort if any(first[p] < d <= day(datetime.fromisoformat(first[p]) + timedelta(days=7)) for d in active[p])]
 
-out = [f"# GradRise pilot, last {days} days\n", "## The three numbers\n",
+out = [f"# GradRise pilot, last {days} days\n", f"Left out {CRAWLER_VISITS} one-page visits under 10 seconds with no taps (search crawlers).\n" if CRAWLER_VISITS else "", "## The three numbers\n",
        f"1. **Saved a role on their first visit: {pct(len(new_saved), len(new))}** ({len(new_saved)} of {len(new)} new people). Aim for 40%+.",
        f"2. **Signed in: {pct(len(new_signed), len(new))}** ({len(new_signed)} of {len(new)}), **morning email on: {pct(len(new_email), len(new_signed))}** of those. Aim for 25%+ signed in.",
        f"3. **Came back within 7 days: {pct(len(came_back), len(cohort))}** ({len(came_back)} of {len(cohort)} who first came {lo} to {hi}). 25-30% is solid, under 10% means fix retention before pushing sign-ups.\n"]
