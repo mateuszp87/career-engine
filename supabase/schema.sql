@@ -367,7 +367,8 @@ create policy "own push subs" on push_subs for all to authenticated using (user_
 -- Students' events stay unreadable to everyone else, exactly as before.
 create table if not exists app_admins (email text primary key);
 alter table app_admins enable row level security; -- no policies: nobody reads or edits this from the app
-insert into app_admins (email) values ('palusinskimateusz1@gmail.com') on conflict do nothing;
+-- Add the admin accounts yourself in the SQL editor, so no email address lives in this repo:
+--   insert into app_admins (email) values ('your-sign-in-email') on conflict do nothing;
 
 create or replace function is_admin() returns boolean language sql stable security definer set search_path = public as $$
   select exists (select 1 from app_admins where email = lower(coalesce(auth.jwt() ->> 'email', '')));
