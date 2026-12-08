@@ -3,3 +3,15 @@ __pycache__/
 .env
 gradrise-extension.zip
 /web/data/.version
+/data/jobs
+/data/tags.csv
+/data/descriptions
+/data/job_facts.csv
+/data/student_jobs.csv
+/data/experience.csv
+/data/facts_state.json
+/data/feed_health.csv
+/web/data/jobs.json.gz
+/web/data/desc
+/web/data/companies.json
+/web/data/stats.json
