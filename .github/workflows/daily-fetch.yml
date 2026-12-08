@@ -29,8 +29,6 @@ jobs:
   fetch:
     runs-on: ubuntu-latest
     timeout-minutes: 80
-    env:
-      FULL: ${{ (github.event.schedule == '7 15 * * *' || github.event.inputs.full == '1') && '1' || '0' }}
     steps:
       - name: Skip if another trigger already ran this one
         id: gate
@@ -44,6 +42,11 @@ jobs:
             if [ "$n" -gt 0 ]; then echo "A fetch already ran in the last 5 hours, so this one stops here."; echo "skip=1" >> "$GITHUB_OUTPUT"; exit 0; fi
           fi
           echo "skip=0" >> "$GITHUB_OUTPUT"
+          # Full or quick goes by the Pacific clock, not by which timer fired: GitHub sometimes delivers the
+          # morning timer in the evening. Morning (4am to 2pm Pacific) = full, otherwise quick, unless asked for full.
+          h=$(TZ=America/Los_Angeles date +%-H)
+          if [ "${{ github.event.inputs.full }}" = "1" ] || { [ "$h" -ge 4 ] && [ "$h" -lt 14 ]; }; then full=1; else full=0; fi
+          echo "FULL=$full" >> "$GITHUB_ENV"; echo "Pacific hour $h, full run: $full"
       - uses: actions/checkout@v4
         if: steps.gate.outputs.skip != '1'
       - name: Get the current job data
