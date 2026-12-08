@@ -1,0 +1,10 @@
+name = "gradrise-clock"
+main = "worker.js"
+compatibility_date = "2026-06-01"
+account_id = "c2ece98475669dc9b6ce2c5882105236"
+workers_dev = false
+
+# Same times as the job fetch's GitHub schedule (UTC): about 7:07am and 8:07pm Pacific.
+# Cloudflare starts these within seconds; GitHub's own timer has been running hours late.
+[triggers]
+crons = ["7 15 * * *", "7 4 * * *"]

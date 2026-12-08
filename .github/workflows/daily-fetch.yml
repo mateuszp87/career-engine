@@ -1,20 +1,25 @@
 name: Job fetch (3x a day)
-# (Name kept so other workflows that follow it keep working. It runs twice a day now, to fit the
-# 3,000 Actions minutes in GitHub Pro: about 50 minutes overnight plus about 25 in the afternoon.)
+# (Name kept so other workflows that follow it keep working.) Twice a day: a full run in the morning and a quick
+# one in the evening. GitHub's own timer often starts hours late, so a Cloudflare timer (clock-worker/) also starts
+# it on time. Whichever comes first runs; the other sees a recent run and stops in seconds.
 
 on:
   schedule:
     - cron: "7 15 * * *"    # about 7:07am Pacific: the full run (~50 min, so fresh roles are live by about 8am; Workday gets 20 minutes, job facts, weekly Supabase copy)
     - cron: "7 4 * * *"     # about 8:07pm Pacific: the quick run (~25 min: every other job site, and Workday for 4 minutes)
     # GitHub schedules are in UTC, so in summer (daylight time) both land an hour later: about 8:07am and 9:07pm.
-  workflow_dispatch:          # lets you run it by hand from the Actions tab (runs the quick version)
+  workflow_dispatch:          # by hand from the Actions tab, or from the Cloudflare timer
     inputs:
       full:
         description: "Run the full version (1 = yes)"
         required: false
+      from_clock:
+        description: "Started by the Cloudflare timer (skips if a run just happened)"
+        required: false
 
 permissions:
   contents: write
+  actions: read
 
 concurrency:
   group: data-commit
@@ -24,43 +29,74 @@ jobs:
   fetch:
     runs-on: ubuntu-latest
     timeout-minutes: 80
+    env:
+      FULL: ${{ (github.event.schedule == '7 15 * * *' || github.event.inputs.full == '1') && '1' || '0' }}
     steps:
+      - name: Skip if another trigger already ran this one
+        id: gate
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          # Timed starts only (GitHub's timer or the Cloudflare one): if a fetch finished in the last 5 hours, stop
+          if [ "${{ github.event_name }}" = "schedule" ] || [ "${{ github.event.inputs.from_clock }}" = "1" ]; then
+            since=$(date -u -d '5 hours ago' +%Y-%m-%dT%H:%M:%SZ)
+            n=$(gh api "repos/${{ github.repository }}/actions/workflows/daily-fetch.yml/runs?status=success&created=>$since" --jq '.total_count')
+            if [ "$n" -gt 0 ]; then echo "A fetch already ran in the last 5 hours, so this one stops here."; echo "skip=1" >> "$GITHUB_OUTPUT"; exit 0; fi
+          fi
+          echo "skip=0" >> "$GITHUB_OUTPUT"
       - uses: actions/checkout@v4
-      - uses: actions/setup-python@v5
+        if: steps.gate.outputs.skip != '1'
+      - name: Get the current job data
+        if: steps.gate.outputs.skip != '1'
+        run: tools/state.sh restore
+      - if: steps.gate.outputs.skip != '1'
+        uses: actions/setup-python@v5
         with:
           python-version: "3.12"
-      - run: pip install -r requirements.txt
-      - run: python tests/test_planner.py
-      - run: python fetch.py
+      - if: steps.gate.outputs.skip != '1'
+        run: pip install -r requirements.txt
+      - if: steps.gate.outputs.skip != '1'
+        run: python tests/test_planner.py
+      - if: steps.gate.outputs.skip != '1'
+        run: python fetch.py
         env:
           # Full run: crawl until about 28 min in. Quick run: about 12. Boards that don't get a turn go first next time.
-          FETCH_BUDGET_MIN: ${{ (github.event.schedule == '7 15 * * *' || github.event.inputs.full == '1') && '20' || '4' }}
+          FETCH_BUDGET_MIN: ${{ env.FULL == '1' && '20' || '4' }}
           USAJOBS_API_KEY: ${{ secrets.USAJOBS_API_KEY }}
           USAJOBS_EMAIL: ${{ secrets.USAJOBS_EMAIL }}
-      - run: python tag.py
-      - run: python tools/export_web.py
+      - if: steps.gate.outputs.skip != '1'
+        run: python tag.py
+      - if: steps.gate.outputs.skip != '1'
+        run: python tools/export_web.py
       - name: Check the new data before it goes live
+        if: steps.gate.outputs.skip != '1'
         run: python tools/check_data.py
       - name: Pull job facts (rules + overnight batch)
-        if: github.event.schedule == '7 15 * * *' || github.event.inputs.full == '1'
+        if: steps.gate.outputs.skip != '1' && env.FULL == '1'
         run: python tools/extract_facts.py
         env:
           ANTHROPIC_API_KEY: ${{ secrets.ANTHROPIC_API_KEY }}
       - name: Load into Supabase
         # A copy for later features. The site reads the files, so a slow database never blocks fresh roles.
         # Once a week (Sunday's full run): it takes about 7 minutes and nothing on the site reads it yet
-        if: github.event.schedule == '7 15 * * *'
+        if: steps.gate.outputs.skip != '1' && env.FULL == '1'
         continue-on-error: true
         run: |
           if [ "$(date -u +%u)" = 7 ]; then python tools/load_supabase.py; else echo "The Supabase copy runs on Sundays"; fi
         env:
           SUPABASE_URL: ${{ secrets.SUPABASE_URL }}
           SUPABASE_SERVICE_KEY: ${{ secrets.SUPABASE_SERVICE_KEY }}
+      - name: Store the big files (GitHub Release, not git history)
+        if: steps.gate.outputs.skip != '1'
+        run: tools/state.sh save
+        env:
+          GH_TOKEN: ${{ github.token }}
       - name: Save today's data
+        if: steps.gate.outputs.skip != '1'
         run: |
           git config user.name "mateuszp87"
           git config user.email "206628417+mateuszp87@users.noreply.github.com"
-          git add data web/data web/public
+          git add -A data web/data web/data-version.txt web/public .gitignore
           git diff --cached --quiet || git commit -m "Daily fetch $(date -u +%F)"
           # On a clash the fresh fetch wins: generated files are rebuilt from scratch next run anyway
           for i in 1 2 3; do git pull --rebase -X theirs -q && git push && exit 0; git rebase --abort 2>/dev/null; sleep 10; done

@@ -131,7 +131,9 @@ async function visit(ctx, url, label) {
     }
     // Search returns something
     const s = await visit(ctx, "/search?q=analyst", "flow-search");
-    if (!(await s.locator("article").count())) note("flow", "search for 'analyst' shows no roles");
+    // Search answers in about a second, slower on a cold start: give it up to 15 before calling it broken
+    const found = await s.locator("article").first().waitFor({ timeout: 15000 }).then(() => true).catch(() => false);
+    if (!found) note("flow", "search for 'analyst' shows no roles");
     // Resume grader: a real PDF and a real Word file both get read and scored
     const r = await visit(ctx, "/resume", "flow-resume");
     if (!(await r.locator("[data-score]").count())) note("flow", "resume page shows no score");

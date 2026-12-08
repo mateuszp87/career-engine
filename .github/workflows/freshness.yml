@@ -18,6 +18,8 @@ jobs:
     timeout-minutes: 5
     steps:
       - uses: actions/checkout@v4
+      - name: Get the current job data
+        run: tools/state.sh restore
       - name: Check the data
         env:
           GITHUB_TOKEN: ${{ github.token }}

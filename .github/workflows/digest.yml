@@ -1,7 +1,13 @@
 name: Morning email
 on:
+  # Right after the morning job fetch finishes, so the email always has the freshest roles
+  workflow_run:
+    workflows: ["Job fetch (3x a day)"]
+    types: [completed]
+  # Backup if the fetch never ran: about 11:23am Pacific with whatever data is there. Students already emailed
+  # today are skipped, so nobody gets two.
   schedule:
-    - cron: "23 16 * * *" # about 8:23am Pacific (9:23 in summer), right after the morning fetch goes live
+    - cron: "23 19 * * *"
   workflow_dispatch:
     inputs:
       only_email:
@@ -12,16 +18,34 @@ on:
         required: false
 jobs:
   send:
+    # After a fetch: only the morning one (roughly 5am to 4pm Pacific), and only if it worked
+    if: >-
+      github.event_name != 'workflow_run' ||
+      (github.event.workflow_run.conclusion == 'success' && github.event.workflow_run.event != 'push')
     runs-on: ubuntu-latest
     timeout-minutes: 20
     steps:
-      - uses: actions/checkout@v4
-      - uses: actions/setup-node@v4
+      - name: Only after the morning fetch
+        id: when
+        run: |
+          h=$(TZ=America/Los_Angeles date +%-H)
+          if [ "${{ github.event_name }}" = "workflow_run" ] && { [ "$h" -lt 5 ] || [ "$h" -ge 16 ]; }; then
+            echo "Evening fetch ($h:00 Pacific): the email waits for the morning one"; echo "go=0" >> "$GITHUB_OUTPUT"
+          else echo "go=1" >> "$GITHUB_OUTPUT"; fi
+      - if: steps.when.outputs.go == '1'
+        uses: actions/checkout@v4
+      - name: Get the current job data
+        if: steps.when.outputs.go == '1'
+        run: tools/state.sh restore
+      - if: steps.when.outputs.go == '1'
+        uses: actions/setup-node@v4
         with:
           node-version: 22
-      - run: npm ci --omit=dev --ignore-scripts
+      - if: steps.when.outputs.go == '1'
+        run: npm ci --omit=dev --ignore-scripts
         working-directory: web
-      - run: npx -y tsx scripts/digest.ts
+      - if: steps.when.outputs.go == '1'
+        run: npx -y tsx scripts/digest.ts
         working-directory: web
         env:
           SUPABASE_URL: ${{ secrets.SUPABASE_URL }}

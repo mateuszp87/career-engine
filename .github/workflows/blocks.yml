@@ -17,6 +17,8 @@ jobs:
     timeout-minutes: 15
     steps:
       - uses: actions/checkout@v4
+      - name: Get the current job data
+        run: tools/state.sh restore
       - uses: actions/setup-node@v4
         with:
           node-version: 22
