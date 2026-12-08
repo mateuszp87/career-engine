@@ -33,14 +33,23 @@ async function flush() {
 const BOTS = /bot|crawl|spider|slurp|headless|lighthouse|google(other|-inspectiontool|-read-aloud|-extended)|mediapartners|adsbot|feedfetcher|bingpreview|facebookexternalhit|meta-externalagent|embedly|preview|prerender|python|curl|wget|httpclient|axios|node-fetch|go-http|java\/|okhttp|scrapy|phantom|puppeteer|playwright|selenium|vercel|uptime|monitor|pingdom|semrush|ahrefs|mj12|dotbot|petal|yandex|baidu|bytespider|amazonbot|applebot|duckduck|ccbot|gptbot|claude|perplexity|anthropic|cohere/i;
 const robot = () => typeof navigator !== "undefined" && (navigator.webdriver || BOTS.test(navigator.userAgent) || navigator.languages?.length === 0);
 
-// Nothing is sent until someone actually uses the page: a tap, click, key, scroll, or 6 seconds with the page
-// on screen. A crawler that loads a job page and leaves in a second never counts as a person.
+// Nothing is sent until someone actually uses the page: a tap, click, key or scroll. Google's crawler loads job
+// pages and sits on them without touching anything (it got past an "on screen for 6 seconds" rule about 11,000
+// times in a week), so only real input counts. Once a browser has done that, later visits count straight away.
 let human = false;
-const becomeHuman = () => { if (human) return; human = true; if (queue.length) timer = setTimeout(() => { flush().catch(() => {}); }, 1500); };
+const remembered = () => { try { return localStorage.getItem("ce.human") === "1"; } catch { return false; } };
+const becomeHuman = () => {
+  if (human) return;
+  human = true;
+  try { localStorage.setItem("ce.human", "1"); } catch { /* private mode */ }
+  if (queue.length) timer = setTimeout(() => { flush().catch(() => {}); }, 1500);
+};
 if (typeof window !== "undefined") {
-  for (const ev of ["pointerdown", "keydown", "scroll", "touchstart", "wheel"]) window.addEventListener(ev, becomeHuman, { once: true, passive: true, capture: true });
-  let shown = 0;
-  const tick = setInterval(() => { if (document.visibilityState === "visible") shown++; if (shown >= 6) { clearInterval(tick); becomeHuman(); } }, 1000);
+  if (remembered()) human = true;
+  // A scroll only counts if a person moved the page: crawlers can fire scroll events while laying out the page
+  const onScroll = () => { if (window.scrollY > 120) { becomeHuman(); window.removeEventListener("scroll", onScroll); } };
+  for (const ev of ["pointerdown", "keydown", "touchstart", "wheel"]) window.addEventListener(ev, becomeHuman, { once: true, passive: true, capture: true });
+  window.addEventListener("scroll", onScroll, { passive: true });
 }
 
 export function track(kind: EventKind, job_key?: string, meta?: Ev["meta"]) {
