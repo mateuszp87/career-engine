@@ -81,7 +81,7 @@ export default function Account() {
           <p className="text-sm text-muted">Your setup, tracker, calendar, and contacts sync to every device you sign in on. {sync === "saved" && "All changes saved."}{sync === "error" && <span className="text-bad"> Last save didn&apos;t go through. It&apos;ll retry on your next change.</span>}</p>
           {until > 0 && <p className="text-sm text-muted">You&apos;ll stay signed in on this device until {new Date(until).toLocaleDateString("en-US", { weekday: "short", month: "short", day: "numeric" })}.</p>}
           <div className="flex gap-2">
-            <Link href="/feed" className="btn btn-primary">Go to your feed</Link>
+            <Link href="/jobs" className="btn btn-primary">Go to your feed</Link>
             <button className="btn" onClick={() => supabase()?.auth.signOut({ scope: "local" })}>Sign out</button>
           </div>
         </div>

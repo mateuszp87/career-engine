@@ -19,7 +19,7 @@ const apps = [
 ];
 const RESUME = `Test Student\ntest@example.com | (555) 010-0000 | linkedin.com/in/test\nEDUCATION\nUniversity of Oregon, Eugene, OR\nB.S. Business Administration, Finance, June 2027\nGPA: 3.6\nEXPERIENCE\nAcme Capital, San Jose, CA\nFinance Intern, June 2026 - August 2026\n- Built a pricing model in Excel that cut quote time 30% for 12 analysts\n- Responsible for helping with weekly reports\nLEADERSHIP\nInvestment Club\nVice President, September 2025 - Present\n- Led 8 analysts pitching 6 stocks to a $40K student fund\nSKILLS\nExcel, SQL, PowerPoint, Tableau`;
 
-const PAGES = ["/", "/feed", "/search", "/companies", "/tracker", "/network", "/calendar", "/resume", "/onboarding", "/account", "/app", "/privacy"];
+const PAGES = ["/", "/jobs", "/companies", "/tracker", "/network", "/calendar", "/resume", "/onboarding", "/account", "/app", "/privacy"];
 const NOISE = /favicon|gstatic|googleusercontent|faviconV2|Failed to load resource|ERR_|net::|supabase|hydrat|Download the React DevTools|\[Fast Refresh\]|sw\.js|ServiceWorker|manifest/i;
 const problems = [];
 const note = (where, what) => { problems.push(`${where}: ${what}`); console.log(`  ✗ ${where}: ${what}`); };
@@ -89,7 +89,7 @@ async function visit(ctx, url, label) {
   {
     console.log("flow");
     const ctx = await context(browser, { w: 1440, h: 900 });
-    const p = await visit(ctx, "/feed", "flow-feed");
+    const p = await visit(ctx, "/jobs", "flow-feed");
     // The data behind the page should be fresh: the header says when it was last updated
     const upd = (await p.locator("main").innerText()).match(/Updated ([A-Z][a-z]{2} \d{1,2})/);
     if (upd) {
@@ -107,7 +107,7 @@ async function visit(ctx, url, label) {
       await card.getByRole("button", { name: /save/i }).click();
       await p.getByRole("tab", { name: /saved/i }).click();
       if (!(await p.getByText(title, { exact: false }).count())) note("flow", "saved role is not under Saved");
-      await p.getByRole("tab", { name: /recommended/i }).click();
+      await p.getByRole("tab", { name: /for you|recommended/i }).click();
       // Apply opens the posting in a new tab. Close it, then come "back" to GradRise.
       const [pop] = await Promise.all([ctx.waitForEvent("page", { timeout: 8000 }).catch(() => null), card.getByRole("link", { name: /^apply/i }).click()]);
       if (pop) await pop.close();
@@ -130,7 +130,7 @@ async function visit(ctx, url, label) {
       await jm.close();
     }
     // Search returns something
-    const s = await visit(ctx, "/search?q=analyst", "flow-search");
+    const s = await visit(ctx, "/jobs?q=analyst", "flow-search");
     // Search answers in about a second, slower on a cold start: give it up to 15 before calling it broken
     const found = await s.locator("article").first().waitFor({ timeout: 15000 }).then(() => true).catch(() => false);
     if (!found) note("flow", "search for 'analyst' shows no roles");
@@ -152,8 +152,8 @@ async function visit(ctx, url, label) {
       if (!(await r.getByText(expect).first().waitFor({ timeout: 5000 }).then(() => true).catch(() => false))) note("flow", `resume tab "${tab}" is empty`);
     }
     // Big firms tab on Jobs
-    const bf = await visit(ctx, "/feed?tab=big", "flow-bigfirms");
-    if (!(await bf.getByText(/posted in the last week at well-known firms/).waitFor({ timeout: 15000 }).then(() => true).catch(() => false))) note("flow", "Big firms tab didn't open from /feed?tab=big");
+    const bf = await visit(ctx, "/jobs?tab=big", "flow-bigfirms");
+    if (!(await bf.getByText(/posted in the last week at well-known firms/).waitFor({ timeout: 15000 }).then(() => true).catch(() => false))) note("flow", "Big firms tab didn't open from /jobs?tab=big");
     else if (!(await bf.locator("article").first().waitFor({ timeout: 20000 }).then(() => true).catch(() => false)) && !(await bf.getByText(/No new student roles at big firms/).count())) note("flow", "Big firms tab shows neither roles nor an empty message");
     await ctx.close();
   }

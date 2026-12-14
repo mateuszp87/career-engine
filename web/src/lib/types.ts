@@ -124,6 +124,7 @@ export interface Filters {
   excludeCompanies: string[];
   companies: string[];
   countries: string[]; // empty = use usOnly
+  maxYears?: number | null; // most years of experience a role may ask for; roles that don't say stay in
 }
 export interface Near { label: string; lat: number; lng: number; miles: number }
 
@@ -157,7 +158,8 @@ export const EMPTY_FILTERS: Filters = {
   hideGhost: false,
   usOnly: true,
   undergradOnly: true,
-  reach: ["student", "open", "stretch"],
+  // Built for students and open to new grads. Roles asking 2 to 3 years are one tap away, not in the way.
+  reach: ["student", "open"],
   hideNoSponsor: false,
   near: null,
   states: [],
@@ -168,6 +170,22 @@ export const EMPTY_FILTERS: Filters = {
   excludeCompanies: [],
   companies: [],
   countries: [],
+  maxYears: null,
 };
 
 export interface CloseEst { d: string; c: "high" | "medium" | "low"; why: string; rolling?: boolean }
+
+// Years-of-experience choices for the filter: [most years asked for, label]
+export const EXPERIENCE: [number | null, string][] = [[null, "Any"], [0, "No experience asked"], [1, "Up to 1 year"], [2, "Up to 2 years"], [3, "Up to 3 years"]];
+
+/** What a posting asks for: the lowest number we stored, plus the top of a range when the sentence gives one ("2-4 years"). */
+export function expRange(j: { years?: string; yearsQuote?: string }): { min: number; max: number | null } | null {
+  if (!j.years && j.years !== "0") return null;
+  const min = Number(j.years);
+  if (Number.isNaN(min)) return null;
+  const m = (j.yearsQuote ?? "").match(new RegExp(`\\b${min}\\s*(?:-|–|—|to)\\s*(\\d{1,2})\\+?\\s*(?:years|yrs)`, "i"));
+  const max = m ? Number(m[1]) : null;
+  return { min, max: max != null && max > min && max <= 15 ? max : null };
+}
+export const expLabel = (r: { min: number; max: number | null } | null) =>
+  !r ? "Experience not stated" : r.min === 0 && !r.max ? "No experience asked" : r.max ? `Asks ${r.min} to ${r.max} yrs` : `Asks ${r.min}+ yr${r.min === 1 ? "" : "s"}`;

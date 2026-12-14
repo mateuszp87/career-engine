@@ -118,7 +118,7 @@ export default function NetworkView({ companies, pathNames }: { companies: Co[];
                     <li key={a.jobId}><Link href={`/jobs/${a.jobId}`} className="flex items-center gap-2 rounded-lg px-2 py-1.5 text-[15px] hover:bg-sunk"><span className="min-w-0 flex-1 truncate"><b className="font-semibold">{a.company}</b> <span className="text-muted">{a.title}</span></span><Icon name="chevron" className="h-4 w-4 text-faint" /></Link></li>
                   ))}</ul>
                 ) : <p className="text-[15px] text-muted">Each job page has one-click LinkedIn searches for alumni, the team, and recruiters. Hit Track and they land here.</p>}
-                {!savedRoles.length && <Link href="/feed" className="btn mt-auto">Pick a role</Link>}
+                {!savedRoles.length && <Link href="/jobs" className="btn mt-auto">Pick a role</Link>}
               </section>
               <section className="panel flex flex-col gap-3 p-5">
                 <span className="icon-chip h-11 w-11 !rounded-xl"><Icon name="chat" className="h-[22px] w-[22px]" /></span>

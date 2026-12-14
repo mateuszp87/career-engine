@@ -2,6 +2,7 @@
 // It grades and points. It never rewrites: the words on a resume should be the student's own.
 import { checkBullet, type BulletCheck } from "./bullets";
 import { bulletsOf, clean, DATE_RANGE, HEADER, LOCATION, sections, type ResumeData } from "./resume";
+import { metricText, SHORTHAND, unexplained } from "./abbrev";
 
 export type Cat = "reads" | "bullets" | "structure" | "polish";
 export const CATS: { id: Cat; label: string; max: number; about: string }[] = [
@@ -114,7 +115,7 @@ export function gradeResume(text: string, data: ResumeData | null, pages = 0): G
   if (!n) {
     add("no-bullets", "bullets", 35, "No bullet points found", "Recruiters skim. Paragraphs get skipped, and bullets are where your results go.", "Under each role, list what you did as bullets: one line each, starting with what you did and ending with the result.");
   } else {
-    const noNum = bullets.filter((b) => !NUMBER.test(b));
+    const noNum = bullets.filter((b) => !NUMBER.test(metricText(b)));
     withNum = n - noNum.length;
     const share = withNum / n;
     add("numbers", "bullets", 10 * (1 - Math.min(1, share / 0.5)), `${noNum.length} of ${n} bullets have no number`, "A number is proof. \"Built a model\" is a claim; \"cut quote time 30% for 12 analysts\" is a result. Aim for a number in at least half your bullets.", "For each line, add how many, how much, how often, or how fast. Team size, dollars, percent, hours saved and number of clients all count.", noNum);
@@ -234,6 +235,34 @@ export function gradeResume(text: string, data: ResumeData | null, pages = 0): G
   add("soft-skills", "polish", Math.min(2, soft.length * 1.5), "Soft skills listed under Skills", "Anyone can type \"communication\" or \"leadership\". Recruiters skip them in a Skills list and look for them in your bullets instead.", "Keep Skills to tools, languages and methods. Show the soft skills through what you did.", soft);
   const office = skillLines.filter((l) => /(microsoft|ms) office(?!\s*(suite\s*)?\()/i.test(l));
   add("office", "polish", Math.min(1, office.length), "\"Microsoft Office\" without specifics", "Everyone has used Office. Recruiters want to know which tools and how far you can go with them.", "Name the tool and the level: \"Excel (pivot tables, VLOOKUP, financial models)\".", office);
+
+  // Abbreviations: business shorthand (DCF, KPI, M&A) is fine; a club or team's own letters (OCG, PDC) never spelled
+  // out means nothing to a stranger, and texting shorthand (w/, mgmt) reads rushed
+  {
+    const skip = new Set([...lines.slice(0, 3), ...(sec.skills ?? []), ...(sec.certifications ?? [])]);
+    const unk = unexplained(lines, skip);
+    add("acronyms", "polish", Math.min(3, unk.length), `${unk.map((u) => u.abbr).slice(0, 4).join(", ")}${unk.length > 4 ? " and more" : ""} never spelled out`,
+      "A recruiter outside your school or team won't know what these letters stand for, and software can't match them to anything.",
+      "Write the full name once with the letters after it, like \"Oregon Consulting Group (OCG)\", then use the letters after that.", unk.map((u) => u.line));
+    const sh = bullets.filter((b) => SHORTHAND.test(b));
+    add("shorthand", "polish", Math.min(2, sh.length), `${sh.length} bullet${sh.length > 1 ? "s use" : " uses"} texting shorthand`, "\"w/\", \"mgmt\" and \"approx\" save a few letters and read as rushed.", "Write the words out: with, management, about.", sh);
+    const passive = bullets.filter((b) => /\b(was|were|been|being|is|are)\s+(\w+ly\s+)?\w+(ed|en)\b(\s+by\b)?/i.test(b) && !/^(was|were)\b/i.test(b));
+    add("passive", "polish", Math.min(2, passive.length), `${passive.length} bullet${passive.length > 1 ? "s hide" : " hides"} who did the work`, "\"Was selected\" or \"were reduced by\" hides that it was you. Recruiters read for what you did.", "Put yourself back in as the doer: \"Cut costs\" instead of \"Costs were reduced\".", passive);
+  }
+
+  // What a recruiter screens a student for beyond the job itself (the same idea as VMock's competencies):
+  // working with people, explaining your work, analysis, and starting things. Leadership is checked above.
+  if (n >= 4) {
+    const COMP: [string, RegExp][] = [
+      ["working on a team", /\b(collaborat\w*|partner(ed|ing) with|cross[- ]functional|team of \d+|with (a|an) \d+[- ]person|alongside|co-?(led|authored|founded))\b/i],
+      ["explaining your work", /\b(present(ed|ing)|pitch(ed|ing)|brief(ed|ing)|wrote|writ(ing|ten)|published|taught|train(ed|ing)|spoke|communicat\w*)\b/i],
+      ["analysis", /\b(analy\w+|model(ed|ing|led)?|research(ed)?|forecast\w*|evaluat\w+|assess\w*|quantif\w+|survey(ed)?|valu(ed|ation))\b/i],
+      ["starting something", /\b(found(ed)?|co-?founded|launch(ed)?|start(ed)?|initiat\w+|propos(ed)|pilot(ed)?|creat(ed)|built|introduc(ed))\b/i],
+    ];
+    const missing = COMP.filter(([, rx]) => !bullets.some((b) => rx.test(b))).map(([k]) => k);
+    if (missing.length >= 2) add("competencies", "structure", Math.min(3, missing.length), `Nothing shows ${missing.join(" or ")}`, "Recruiters look for proof you can work with people, explain your work, analyze, and start things. Bullets are where that proof goes.", "If you've done it, say so in a bullet: who you worked with, who you presented to, what you started. Don't add it if it isn't true.");
+    else if (!missing.length) wins.push("Your bullets show teamwork, communication, analysis and initiative.");
+  }
 
   if (/references (available|upon request)/i.test(all)) add("refs", "polish", 2, "\"References available upon request\"", "It's assumed, and it uses a line you need.", "Delete the line.", lines.filter((l) => /references (available|upon request)/i.test(l)));
   if (/^\s*(objective|career objective)\b/im.test(all)) add("objective", "polish", 2, "An Objective section", "Objectives say what you want. The space is better spent on what you've done.", "Remove it. If you keep a summary, make it two lines of facts.", lines.filter((l) => /^(objective|career objective)\b/i.test(l)));

@@ -3,6 +3,7 @@
 // Google's X-Y-Z formula and the Action and Result of STAR.) The fix is a fill-in-the-blank shape made from the
 // student's own words, plus questions to dig the numbers out. It never writes the bullet for them.
 import SKILLS from "./skills.json";
+import { hasMethodAbbr, metricText } from "./abbrev";
 
 export type Part = "action" | "how" | "result" | "number";
 export type Strength = "strong" | "good" | "weak";
@@ -74,10 +75,10 @@ export function checkBullet(text: string, role = "", current = true): BulletChec
   const first = t.split(/\s+/)[0] ?? "";
   const weak = WEAK.exec(t);
   const action = !weak && /^[A-Z][a-z]+/.test(first) && !/^(I|My|We|Our|The|A|An|This|Responsible)$/.test(first);
-  const number = NUMBER.test(t);
+  const number = NUMBER.test(metricText(t));
   // A result can live in the opening verb itself ("Grew membership from 30 to 85")
   const result = RESULT.test(t) || RESULT_CTX.test(t) || /^(Grew|Increased|Reduced|Cut|Saved|Raised|Won|Doubled|Tripled|Generated|Boosted|Improved|Exceeded|Secured|Closed)\b/.test(first);
-  const how = HOW.test(t) || HOW_CLAUSE.test(t) || RX.some((rx) => rx.test(t));
+  const how = HOW.test(t) || HOW_CLAUSE.test(t) || RX.some((rx) => rx.test(t)) || hasMethodAbbr(t);
   const has = { action, how, result, number };
   // Strong: all three parts, with a number. Almost: what you did plus an outcome or a number.
   const strength: Strength = action && how && result && number ? "strong" : action && (number || result) ? "good" : "weak";

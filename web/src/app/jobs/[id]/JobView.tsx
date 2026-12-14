@@ -1,6 +1,8 @@
 "use client";
 import Link from "next/link";
-import { useMemo, useState } from "react";
+import { useEffect, useMemo, useState } from "react";
+import { useRouter } from "next/navigation";
+import { readSpot, type ReturnSpot } from "@/components/useSearch";
 import { noteApply } from "@/components/ApplyPrompt";
 import Logo from "@/components/Logo";
 import JobDetails from "@/components/JobDetails";
@@ -15,7 +17,7 @@ import { connectionsAt } from "@/lib/network";
 import { LEVEL_NAMES, levelOf, makeCtx, score } from "@/lib/score";
 import { calForApplied, calForSaved, isApplyReminder, today, useApps, useCal, useConnections, useContacts, useProfile, useUnsave, type Application } from "@/lib/store";
 import { windows } from "@/lib/timing";
-import { REACH, type Company, type Job, type Path, type Season } from "@/lib/types";
+import { REACH, type Company, type Job, type Path, type Season, expLabel, expRange } from "@/lib/types";
 
 // "New York New York United States" -> "New York, New York, United States" when a board drops the commas
 function placeText(loc: string) {
@@ -106,13 +108,13 @@ export default function JobView({ job, company, description, paths, seasons, sim
   return (
     <div className="grid grid-cols-1 items-start gap-6 xl:grid-cols-[minmax(0,1fr)_340px]">
       <div className="min-w-0 space-y-6">
-        <Link href="/feed" className="inline-flex items-center gap-1.5 text-[15px] font-semibold text-muted hover:text-ink"><Icon name="chevron" className="h-4 w-4 rotate-180" />Jobs</Link>
+        <BackLink />
 
         <div className="card @container overflow-hidden !rounded-[20px]">
           <div className="flex flex-col @2xl:flex-row">
             <div className="min-w-0 flex-1 p-6 sm:p-7">
               <div className="flex flex-wrap items-center gap-2">
-                <ReachBadge reach={job.reach} years={job.years} />
+                <ReachBadge reach={job.reach} /><span className="chip" title={job.yearsQuote ? `From the posting: "${job.yearsQuote.slice(0, 220)}"` : "The posting doesn't say how many years it wants."}>{expLabel(expRange(job))}</span>
                 <CloseChip deadline={deadline} est={job.closeEst} />
                 {job.freshness === "new" && <span className="chip font-semibold" style={{ color: "var(--good)" }}>New this week</span>}
                 {job.freshness === "repost" && <span className="chip" style={{ color: "var(--warn)" }}>Reposted</span>}
@@ -272,5 +274,24 @@ export default function JobView({ job, company, description, paths, seasons, sim
         </div>
       )}
     </div>
+  );
+}
+
+// Back to exactly where the role was opened from: the same search, filters, page and scroll spot. Falls back to
+// the Jobs page for a role opened straight from a link or a search engine.
+function BackLink() {
+  const router = useRouter();
+  const [spot, setSpot] = useState<ReturnSpot | null>(null);
+  // eslint-disable-next-line react-hooks/set-state-in-effect -- sessionStorage is only readable after mount
+  useEffect(() => setSpot(readSpot()), []);
+  const u = spot ? new URL(spot.url, "https://x") : null;
+  const label = !u ? "Jobs" : u.pathname === "/jobs" ? (u.searchParams.get("q") || u.searchParams.get("f") ? "Back to results" : "Back to jobs")
+    : u.pathname === "/" ? "Back home" : u.pathname.startsWith("/companies/") ? "Back to the company" : u.pathname.startsWith("/calendar") ? "Back to calendar"
+    : u.pathname.startsWith("/tracker") ? "Back to tracker" : "Back";
+  return (
+    <a href={spot?.url ?? "/jobs"} className="inline-flex items-center gap-1.5 text-[15px] font-semibold text-muted hover:text-ink"
+      onClick={(e) => { if (!spot) return; e.preventDefault(); router.push(spot.url, { scroll: false }); }}>
+      <Icon name="chevron" className="h-4 w-4 rotate-180" />{label}
+    </a>
   );
 }

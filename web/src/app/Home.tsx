@@ -31,10 +31,10 @@ const FIELD_HUE = ["#2450e0", "#0e7490", "#be123c", "#7c3aed", "#b45309", "#1478
 function Fields({ fields }: { fields: Field[] }) {
   return (
     <section>
-      <div className="flex items-baseline justify-between"><h2 className="!text-[20px]">Browse by field</h2><Link href="/search" className="link text-sm">All roles</Link></div>
+      <div className="flex items-baseline justify-between"><h2 className="!text-[20px]">Browse by field</h2><Link href="/jobs" className="link text-sm">All roles</Link></div>
       <div className="mt-4 grid grid-cols-2 gap-3 sm:grid-cols-3 lg:grid-cols-4 xl:grid-cols-6">
         {fields.map((f, i) => (
-          <Link key={f.name} href={`/search?q=${encodeURIComponent(f.q)}`} className="card lift flex flex-col gap-3 p-4">
+          <Link key={f.name} href={`/jobs?q=${encodeURIComponent(f.q)}`} className="card lift flex flex-col gap-3 p-4">
             <span className="grid h-10 w-10 place-items-center rounded-xl" style={{ color: FIELD_HUE[i % 12], background: `color-mix(in srgb, ${FIELD_HUE[i % 12]} 12%, var(--card))` }}>
               <svg viewBox="0 0 24 24" className="h-5 w-5" fill="none" stroke="currentColor" strokeWidth="1.9" strokeLinecap="round" strokeLinejoin="round" aria-hidden><path d={FIELD_ICON[f.icon]} /></svg>
             </span>
@@ -96,7 +96,7 @@ export default function Home({ seasons, info, open, stats, logos, sample, big = 
             <p className="mt-4 max-w-[52ch] text-[17px] leading-relaxed opacity-85">
               {stats.studentRoles.toLocaleString()} internships and early-career roles pulled from {stats.companies.toLocaleString()} company job boards, checked twice a day. Built for every major. See how realistic each role is for you, and keep deadlines and outreach on one calendar.
             </p>
-            <form action="/search" className="mt-6 flex max-w-xl gap-2">
+            <form action="/jobs" className="mt-6 flex max-w-xl gap-2">
               <input name="q" className="input !border-transparent !py-3 !text-[16px]" aria-label="Search roles" placeholder="Try: marketing internship chicago" />
               <button className="rounded-lg bg-pop px-6 text-[16px] font-bold text-pop-ink hover:brightness-95">Search</button>
             </form>
@@ -126,7 +126,7 @@ export default function Home({ seasons, info, open, stats, logos, sample, big = 
                   </li>
                 ))}
               </ul>
-              <Link href="/search" className="block border-t border-line px-4 py-2.5 text-center text-sm font-semibold text-accent hover:bg-sunk">See all {stats.studentRoles.toLocaleString()} roles</Link>
+              <Link href="/jobs" className="block border-t border-line px-4 py-2.5 text-center text-sm font-semibold text-accent hover:bg-sunk">See all {stats.studentRoles.toLocaleString()} roles</Link>
             </div>
           </div>
         </section>
@@ -197,7 +197,7 @@ export default function Home({ seasons, info, open, stats, logos, sample, big = 
 
       <div className="grid grid-cols-1 items-start gap-5 xl:grid-cols-[minmax(0,1fr)_340px]">
         <section className="space-y-4">
-          <CardTitle icon="star" right={<Link href="/feed" className="link text-sm">See all</Link>}>Top matches</CardTitle>
+          <CardTitle icon="star" right={<Link href="/jobs" className="link text-sm">See all</Link>}>Top matches</CardTitle>
           {top.map((j) => <JobCard key={j.id} job={j} />)}
           {res && !top.length && <p className="p-4 text-sm text-muted">No strong matches yet. Add a city or a path in <Link href="/onboarding" className="link">your setup</Link>.</p>}
           {!res && <div className="space-y-px">{[0, 1, 2].map((i) => <div key={i} className="h-24 animate-pulse bg-sunk" />)}</div>}
@@ -245,7 +245,7 @@ export default function Home({ seasons, info, open, stats, logos, sample, big = 
             <ul className="mt-2 divide-y divide-line">
               {profile.paths.filter((id) => info[id]).slice(0, 8).map((id) => (
                 <li key={id}>
-                  <Link href={`/search?path=${id}`} className="flex items-baseline justify-between gap-3 py-2 text-[15px] hover:underline">
+                  <Link href={`/jobs?path=${id}`} className="flex items-baseline justify-between gap-3 py-2 text-[15px] hover:underline">
                     <span>{info[id].name}</span><span className="tabular shrink-0 text-muted">{(open[id] ?? 0).toLocaleString()} open</span>
                   </Link>
                 </li>

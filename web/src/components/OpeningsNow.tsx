@@ -24,7 +24,7 @@ export default function OpeningsNow() {
     <section className="panel p-4 sm:p-5">
       <div className="flex flex-wrap items-baseline justify-between gap-2">
         <h2 className="!text-[19px]">Just opened</h2>
-        {fresh > 0 && <Link href="/feed?tab=big" className="text-[14px] font-semibold text-accent">{fresh.toLocaleString()} new roles at big firms this week</Link>}
+        {fresh > 0 && <Link href="/jobs?tab=big" className="text-[14px] font-semibold text-accent">{fresh.toLocaleString()} new roles at big firms this week</Link>}
       </div>
       {big.loading && !big.res && <div className="mt-3 h-16 animate-pulse rounded-xl bg-sunk" />}
       {big.res && (

@@ -6,6 +6,7 @@ import Link from "next/link";
 import { Analytics } from "@vercel/analytics/next";
 import ErrorReporter from "@/components/ErrorReporter";
 import UsageTracker from "@/components/UsageTracker";
+import ReturnTracker from "@/components/ReturnTracker";
 import SchoolTheme from "@/components/SchoolTheme";
 import ApplyPrompt from "@/components/ApplyPrompt";
 import ConnectionCheck from "@/components/ConnectionCheck";
@@ -38,6 +39,7 @@ export default function RootLayout({ children }: LayoutProps<"/">) {
         <SchoolTheme />
         <ErrorReporter />
         <UsageTracker />
+        <ReturnTracker />
         <Analytics />
         <Nav />
         <ConnectionCheck />

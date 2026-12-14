@@ -74,7 +74,7 @@ export default function Tracker() {
         <div className="panel grid place-items-center gap-3 p-10 text-center">
           <span className="icon-chip h-14 w-14 !rounded-2xl"><Icon name="bookmark" className="h-7 w-7" /></span>
           <div><h2 className="!text-lg">Nothing tracked yet</h2><p className="mt-1 text-muted">Hit the bookmark on any role and it lands here with its deadline.</p></div>
-          <Link href="/feed" className="btn btn-primary">Open your feed</Link>
+          <Link href="/jobs" className="btn btn-primary">Open your feed</Link>
         </div>
       )}
       {/* A board that scrolls sideways instead of squeezing six columns into one screen */}

@@ -52,7 +52,7 @@ export default async function Page({ params }: PageProps<"/jobs/[id]">) {
       <div className="card mx-auto max-w-lg p-8 text-center">
         <h1 className="text-xl font-bold">This role isn&apos;t open anymore</h1>
         <p className="mt-2 text-muted">It closed or was taken down. Roles disappear from here the night they come down on the company&apos;s site.</p>
-        <Link href="/feed" className="btn btn-primary mt-4">Back to your feed</Link>
+        <Link href="/jobs" className="btn btn-primary mt-4">Back to your feed</Link>
       </div>
     );
   if (!job.id) notFound();

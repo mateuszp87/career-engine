@@ -256,7 +256,7 @@ export function PlanBlocks() {
           ))}
         </ul>
       )}
-      {!saved.length && kind && <p className="text-sm text-muted">Nothing saved yet. <Link href="/feed" className="link">Save roles from your feed</Link>.</p>}
+      {!saved.length && kind && <p className="text-sm text-muted">Nothing saved yet. <Link href="/jobs" className="link">Save roles from your feed</Link>.</p>}
     </section>
   );
 }

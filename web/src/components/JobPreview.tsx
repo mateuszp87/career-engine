@@ -1,4 +1,5 @@
 "use client";
+import { expLabel, expRange } from "@/lib/types";
 // The side panel next to the list on wide screens: the role at a glance, why it fits, who to talk to.
 import Link from "next/link";
 import { useEffect, useState } from "react";
@@ -52,7 +53,7 @@ export default function JobPreview({ job }: { job: Scored; pathName?: string; pa
           </div>
         </div>
         <div className="mt-3 flex flex-wrap gap-1.5">
-          <ReachBadge reach={job.reach} years={job.years} />
+          <ReachBadge reach={job.reach} /><span className="chip" title={job.yearsQuote ? `From the posting: "${job.yearsQuote.slice(0, 220)}"` : "The posting doesn't say how many years it wants."}>{expLabel(expRange(job))}</span>
           <CloseChip deadline={job.closes || job.facts?.deadline?.[0] || ""} est={job.closeEst} />
         </div>
         <div className="mt-4 flex flex-wrap gap-2">

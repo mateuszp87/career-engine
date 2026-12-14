@@ -7,20 +7,20 @@ import { addDays, today, useApps, useGoal, useProfile } from "@/lib/store";
 
 const LINKS = [
   { href: "/", label: "Home", icon: "M3.5 11 12 4l8.5 7v8.5a1 1 0 0 1-1 1H15v-6H9v6H4.5a1 1 0 0 1-1-1z" },
-  { href: "/feed", label: "Jobs", icon: "M4 8.5h16v11H4zM9 8.5V6a1 1 0 0 1 1-1h4a1 1 0 0 1 1 1v2.5M4 13.5h16" },
-  { href: "/search", label: "Search", icon: "M11 18.5a7.5 7.5 0 1 0 0-15 7.5 7.5 0 0 0 0 15zm9.5 2-4.2-4.2" },
+  { href: "/jobs", label: "Jobs", icon: "M4 8.5h16v11H4zM9 8.5V6a1 1 0 0 1 1-1h4a1 1 0 0 1 1 1v2.5M4 13.5h16" },
   { href: "/companies", label: "Companies", icon: "M4 20.5V6l6-2.5v17M10 20.5V9l10 3.5v8M7 9v.01M7 12.5v.01M7 16v.01M14 14v.01M17 15v.01M2.5 20.5h19" },
   { href: "/tracker", label: "Tracker", icon: "M4.5 4.5h4v15h-4zM10 4.5h4v10h-4zM15.5 4.5h4v6h-4z" },
   { href: "/resume", label: "Resume", icon: "M6.5 3.5h8l4 4v13h-12zM14.5 3.5v4h4M9.5 12h6M9.5 15.5h6" },
   { href: "/network", label: "Network", icon: "M9 11a3.5 3.5 0 1 0 0-7 3.5 3.5 0 0 0 0 7zM2.5 20a6.5 6.5 0 0 1 13 0M16 4.5a3.5 3.5 0 0 1 0 6.5M18 14a6.5 6.5 0 0 1 3.5 6" },
   { href: "/calendar", label: "Calendar", icon: "M4 5.5h16v14.5H4zM4 10h16M8.5 3v4M15.5 3v4" },
 ];
+const SEARCH = "M11 18.5a7.5 7.5 0 1 0 0-15 7.5 7.5 0 0 0 0 15zm9.5 2-4.2-4.2";
 const SLIDERS = "M4 7h9M17 7h3M4 17h3M11 17h9M15 4.5v5M9 14.5v5";
 const CHAT = "M4 5h16v11H8l-4 4z";
 const DOWNLOAD = "M12 4v11M7.5 11 12 15.5 16.5 11M5 19.5h14";
 const USER = "M12 12a4 4 0 1 0 0-8 4 4 0 0 0 0 8zM4.5 20.5a7.5 7.5 0 0 1 15 0";
-// Phone tab bar: the five things you do daily. Companies and Network sit in the top bar.
-const TABS = ["/", "/feed", "/search", "/tracker", "/calendar"];
+// Phone tab bar: the five things you do daily. Companies, the resume grader and preferences sit in the top bar.
+const TABS = ["/", "/jobs", "/tracker", "/calendar", "/network"];
 
 // The mark: sharp steps going up, and the spark at the top
 export function Mark({ className = "h-8 w-8" }: { className?: string }) {
@@ -44,7 +44,7 @@ const daysAgo = (n: number) => addDays(today(), -n);
 export default function Nav() {
   const p = usePathname();
   const router = useRouter();
-  const on = (h: string) => (h === "/" ? p === "/" : p.startsWith(h) || (h === "/feed" && p.startsWith("/jobs")));
+  const on = (h: string) => (h === "/" ? p === "/" : p.startsWith(h));
   const { user, ready, enabled } = useUser();
   const [profile] = useProfile();
   const [apps] = useApps();
@@ -56,7 +56,7 @@ export default function Nav() {
   const landing = p === "/" && !profile;
   const weekAgo = daysAgo(7);
   const sent = apps.filter((a) => a.appliedOn && a.appliedOn >= weekAgo).length;
-  const badge = (href: string) => (href === "/tracker" ? active : href === "/feed" ? saved : 0);
+  const badge = (href: string) => (href === "/tracker" ? active : href === "/jobs" ? saved : 0);
   const initial = (user?.email || profile?.school || "G")[0].toUpperCase();
 
   return (
@@ -68,7 +68,7 @@ export default function Nav() {
           <div className="ml-auto flex items-center gap-1.5 max-[380px]:gap-0.5 sm:gap-3">
             {landing ? (
               <>
-                <Link href="/search" className="hidden px-2 text-[15.5px] font-semibold opacity-80 hover:opacity-100 sm:block">Browse roles</Link>
+                <Link href="/jobs" className="hidden px-2 text-[15.5px] font-semibold opacity-80 hover:opacity-100 sm:block">Browse jobs</Link>
                 <Link href="/companies" className="hidden px-2 text-[15.5px] font-semibold opacity-80 hover:opacity-100 sm:block">Companies</Link>
                 <Link href="/app" className="hidden px-2 text-[15.5px] font-semibold opacity-80 hover:opacity-100 md:block">Get the app</Link>
                 {enabled && ready && !user && <Link href="/account" className="rounded-xl border border-current/30 px-3.5 py-2 text-[15px] font-semibold hover:bg-white/10">Sign in</Link>}
@@ -76,9 +76,8 @@ export default function Nav() {
               </>
             ) : (
               <>
-                <Link href="/companies" aria-label="Companies" className={`grid h-10 w-10 place-items-center rounded-xl max-[380px]:w-9 ${on("/companies") ? "bg-white/15" : "opacity-75"}`}><Icon d={LINKS[3].icon} /></Link>
-                <Link href="/resume" aria-label="Resume grader" className={`grid h-10 w-10 place-items-center rounded-xl max-[380px]:w-9 ${on("/resume") ? "bg-white/15" : "opacity-75"}`}><Icon d={LINKS[5].icon} /></Link>
-                <Link href="/network" aria-label="Network" className={`grid h-10 w-10 place-items-center rounded-xl max-[380px]:w-9 ${on("/network") ? "bg-white/15" : "opacity-75"}`}><Icon d={LINKS[6].icon} /></Link>
+                <Link href="/companies" aria-label="Companies" className={`grid h-10 w-10 place-items-center rounded-xl max-[380px]:w-9 ${on("/companies") ? "bg-white/15" : "opacity-75"}`}><Icon d={LINKS.find((l) => l.href === "/companies")!.icon} /></Link>
+                <Link href="/resume" aria-label="Resume grader" className={`grid h-10 w-10 place-items-center rounded-xl max-[380px]:w-9 ${on("/resume") ? "bg-white/15" : "opacity-75"}`}><Icon d={LINKS.find((l) => l.href === "/resume")!.icon} /></Link>
                 <Link href="/onboarding" aria-label="Preferences" className={`grid h-10 w-10 place-items-center rounded-xl max-[380px]:w-9 ${on("/onboarding") ? "bg-white/15" : "opacity-75"}`}><Icon d={SLIDERS} /></Link>
                 <Link href="/account" aria-label="Account" className="ml-1 grid h-9 w-9 place-items-center rounded-full bg-pop text-[15px] font-bold text-pop-ink">{initial}</Link>
               </>
@@ -92,8 +91,8 @@ export default function Nav() {
         <aside data-side className="peer fixed inset-y-0 left-0 z-30 hidden w-[256px] flex-col border-r border-current/10 bg-brand px-4 pb-4 pt-5 text-brand-ink lg:flex">
           <Link href="/" className="display flex items-center gap-3 px-2 text-[22px] font-extrabold tracking-tight"><Mark className="h-9 w-9" /> GradRise</Link>
 
-          <form className="relative mt-6" role="search" onSubmit={(e) => { e.preventDefault(); if (q.trim()) router.push(`/search?q=${encodeURIComponent(q.trim())}`); }}>
-            <Icon d={LINKS[2].icon} className="pointer-events-none absolute left-3 top-1/2 h-[18px] w-[18px] -translate-y-1/2 opacity-60" />
+          <form className="relative mt-6" role="search" onSubmit={(e) => { e.preventDefault(); if (q.trim()) router.push(`/jobs?q=${encodeURIComponent(q.trim())}`); }}>
+            <Icon d={SEARCH} className="pointer-events-none absolute left-3 top-1/2 h-[18px] w-[18px] -translate-y-1/2 opacity-60" />
             <input className="w-full rounded-xl border border-current/15 bg-current/10 py-2.5 pl-10 pr-3 text-[15px] text-inherit placeholder:text-current placeholder:opacity-55 focus:outline-2 focus:outline-pop" aria-label="Search roles" placeholder="Search roles" value={q} onChange={(e) => setQ(e.target.value)} />
           </form>
 

@@ -194,8 +194,10 @@ SENIOR = re.compile(r"\b(senior|sr\.?|staff|principal|lead|manager|director|head
                     r"managing director|partner|counsel|architect|expert|experienced|lateral|iii|iv)\b", re.I)
 # "Analyst II", "SDR II": usually 1 to 3 years in. Not hidden, shown as a stretch.
 LEVEL_TWO = re.compile(r"\b(ii|2)\s*(\(|,|-|$)|\b(ii|level 2)\b", re.I)
-SENIOR_OK = re.compile(r"assistant manager|associate manager|account manager|chief of staff|associate product manager|"
-                       r"leadership development|lead development|lead generation|lead gen\b|intern", re.I)
+# Word boundaries matter: a bare "intern" also matched "International" and "Internal", which let "Senior Analyst,
+# Internal Audit" and "Associate Director, International" through as open to students
+SENIOR_OK = re.compile(r"\b(assistant manager|associate manager|account manager|chief of staff|associate product manager|"
+                       r"leadership development (program|rotation)|lead development|lead generation|lead gen|intern(ship)?s?)\b", re.I)
 
 # Titles that are usually open to new grads even when the posting doesn't say how many years it wants.
 # Only counted when the title also maps to a career path, so a retail cashier or a hospital aide doesn't slip in.
@@ -312,7 +314,8 @@ is_adr = lambda t: bool(ADR.search(t or "")) and not ADR_NOT_SALES.search(t or "
 
 def level_of(title):
     t = title or ""
-    if INTERN.search(t):
+    # "Sr. Placement Executive" isn't a placement-year intern: words like that only count with no senior title
+    if INTERN.search(t) and (re.search(r"\bintern", t, re.I) or not re.search(r"\b(senior|sr\.?|director|vp|vice president|head of|principal|executive|manager)\b", t, re.I)):
         return "intern"
     # An explicit "New Grad" or "Early Career" label wins over a "II" or similar in the same title
     if NEWGRAD.search(t) and not re.search(r"\b(senior|sr\.?|director|vp|vice president|head of|principal|staff)\b", t, re.I):

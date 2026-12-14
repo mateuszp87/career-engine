@@ -67,7 +67,8 @@ export function openByPlaybook() {
   const out: Record<string, number> = {};
   const seen = new Set<string>();
   for (const j of jobs()) {
-    if (j.reach === "reach" || !["US", "US + Non-US", "Remote"].includes(j.region)) continue;
+    // Same as the Jobs page shows by default: built for students and open to new grads
+    if (!(j.reach === "student" || j.reach === "open") || !["US", "US + Non-US", "Remote"].includes(j.region)) continue;
     const want = j.level === "intern" ? "intern" : "new_grad"; // no stated level counts as entry level, like search
     // One card per role in search, so count one per company + title here too
     const hit = new Set<string>();

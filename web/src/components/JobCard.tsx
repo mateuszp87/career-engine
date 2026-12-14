@@ -9,7 +9,7 @@ import { connectionsAt } from "@/lib/network";
 import { calForSaved, today, useApps, useCal, useConnections, useHidden, useUnsave, type Application, type Hidden } from "@/lib/store";
 import { track } from "@/lib/track";
 import { useState } from "react";
-import { REACH, type Job, type Scored } from "@/lib/types";
+import { REACH, expLabel, expRange, type Job, type Scored } from "@/lib/types";
 
 export const REACH_COLOR: Record<string, string> = { student: "var(--good)", open: "var(--sky)", stretch: "var(--warn)", reach: "var(--bad)" };
 
@@ -19,7 +19,7 @@ export function ReachBadge({ reach, years }: { reach: Scored["reach"]; years?: s
     <span className="chip" title={r.help} style={{ color: REACH_COLOR[reach], background: "color-mix(in srgb, currentColor 9%, var(--card))" }}>
       <span className="h-1.5 w-1.5 rounded-full" style={{ background: "currentColor" }} />
       {r.label}
-      {years !== undefined && years !== "" ? <span className="opacity-80">({years === "0" ? "no experience" : `${years}+ yrs`})</span> : reach === "open" ? <span className="opacity-80">(years not stated)</span> : null}
+      {years !== undefined && years !== "" ? <span className="opacity-80">({years === "0" ? "no experience" : `${years}+ yrs`})</span> : null}
     </span>
   );
 }
@@ -180,7 +180,7 @@ export default function JobCard({ job }: { job: Scored; info?: PathInfo; selecte
           <div className="flex flex-wrap items-center gap-2">
             {job.freshness !== "old" && <span className="text-[14px] font-medium text-muted">{posted}</span>}
             <Freshness job={job} />
-            <ReachBadge reach={job.reach} years={job.years} />
+            <ReachBadge reach={job.reach} />
             <CloseChip deadline={deadline} est={job.closeEst} />
             {applied && <span className="chip chip-on font-semibold">{saved.stage}</span>}
           </div>
@@ -200,6 +200,8 @@ export default function JobCard({ job }: { job: Scored; info?: PathInfo; selecte
             {where && <Info icon="pin" title={job.location}>{where}</Info>}
             {mode && <Info icon="laptop">{mode}</Info>}
             {job.level && <Info icon="briefcase">{LEVEL_NAMES[job.level]}{job.term ? `, ${job.term}` : ""}</Info>}
+            {(() => { const r = expRange(job); return <Info icon="clock" title={job.yearsQuote ? `From the posting: "${job.yearsQuote.slice(0, 220)}"` : "The posting doesn't say how many years it wants."}>
+              <span className={r && r.min >= 2 ? "font-semibold text-warn" : r ? "font-semibold" : "text-muted"}>{expLabel(r)}</span></Info>; })()}
             {pay && <Info icon="cash" title={job.facts.pay_min?.[1]}><b className="font-semibold">{pay}</b></Info>}
             {job.classYear && <Info icon="cap">Class of {job.classYear}</Info>}
             {sponsor === "yes" && <Info icon="globe" title={job.facts.sponsorship[1]}>Sponsors visas</Info>}

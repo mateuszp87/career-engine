@@ -68,7 +68,7 @@ export default async function Page({ params }: PageProps<"/companies/[slug]">) {
   const c = companies()[slug];
   const roles = jobs().filter((j) => j.companySlug === slug).sort((a, b) => b.firstSeen.localeCompare(a.firstSeen));
   if (!c && !roles.length)
-    return <div className="card mx-auto max-w-lg p-8 text-center"><h1 className="text-xl font-bold">We don&apos;t track this company yet</h1><Link href="/search" className="btn btn-primary mt-4">Search roles</Link></div>;
+    return <div className="card mx-auto max-w-lg p-8 text-center"><h1 className="text-xl font-bold">We don&apos;t track this company yet</h1><Link href="/jobs" className="btn btn-primary mt-4">Search roles</Link></div>;
   const name = c?.name ?? roles[0].company;
   const pathName = new Map(paths().map((p) => [p.id, p.name]));
   const us = roles.filter((j) => US.has(j.region) && j.reach !== "reach");
@@ -81,7 +81,7 @@ export default async function Page({ params }: PageProps<"/companies/[slug]">) {
       <PageHeader
         title={<span className="flex items-center gap-4"><span className="rounded-2xl bg-white p-1"><Logo name={name} domain={c?.domain} size={56} /></span>{name}</span>}
         sub={[c?.industry, c?.size && `${c.size} company`].filter(Boolean).join(", ")}
-        actions={<Link href={`/search?company=${slug}`} className="btn">Search {name} roles</Link>}>
+        actions={<Link href={`/jobs?company=${slug}`} className="btn">Search {name} roles</Link>}>
         <div className="grid grid-cols-2 gap-3 lg:grid-cols-4">
           <Stat icon="bolt" n={roles.length} label="Student and early roles open" />
           <Stat icon="star" n={interns} label="Internships" />

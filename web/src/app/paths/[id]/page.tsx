@@ -33,7 +33,7 @@ export default async function Page({ params }: PageProps<"/paths/[id]">) {
           {p.resumeSignals.length > 0 && <p className="mt-1 text-sm"><span className="text-muted">What recruiters look for:</span> {p.resumeSignals.join(", ")}</p>}
         </div>
         <div className="panel p-5">
-          <div className="flex items-baseline justify-between"><h2 className="font-semibold">Open in the US ({roles.length})</h2><Link className="tap text-sm text-accent" href={`/search?path=${id}`}>Filter these</Link></div>
+          <div className="flex items-baseline justify-between"><h2 className="font-semibold">Open in the US ({roles.length})</h2><Link className="tap text-sm text-accent" href={`/jobs?path=${id}`}>Filter these</Link></div>
           <RoleList jobs={roles.slice(0, 60)} show="title" />
         </div>
       </div>

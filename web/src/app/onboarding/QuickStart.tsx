@@ -48,7 +48,7 @@ export default function QuickStart({ paths, base, save, full }: { paths: Path[];
   const ready = !!cy && chosenPaths.length > 0;
   const go = () => {
     save({ ...base, classYear: cy, levels, paths: chosenPaths, majors: major ? [major] : [], quick: true } as Profile);
-    router.push("/feed?welcome=1");
+    router.push("/jobs?welcome=1");
   };
 
   return (

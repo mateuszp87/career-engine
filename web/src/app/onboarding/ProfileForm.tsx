@@ -107,7 +107,7 @@ function Form({ paths, companyNames, industries, saved, setSaved, start = 0 }: P
   const done = [!!p.classYear && p.levels.length > 0, p.paths.length > 0, p.cities.length > 0 || p.remoteOk, !!p.resume || p.industries.length > 0 || p.companies.length > 0];
   const submit = () => {
     setSaved({ ...p, quick: undefined });
-    router.push("/feed");
+    router.push("/jobs");
   };
   const last = step === STEPS.length - 1;
 

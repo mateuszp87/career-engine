@@ -240,7 +240,7 @@ export default function CalendarView({ seasons, pathNames, firms = [], books = [
             </ul>
             {(list as CalItem[]).length > 6 && <button className="mt-1 text-[13.5px] text-muted underline hover:text-ink" onClick={() => setTab("month")}>{(list as CalItem[]).length - 6} more</button>}
           </div>
-        )) : <p className="mt-2 text-[14.5px] text-muted">Nothing in the next 6 weeks yet. Save roles from <Link href="/feed" className="link">your feed</Link> and their apply days and deadlines land here, along with reminders for the fields you checked above.</p>}
+        )) : <p className="mt-2 text-[14.5px] text-muted">Nothing in the next 6 weeks yet. Save roles from <Link href="/jobs" className="link">your feed</Link> and their apply days and deadlines land here, along with reminders for the fields you checked above.</p>}
         <p className="mt-3 text-[13px] text-muted">Tap Edit to move or remove anything. To see these in Google, Apple or Outlook, <button className="link" onClick={() => setTab("settings")}>subscribe in Settings</button>.</p>
       </section>
       </>}

@@ -206,6 +206,8 @@ function countFacets(rows: Scored[]) {
     country: c((r) => r.countries, 20),
     company: c((r) => r.company, 12),
     paths: c((r) => r.paths, 12),
+    // How many would stay at each "up to N years" choice (roles that don't say always stay)
+    exp: Object.fromEntries([0, 1, 2, 3].map((n) => [String(n), rows.filter((r) => r.years === "" || Number(r.years) <= n).length])),
     pay: rows.filter((r) => r.facts?.pay_min).length,
     sponsorNo: rows.filter((r) => r.facts?.sponsorship?.[0] === "no").length,
   };

@@ -77,16 +77,16 @@ export function digestEmail(p: DigestParts) {
     text.push("NEW FOR YOU", ...fresh.map((j) => `- ${j.title}, ${j.company} ${SITE}/jobs/${j.id}`), "");
   }
   if (big.length) {
-    rows.push(head("Posted at big firms this week", `<a href="${SITE}/feed?tab=big" style="color:${BLUE}">See all</a>`));
+    rows.push(head("Posted at big firms this week", `<a href="${SITE}/jobs?tab=big" style="color:${BLUE}">See all</a>`));
     rows.push(...big.map((j) => roleCard(j, false)));
     text.push("BIG FIRMS THIS WEEK", ...big.map((j) => `- ${j.title}, ${j.company} ${SITE}/jobs/${j.id}`), "");
   }
   if (heads.length) {
     rows.push(head("Just opened, or opening soon", `New this season, from company career sites. <a href="${SITE}/account#email" style="color:${BLUE}">Choose which companies</a>`));
-    rows.push(`<tr><td style="padding:0 22px 6px"><table role="presentation" width="100%" cellpadding="0" cellspacing="0" style="background:#fff;border:1px solid ${LINE};border-radius:12px">${heads.map((h, n) => `<tr><td style="padding:11px 14px;font-size:14px;color:${INK};${n ? `border-top:1px solid ${LINE}` : ""}">${esc(h.text)}${h.slug ? `<div style="margin-top:3px"><a href="${SITE}/feed?hideco=${encodeURIComponent(h.slug)}" style="font-size:13px;color:${MUTED}">Not interested in ${esc(h.company ?? "them")}</a></div>` : ""}</td></tr>`).join("")}</table></td></tr>`);
+    rows.push(`<tr><td style="padding:0 22px 6px"><table role="presentation" width="100%" cellpadding="0" cellspacing="0" style="background:#fff;border:1px solid ${LINE};border-radius:12px">${heads.map((h, n) => `<tr><td style="padding:11px 14px;font-size:14px;color:${INK};${n ? `border-top:1px solid ${LINE}` : ""}">${esc(h.text)}${h.slug ? `<div style="margin-top:3px"><a href="${SITE}/jobs?hideco=${encodeURIComponent(h.slug)}" style="font-size:13px;color:${MUTED}">Not interested in ${esc(h.company ?? "them")}</a></div>` : ""}</td></tr>`).join("")}</table></td></tr>`);
     text.push("JUST OPENED OR OPENING SOON", ...heads.map((h) => `- ${h.text}`), "");
   }
-  text.push(`Open your feed: ${SITE}/feed`, `Choose what's in this email: ${SITE}/account#email`, `Turn off these emails: ${p.unsub}`);
+  text.push(`Open your feed: ${SITE}/jobs`, `Choose what's in this email: ${SITE}/account#email`, `Turn off these emails: ${p.unsub}`);
 
   const html = `<!doctype html><html><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><meta name="color-scheme" content="light"></head>
 <body style="margin:0;padding:0;background:${BG};font-family:${FONT}">
@@ -99,7 +99,7 @@ export function digestEmail(p: DigestParts) {
   ${counts.length ? `<div style="margin-top:10px">${counts.map((c) => pill(esc(c), ["rgba(255,255,255,.12)", "#fff"])).join(" ")}</div>` : ""}
 </td></tr>
 ${rows.join("")}
-<tr><td align="center" style="padding:22px"><a href="${SITE}/feed" style="display:inline-block;background:${NAVY};color:#fff;text-decoration:none;font-weight:700;font-size:15px;padding:12px 20px;border-radius:12px">Open my feed</a></td></tr>
+<tr><td align="center" style="padding:22px"><a href="${SITE}/jobs" style="display:inline-block;background:${NAVY};color:#fff;text-decoration:none;font-weight:700;font-size:15px;padding:12px 20px;border-radius:12px">Open my feed</a></td></tr>
 <tr><td style="padding:4px 22px 28px;font-size:12px;line-height:1.6;color:#8A94A8;text-align:center">
   You get this because you turned on email updates at GradRise.<br>
   <a href="${SITE}/account#email" style="color:#8A94A8">Choose what's in this email</a> &nbsp;|&nbsp; <a href="${SITE}/onboarding" style="color:#8A94A8">Change your paths and cities</a> &nbsp;|&nbsp; <a href="${p.unsub}" style="color:#8A94A8">Turn off these emails</a>

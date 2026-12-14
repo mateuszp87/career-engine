@@ -426,6 +426,7 @@ export function passes(job: Job, f: Filters, ctx: Ctx, today = new Date()): bool
   if (f.undergradOnly && job.degree) return false;
   if (f.levels.length && !f.levels.includes(levelOf(job)) && !(levelOf(job) === "entry" && f.levels.includes("new_grad"))) return false;
   if (f.reach?.length && !f.reach.includes(job.reach)) return false;
+  if (f.maxYears != null && job.years !== "" && Number(job.years) > f.maxYears) return false;
   if (f.hideNoSponsor && job.facts?.sponsorship?.[0] === "no") return false;
   if (f.paths.length) {
     const ok = job.paths.some((p) => f.paths.includes(p) || (f.includeAdjacent && f.paths.some((fp) => ctx.pathMap.get(fp)?.adjacent.includes(p))));

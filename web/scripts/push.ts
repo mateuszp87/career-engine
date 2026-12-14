@@ -79,14 +79,14 @@ async function main() {
     const firms = [...new Set(hits.map((h) => h.company))];
     let title = hits.length === 1 ? `New at ${hits[0].company}` : `${hits.length} new roles at big firms`;
     let body = hits.length === 1 ? hits[0].title : `${firms.slice(0, 3).join(", ")}${firms.length > 3 ? ` and ${firms.length - 3} more` : ""}. Top match: ${hits[0]?.title}`;
-    let url = hits.length === 1 ? `/jobs/${hits[0].id}` : "/feed?tab=big";
+    let url = hits.length === 1 ? `/jobs/${hits[0].id}` : "/jobs?tab=big";
     if (opened.length) {
       const o = opened[0], word = o.l === "intern" ? "internships" : "new grad roles";
       const first = hits.find((h) => h.companySlug === o.c.slug) ?? jobs.find((j) => j.companySlug === o.c.slug && j.level === o.l && j.firstSeen > since);
       const more = [...new Set(opened.slice(1).map((x) => x.c.name))];
       title = `${o.c.name} ${word} just opened`;
       body = `The first ones of the season are up. Earlier applications get read first.${more.length ? ` Also opening: ${more.slice(0, 2).join(", ")}${more.length > 2 ? " and more" : ""}.` : ""}`;
-      url = first ? `/jobs/${first.id}` : "/feed";
+      url = first ? `/jobs/${first.id}` : "/jobs";
     }
     if (DRY) { console.log(`[dry run] ${s.user_id.slice(0, 8)}: ${title} | ${body}`); continue; }
     try {

@@ -6,7 +6,7 @@ const BASE = "https://gradrise.app";
 // Every public page Google should know about: fields, companies, and every open role.
 export default function sitemap(): MetadataRoute.Sitemap {
   const day = new Date(stats().asOf || Date.now());
-  const fixed = ["", "/search", "/companies", "/privacy", "/terms"].map((p) => ({
+  const fixed = ["", "/jobs", "/companies", "/privacy", "/terms"].map((p) => ({
     url: `${BASE}${p}`, lastModified: day, changeFrequency: "daily" as const, priority: p === "" ? 1 : 0.8,
   }));
   const fields = paths().map((p) => ({ url: `${BASE}/paths/${p.id}`, lastModified: day, changeFrequency: "daily" as const, priority: 0.7 }));
