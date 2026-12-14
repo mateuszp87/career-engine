@@ -7,13 +7,15 @@ import WorkBlocks from "@/components/WorkBlocks";
 import BusyCheck, { type Span } from "@/components/BusyCheck";
 import TimingCheck from "@/components/TimingCheck";
 import CalendarControls from "@/components/CalendarControls";
-import RecruitingTimeline from "@/components/RecruitingTimeline";
+import SeasonMap from "@/components/SeasonMap";
+import OpeningsNow from "@/components/OpeningsNow";
+import PushOptIn from "@/components/PushOptIn";
 import type { Playbook } from "@/lib/playbooks";
 import ItemEditor, { isMade } from "./ItemEditor";
 import { calendarItems, toICS, sureOf, SURE, type FirmTiming } from "@/lib/calitems";
 import { useUser } from "@/lib/auth";
 import { supabase } from "@/lib/supabase";
-import { addDays, today, useApps, useCal, useContacts, useProfile, useTiming, type CalItem } from "@/lib/store";
+import { addDays, today, useCal, useContacts, useProfile, useTiming, type CalItem } from "@/lib/store";
 import type { Season } from "@/lib/types";
 
 const KIND: Record<CalItem["kind"], { color: string; label: string }> = {
@@ -39,7 +41,6 @@ const shiftTime = (i: CalItem, date: string) => {
   const ns = new Date(`${date}T${String(s.getHours()).padStart(2, "0")}:${String(s.getMinutes()).padStart(2, "0")}`);
   return { start: ns.toISOString(), end: new Date(ns.getTime() + (e.getTime() - s.getTime())).toISOString() };
 };
-const nextWeekday = (from: string, wd: number) => { const d = new Date(`${from}T12:00`); d.setDate(d.getDate() + ((wd - d.getDay() + 7) % 7)); return d.toISOString().slice(0, 10); };
 
 // ---------- live calendar link ----------
 function Subscribe() {
@@ -89,46 +90,6 @@ export function SureTag({ s }: { s: import("@/lib/calitems").Sure }) {
   return <span title={SURE[s].why} className={`ml-2 inline-block whitespace-nowrap rounded-full border px-2 py-px align-middle text-[11.5px] font-semibold ${cls}`}>{SURE[s].label}</span>;
 }
 
-// ---------- this week's plan: at most 5 things ----------
-function WeeklyPlan({ items }: { items: CalItem[] }) {
-  const [apps] = useApps();
-  const [contacts] = useContacts();
-  const [cal, setCal] = useCal();
-  const t = today();
-  const plan: CalItem[] = [];
-  const saved = apps.filter((a) => a.stage === "Saved").sort((a, b) => (a.closes || "9999").localeCompare(b.closes || "9999"));
-  [2, 4].forEach((wd, i) => {
-    const a = saved[i];
-    if (a) plan.push({ id: `plan:apply:${a.jobId}`, date: nextWeekday(t, wd), title: `Apply to ${a.company}: ${a.title}`, kind: "apply", jobId: a.jobId.startsWith("manual") || a.jobId.startsWith("mail") ? undefined : a.jobId });
-  });
-  contacts.filter((c) => c.stage === "To contact").slice(0, 2).forEach((c) => plan.push({ id: `plan:msg:${c.id}`, date: nextWeekday(t, 3), title: `Message ${c.name} (${c.company})`, kind: "network" }));
-  const netNow = items.find((i) => i.kind === "network" && i.date <= addDays(t, 7));
-  if (plan.filter((p) => p.kind === "network").length < 2 && netNow) plan.push({ id: `plan:find:${netNow.id}`, date: nextWeekday(t, 3), title: `${netNow.title.replace("Start networking: ", "Find 2 people for ")}`, kind: "network" });
-  items.filter((i) => i.kind === "follow-up" && i.date <= addDays(t, 7)).slice(0, 1).forEach((i) => plan.push(i));
-  const week = plan.slice(0, 5);
-  const added = week.length > 0 && week.every((p) => cal.some((c) => c.id === p.id) || p.kind === "follow-up");
-
-  return (
-    <section className="panel p-5">
-      <div className="flex flex-wrap items-start justify-between gap-3">
-        <div><h2>This week</h2><p className="text-sm text-muted">Up to five things, so the week stays doable.</p></div>
-        {week.length > 0 && <button className="btn btn-primary" disabled={added} onClick={() => setCal([...cal, ...week.filter((p) => p.kind !== "follow-up" && !cal.some((c) => c.id === p.id))])}>{added ? "On your calendar" : "Add this week to my calendar"}</button>}
-      </div>
-      {week.length ? (
-        <ul className="mt-3 divide-y divide-line">
-          {week.map((p) => (
-            <li key={p.id} className="flex items-center gap-3 py-2 text-sm">
-              <span className="h-2.5 w-2.5 shrink-0 rounded-full" style={{ background: KIND[p.kind].color }} />
-              <span className="tabular w-16 shrink-0 text-muted">{fmt(p.date, { weekday: "short" })}</span>
-              <span className="flex-1">{p.jobId ? <Link href={`/jobs/${p.jobId}`} className="hover:text-accent">{p.title}</Link> : p.title}</span>
-            </li>
-          ))}
-        </ul>
-      ) : <p className="mt-2 text-sm text-muted">Save a couple of roles from <Link href="/feed" className="link">your feed</Link> and add people on the <Link href="/network" className="link">Network</Link> page. Your week builds itself from those.</p>}
-    </section>
-  );
-}
-
 // ---------- month grid ----------
 function Month({ items, month, setMonth, onOpen, onMove }: { items: CalItem[]; month: string; setMonth: (m: string) => void; onOpen: (i: CalItem) => void; onMove: (id: string, date: string) => void }) {
   const [over, setOver] = useState("");
@@ -174,9 +135,9 @@ function Month({ items, month, setMonth, onOpen, onMove }: { items: CalItem[]; m
   );
 }
 
-type Tab = "calendar" | "timeline" | "settings";
+type Tab = "overview" | "month" | "settings";
 
-export default function CalendarView({ seasons, pathNames, firms = [], books = [], checked = "" }: { seasons: Season[]; pathNames: Record<string, string>; firms?: FirmTiming[]; books?: Playbook[]; checked?: string }) {
+export default function CalendarView({ seasons, pathNames, firms = [], books = [], checked = "", counts = {} }: { seasons: Season[]; pathNames: Record<string, string>; firms?: FirmTiming[]; books?: Playbook[]; checked?: string; counts?: Record<string, number> }) {
   const [timing] = useTiming();
   const [profile] = useProfile();
   const [cal, setCal] = useCal();
@@ -188,15 +149,17 @@ export default function CalendarView({ seasons, pathNames, firms = [], books = [
   const all = useMemo(() => everything.filter((i) => !i.hidden), [everything]);
   const hidden = everything.filter((i) => i.hidden);
   // Three tabs, each doing one job. The tab lives in the URL so links (email, work-block invites) land on the right one.
-  const [tab, setTabState] = useState<Tab>("calendar");
+  const [tab, setTabState] = useState<Tab>("overview");
   useEffect(() => {
     const q = new URLSearchParams(location.search).get("tab"), h = location.hash.slice(1);
-    const t: Tab | null = q === "timeline" || q === "settings" || q === "calendar" ? q : ["work-blocks", "controls", "busy", "subscribe"].includes(h) ? "settings" : h === "timeline" ? "timeline" : null;
+    // Old links said "calendar" (the month grid) and "timeline" (now the recruiting year on the overview)
+    const t: Tab | null = q === "month" || q === "calendar" ? "month" : q === "settings" ? "settings" : q === "overview" || q === "timeline" ? "overview"
+      : ["work-blocks", "controls", "busy", "subscribe"].includes(h) ? "settings" : h === "timeline" || h === "seasons" ? "overview" : null;
     // eslint-disable-next-line react-hooks/set-state-in-effect -- read the tab from the link once
     if (t) setTabState(t);
     if (h) setTimeout(() => document.getElementById(h)?.scrollIntoView({ block: "start" }), 60);
   }, []);
-  const setTab = (t: Tab) => { setTabState(t); const u = new URL(location.href); if (t === "calendar") u.searchParams.delete("tab"); else u.searchParams.set("tab", t); u.hash = ""; history.replaceState(null, "", u); window.scrollTo({ top: 0 }); };
+  const setTab = (t: Tab) => { setTabState(t); const u = new URL(location.href); if (t === "overview") u.searchParams.delete("tab"); else u.searchParams.set("tab", t); u.hash = ""; history.replaceState(null, "", u); window.scrollTo({ top: 0 }); };
   const [editing, setEditing] = useState<CalItem | null>(null);
   const [showHidden, setShowHidden] = useState(false);
   // From an email's "Move or remove" link: open that item right away
@@ -238,11 +201,13 @@ export default function CalendarView({ seasons, pathNames, firms = [], books = [
     setDraft({ date: today(), title: "" });
   };
 
-  const TABS: [Tab, string][] = [["calendar", "My calendar"], ["timeline", "My timeline"], ["settings", "Settings"]];
+  const TABS: [Tab, string][] = [["overview", "Overview"], ["month", "Month"], ["settings", "Settings"]];
+  // "Still saved, not applied" check-ins only matter once they're due, so they stay out of the later list
+  const soon = upcoming.filter((i) => i.date <= addDays(today(), 42) && !(i.id.endsWith(":nudge") && i.date > addDays(today(), 6)));
   return (
     <div className="space-y-5">
-      <div><PageHeader title="Calendar" sub="Your deadlines, follow-ups and recruiting dates, timed to your class. You decide what goes on it."
-        actions={tab === "calendar" ? <div className="flex rounded-xl border border-line bg-card p-0.5">{(["month", "list"] as const).map((v) => <button key={v} onClick={() => setView(v)} className={`rounded-lg px-3 py-1.5 text-sm font-semibold capitalize ${view === v ? "bg-accent-soft text-accent" : "text-muted"}`}>{v}</button>)}</div> : undefined} /></div>
+      <div><PageHeader title="Calendar" sub="When your fields open, what just opened, and the few things to do this week. You decide what goes on your calendar."
+        actions={tab === "month" ? <div className="flex rounded-xl border border-line bg-card p-0.5">{(["month", "list"] as const).map((v) => <button key={v} onClick={() => setView(v)} className={`rounded-lg px-3 py-1.5 text-sm font-semibold ${view === v ? "bg-accent-soft text-accent" : "text-muted"}`}>{v === "month" ? "Grid" : "List"}</button>)}</div> : undefined} /></div>
       <div role="tablist" aria-label="Calendar sections" className="flex gap-1 overflow-x-auto border-b border-line">
         {TABS.map(([t, label]) => <button key={t} role="tab" aria-selected={tab === t} onClick={() => setTab(t)}
           className={`-mb-px whitespace-nowrap border-b-2 px-3.5 py-2.5 text-[15px] font-semibold ${tab === t ? "border-accent text-ink" : "border-transparent text-muted hover:text-ink"}`}>{label}</button>)}
@@ -250,9 +215,37 @@ export default function CalendarView({ seasons, pathNames, firms = [], books = [
       {gone && <div className="panel flex items-center justify-between gap-3 p-4 text-sm"><span>That one is already off your calendar, so it won&apos;t show up in your email again.</span><button className="text-muted hover:text-ink" onClick={() => setGone(false)}>OK</button></div>}
       {!profile && <div className="panel p-4 text-sm"><Link href="/onboarding" className="link">Set up your paths</Link> to get recruiting dates on your calendar.</div>}
 
-      {tab === "calendar" && <>
+      {tab === "overview" && <>
       <TimingCheck items={all} />
-      <WeeklyPlan items={all} />
+      {books.length > 0 && <SeasonMap books={books} checked={checked} counts={counts} />}
+      <OpeningsNow />
+      <PushOptIn />
+      <section className="panel p-4 sm:p-5">
+        <div className="flex flex-wrap items-baseline justify-between gap-2">
+          <h2 className="!text-[19px]">Your next steps</h2>
+          <button className="text-[14px] font-semibold text-accent" onClick={() => setTab("month")}>Month view</button>
+        </div>
+        {soon.length ? [["This week", soon.filter((i) => i.date <= addDays(today(), 6))], ["Next few weeks", soon.filter((i) => i.date > addDays(today(), 6))]].map(([label, list]) => (list as CalItem[]).length > 0 && (
+          <div key={label as string} className="mt-3">
+            <h3 className="text-[14px] font-semibold text-muted">{label as string}</h3>
+            <ul className="mt-1 divide-y divide-line">
+              {(list as CalItem[]).slice(0, 6).map((i) => (
+                <li key={i.id} className="flex items-center gap-3 py-2 text-[14.5px]">
+                  <span className="h-2.5 w-2.5 shrink-0 rounded-full" style={{ background: KIND[i.kind].color }} title={KIND[i.kind].label} />
+                  <span className="tabular w-[5.5rem] shrink-0 text-muted">{fmt(i.date, { weekday: "short", month: "short", day: "numeric" })}</span>
+                  <span className="min-w-0 flex-1">{i.jobId && !i.jobId.startsWith("mail-") ? <Link className="hover:text-accent" href={`/jobs/${i.jobId}`}>{i.title}</Link> : i.title}{i.start && <span className="text-muted"> at {timeOf(i)}</span>}</span>
+                  <button className="tap px-2 text-[13px] font-semibold text-muted hover:text-accent" onClick={() => setEditing(i)}>Edit</button>
+                </li>
+              ))}
+            </ul>
+            {(list as CalItem[]).length > 6 && <button className="mt-1 text-[13.5px] text-muted underline hover:text-ink" onClick={() => setTab("month")}>{(list as CalItem[]).length - 6} more</button>}
+          </div>
+        )) : <p className="mt-2 text-[14.5px] text-muted">Nothing in the next 6 weeks yet. Save roles from <Link href="/feed" className="link">your feed</Link> and their apply days and deadlines land here, along with reminders for the fields you checked above.</p>}
+        <p className="mt-3 text-[13px] text-muted">Tap Edit to move or remove anything. To see these in Google, Apple or Outlook, <button className="link" onClick={() => setTab("settings")}>subscribe in Settings</button>.</p>
+      </section>
+      </>}
+
+      {tab === "month" && <>
       <div className="flex flex-wrap items-center gap-x-4 gap-y-1 text-xs text-muted">
         {Object.entries(KIND).map(([k, v]) => <span key={k} className="inline-flex items-center gap-1.5"><span className="h-2 w-2 rounded-full" style={{ background: v.color }} />{v.label}</span>)}
         <span className="basis-full text-[13px] text-muted sm:basis-auto sm:ml-auto">Tap anything to move, rename or remove it.<span className="hidden lg:inline"> Or drag it to another day.</span></span>
@@ -300,7 +293,6 @@ export default function CalendarView({ seasons, pathNames, firms = [], books = [
       </div>
       </>}
 
-      {tab === "timeline" && (books.length > 0 ? <RecruitingTimeline books={books} checked={checked} onSettings={() => setTab("settings")} /> : <div className="panel p-6 text-muted">No recruiting timelines loaded.</div>)}
 
       {tab === "settings" && <>
         {books.length > 0 && <CalendarControls books={books} />}

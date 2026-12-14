@@ -167,7 +167,8 @@ export const addDays = (d: string, n: number) => new Date(new Date(d).getTime() 
 //   stated date:   apply 5 days before it (room for a referral or an assessment), plus a last call the day before
 //   likely date:   apply 10 days before it, never later than 4 days from now
 //   no real date:  apply within 3 days of saving; rolling and long-open roles fill without warning
-// Plus a nudge to find someone at the company the next day, and a check-in if it's still sitting in Saved.
+// Plus a check-in if it's still sitting in Saved. (A separate "find someone there" item per role made saving
+// three roles feel like ten to-dos; reaching out lives on the Network page instead.)
 export function calForSaved(a: Application, est?: import("./types").CloseEst): CalItem[] {
   const t = today(), items: CalItem[] = [];
   const at = (d: string) => (d < t ? t : d);
@@ -186,7 +187,6 @@ export function calForSaved(a: Application, est?: import("./types").CloseEst): C
     applyBy = addDays(t, 3);
   }
   items.push({ id: `${a.jobId}:apply`, date: applyBy, title: `Apply: ${role}`, kind: "apply", jobId: a.jobId });
-  items.push({ id: `${a.jobId}:net`, date: addDays(t, 1), title: `Find one person at ${a.company} to ask about this role`, kind: "network", jobId: a.jobId });
   items.push({ id: `${a.jobId}:nudge`, date: addDays(applyBy, 4), title: `Still saved, not applied: ${role}`, kind: "follow-up", jobId: a.jobId });
   return items;
 }

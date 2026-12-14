@@ -127,7 +127,7 @@ export default function Feed({ asOf }: { info?: PathInfo; asOf: string }) {
                   </nav>
                   {g && (
                     <>
-                      <p className="text-[15px] text-muted">{GROUP_HELP[g.name]}{g.count > g.rows.length && <> Showing the top {g.rows.length}. <Link href="/search" className="link">Search all {g.count.toLocaleString()}</Link></>}</p>
+                      <p className="text-[15px] text-muted">{g.name === "Strong match" && !profile?.cities?.length ? "Your paths, anywhere in the US. Add cities to narrow it." : GROUP_HELP[g.name]}{g.count > g.rows.length && <> Showing the top {g.rows.length}. <Link href="/search" className="link">Search all {g.count.toLocaleString()}</Link></>}</p>
                       <SplitList key={g.name} rows={g.rows} />
                     </>
                   )}

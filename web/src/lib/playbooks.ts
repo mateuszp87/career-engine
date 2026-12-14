@@ -83,10 +83,13 @@ export function myPlaybooks(profile: Profile | null, prefs: TimingPrefs, all: Pl
   return out.sort((a, b) => rank(a) - rank(b));
 }
 
-/** Which fields go on the calendar: the ones the student switched on, or by default their top 2 fields. */
-export function reminded(mine: Mine[], prefs: TimingPrefs) {
+/** Which fields go on the calendar: the ones the student switched on, or by default their top 2 fields that still
+ *  have a window ahead this cycle (a passed field on by default reminds them of nothing). */
+export function reminded(mine: Mine[], prefs: TimingPrefs, today?: string) {
   if (prefs.remind) return mine.filter((m) => prefs.remind!.includes(m.pb.id));
-  return mine.filter((m) => m.why !== "follows").slice(0, 2);
+  const own = mine.filter((m) => m.why !== "follows");
+  const ahead = today ? own.filter((m) => m.groups.some((g) => g.phases.some((ph) => (ph.step === "apply" || ph.step === "late") && at(ph.to ?? ph.from, m.year, true) >= today))) : own;
+  return (ahead.length ? ahead : own).slice(0, 2);
 }
 
 export function timeline(m: Mine, today: string): TimelineStep[] {
@@ -129,7 +132,7 @@ export function playbookItems(profile: Profile | null, prefs: TimingPrefs, all: 
   const lead = prefs.lead ?? LEAD, skip = new Set(prefs.skip ?? []), cap = Math.min(3, Math.max(1, prefs.perWeek ?? PER_WEEK));
   const quiet = new Set((prefs.quiet ?? []).filter((d) => d >= 0 && d <= 6));
   const picks: (CalItem & { rank: number })[] = [];
-  for (const m of reminded(myPlaybooks(profile, prefs, all, today), prefs)) {
+  for (const m of reminded(myPlaybooks(profile, prefs, all, today), prefs, today)) {
     const steps = timeline(m, today);
     for (const g of m.groups.slice(0, 2)) {
       const mineG = steps.filter((s) => s.group.id === g.id);

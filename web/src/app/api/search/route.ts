@@ -21,6 +21,8 @@ function limited(req: Request) {
   return recent.length > 90;
 }
 
+const STOP = new Set(["and", "the", "of", "for", "in", "to", "a", "an"]);
+
 export async function POST(req: Request) {
   if (limited(req)) return NextResponse.json({ error: "Too many searches at once. Wait a minute and try again." }, { status: 429 });
   const body = (await req.json()) as {
@@ -69,6 +71,10 @@ export async function POST(req: Request) {
     // "remote" in a search means remote roles, not "this city plus remote"
     if (parsed.workModes.length && !parsed.workModes.includes("remote")) f.includeRemote = false;
   }
+  // Every word of a typed term at the start of a word in the title, any order
+  const termWords = [...new Set((parsed?.terms ?? []).map(([t]) => t.toLowerCase()))].map((t) => t.split(/[^a-z0-9+#]+/).filter((w) => w.length > 1 && !STOP.has(w))).filter((ws) => ws.length);
+  const termRes = termWords.map((ws) => ws.map((w) => new RegExp(`(^|[^a-z0-9])${w.replace(/[.*+?^${}()|[\]\\]/g, "\\$&")}`)));
+  const saysIt = (title: string) => { const tl = title.toLowerCase(); return termRes.some((rs) => rs.every((r) => r.test(tl))); };
   const ctx = makeCtx(profile, allPaths, parsed);
   const today = new Date();
 
@@ -91,8 +97,9 @@ export async function POST(req: Request) {
       if (!phrases.every((x) => hay.includes(x))) continue;
     }
     const s = score(j, ctx);
-    // A path typed into search wins over the profile's paths
-    if (parsed?.paths.length && !j.paths.some((p) => parsed.paths.includes(p)) && !parsed.paths.some((p) => INDUSTRY_PATHS[p] === j.industry)) continue;
+    // A path typed into search wins over the profile's paths. A title that says what was typed counts too, even if
+    // tagging put the role under another path ("Strategy & Operations Analyst" for "strategy analyst")
+    if (parsed?.paths.length && !j.paths.some((p) => parsed.paths.includes(p)) && !parsed.paths.some((p) => INDUSTRY_PATHS[p] === j.industry) && !saysIt(j.title)) continue;
     if (parsed?.words.length && s.parts.search === 0 && !parsed.paths.length && !titleWords.length && !phrases.length) continue;
     if ((body.mode === "feed" || body.bigFirms) && !s.group) continue; // big firms: still only roles that fit your paths or companies
     // The feed only shows the levels and class year you picked; a search can still find anything
