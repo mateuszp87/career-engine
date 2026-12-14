@@ -83,7 +83,7 @@ export default function SeasonMap({ books, checked, counts = {} }: { books: Play
 
   const rows = mine.map((m) => { const steps = timeline(m, t); return { m, steps, st: statusOf(steps, t) }; }).sort((a, b) => a.st.sort - b.st.sort);
   const live = rows.filter((r) => r.st.tone !== "passed"), passed = rows.filter((r) => r.st.tone === "passed");
-  const searchLink = (pb: Playbook) => `/search?sort=newest&f=${encodeURIComponent(JSON.stringify({ paths: pb.paths, levels: pb.level === "intern" ? ["intern"] : ["new_grad", "entry"] }))}`;
+  const searchLink = (pb: Playbook) => `/search?sort=newest&f=${encodeURIComponent(JSON.stringify({ paths: pb.paths, includeAdjacent: false, levels: pb.level === "intern" ? ["intern"] : ["new_grad", "entry"] }))}`;
 
   const Row = ({ m, steps, st }: { m: Mine; steps: TimelineStep[]; st: Status }) => {
     const isOpen = open === m.pb.id;

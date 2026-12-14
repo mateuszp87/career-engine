@@ -57,3 +57,23 @@ export const cityList = () => (_cities ??= JSON.parse(fs.readFileSync(path.join(
 let start = "";
 export const dataStart = () => (start ||= jobs().reduce((m, j) => (!m || j.firstSeen < m ? j.firstSeen : m), ""));
 export const addedOn = (j: { posted: string; firstSeen: string }) => j.posted || (j.firstSeen > dataStart() ? j.firstSeen : "");
+
+// Open US roles a student could get right now, per recruiting field (its paths, at its level), for "214 open roles now"
+export function openByPlaybook() {
+  const books = playbooks().playbooks;
+  const byPath = new Map<string, string[]>();
+  for (const b of books) for (const p of b.paths) byPath.set(p, [...(byPath.get(p) ?? []), b.id]);
+  const lvl = new Map(books.map((b) => [b.id, b.level]));
+  const out: Record<string, number> = {};
+  const seen = new Set<string>();
+  for (const j of jobs()) {
+    if (j.reach === "reach" || !["US", "US + Non-US", "Remote"].includes(j.region)) continue;
+    const want = j.level === "intern" ? "intern" : "new_grad"; // no stated level counts as entry level, like search
+    // One card per role in search, so count one per company + title here too
+    const hit = new Set<string>();
+    for (const p of j.paths) for (const id of byPath.get(p) ?? []) if (lvl.get(id) === want) hit.add(id);
+    const k = `${j.company}|${j.title.toLowerCase().replace(/\s+[-–—|]\s+.*$|\s*[,(].*$/, "").trim()}|${want}`;
+    for (const id of hit) { if (seen.has(`${id}|${k}`)) continue; seen.add(`${id}|${k}`); out[id] = (out[id] ?? 0) + 1; }
+  }
+  return out;
+}
