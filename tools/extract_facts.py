@@ -218,6 +218,12 @@ def collect(api_key, state, facts, texts):
     if not bid:
         return
     r = requests.get(f"{API}/{bid}", headers=headers(api_key), timeout=60)
+    if r.status_code == 404:
+        # The batch isn't visible to this key (new key in another workspace, or it expired): drop it so its
+        # postings get sent again instead of the run asking for it forever
+        print(f"batch {bid} not found with this key; those postings will be read again")
+        state["pending"], state["pending_ids"] = None, {}
+        return
     r.raise_for_status()
     b = r.json()
     if b["processing_status"] != "ended":
@@ -318,15 +324,28 @@ def main():
     print(f"rules: {len(facts) - before} new facts")
 
     api_key = os.environ.get("ANTHROPIC_API_KEY")
+    ai_ok = True
     if api_key and "--rules-only" not in sys.argv:
-        collect(api_key, state, facts, texts)
-        if not state.get("pending"):
-            submit(api_key, state, jobs, texts)
+        # The AI half is extra. If the key is rejected or the API is down, keep the rule facts, save, and say so,
+        # so the day's fetch still goes live (a bad key used to kill the whole morning save)
+        try:
+            collect(api_key, state, facts, texts)
+            if not state.get("pending"):
+                submit(api_key, state, jobs, texts)
+        except (requests.RequestException, SystemExit) as e:
+            ai_ok = False
+            code = getattr(getattr(e, "response", None), "status_code", None)
+            why = "the Anthropic API key was rejected (401): make a new key and update the ANTHROPIC_API_KEY secret" \
+                if code in (401, 403) else f"the Anthropic API call failed: {str(e)[:200]}"
+            print(f"::warning::Job facts: {why}. Rule facts were still saved.")
     else:
         print("ANTHROPIC_API_KEY not set, rules only")
     state["done"] = sorted(set(state["done"]))
     save(facts, state)
     print(f"total facts {len(facts)} across {len({k for k, _ in facts})} roles")
+    if os.environ.get("GITHUB_OUTPUT"):
+        with open(os.environ["GITHUB_OUTPUT"], "a") as f:
+            f.write(f"ai_ok={'1' if ai_ok else '0'}\n")
 
 
 if __name__ == "__main__":

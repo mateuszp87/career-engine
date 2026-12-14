@@ -75,11 +75,15 @@ jobs:
         if: steps.gate.outputs.skip != '1'
         run: python tools/check_data.py
       - name: Pull job facts (rules + overnight batch)
+        id: facts
         if: steps.gate.outputs.skip != '1' && env.FULL == '1'
+        # Extra work: if it breaks, the fresh roles still get saved and go live
+        continue-on-error: true
         run: python tools/extract_facts.py
         env:
           ANTHROPIC_API_KEY: ${{ secrets.ANTHROPIC_API_KEY }}
       - name: Load into Supabase
+        id: supa
         # A copy for later features. The site reads the files, so a slow database never blocks fresh roles.
         # Once a week (Sunday's full run): it takes about 7 minutes and nothing on the site reads it yet
         if: steps.gate.outputs.skip != '1' && env.FULL == '1'
@@ -89,6 +93,16 @@ jobs:
         env:
           SUPABASE_URL: ${{ secrets.SUPABASE_URL }}
           SUPABASE_SERVICE_KEY: ${{ secrets.SUPABASE_SERVICE_KEY }}
+      - name: Note anything extra that broke (the morning email check reads this)
+        # Doesn't fail the run: a red run would also stop the morning email and alerts for fresh roles
+        if: steps.gate.outputs.skip != '1' && env.FULL == '1'
+        run: |
+          if [ "${{ steps.facts.outcome }}" = failure ] || [ "${{ steps.facts.outputs.ai_ok }}" = 0 ] || [ "${{ steps.supa.outcome }}" = failure ]; then
+            msg="$(date -u +%F) job facts=${{ steps.facts.outcome }} (AI part ok=${{ steps.facts.outputs.ai_ok }}), Supabase=${{ steps.supa.outcome }}: ${{ github.server_url }}/${{ github.repository }}/actions/runs/${{ github.run_id }}"
+            echo "$msg" > data/side_issues.txt; echo "::warning::Side step broke (fresh roles still saved): $msg"
+          else
+            : > data/side_issues.txt
+          fi
       - name: Store the big files (GitHub Release, not git history)
         if: steps.gate.outputs.skip != '1'
         run: tools/state.sh save

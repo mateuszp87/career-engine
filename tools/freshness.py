@@ -26,6 +26,13 @@ if runs:
     if len(week) >= 2 and int(week[0]["open_student"]) and int(last["open_student"]) < int(week[0]["open_student"]) * 0.7:
         problems.append(f"Open student roles fell from {int(week[0]['open_student']):,} to {int(last['open_student']):,} this week.")
 
+# Side steps of the morning run (job facts, Supabase) that broke without stopping the fetch
+side = os.path.join(ROOT, "data", "side_issues.txt")
+if os.path.exists(side):
+    line = open(side).read().strip()
+    if line and line[:10] >= (today - timedelta(days=1)).isoformat():
+        problems.append(f"A side step of the morning fetch broke (fresh roles were still saved): {line}")
+
 # The fetch workflow's own recent runs (GITHUB_TOKEN is provided by Actions)
 token, repo = os.environ.get("GITHUB_TOKEN"), os.environ.get("GITHUB_REPOSITORY")
 if token and repo:
