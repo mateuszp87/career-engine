@@ -1,5 +1,5 @@
 "use client";
-import { expLabel, expRange } from "@/lib/types";
+import { expLabel, expRange, FIT_MAX } from "@/lib/types";
 // The side panel next to the list on wide screens: the role at a glance, why it fits, who to talk to.
 import Link from "next/link";
 import { useEffect, useState } from "react";
@@ -31,8 +31,9 @@ export default function JobPreview({ job }: { job: Scored; pathName?: string; pa
   const loaded = extra?.id === job.id ? extra : null;
   const pay = payOf(job.facts);
   const parts: [string, number, number][] = [
-    ["Career path", job.parts.path, 35], ["Experience", job.parts.experience, 15], ["Your search", job.parts.search, 15], ["Location", job.parts.location, 15],
-    ["Level and class", job.parts.level, 15], ["Eligibility", job.parts.eligibility, 10],
+    ["Career path", job.parts.path, FIT_MAX.path], ["Title says it", job.parts.search, FIT_MAX.search], ["Level and class year", job.parts.level, FIT_MAX.level],
+    ["Your experience", job.parts.experience, FIT_MAX.experience], ["Location", job.parts.location, FIT_MAX.location], ["Eligibility", job.parts.eligibility, FIT_MAX.eligibility],
+    ["Company or industry you picked", job.parts.company, FIT_MAX.company], ["How fresh", Math.max(0, job.parts.timing ?? 0), FIT_MAX.timing],
   ];
 
   return (

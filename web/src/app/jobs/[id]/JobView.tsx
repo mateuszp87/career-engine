@@ -7,6 +7,7 @@ import { noteApply } from "@/components/ApplyPrompt";
 import Logo from "@/components/Logo";
 import JobDetails from "@/components/JobDetails";
 import ReportRole from "@/components/ReportRole";
+import FitFeedback from "@/components/FitFeedback";
 import ShareRole from "@/components/ShareRole";
 import PeopleFinder from "@/components/PeopleFinder";
 import { RoleRow } from "@/components/RoleTile";
@@ -17,7 +18,7 @@ import { connectionsAt } from "@/lib/network";
 import { LEVEL_NAMES, levelOf, makeCtx, score } from "@/lib/score";
 import { calForApplied, calForSaved, isApplyReminder, today, useApps, useCal, useConnections, useContacts, useProfile, useUnsave, type Application } from "@/lib/store";
 import { windows } from "@/lib/timing";
-import { REACH, type Company, type Job, type Path, type Season, expLabel, expRange } from "@/lib/types";
+import { REACH, type Company, type Job, type Path, type Season, expLabel, expRange, FIT_MAX } from "@/lib/types";
 
 // "New York New York United States" -> "New York, New York, United States" when a board drops the commas
 function placeText(loc: string) {
@@ -86,8 +87,9 @@ export default function JobView({ job, company, description, paths, seasons, sim
   };
 
   const parts: [string, number, number][] = [
-    ["Career path", s.parts.path, 35], ["Your experience", s.parts.experience, 15], ["Your search", s.parts.search, 15], ["Location", s.parts.location, 15],
-    ["Level and class year", s.parts.level, 15], ["Eligibility", s.parts.eligibility, 10], ["Company you follow", s.parts.company, 5],
+    ["Career path", s.parts.path, FIT_MAX.path], ["Title says it", s.parts.search, FIT_MAX.search], ["Level and class year", s.parts.level, FIT_MAX.level],
+    ["Your experience", s.parts.experience, FIT_MAX.experience], ["Location", s.parts.location, FIT_MAX.location], ["Eligibility", s.parts.eligibility, FIT_MAX.eligibility],
+    ["Company or industry you picked", s.parts.company, FIT_MAX.company], ["How fresh", Math.max(0, s.parts.timing ?? 0), FIT_MAX.timing],
   ];
 
   const day = (d?: string) => (d && /^\d{4}-\d\d-\d\d/.test(d) ? new Date(`${d.slice(0, 10)}T12:00`).toLocaleDateString("en-US", { month: "short", day: "numeric" }) : d || "");
@@ -180,7 +182,7 @@ export default function JobView({ job, company, description, paths, seasons, sim
 
         <JobDetails job={job} company={company} description={description} profile={profile}
           fit={<ExperienceMatch job={job} profile={profile} description={description} />} />
-        <div className="px-1"><ReportRole jobId={job.id} /></div>
+        <div className="space-y-2 px-1"><FitFeedback job={job} /><ReportRole jobId={job.id} /></div>
         {similar.length >= 2 && (
           <section className="pt-2">
             <h2 className="!text-[20px]">More roles like this</h2>

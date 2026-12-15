@@ -87,7 +87,7 @@ export default function StatsView() {
     const first = new Map<string, string>(), last = new Map<string, string>(), active = new Map<string, Set<string>>();
     const kinds = new Map<string, Map<string, number>>(), day1 = new Set<string>(), ref = new Map<string, string>();
     const pages = new Map<string, Set<string>>(), dailyP = new Map<string, Set<string>>();
-    const fb: Ev[] = [], tc: Ev[] = [], flags: Ev[] = [];
+    const fb: Ev[] = [], tc: Ev[] = [], flags: Ev[] = [], fit: Ev[] = [];
     for (const r of evs) {
       const p = pid(r), d = PT(r.at);
       if (!first.has(p)) first.set(p, d);
@@ -105,6 +105,7 @@ export default function StatsView() {
       if (r.kind === "feedback") fb.push(r);
       if (r.kind === "timing_check") tc.push(r);
       if (r.kind === "report") flags.push(r);
+      if (r.kind === "fit_feedback") fit.push(r);
     }
     const inRange = [...kinds.keys()];
     const fresh = inRange.filter((p) => first.get(p)! >= start);
@@ -121,7 +122,8 @@ export default function StatsView() {
     const rows = inRange.map((p) => ({ p, name: label(p), first: first.get(p)!, days: active.get(p)!.size, last: last.get(p)!, saves: kinds.get(p)?.get("save") ?? 0, opens: kinds.get(p)?.get("job_open") ?? 0, applied: kinds.get(p)?.get("applied") ?? 0, email: emailOn.has(p) }))
       .sort((a, b) => b.days - a.days || b.last.localeCompare(a.last));
     const ans = (a: string) => tc.filter((r) => r.meta?.answer === a).length;
-    return { hidden: crawler.size, inRange, fresh, signed, cohort, back, multi, daily, refs, rows, fb, tc, flags, pages, hit, day1, ans, accounts: people.length, emailOnN: emailOn.size };
+    const why = (k: string) => fit.filter((r) => r.meta?.why === k).length;
+    return { hidden: crawler.size, inRange, fresh, signed, cohort, back, multi, daily, refs, rows, fb, tc, flags, fit, why, pages, hit, day1, ans, accounts: people.length, emailOnN: emailOn.size };
   }, [events, people, days]);
 
   if (!ready) return null;
@@ -185,6 +187,21 @@ export default function StatsView() {
             <tr key={r.p} className="border-t border-line"><td className="py-1.5 pr-3 font-medium">{r.name}</td><td className="tabular pr-3">{short(r.first)}</td><td className="tabular pr-3">{r.days}</td><td className="tabular pr-3">{new Date(r.last).toLocaleString("en-US", { month: "short", day: "numeric", hour: "numeric", minute: "2-digit" })}</td><td className="tabular pr-3">{r.opens}</td><td className="tabular pr-3">{r.saves}</td><td className="tabular pr-3">{r.applied}</td><td>{r.email ? "On" : ""}</td></tr>
           ))}</tbody>
         </table>
+      </section>
+
+      <section className="panel p-5">
+        <h2 className="!text-[18px]">Is the matching right? ({s.fit.length} answers)</h2>
+        <p className="text-[13px] text-muted">From &ldquo;Not for me&rdquo; on job cards and the match question on job pages. A pile of &ldquo;Too senior&rdquo; or &ldquo;Wrong field&rdquo; on similar titles means a tagging rule to fix.</p>
+        {s.fit.length ? (
+          <div className="mt-3 grid grid-cols-1 gap-5 lg:grid-cols-2">
+            <Bars max={s.fit.length} rows={[["Good match", s.fit.filter((r) => r.meta?.vote === "yes").length], ["Too senior", s.why("senior")], ["Wrong field", s.why("field")], ["Wrong place", s.why("place")], ["Not this company", s.why("company")], ["Something's off", s.why("off")]]} />
+            <ul className="space-y-1.5 text-[14px]">
+              {s.fit.filter((r) => r.meta?.vote === "no").slice(-10).reverse().map((r, i) => (
+                <li key={i}><span className="chip mr-2 !py-0 !text-[12px]">{String(r.meta?.why ?? "")}</span><Link className="link" href={`/jobs/${r.job_key}`}>{String(r.meta?.title ?? r.job_key ?? "").slice(0, 60)}</Link> <span className="text-muted">{String(r.meta?.company ?? "")}{r.meta?.years ? `, asks ${String(r.meta.years)}+ yrs` : ""}</span></li>
+              ))}
+            </ul>
+          </div>
+        ) : <p className="mt-2 text-muted">No answers yet in this range.</p>}
       </section>
 
       <div className="grid grid-cols-1 gap-5 lg:grid-cols-2">

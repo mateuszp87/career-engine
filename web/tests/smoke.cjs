@@ -105,9 +105,10 @@ async function visit(ctx, url, label) {
       const title = (await card.locator("a[href^='/jobs/']").first().innerText()).trim();
       const href = await card.locator("a[href^='/jobs/']").first().getAttribute("href");
       await card.getByRole("button", { name: /save/i }).click();
-      await p.getByRole("tab", { name: /saved/i }).click();
-      if (!(await p.getByText(title, { exact: false }).count())) note("flow", "saved role is not under Saved");
-      await p.getByRole("tab", { name: /for you|recommended/i }).click();
+      // Saved roles live in the Tracker
+      const tr0 = await visit(ctx, "/tracker", "flow-tracker-saved");
+      if (!(await tr0.getByText(title, { exact: false }).count())) note("flow", "saved role is not in the tracker");
+      await tr0.close?.();
       // Apply opens the posting in a new tab. Close it, then come "back" to GradRise.
       const [pop] = await Promise.all([ctx.waitForEvent("page", { timeout: 8000 }).catch(() => null), card.getByRole("link", { name: /^apply/i }).click()]);
       if (pop) await pop.close();
@@ -116,10 +117,9 @@ async function visit(ctx, url, label) {
       if (!(await yes.waitFor({ timeout: 5000 }).then(() => true).catch(() => false))) note("flow", "no 'Did you apply?' prompt after coming back");
       else {
         await yes.click();
-        await p.getByRole("tab", { name: /applied/i }).click();
-        if (!(await p.getByText(title, { exact: false }).count())) note("flow", "role did not move to Applied");
         const t = await visit(ctx, "/tracker", "flow-tracker");
-        if (!(await t.getByText(title, { exact: false }).count())) note("flow", "applied role is not in the tracker");
+        const inProgress = t.locator("section", { has: t.getByRole("heading", { name: /in progress/i }) });
+        if (!(await inProgress.getByText(title, { exact: false }).count())) note("flow", "applied role did not move to In progress in the tracker");
       }
       // The role's own page, and its company page
       const j = await visit(ctx, href, "flow-job");

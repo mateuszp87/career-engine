@@ -272,63 +272,71 @@ export function score(job: Job, ctx: Ctx): Scored {
   const reasons: string[] = [];
   const name = (id: string) => pathMap.get(id)?.name ?? id;
 
-  const parts: FitParts = { path: 0, experience: 10.5, search: 10, location: 0, level: 0, eligibility: 7, company: 0 };
+  // How the 100 points split (FIT_MAX below). Built so roles that all match your path still spread out on what
+  // actually differs between them: does the title say it, is it for your class, what experience does it ask,
+  // does your resume show it, and is it fresh. Before, nearly every match scored 93 to 98.
+  const parts: FitParts = { path: 0, experience: 0, search: 0, location: 0, level: 0, eligibility: 8, company: 0, timing: 0 };
   if (picked.length) {
-    parts.path = 35;
+    parts.path = 30;
     reasons.push(`${name(picked[0])} is one of your paths`);
   } else if (near.length) {
-    parts.path = 21;
+    parts.path = 16;
     reasons.push(`${name(near[0])} sits next to ${name(adjacentOf.get(near[0])!)}`);
   }
 
   const rel = relevance(job, ctx);
-  if (rel !== null) parts.search = Math.round(15 * rel * 10) / 10;
-  else if (picked.length) {
-    // No search typed: a title that names one of your paths beats one only tagged with it
+  if (rel !== null) parts.search = Math.round(14 * rel * 10) / 10;
+  else if (picked.length || near.length) {
+    // No search typed: a title that names your kind of work beats one we only filed under it
     const title = ` ${job.title.toLowerCase().replace(/[^a-z0-9&+]+/g, " ")} `;
-    const named = picked.some((id) => [pathMap.get(id)?.name ?? "", ...(pathMap.get(id)?.searchTerms ?? [])]
+    const named = [...picked, ...near].some((id) => [pathMap.get(id)?.name ?? "", ...(pathMap.get(id)?.searchTerms ?? [])]
       .some((t) => t.length >= 3 && title.includes(` ${t.toLowerCase().replace(/[^a-z0-9&+]+/g, " ").trim()}`)));
-    parts.search = named ? 12 : 8;
+    parts.search = named ? 14 : 5;
+    if (named && picked.length) reasons.push("the title says it outright");
   }
 
   if (city || (job.region === "Remote" && profile?.remoteOk !== false)) {
-    parts.location = 15;
+    parts.location = 12;
     if (nearHit) reasons.push(`near ${qNear!.label}`);
     else if (city) reasons.push("in a city you picked");
   } else if (query?.countries.length && (job.countries ?? []).some((c) => query.countries.includes(c))) {
-    parts.location = 15;
+    parts.location = 12;
     reasons.push(`in ${query.countries.join(" or ")}`);
-  } else if (US.has(job.region)) parts.location = cities.length ? 6 : 15;
+  } else if (US.has(job.region)) parts.location = cities.length ? 4 : 10;
 
   const levels = profile?.levels?.length ? profile.levels : (["intern", "new_grad", "entry"] as Level[]);
   const cy = job.classYear;
   const mine = profile?.classYear ?? "";
   const lvl = levelOf(job);
+  const yrs = job.years === "" ? null : Number(job.years);
   // For a student, "new grad" and "entry level" are the same job hunt
   if (!(levels.includes(lvl) || (lvl === "entry" && levels.includes("new_grad"))) || (cy && mine && cy !== mine)) parts.level = 0;
   else if (cy && cy === mine) {
-    parts.level = 15;
+    parts.level = 16;
     reasons.push(`hiring the class of ${cy}`);
-  } else parts.level = job.level ? 10.5 : 7.5; // a role that says intern / new grad / entry beats one we only guess is open to students
-  if (job.reach === "stretch") parts.level = Math.min(parts.level, 3);
+  } else if (job.level === "intern" || job.level === "new_grad") parts.level = 12; // says it's for students
+  else if (yrs === 0) parts.level = 11;
+  else if (job.level) parts.level = 9; // "entry level" in the title
+  else parts.level = yrs === 1 ? 7 : 5; // no student label: open to new grads, by what it asks
+  if (job.reach === "stretch") parts.level = Math.min(parts.level, 2);
   if (job.reach === "reach") parts.level = 0;
-  if (job.reach === "open" && job.years !== "") reasons.push(job.years === "0" ? "asks for no prior experience" : `asks for ${job.years} year of experience`);
-  // No student label and no years stated: an entry-type title we include, scored a little below ones that say so
-  if (job.reach === "open" && job.years === "") parts.level = Math.min(parts.level, 6);
+  if (yrs === 0) reasons.push("asks for no prior experience");
+  else if (yrs === 1 && job.reach !== "stretch") reasons.push("asks for about a year of experience");
 
   // Eligibility: only what the posting actually says
   const sponsor = job.facts?.sponsorship?.[0];
   if (profile?.needsSponsorship) {
-    parts.eligibility = sponsor === "yes" ? 10 : sponsor === "no" ? 0 : 7;
+    parts.eligibility = sponsor === "yes" ? 8 : sponsor === "no" ? 0 : 5;
     if (sponsor === "yes") reasons.push("says it sponsors visas");
-  } else parts.eligibility = job.degree ? 5 : 10;
+  } else parts.eligibility = job.degree ? 4 : 8;
   const gpaMin = Number(job.facts?.gpa_min?.[0] || 0), myGpa = Number(profile?.resume?.gpa || 0);
   if (gpaMin && myGpa && myGpa < gpaMin) {
-    parts.eligibility = Math.min(parts.eligibility, 3);
+    parts.eligibility = Math.min(parts.eligibility, 2);
     reasons.push(`asks for a ${gpaMin} GPA`);
   }
 
-  // Your experience: only what your resume shows, matched to what this posting asks for
+  // Your experience: only what your resume shows, matched to what this posting asks for. Without a resume the
+  // score is out of the other 85 points, so it neither helps nor hurts.
   const ev = experienceMatch(job, profile);
   if (ev) {
     parts.experience = ev.score;
@@ -337,21 +345,24 @@ export function score(job: Job, ctx: Ctx): Scored {
   }
 
   if (followed) {
-    parts.company = 5;
+    parts.company = 6;
     reasons.push(`you follow ${job.company}`);
   } else if (likedIndustry) {
-    parts.company = 2;
+    parts.company = 3;
     reasons.push(`${job.industry} is an industry you picked`);
   }
+
+  // Timing: new roles are worth your time first; roles up for months are often filled or standing ads
+  const age = ageDays(job);
+  parts.timing = job.isNew ? 5 : age <= 14 ? 3 : age <= 45 ? 0 : age <= 90 ? -4 : age <= 180 ? -8 : -14;
+  if (job.freshness === "repost") parts.timing -= 3;
   if (job.isNew) reasons.push("brand new this week");
+  if (age > 180) reasons.push(`posted over ${Math.floor(age / 30)} months ago`);
 
   // A role that asks for years you don't have can't be a top match, however well the rest lines up
-  const cap = job.reach === "stretch" ? 80 : job.reach === "reach" ? 60 : 100;
-  // Old postings sink: a role up for months is often filled or a standing ad that never moves
-  const age = ageDays(job);
-  const stale = age > 180 ? 12 : age > 90 ? 5 : 0;
-  if (age > 180) reasons.push(`posted over ${Math.floor(age / 30)} months ago`);
-  const fit = Math.max(0, Math.min(cap, Math.round(parts.path + parts.experience + parts.search + parts.location + parts.level + parts.eligibility + parts.company)) - stale - (job.freshness === "repost" ? 2 : 0));
+  const cap = job.reach === "stretch" ? 75 : job.reach === "reach" ? 55 : 100;
+  const sum = parts.path + parts.experience + parts.search + parts.location + parts.level + parts.eligibility + parts.company + parts.timing;
+  const fit = Math.max(0, Math.min(cap, Math.round(ev ? sum : (sum * 100) / 85)));
   let group: Scored["group"] = "";
   if (picked.length && (city || !cities.length || job.region === "Remote")) group = "Strong match";
   else if (picked.length) group = "Your paths, other cities";

@@ -136,6 +136,7 @@ export interface FitParts {
   level: number;
   eligibility: number;
   company: number;
+  timing: number; // new this week up, months old down
 }
 
 export interface Scored extends Job {
@@ -189,3 +190,6 @@ export function expRange(j: { years?: string; yearsQuote?: string }): { min: num
 }
 export const expLabel = (r: { min: number; max: number | null } | null) =>
   !r ? "Experience not stated" : r.min === 0 && !r.max ? "No experience asked" : r.max ? `Asks ${r.min} to ${r.max} yrs` : `Asks ${r.min}+ yr${r.min === 1 ? "" : "s"}`;
+
+// Most each part of the fit score can give (timing can also take points away)
+export const FIT_MAX = { path: 30, search: 14, level: 16, experience: 15, location: 12, eligibility: 8, company: 6, timing: 5 } as const;

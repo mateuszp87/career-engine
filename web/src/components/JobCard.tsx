@@ -10,6 +10,7 @@ import { calForSaved, today, useApps, useCal, useConnections, useHidden, useUnsa
 import { track } from "@/lib/track";
 import { useState } from "react";
 import { REACH, expLabel, expRange, type Job, type Scored } from "@/lib/types";
+import { WhyNot } from "./FitFeedback";
 
 export const REACH_COLOR: Record<string, string> = { student: "var(--good)", open: "var(--sky)", stretch: "var(--warn)", reach: "var(--bad)" };
 
@@ -24,8 +25,9 @@ export function ReachBadge({ reach, years }: { reach: Scored["reach"]; years?: s
   );
 }
 
-export const fitLabel = (fit: number) => (fit >= 80 ? "Strong fit" : fit >= 65 ? "Good fit" : fit >= 50 ? "Fair fit" : "Low match");
-export const fitColor = (fit: number) => (fit >= 80 ? "var(--good)" : fit >= 65 ? "var(--accent)" : fit >= 50 ? "var(--warn)" : "var(--muted)");
+// What the number means in words. Matches in your paths mostly land 60 to 90; 85+ is the top slice.
+export const fitLabel = (fit: number) => (fit >= 85 ? "Great fit" : fit >= 70 ? "Good fit" : fit >= 55 ? "Worth a look" : "Long shot");
+export const fitColor = (fit: number) => (fit >= 85 ? "var(--good)" : fit >= 70 ? "var(--accent)" : fit >= 55 ? "var(--warn)" : "var(--muted)");
 
 export function FitRing({ fit, size = 56, label = false }: { fit: number; size?: number; label?: boolean }) {
   const c = 2 * Math.PI * 16;
@@ -143,11 +145,15 @@ function Match({ fit, reasons }: { fit: number; reasons: string[] }) {
 // What a hidden card shrinks to, so it can be undone right there
 function HiddenBar({ job, hidden, setHidden, onUndo }: { job: Scored; hidden: Hidden; setHidden: (h: Hidden) => void; onUndo: () => void }) {
   const allCo = (hidden.companies ?? []).includes(job.companySlug);
+  const hideCo = () => { setHidden({ ...hidden, companies: [...new Set([...(hidden.companies ?? []), job.companySlug])] }); track("hide", job.id, { what: "company" }); };
   return (
-    <div className="card flex flex-wrap items-center gap-x-3 gap-y-1 !rounded-[18px] px-5 py-3 text-[14.5px] text-muted">
-      <span className="basis-full sm:basis-auto sm:flex-1">{allCo ? `Hidden every role at ${job.company}.` : `Hidden: ${job.title}.`} Only you see this.</span>
-      {!allCo && <button className="font-semibold text-ink hover:underline" onClick={() => { setHidden({ ...hidden, companies: [...new Set([...(hidden.companies ?? []), job.companySlug])] }); track("hide", job.id, { what: "company" }); }}>Hide all from {job.company}</button>}
-      <button className="font-semibold text-accent hover:underline" onClick={onUndo}>Undo</button>
+    <div className="card space-y-2 !rounded-[18px] px-5 py-3 text-[14.5px] text-muted">
+      <div className="flex flex-wrap items-center gap-x-3 gap-y-1">
+        <span className="basis-full sm:basis-auto sm:flex-1">{allCo ? `Hidden every role at ${job.company}.` : `Hidden: ${job.title}.`} Only you see this.</span>
+        {!allCo && <button className="font-semibold text-ink hover:underline" onClick={hideCo}>Hide all from {job.company}</button>}
+        <button className="font-semibold text-accent hover:underline" onClick={onUndo}>Undo</button>
+      </div>
+      <WhyNot job={job} onWhy={(w) => { if (w === "company" && !allCo) hideCo(); }} />
     </div>
   );
 }

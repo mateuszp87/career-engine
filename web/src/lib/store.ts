@@ -88,7 +88,7 @@ const subscribe = (key: string) => (cb: () => void) => {
 };
 const noop = () => () => {};
 
-function useStored<T>(key: string, fallback: T) {
+export function useStored<T>(key: string, fallback: T) {
   const [fb] = useState(fallback);
   const sub = useMemo(() => subscribe(key), [key]);
   const v = useSyncExternalStore(sub, () => read(key, fb), () => fb);

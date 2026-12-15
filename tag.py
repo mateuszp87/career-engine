@@ -367,6 +367,11 @@ def paths_of(title, dept, company_paths):
                 found.append(pid)
         if found:
             break  # the title is the better signal; use the department only when the title says nothing
+    # "Manufacturing Engineering Rotational Program" is an engineering job that rotates, not a business rotational
+    # program: it keeps its engineering path and leaves the business one
+    if "rotational_program" in found and re.search(r"\bengineer\w*|\b(materials|mechanical|electrical|chemical|software|manufacturing|process|quality|field service|it|technology|technical|nursing|clinical|pharmacy|data science)\b(?! (finance|sales))", title or "", re.I) \
+            and not re.search(r"\b(finance|financial|business|commercial|sales|marketing|strategy|operations|leadership|management|hr|human resources|supply chain|accounting)\b", title or "", re.I):
+        found.remove("rotational_program")
     if "fpa" in found and set(found) & {"ib", "restructuring", "valuation_advisory", "corp_dev", "strat_fin"}:
         found.remove("fpa")  # "Financial Analyst" at a bank is a banking title, not FP&A
     if "architecture" in found and TECH_ARCH.search(title or ""):

@@ -5,8 +5,7 @@
 // a role remembers where you were, so Back puts you on the same list at the same spot.
 import PageHeader, { Icon } from "@/components/PageHeader";
 import Logo from "@/components/Logo";
-import { CloseChip, daysLeft } from "@/components/JobCard";
-import { noteApply, useMarkApplied } from "@/components/ApplyPrompt";
+import { daysLeft } from "@/components/JobCard";
 import { useDomains } from "@/lib/useDomains";
 import EmailUpdates from "@/components/EmailUpdates";
 import FinishSetup from "@/components/FinishSetup";
@@ -17,7 +16,7 @@ import { useRestoreSpot, useSearch } from "@/components/useSearch";
 import Link from "next/link";
 import { usePathname, useRouter, useSearchParams } from "next/navigation";
 import { useEffect, useMemo, useState } from "react";
-import { today, useApps, usePrevSeen, useProfile, useSearches, useSeen, useUnsave, type Application, type SavedSearch } from "@/lib/store";
+import { today, useApps, usePrevSeen, useProfile, useSearches, useSeen, type SavedSearch } from "@/lib/store";
 import { track } from "@/lib/track";
 import { EMPTY_FILTERS, REACH, type Filters, type Profile, type Reach } from "@/lib/types";
 
@@ -29,7 +28,7 @@ const GROUP_HELP: Record<string, string> = {
 };
 const EXAMPLES = ["sdr new grad", "bizops new grad sf", "consulting analyst", "marketing internship near chicago", "finance roles in texas"];
 const REACH_COLOR: Record<Reach, string> = { student: "var(--good)", open: "var(--sky)", stretch: "var(--warn)", reach: "var(--bad)" };
-type View = "rec" | "big" | "saved" | "applied";
+type View = "rec" | "big";
 
 function SavedChip({ s, profile, onOpen, onDelete }: { s: SavedSearch; profile: Profile | null; onOpen: () => void; onDelete: () => void }) {
   const { res } = useSearch({ profile, q: s.q, filters: s.filters, sort: "fit", page: 0, mode: "search", since: s.lastOpened });
@@ -55,7 +54,9 @@ export default function Jobs({ paths, industries, companyNames, asOf }: { paths:
   const f: Filters = useMemo(() => ({ ...EMPTY_FILTERS, ...unpackFilters(sp.get("f")), ...(sp.get("path") ? { paths: [sp.get("path")!], includeAdjacent: false } : {}) }), [sp]);
   const sort = (sp.get("sort") as "fit" | "newest" | "closing") ?? "fit";
   const page = Math.max(0, Number(sp.get("p") ?? 0) || 0);
-  const tab = (["big", "saved", "applied"].includes(sp.get("tab") ?? "") ? sp.get("tab") : "rec") as View;
+  const tab = (sp.get("tab") === "big" ? "big" : "rec") as View;
+  // Saved and Applied moved to the Tracker: old links and bookmarks go there
+  useEffect(() => { if (sp.get("tab") === "saved" || sp.get("tab") === "applied") router.replace("/tracker"); }, [sp, router]);
   const company = sp.get("company") ?? "";
   const group = sp.get("g") ?? "";
   const update = (patch: Record<string, string | null>) => {
@@ -90,11 +91,6 @@ export default function Jobs({ paths, industries, companyNames, asOf }: { paths:
 
   const [apps] = useApps();
   const domains = useDomains();
-  const markApplied = useMarkApplied();
-  const { remove, undo } = useUnsave();
-  const [removed, setRemoved] = useState<{ title: string; g: ReturnType<typeof remove> } | null>(null);
-  useEffect(() => { if (!removed) return; const t = setTimeout(() => setRemoved(null), 7000); return () => clearTimeout(t); }, [removed]);
-  const drop = (a: Application) => setRemoved({ title: `${a.title} at ${a.company}`, g: remove(a.jobId) });
   const [savedSearches, setSavedSearches] = useSearches();
   const [seen, setSeen] = useSeen();
   const [since, setSince] = usePrevSeen();
@@ -106,11 +102,10 @@ export default function Jobs({ paths, industries, companyNames, asOf }: { paths:
   const fresh = since ? groups.flatMap((x) => x.rows).filter((j) => j.firstSeen > since).length : 0;
   const recTotal = (feed.res?.groups ?? []).reduce((n, x) => n + x.count, 0);
   const saved = apps.filter((a) => a.stage === "Saved").sort((a, b) => (a.closes || "9").localeCompare(b.closes || "9") || b.savedOn.localeCompare(a.savedOn));
-  const applied = apps.filter((a) => a.stage !== "Saved").sort((a, b) => (b.appliedOn || b.savedOn).localeCompare(a.appliedOn || a.savedOn));
   const soon = saved.filter((a) => a.closes && a.closes >= today()).slice(0, 4);
 
   // Back from a role: same list, same spot
-  const drawn = tab === "rec" ? (searching ? !!search.res : !!feed.res) : tab === "big" ? !!big.res : true;
+  const drawn = tab === "rec" ? (searching ? !!search.res : !!feed.res) : !!big.res;
   useRestoreSpot(drawn);
 
   const saveSearch = () => {
@@ -138,9 +133,9 @@ export default function Jobs({ paths, industries, companyNames, asOf }: { paths:
       })}
     </div>
   );
-  const TABS: [View, string, number, "star" | "bookmark" | "send" | "building"][] = [
+  const TABS: [View, string, number, "star" | "building"][] = [
     ["rec", searching && profile ? "Results" : profile ? "For you" : "All roles", searching ? search.res?.total ?? 0 : recTotal, "star"],
-    ["big", "Big firms", big.res?.total ?? 0, "building"], ["saved", "Saved", saved.length, "bookmark"], ["applied", "Applied", applied.length, "send"],
+    ["big", "Big firms", big.res?.total ?? 0, "building"],
   ];
   const asOfDay = /^\d{4}-/.test(asOf) ? new Date(`${asOf.slice(0, 10)}T12:00`).toLocaleDateString("en-US", { month: "short", day: "numeric" }) : asOf;
 
@@ -264,18 +259,6 @@ export default function Jobs({ paths, industries, companyNames, asOf }: { paths:
             </>
           )}
 
-          {removed && (tab === "saved" || tab === "applied") && (
-            <div role="status" className="flex items-center gap-3 rounded-xl bg-ink px-4 py-3 text-[14.5px] text-white">
-              <span className="min-w-0 flex-1 truncate">Removed {removed.title}, and its reminders.</span>
-              <button className="font-semibold underline" onClick={() => { undo(removed.g); setRemoved(null); }}>Undo</button>
-            </div>
-          )}
-          {tab === "saved" && (saved.length ? saved.map((a) => <AppCard key={a.jobId} a={a} domain={domains[a.company.toLowerCase()]} onApplied={() => markApplied(a.jobId)} onRemove={() => drop(a)} />) : (
-            <Empty icon="bookmark" title="Nothing saved yet" text="Save a role and it lands here with its deadline on your calendar. Opening a posting to apply saves it too." action={<button className="btn btn-primary" onClick={() => update({ tab: null })}>See roles for you</button>} />
-          ))}
-          {tab === "applied" && (applied.length ? applied.map((a) => <AppCard key={a.jobId} a={a} domain={domains[a.company.toLowerCase()]} onRemove={() => drop(a)} />) : (
-            <Empty icon="send" title="No applications yet" text="When you come back from a company's site, we ask if you applied. Say yes and the role moves here." action={<button className="btn btn-primary" onClick={() => update({ tab: saved.length ? "saved" : null })}>{saved.length ? "Go to saved roles" : "See roles for you"}</button>} />
-          ))}
         </div>
 
         <aside className="hidden space-y-5 xl:block">
@@ -292,54 +275,11 @@ export default function Jobs({ paths, industries, companyNames, asOf }: { paths:
                 ))}
               </ul>
             ) : <p className="mt-2 text-[15px] text-muted">Saved roles with a deadline show up here, soonest first.</p>}
-            {saved.length > 0 && <button className="link mt-3 text-[15px]" onClick={() => update({ tab: "saved" })}>All {saved.length} saved</button>}
+            {saved.length > 0 && <Link className="link mt-3 inline-block text-[15px]" href="/tracker">All {saved.length} saved, in your tracker</Link>}
           </section>
           <EmailUpdates compact />
         </aside>
       </div>
     </div>
-  );
-}
-
-function Empty({ icon, title, text, action }: { icon: "bookmark" | "send"; title: string; text: string; action: React.ReactNode }) {
-  return (
-    <div className="panel grid place-items-center gap-3 px-6 py-14 text-center">
-      <span className="icon-chip h-14 w-14 !rounded-2xl"><Icon name={icon} className="h-7 w-7" /></span>
-      <h2>{title}</h2>
-      <p className="max-w-md text-muted">{text}</p>
-      {action}
-    </div>
-  );
-}
-
-const STAGE_COLOR: Record<string, string> = { Saved: "var(--muted)", Applied: "var(--accent)", "Online assessment": "var(--sky)", Interviewing: "var(--warn)", Offer: "var(--good)", Closed: "var(--faint)" };
-const short = (d: string) => new Date(`${d}T12:00`).toLocaleDateString("en-US", { month: "short", day: "numeric" });
-
-// A saved or applied role. We only kept the basics when it was saved, so this card is lighter than a recommended one.
-function AppCard({ a, domain, onApplied, onRemove }: { a: Application; domain?: string; onApplied?: () => void; onRemove: () => void }) {
-  const ours = !a.jobId.startsWith("ext-") && !a.jobId.startsWith("mail-");
-  const title = <span className="display text-[20px] font-extrabold leading-tight tracking-tight">{a.title}</span>;
-  return (
-    <article className="card lift flex flex-wrap items-center gap-x-4 gap-y-3 !rounded-[18px] p-5">
-      <Logo name={a.company} domain={domain} size={56} />
-      <div className="min-w-0 flex-1 basis-60">
-        {ours ? <Link href={`/jobs/${a.jobId}`} className="hover:text-accent">{title}</Link> : title}
-        <div className="mt-0.5 text-[16px] font-semibold">{a.company}</div>
-        <div className="mt-2 flex flex-wrap items-center gap-2">
-          <span className="chip font-semibold" style={{ color: STAGE_COLOR[a.stage], background: `color-mix(in srgb, ${STAGE_COLOR[a.stage]} 10%, var(--card))` }}>{a.stage}</span>
-          <span className="text-[14px] text-muted">{a.appliedOn ? `Applied ${short(a.appliedOn)}` : `Saved ${short(a.savedOn)}`}</span>
-          {a.stage === "Saved" && <CloseChip deadline={a.closes} est={a.est} />}
-        </div>
-      </div>
-      <div className="flex gap-2">
-        {a.stage === "Saved" ? (
-          <>
-            <button className="btn" onClick={onApplied}><Icon name="check" className="h-4 w-4" />I applied</button>
-            {a.url && <a href={a.url} target="_blank" rel="noopener noreferrer" onClick={() => noteApply({ id: a.jobId, company: a.company, title: a.title, url: a.url, closes: a.closes, domain })} className="btn btn-primary !px-5">Apply<Icon name="out" className="h-4 w-4" /></a>}
-          </>
-        ) : <Link href="/tracker" className="btn">Update in tracker</Link>}
-        <button className="btn !px-3" onClick={onRemove} aria-label={`Remove ${a.title} at ${a.company}`} title={a.stage === "Saved" ? "Remove from saved" : "Remove from your applications"}><Icon name="x" className="h-4 w-4" /><span className="sr-only sm:not-sr-only">Remove</span></button>
-      </div>
-    </article>
   );
 }

@@ -1,4 +1,4 @@
-import { companies, jobs, openByPath, pathInfo, paths, seasons, stats } from "@/lib/data";
+import { companies, jobs, openByPath, pathInfo, paths, playbooks, seasons, stats } from "@/lib/data";
 import Home from "./Home";
 
 const SHOWCASE = ["stripe", "ramp", "coinbase", "notion", "databricks", "anthropic", "robinhood", "blackstone", "jane-street", "figma", "airbnb", "palantir", "plaid", "doordash", "snowflake", "openai", "nvidia", "point72", "brex", "scale-ai", "perplexity", "duolingo", "mercury", "roblox"];
@@ -55,7 +55,9 @@ export default function Page() {
     openBy.set(j.companySlug, (openBy.get(j.companySlug) ?? 0) + 1);
     if (j.firstSeen >= weekAgo && j.reach !== "reach") freshBy.set(j.companySlug, (freshBy.get(j.companySlug) ?? 0) + 1);
   }
-  const hiring = [...freshBy.entries()].filter(([sl]) => c[sl]?.domain && c[sl].industry !== "Federal Government").sort((x, y) => y[1] - x[1]).slice(0, 14)
+  // Staffing agencies and job boards (no industry once checked) aren't who students think of as hiring
+  const AGENCY = /\b(staffing|recruit\w*|talent|agency|jobs?|careers?|hr)\b/i;
+  const hiring = [...freshBy.entries()].filter(([sl]) => c[sl]?.domain && c[sl].industry && c[sl].industry !== "Federal Government" && !AGENCY.test(c[sl].name)).sort((x, y) => y[1] - x[1]).slice(0, 14)
     .map(([sl, fresh]) => ({ slug: sl, name: c[sl].name.trim(), domain: c[sl].domain!, industry: c[sl].industry, fresh, open: openBy.get(sl) ?? 0 }));
-  return <Home fields={fields} hiring={hiring} seasons={seasons()} info={pathInfo()} adjacent={adj} open={openByPath()} stats={stats()} logos={logos} sample={sample} big={big} />;
+  return <Home fields={fields} hiring={hiring} seasons={seasons()} info={pathInfo()} adjacent={adj} open={openByPath()} stats={stats()} logos={logos} sample={sample} big={big} books={playbooks().playbooks} checked={playbooks().checked} />;
 }

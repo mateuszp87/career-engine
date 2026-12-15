@@ -1,12 +1,14 @@
 "use client";
 import Link from "next/link";
 import GetStarted from "@/components/GetStarted";
-import JobCard from "@/components/JobCard";
 import { useSearch } from "@/components/useSearch";
 import type { PathInfo } from "@/lib/lines";
-import { LEVEL_NAMES } from "@/lib/score";
-import { addDays, today, useApps, useCal, useContacts, useProfile } from "@/lib/store";
-import { windows } from "@/lib/timing";
+import { addDays, today, useApps, useCal, useContacts, usePrevSeen, useProfile, useTiming } from "@/lib/store";
+import { myPlaybooks, timeline, type Playbook } from "@/lib/playbooks";
+import { statusOf } from "@/components/SeasonMap";
+import OpeningsNow from "@/components/OpeningsNow";
+import { noteApply, useMarkApplied } from "@/components/ApplyPrompt";
+import { RoleRow } from "@/components/RoleTile";
 import type { Job, Season } from "@/lib/types";
 import Logo from "@/components/Logo";
 import PageHeader, { CardTitle, Stat, type IconName } from "@/components/PageHeader";
@@ -14,7 +16,6 @@ import { ReachBadge, ago } from "@/components/JobCard";
 import RoleTile from "@/components/RoleTile";
 
 type Stats = { asOf: string; openRoles: number; studentRoles: number; companies: number };
-const mon = (d: string) => new Date(`${d.slice(0, 7)}-15`).toLocaleDateString("en-US", { month: "long" });
 const day = (d: string) => new Date(`${d}T12:00`).toLocaleDateString("en-US", { month: "short", day: "numeric" });
 
 type Field = { name: string; q: string; icon: string; open: number };
@@ -76,16 +77,12 @@ function BigNames({ big }: { big: Job[] }) {
   );
 }
 
-export default function Home({ seasons, info, open, stats, logos, sample, big = [], fields, hiring }: {
+export default function Home({ info, open, stats, logos, sample, big = [], fields, hiring, books = [], checked = "" }: {
   fields: Field[]; hiring: Hiring[]; big?: Job[];
-  seasons: Season[]; info: PathInfo; adjacent?: Record<string, string[]>; open: Record<string, number>; stats: Stats;
-  logos: { name: string; domain: string }[]; sample: Job[];
+  seasons?: Season[]; info: PathInfo; adjacent?: Record<string, string[]>; open: Record<string, number>; stats: Stats;
+  logos: { name: string; domain: string }[]; sample: Job[]; books?: Playbook[]; checked?: string;
 }) {
   const [profile, , ready] = useProfile();
-  const [apps] = useApps();
-  const [cal] = useCal();
-  const [contacts] = useContacts();
-  const { res } = useSearch({ profile, mode: "feed", filters: { levels: profile?.levels ?? [] } }, ready && !!profile);
   if (!ready) return null;
   if (!profile)
     return (
@@ -168,25 +165,67 @@ export default function Home({ seasons, info, open, stats, logos, sample, big = 
       </div>
     );
 
+  return <Today profile={profile} info={info} open={open} stats={stats} hiring={hiring} fields={fields} books={books} checked={checked} />;
+}
+
+const KIND_COLOR: Record<string, string> = { deadline: "var(--bad)", apply: "var(--accent)", "follow-up": "var(--warn)", network: "var(--sky)", season: "#7b4fd6", custom: "var(--faint)", interview: "#0e9f6e" };
+const when = (d: string, t: string) => (d < t ? "Overdue" : d === t ? "Today" : d === addDays(t, 1) ? "Tomorrow" : new Date(`${d}T12:00`).toLocaleDateString("en-US", { weekday: "short", month: "short", day: "numeric" }));
+
+// The signed-in home: what to do today, what's new for you, and where your recruiting year stands. Jobs, the
+// Tracker and the Calendar each own their full view; this page only says what needs you now.
+function Today({ profile, info, open, stats, hiring, fields, books, checked }: {
+  profile: NonNullable<ReturnType<typeof useProfile>[0]>; info: PathInfo; open: Record<string, number>; stats: Stats;
+  hiring: Hiring[]; fields: Field[]; books: Playbook[]; checked: string;
+}) {
+  const [apps] = useApps();
+  const [cal, setCal] = useCal();
+  const [contacts] = useContacts();
+  const [prefs] = useTiming();
+  const [since] = usePrevSeen();
+  const markApplied = useMarkApplied();
+  const { res } = useSearch({ profile, mode: "feed", filters: { levels: profile.levels } }, true);
   const t = today();
-  const timing = windows(seasons, profile.paths, profile.levels, profile.classYear)
-    .filter((w) => w.status === "open now" || w.status === "network now" || (w.status === "upcoming" && w.networkFrom <= addDays(t, 60)));
-  const upcoming = cal.filter((c) => !c.hidden && c.date >= t && c.date <= addDays(t, 14)).sort((a, b) => a.date.localeCompare(b.date));
+
+  // ---- what needs you: anything overdue and the coming week, plus follow-ups ----
+  const appBy = new Map(apps.map((a) => [a.jobId, a]));
+  const due = cal.filter((c) => !c.hidden && c.date <= addDays(t, 6) && c.date >= addDays(t, -14) && c.kind !== "season")
+    .filter((c) => !(c.kind === "apply" && c.jobId && appBy.get(c.jobId)?.stage !== "Saved"))
+    .sort((a, b) => a.date.localeCompare(b.date) || (a.kind === "deadline" ? -1 : 1));
   const followUps = contacts.filter((c) => c.stage === "Messaged" && addDays(c.lastTouch, 7) <= t);
-  const top = (res?.groups?.[0]?.rows ?? []).slice(0, 6);
+  const saved = apps.filter((a) => a.stage === "Saved");
+  const moving = apps.filter((a) => ["Applied", "Online assessment", "Interviewing"].includes(a.stage));
+  const weekDue = due.filter((c) => c.date >= t).length;
+  const done = (id: string) => setCal(cal.map((c) => (c.id === id ? { ...c, hidden: true } : c)));
+
+  // ---- new for you: roles in your groups first seen since your last visit (or the last 3 days) ----
+  const cut = since && since < t ? since : addDays(t, -3);
+  const pool = (res?.groups ?? []).flatMap((g) => g.rows);
+  // Your own paths first; roles from neighboring paths only when there's little else
+  const allNew = pool.filter((j) => j.firstSeen > cut).sort((a, b) => b.fit - a.fit);
+  const ownNew = allNew.filter((j) => j.group !== "Worth a look");
+  const fresh = ownNew.length >= 3 ? ownNew : allNew;
+  const newLink = `/jobs?sort=newest&f=${encodeURIComponent(JSON.stringify({ postedWithin: since && since < t ? Math.max(1, Math.round((Date.parse(t) - Date.parse(cut)) / 86400000)) : 3 }))}`;
+
+  // ---- recruiting year, in one line per field ----
+  const mine = myPlaybooks(profile, prefs, books, t);
+  const rows = mine.map((m) => ({ m, st: statusOf(timeline(m, t), t) })).sort((a, b) => a.st.sort - b.st.sort).slice(0, 5);
+  const TONE: Record<string, string> = { open: "var(--good)", soon: "var(--accent)", later: "var(--faint)", passed: "var(--line)" };
+
+  const todo = due.length + followUps.length;
+  const dateLine = new Date(`${t}T12:00`).toLocaleDateString("en-US", { weekday: "long", month: "long", day: "numeric" });
   const counts: [string, number, string, IconName][] = [
-    ["Saved", apps.filter((a) => a.stage === "Saved").length, "/tracker", "bookmark"],
-    ["In progress", apps.filter((a) => !["Saved", "Closed"].includes(a.stage)).length, "/tracker", "send"],
-    ["Due soon", upcoming.length, "/calendar", "clock"],
+    ["To apply to", saved.length, "/tracker", "bookmark"],
+    ["In progress", moving.length, "/tracker", "send"],
+    ["Due this week", weekDue, "/calendar", "clock"],
     ["Follow-ups", followUps.length, "/network", "chat"],
   ];
 
   return (
     <div>
       <PageHeader
-        eyebrow={[profile.school, profile.classYear && `Class of ${profile.classYear}`].filter(Boolean).join(", ") || undefined}
-        title={<>Welcome back{profile.name ? `, ${profile.name}` : ""}</>}
-        sub="Your week at a glance: what to apply to, what is due, and who to follow up with."
+        eyebrow={dateLine}
+        title={<>{profile.name ? `Hi ${profile.name.split(" ")[0]}` : "Today"}</>}
+        sub={[todo ? `${todo} thing${todo === 1 ? "" : "s"} to do` : "Nothing due right now", fresh.length ? `${fresh.length} new role${fresh.length === 1 ? "" : "s"} for you` : "", rows[0]?.st.tone === "open" ? `${rows[0].m.pb.name} is open` : ""].filter(Boolean).join(". ") + "."}
         actions={<span className="text-[14.5px] text-muted">Roles updated {day(stats.asOf)}</span>}>
         <div className="grid grid-cols-2 gap-3 lg:grid-cols-4">
           {counts.map(([l, n, h, ic]) => <Stat key={l} icon={ic} n={n} label={l} href={h} />)}
@@ -195,51 +234,67 @@ export default function Home({ seasons, info, open, stats, logos, sample, big = 
 
       <GetStarted />
 
-      <div className="grid grid-cols-1 items-start gap-5 xl:grid-cols-[minmax(0,1fr)_340px]">
-        <section className="space-y-4">
-          <CardTitle icon="star" right={<Link href="/jobs" className="link text-sm">See all</Link>}>Top matches</CardTitle>
-          {top.map((j) => <JobCard key={j.id} job={j} />)}
-          {res && !top.length && <p className="p-4 text-sm text-muted">No strong matches yet. Add a city or a path in <Link href="/onboarding" className="link">your setup</Link>.</p>}
-          {!res && <div className="space-y-px">{[0, 1, 2].map((i) => <div key={i} className="h-24 animate-pulse bg-sunk" />)}</div>}
-        </section>
+      <div className="grid grid-cols-1 items-start gap-5 xl:grid-cols-[minmax(0,1fr)_360px]">
+        <div className="min-w-0 space-y-5">
+          <section className="panel p-4 sm:p-5">
+            <CardTitle icon="check" right={<Link href="/calendar" className="link text-sm">Calendar</Link>}>Do next</CardTitle>
+            {todo ? (
+              <ul className="mt-2 divide-y divide-line">
+                {followUps.slice(0, 3).map((c) => (
+                  <li key={c.id} className="flex flex-wrap items-center gap-3 py-2.5 text-[15px]">
+                    <span className="h-2.5 w-2.5 shrink-0 rounded-full" style={{ background: KIND_COLOR["follow-up"] }} />
+                    <span className="min-w-0 flex-1">Follow up with <b className="font-semibold">{c.name}</b> at {c.company}<span className="text-muted"> · messaged {when(c.lastTouch, t).toLowerCase()}</span></span>
+                    <Link href="/network" className="btn !py-1 text-sm">Open</Link>
+                  </li>
+                ))}
+                {due.slice(0, 7).map((c) => {
+                  const a = c.jobId ? appBy.get(c.jobId) : undefined;
+                  const w = when(c.date, t);
+                  return (
+                    <li key={c.id} className="flex flex-wrap items-center gap-3 py-2.5 text-[15px]">
+                      <span className="h-2.5 w-2.5 shrink-0 rounded-full" style={{ background: KIND_COLOR[c.kind] }} />
+                      <span className="min-w-0 flex-1">{c.jobId && !c.jobId.startsWith("mail-") ? <Link href={`/jobs/${c.jobId}`} className="hover:text-accent">{c.title}</Link> : c.title}
+                        <span className={`ml-2 text-[13.5px] font-semibold ${w === "Overdue" ? "text-bad" : w === "Today" ? "text-accent" : "text-muted"}`}>{w}</span></span>
+                      {a?.stage === "Saved" && (c.kind === "apply" || c.kind === "deadline") ? (
+                        <span className="flex gap-2">
+                          {a.url && <a href={a.url} target="_blank" rel="noopener noreferrer" onClick={() => noteApply({ id: a.jobId, company: a.company, title: a.title, url: a.url, closes: a.closes })} className="btn btn-primary !py-1 text-sm">Apply</a>}
+                          <button className="btn !py-1 text-sm" onClick={() => markApplied(a.jobId)}>I applied</button>
+                        </span>
+                      ) : <button className="btn !py-1 text-sm" onClick={() => done(c.id)}>Done</button>}
+                    </li>
+                  );
+                })}
+              </ul>
+            ) : <p className="mt-2 text-[15px] text-muted">Nothing due this week. {saved.length ? <>You have {saved.length} saved role{saved.length === 1 ? "" : "s"} waiting in <Link href="/tracker" className="link">your tracker</Link>.</> : <>Save a role and its apply day and deadline show up here.</>}</p>}
+          </section>
+
+          <section>
+            <div className="flex items-baseline justify-between gap-3">
+              <h2 className="!text-[20px]">New for you</h2>
+              <Link href={newLink} className="link text-sm">{fresh.length > 6 ? `All ${fresh.length} new` : "Newest roles"}</Link>
+            </div>
+            <p className="mt-1 text-[15px] text-muted">{since && since < t ? `Posted since you last looked (${day(cut)}), best fit first.` : "Posted in the last few days, best fit first."}</p>
+            {!res && <div className="mt-4 grid grid-cols-1 gap-3 sm:grid-cols-2 lg:grid-cols-3">{[0, 1, 2].map((i) => <div key={i} className="card h-40 animate-pulse" />)}</div>}
+            {res && (fresh.length ? <RoleRow jobs={fresh.slice(0, 6)} from="today" /> : <p className="mt-3 text-[15px] text-muted">Nothing new in your paths since then. <Link href="/jobs" className="link">See all your matches</Link>.</p>)}
+          </section>
+        </div>
 
         <aside className="space-y-5">
           <section className="panel p-4">
-            <CardTitle icon="calendar" right={<Link href="/calendar" className="link text-sm">Calendar</Link>}>Next two weeks</CardTitle>
-            {upcoming.length || followUps.length ? (
+            <CardTitle icon="calendar" right={<Link href="/calendar" className="link text-sm">See the year</Link>}>Your recruiting year</CardTitle>
+            {rows.length ? (
               <ul className="mt-2 divide-y divide-line">
-                {followUps.map((c) => <li key={c.id} className="py-2 text-[15px]">Follow up with <b className="font-semibold">{c.name}</b> at {c.company}</li>)}
-                {upcoming.slice(0, 8).map((c) => (
-                  <li key={c.id} className="flex gap-3 py-2 text-[15px]">
-                    <span className="tabular w-12 shrink-0 text-muted">{day(c.date)}</span>
-                    {c.jobId ? <Link className="hover:underline" href={`/jobs/${c.jobId}`}>{c.title}</Link> : c.title}
+                {rows.map(({ m, st }) => (
+                  <li key={m.pb.id} className="py-2.5 text-[15px]">
+                    <div className="flex items-center gap-2 font-semibold"><span className="h-2.5 w-2.5 shrink-0 rounded-full" style={{ background: TONE[st.tone] }} />{m.pb.name}</div>
+                    <div className={`mt-0.5 text-[14px] ${st.tone === "open" ? "font-semibold text-good" : "text-muted"}`}>{st.text}</div>
                   </li>
                 ))}
               </ul>
-            ) : <p className="mt-1.5 text-sm text-muted">Nothing due yet. Save a role and its deadline and apply-by day land here.</p>}
+            ) : <p className="mt-1.5 text-sm text-muted">Pick your paths and class year in <Link href="/onboarding" className="link">your preferences</Link> to see when each field hires.</p>}
+            <p className="mt-2 text-[12.5px] text-muted">Estimates from recent cycles, checked {checked ? new Date(`${checked}T12:00`).toLocaleDateString("en-US", { month: "short", year: "numeric" }) : "recently"}.</p>
           </section>
-
-          <section className="panel p-4">
-            <CardTitle icon="clock">Recruiting timing</CardTitle>
-            {timing.length ? (
-              <ul className="mt-2 divide-y divide-line">
-                {timing.slice(0, 5).map((w) => (
-                  <li key={w.path + w.level} className="py-2.5 text-[15px]">
-                    <div className="flex items-baseline justify-between gap-2">
-                      <span><b className="font-semibold">{info[w.path]?.name ?? w.path}</b> <span className="text-muted">{LEVEL_NAMES[w.level].toLowerCase()}</span></span>
-                      <span className="chip shrink-0" style={w.status === "open now" ? { color: "var(--good)", background: "color-mix(in srgb, var(--good) 9%, var(--card))" } : undefined}>{w.status === "open now" ? "Open now" : w.status === "network now" ? "Network now" : "Coming up"}</span>
-                    </div>
-                    <div className="mt-0.5 text-[14px] text-muted">
-                      {w.status === "open now" ? `Usually runs through ${mon(w.closes)}. Apply early, many roll.` :
-                        w.status === "network now" ? `Usually opens in ${mon(w.opens)}. Reach out to people now.` :
-                          `Start networking ${day(w.networkFrom)}. Usually opens in ${mon(w.opens)}.`}
-                    </div>
-                  </li>
-                ))}
-              </ul>
-            ) : <p className="mt-1.5 text-sm text-muted">Your paths hire year-round, or their season has passed for your class. Keep an eye on the feed.</p>}
-          </section>
-
+          <OpeningsNow />
           <section className="panel p-4">
             <CardTitle icon="pin" right={<Link href="/onboarding" className="link text-sm">Edit</Link>}>Your paths</CardTitle>
             <ul className="mt-2 divide-y divide-line">
@@ -254,7 +309,7 @@ export default function Home({ seasons, info, open, stats, logos, sample, big = 
           </section>
         </aside>
       </div>
-      <div className="mt-8 space-y-8"><HiringNow hiring={hiring} /><Fields fields={fields} /></div>
+      <div className="mt-10 space-y-8"><HiringNow hiring={hiring} /><Fields fields={fields} /></div>
     </div>
   );
 }
