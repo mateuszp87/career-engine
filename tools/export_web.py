@@ -45,7 +45,48 @@ def squash(x):
     return re.sub(r"[^a-z0-9]", "", x.lower().replace("&", "and"))
 
 
-def pretty_names(names, texts, known_rows):
+BIZ_WORDS = ["international", "technologies", "technology", "solutions", "services", "systems", "partners", "holdings", "group",
+             "health", "healthcare", "media", "supply", "capital", "bank", "foods", "food", "energy", "labs", "retailing", "building",
+             "buildings", "insurance", "hardware", "childrens", "financial", "consulting", "management", "properties", "brands",
+             "industries", "logistics", "construction", "engineering", "medical", "pharma", "therapeutics", "global", "america", "usa"]
+WORDS3 = {"ace", "all", "one", "sun", "sea", "air", "sky", "red", "big", "top", "new", "art", "fox", "oak", "key", "pro", "max",
+          "bay", "bee", "box", "cub", "day", "elm", "fit", "fun", "gem", "hub", "ink", "joy", "kid", "lab", "map", "net", "owl", "pet",
+          "pop", "ray", "run", "tea", "web", "zen", "bio", "eco", "car", "go"}
+GENERIC_SITE = re.compile(r"^(external|externalcareers|careers?|careersite|search|jobs|en-us|lateral.*|campus.*|university.*|students?|"
+                          r"global|myworkdayjobs|wday|cx|ext|recruiting|opportunities|join.*|work.*|experienced|professional|requisitions?)$", re.I)
+
+
+def split_words(n):
+    """"Knitwellgroup" -> "Knitwell Group", "Sciensbuildingsolutions" -> "Sciens Building Solutions",
+    "Daveandbusters" -> "Dave & Busters". Only splits off common business words, so made-up brand names stay whole."""
+    low, tail = n.lower(), []
+    changed = True
+    while changed:
+        changed = False
+        for w in sorted(BIZ_WORDS, key=len, reverse=True):
+            if low.endswith(w) and len(low) - len(w) >= 3:
+                tail.insert(0, w)
+                low = low[: -len(w)]
+                changed = True
+                break
+    parts = [p for p in re.split(r"and", low) if p] if re.fullmatch(r"[a-z]{3,}and[a-z]{3,}", low) else [low]
+    head = " & ".join(p.upper() if len(p) <= 3 and p not in WORDS3 else p.capitalize() for p in parts)
+    return " ".join([head] + [w.capitalize() for w in tail]) if tail or len(parts) > 1 else n
+
+
+def workday_name(url):
+    """The career site's own name in a Workday address: ".../en-US/CaterpillarCareers/job/..." -> "Caterpillar"."""
+    m = re.search(r"myworkdayjobs\.com/(?:[a-z]{2}-[A-Z]{2}/)?([^/]+)/", url or "")
+    if not m:
+        return ""
+    site = re.sub(r"[_-]?(External)?[_-]?(Careers?|Career_Site|CareerSite|Jobs|Site)$", "", m.group(1), flags=re.I).strip("_-")
+    if len(site) < 5 or GENERIC_SITE.match(site) or not re.search(r"[a-z]", site):
+        return ""
+    words = re.sub(r"(?<=[a-z])(?=[A-Z])|[_-]+", " ", site).split()
+    return " ".join(words) if 1 <= len(words) <= 4 else ""
+
+
+def pretty_names(names, texts, known_rows, urls=None):
     """Readable company names. Many boards only give a slug ("Cvshealth", "Fifththird"), some add "Careers page"
     or stray spaces. A widely known firm takes its hand-kept name; otherwise the way the company writes its own
     name in its postings ("CVS Health") wins when it squashes to the same letters."""
@@ -54,17 +95,23 @@ def pretty_names(names, texts, known_rows):
         for n in [r["name"], *[a for a in (r.get("aliases") or "").split("|") if a]]:
             known.setdefault(squash(n), r["name"])
     hand = {r["name"]: r["display"] for r in load("company_names.csv")} if os.path.exists(os.path.join(DATA, "company_names.csv")) else {}
+    # Names Claude read off the company's own posting and we checked (tools/label_companies.py)
+    auto = {r["company"]: r["name"] for r in load("company_labels.csv") if r.get("name")} if os.path.exists(os.path.join(DATA, "company_labels.csv")) else {}
     out = {}
     for name in names:
         if name.strip() in hand:  # hand fixes in data/company_names.csv win
             out[name] = hand[name.strip()]
+            continue
+        if name.strip() in auto:
+            out[name] = auto[name.strip()]
             continue
         n = SUFFIX.sub("", re.sub(r"\s+", " ", name).strip()).strip(" -|") or name.strip()
         if squash(n) in known:
             out[name] = known[squash(n)]
             continue
         looks_slug = bool(re.fullmatch(r"[A-Z]?[a-z0-9]{6,}", n)) or n.islower()
-        if looks_slug and texts.get(name):
+        short = bool(re.fullmatch(r"[A-Z][a-z0-9]{1,3}", n))  # "Hntb", "Jci", "Abb": a board's short code
+        if (looks_slug or short) and texts.get(name):
             target = {squash(n), squash(re.sub(r"(hr|inc|corp|careers|group|usa)$", "", n.lower()))}
             seen = Counter()
             for m in re.finditer(r"\b[A-Z][A-Za-z0-9&.'-]*(?:\s+[A-Z&][A-Za-z0-9&.'-]*){0,3}", texts[name]):
@@ -74,9 +121,29 @@ def pretty_names(names, texts, known_rows):
                     if squash(cand) in target:
                         seen[cand] += 1
             if seen:
-                best = seen.most_common(1)[0][0]
+                ranked = seen.most_common()
+                best = ranked[0][0]
+                # "NIKE" in the legal line vs "Nike" everywhere else: a word-like name keeps its ordinary spelling
+                mixed = [c for c, k in ranked if not c.isupper() and k >= ranked[0][1] * 0.3]
+                if best.isupper() and mixed and re.search(r"[aeiou]", best[1:].lower()) and len(best) > 3:
+                    best = mixed[0]
                 if best.lower() != best:
                     n = best
+            elif short:
+                # The full name whose initials are the code: "Gaig" -> "Great American Insurance Group"
+                rx = r"\b" + r"[\s,&-]+(?:(?:of|and|the|for|&)\s+)?".join(f"{ch}[a-z]+" for ch in n.upper()) + r"\b"
+                hits = Counter(m.group(0) for m in re.finditer(rx, texts[name]))
+                if hits and hits.most_common(1)[0][1] >= 2:
+                    n = hits.most_common(1)[0][0]
+        if n == name.strip() and short:
+            # A Workday board's own site name says it: "Cat" posts at ".../CaterpillarCareers/", "Pae" at ".../Amentum_Careers/"
+            wd = workday_name((urls or {}).get(name, ""))
+            if wd and squash(wd)[:1] == squash(n)[:1]:
+                n = wd
+            elif not re.search(r"[aeiou]", n[1:].lower()):
+                n = n.upper()  # "Hntb" with nothing better to go on reads right as "HNTB"
+        if n == name.strip() and looks_slug:
+            n = split_words(n)
         out[name] = n
     return out
 
@@ -363,9 +430,11 @@ def main():
     # Hand-checked industries for the companies students see most (data/industry_fixes.csv). Wins over everything
     # above. A blank industry means a job board or staffing agency, kept out of industry filters.
     fix_path = os.path.join(DATA, "industry_fixes.csv")
+    hand_ind = {}
     if os.path.exists(fix_path):
         with open(fix_path, encoding="utf-8") as f:
             hand = {r["company"]: r["industry"] for r in csv.DictReader(f)}
+        hand_ind.update(hand)
         for c in companies.values():
             if c["name"] in hand:
                 c["industry"] = hand[c["name"]]
@@ -379,13 +448,48 @@ def main():
     for j in out_jobs:
         if len(texts.get(j["company"], "")) < 20000 and j["id"] in descs:
             texts[j["company"]] = texts.get(j["company"], "") + " " + descs[j["id"]][:4000]
-    names = pretty_names({j["company"] for j in out_jobs} | {c["name"] for c in companies.values()}, texts, load("known_firms.csv"))
+    urls = {}
+    for j in out_jobs:
+        urls.setdefault(j["company"], j.get("url") or "")
+    names = pretty_names({j["company"] for j in out_jobs} | {c["name"] for c in companies.values()}, texts, load("known_firms.csv"), urls)
     renamed = sum(1 for a, b in names.items() if a != b)
     for j in out_jobs:
         j["company"] = names.get(j["company"], j["company"])
         j["location"] = tidy_location(j["location"])
     for c in companies.values():
         c["name"] = names.get(c["name"], c["name"])
+    # One company, one industry. Two boards for the same firm (Bank of America's campus and lateral sites) used
+    # to give its roles two industries, one of them the catch-all. The most common real label wins for all of them.
+    vague = {"", "Startups & Venture-Backed Tech", "Other"}
+    by_name = {}
+    for j in out_jobs:
+        by_name.setdefault(j["company"], Counter())[j["industry"]] += 1
+    for c in companies.values():
+        if c.get("industry") not in vague:
+            by_name.setdefault(c["name"], Counter())[c["industry"]] += 1
+    best_ind = {n: next((i for i, _ in cnt.most_common() if i not in vague), None) for n, cnt in by_name.items()}
+    unified = 0
+    for j in out_jobs:
+        b = best_ind.get(j["company"])
+        if b and j["industry"] in vague and j["industry"] != b:
+            j["industry"] = b
+            unified += 1
+    for c in companies.values():
+        b = best_ind.get(c["name"])
+        if b and c.get("industry") in vague:
+            c["industry"] = b
+    print(f"gave {unified} roles the industry their company has elsewhere")
+    # "Startups & Venture-Backed Tech" was the default for companies added in bulk. On Workday and
+    # SmartRecruiters boards (big employers, staffing agencies) it's almost never true, so until Claude has
+    # checked the company (tools/label_companies.py) it shows no industry rather than a wrong one
+    labels = {r["company"]: r["industry"] for r in load("company_labels.csv")} if os.path.exists(os.path.join(DATA, "company_labels.csv")) else {}
+    checked = {names.get(n, n) for n, i in labels.items() if i == "Startups & Venture-Backed Tech"} | {names.get(n, n) for n in hand_ind}
+    blanked = 0
+    for j in out_jobs:
+        if j["industry"] == "Startups & Venture-Backed Tech" and j.get("source") in ("Workday", "SmartRecruiters") and j["company"] not in checked:
+            j["industry"] = ""
+            blanked += 1
+    print(f"{blanked} roles at big-board companies show no industry until checked")
     # Checked LinkedIn page addresses (tools/linkedin_pages.py, from Wikidata): lets job pages open the company's
     # real page and its current employees, instead of a keyword search
     if os.path.exists(os.path.join(DATA, "linkedin_pages.csv")):

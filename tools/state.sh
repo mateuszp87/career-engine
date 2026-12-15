@@ -13,7 +13,7 @@ TAG=data
 BASE="https://github.com/$REPO/releases/download/$TAG"
 
 # What moves out of git. Anything else in data/ stays committed (hand-edited lists, crawl progress, settings).
-STATE_PATHS=(data/jobs data/tags.csv data/descriptions data/job_facts.csv data/student_jobs.csv data/experience.csv data/facts_state.json data/feed_health.csv)
+STATE_PATHS=(data/jobs data/tags.csv data/descriptions data/job_facts.csv data/student_jobs.csv data/experience.csv data/facts_state.json data/feed_health.csv data/experience_version.txt)
 SITE_PATHS=(jobs.json.gz desc companies.json stats.json)   # inside web/data
 
 fetch() { # url dest: three tries, then fail loudly

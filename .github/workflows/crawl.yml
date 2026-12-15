@@ -48,7 +48,7 @@ jobs:
         if: always()
         env:
           ANTHROPIC_API_KEY: ${{ secrets.ANTHROPIC_API_KEY }}
-        run: python tools/label_industry.py
+        run: python tools/label_companies.py --limit 800
       - name: Find company sites for logos
         if: always()
         continue-on-error: true

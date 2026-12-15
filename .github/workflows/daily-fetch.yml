@@ -67,6 +67,10 @@ jobs:
           FETCH_BUDGET_MIN: ${{ env.FULL == '1' && '20' || '4' }}
           USAJOBS_API_KEY: ${{ secrets.USAJOBS_API_KEY }}
           USAJOBS_EMAIL: ${{ secrets.USAJOBS_EMAIL }}
+      - name: Read years of experience from saved postings
+        if: steps.gate.outputs.skip != '1' && env.FULL == '1'
+        continue-on-error: true
+        run: python tools/backfill_experience.py
       - if: steps.gate.outputs.skip != '1'
         run: python tag.py
       - if: steps.gate.outputs.skip != '1'
@@ -82,6 +86,13 @@ jobs:
         run: python tools/extract_facts.py
         env:
           ANTHROPIC_API_KEY: ${{ secrets.ANTHROPIC_API_KEY }}
+      - name: Name and file companies (industry and proper name, checked against their own postings)
+        id: labels
+        if: steps.gate.outputs.skip != '1' && env.FULL == '1'
+        continue-on-error: true
+        env:
+          ANTHROPIC_API_KEY: ${{ secrets.ANTHROPIC_API_KEY }}
+        run: python tools/label_companies.py --limit 500
       - name: Load into Supabase
         id: supa
         # A copy for later features. The site reads the files, so a slow database never blocks fresh roles.
@@ -97,8 +108,8 @@ jobs:
         # Doesn't fail the run: a red run would also stop the morning email and alerts for fresh roles
         if: steps.gate.outputs.skip != '1' && env.FULL == '1'
         run: |
-          if [ "${{ steps.facts.outcome }}" = failure ] || [ "${{ steps.facts.outputs.ai_ok }}" = 0 ] || [ "${{ steps.supa.outcome }}" = failure ]; then
-            msg="$(date -u +%F) job facts=${{ steps.facts.outcome }} (AI part ok=${{ steps.facts.outputs.ai_ok }}), Supabase=${{ steps.supa.outcome }}: ${{ github.server_url }}/${{ github.repository }}/actions/runs/${{ github.run_id }}"
+          if [ "${{ steps.facts.outcome }}" = failure ] || [ "${{ steps.facts.outputs.ai_ok }}" = 0 ] || [ "${{ steps.supa.outcome }}" = failure ] || [ "${{ steps.labels.outcome }}" = failure ]; then
+            msg="$(date -u +%F) job facts=${{ steps.facts.outcome }} (AI part ok=${{ steps.facts.outputs.ai_ok }}), Supabase=${{ steps.supa.outcome }}, company labels=${{ steps.labels.outcome }}: ${{ github.server_url }}/${{ github.repository }}/actions/runs/${{ github.run_id }}"
             echo "$msg" > data/side_issues.txt; echo "::warning::Side step broke (fresh roles still saved): $msg"
           else
             : > data/side_issues.txt

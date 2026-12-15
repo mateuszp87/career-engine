@@ -99,22 +99,9 @@ def get(url, **kw):
     return r
 
 
-# Years of experience a posting asks for. Keeps the lowest number and the sentence it came from.
-YEARS = re.compile(r"(\d{1,2})\s*\+?\s*(?:(?:-|–|to)\s*(\d{1,2})\s*\+?\s*)?(?:years?|yrs?)(?:['’]s?)?\s*(?:of\s+)?[a-z/&,()\- ]{0,50}?experience", re.I)
+# Years of experience a posting asks for: the lowest number and the sentence it came from (experience.py)
+from experience import years_required  # noqa: E402
 NOT_STUDENT_TITLE = re.compile(r"\b(senior|sr\.?|staff|principal|lead|director|head|vp|vice president|manager|chief|partner|counsel|iii|iv)\b", re.I)
-
-
-def years_required(text):
-    best = None
-    for m in YEARS.finditer(text or ""):
-        y = int(m.group(1))
-        if y > 15:
-            continue
-        if best is None or y < best[0]:
-            a = max(text.rfind(".", 0, m.start()), text.rfind("\n", 0, m.start())) + 1
-            b = [i for i in (text.find(".", m.end()), text.find("\n", m.end())) if i != -1]
-            best = (y, re.sub(r"\s+", " ", text[a:(min(b) + 1 if b else len(text))]).strip()[:220])
-    return best
 
 
 def job(jid, title, loc="", url="", posted="", dept="", desc=""):
