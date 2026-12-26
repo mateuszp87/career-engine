@@ -1,1 +1,1 @@
-2026-12-25 job facts=success (AI part ok=1), Supabase=success, company labels=failure: https://github.com/mateuszp87/career-engine/actions/runs/51843659873
+2026-12-26 job facts=success (AI part ok=1), Supabase=success, company labels=failure: https://github.com/mateuszp87/career-engine/actions/runs/51996377052
