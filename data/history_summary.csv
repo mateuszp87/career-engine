@@ -1,4 +1,7 @@
 company,path,level,year,first_seen_by
+3 Day Blinds (Sales),account_exec,entry,2026,2026-12-14
+3 Day Blinds (Sales),account_exec,new_grad,2026,2026-12-14
+3 Day Blinds (Sales),sales_dev,entry,2026,2026-12-14
 ACLU - Internships,(untagged),intern,2023,2023-01-23
 ACLU - Internships,(untagged),intern,2024,2024-04-21
 ACLU - Internships,(untagged),intern,2025,2025-01-12
@@ -209,9 +212,11 @@ Clera,bizops,intern,2026,2026-11-16
 Clera,brand_marketing,intern,2026,2026-07-19
 Clera,chief_of_staff,entry,2026,2026-09-27
 Clera,chief_of_staff,intern,2026,2026-07-19
+Clera,data_science,intern,2026,2026-12-18
 Clera,eng_other,intern,2026,2026-07-19
 Clera,eng_other,new_grad,2026,2026-11-16
 Clera,gtm_strategy,intern,2026,2026-11-16
+Clera,ml_eng,intern,2026,2026-12-18
 Clera,ops_supply_chain,intern,2026,2026-09-27
 Clera,people_hr,intern,2026,2026-07-19
 Clera,sales_dev,entry,2026,2026-07-19
@@ -318,47 +323,65 @@ Epic Games,product_design,intern,2023,2023-02-02
 Epic Games,program_mgmt,intern,2023,2023-01-24
 Epic Games,software_eng,intern,2023,2023-01-24
 FeverUp,(untagged),entry,2024,2024-07-12
-FeverUp,(untagged),entry,2025,2025-04-17
+FeverUp,(untagged),entry,2025,2025-01-12
 FeverUp,(untagged),entry,2026,2026-07-16
 FeverUp,(untagged),intern,2024,2024-07-12
+FeverUp,(untagged),intern,2025,2025-03-15
 FeverUp,(untagged),intern,2026,2026-07-16
 FeverUp,(untagged),new_grad,2024,2024-10-04
+FeverUp,(untagged),new_grad,2025,2025-01-12
 FeverUp,account_exec,entry,2024,2024-07-12
+FeverUp,account_exec,entry,2025,2025-01-12
 FeverUp,advertising,entry,2024,2024-11-03
+FeverUp,advertising,entry,2025,2025-01-12
 FeverUp,arts_culture,intern,2024,2024-07-12
 FeverUp,bd_partnerships,entry,2024,2024-07-12
-FeverUp,bd_partnerships,entry,2025,2025-04-17
+FeverUp,bd_partnerships,entry,2025,2025-01-12
 FeverUp,bd_partnerships,intern,2024,2024-07-12
 FeverUp,brand_marketing,entry,2024,2024-07-12
 FeverUp,business_analyst,entry,2025,2025-05-01
 FeverUp,business_analyst,intern,2024,2024-07-12
 FeverUp,corp_accounting,entry,2024,2024-09-07
+FeverUp,corp_accounting,entry,2025,2025-01-12
 FeverUp,corp_comms,entry,2024,2024-10-04
 FeverUp,corp_strategy,intern,2024,2024-07-12
+FeverUp,corp_strategy,intern,2025,2025-02-06
 FeverUp,data_analytics,entry,2024,2024-07-12
 FeverUp,data_analytics,entry,2025,2025-05-01
 FeverUp,data_analytics,intern,2024,2024-07-12
 FeverUp,data_eng,entry,2024,2024-12-01
+FeverUp,data_eng,entry,2025,2025-01-12
 FeverUp,data_science,entry,2024,2024-07-12
+FeverUp,data_science,entry,2025,2025-01-12
 FeverUp,eng_other,intern,2025,2025-06-12
 FeverUp,event_marketing,entry,2024,2024-07-12
+FeverUp,event_marketing,entry,2025,2025-01-12
 FeverUp,event_marketing,intern,2024,2024-07-12
+FeverUp,event_marketing,intern,2025,2025-01-12
 FeverUp,fpa,entry,2024,2024-09-07
+FeverUp,fpa,entry,2025,2025-03-15
 FeverUp,fraud_trust_safety,intern,2024,2024-07-12
+FeverUp,gov_contracting,entry,2025,2025-01-12
 FeverUp,hospitality,intern,2024,2024-07-12
 FeverUp,legal,intern,2024,2024-08-05
 FeverUp,marketing_analytics,intern,2024,2024-07-12
+FeverUp,ml_eng,entry,2025,2025-01-12
 FeverUp,ops_supply_chain,entry,2024,2024-07-12
+FeverUp,ops_supply_chain,entry,2025,2025-02-06
 FeverUp,ops_supply_chain,intern,2024,2024-07-12
+FeverUp,people_hr,entry,2025,2025-01-12
 FeverUp,people_hr,intern,2024,2024-09-07
+FeverUp,people_hr,intern,2025,2025-01-12
 FeverUp,procurement,entry,2024,2024-07-12
 FeverUp,program_mgmt,intern,2024,2024-07-12
+FeverUp,program_mgmt,intern,2025,2025-01-12
 FeverUp,sales_dev,entry,2024,2024-07-12
-FeverUp,sales_dev,entry,2025,2025-10-05
+FeverUp,sales_dev,entry,2025,2025-01-12
 FeverUp,sales_dev,entry,2026,2026-07-16
 FeverUp,social_content,entry,2024,2024-10-04
 FeverUp,social_content,intern,2025,2025-07-08
 FeverUp,software_eng,entry,2024,2024-08-05
+FeverUp,software_eng,entry,2025,2025-01-12
 Flexport,(untagged),intern,2023,2023-05-25
 Flexport,econ_research,intern,2023,2023-01-27
 Flexport,ops_supply_chain,new_grad,2023,2023-08-01
@@ -372,13 +395,18 @@ GenScript,data_science,intern,2024,2024-06-13
 GenScript,people_hr,intern,2023,2023-11-22
 GenScript,people_hr,intern,2024,2024-01-09
 Getwingapp,(untagged),entry,2025,2025-10-14
+Getwingapp,(untagged),intern,2026,2026-12-02
 Getwingapp,(untagged),new_grad,2025,2025-06-23
 Getwingapp,(untagged),new_grad,2026,2026-05-18
 Getwingapp,account_exec,entry,2024,2024-08-16
 Getwingapp,account_exec,entry,2025,2025-06-23
+Getwingapp,account_exec,entry,2026,2026-12-02
 Getwingapp,advertising,entry,2026,2026-05-18
+Getwingapp,bd_partnerships,entry,2026,2026-12-02
 Getwingapp,bd_partnerships,new_grad,2025,2025-06-23
+Getwingapp,gtm_strategy,intern,2026,2026-12-02
 Getwingapp,healthcare_clinical,entry,2025,2025-06-23
+Getwingapp,healthcare_clinical,entry,2026,2026-12-02
 Getwingapp,it_cyber,entry,2026,2026-05-18
 Getwingapp,ops_supply_chain,entry,2026,2026-05-18
 Getwingapp,real_estate,entry,2026,2026-05-18
@@ -512,6 +540,7 @@ Lucid Motors,architecture,intern,2025,2025-06-16
 Lucid Motors,asset_mgmt,intern,2026,2026-06-17
 Lucid Motors,audit,intern,2025,2025-03-22
 Lucid Motors,bizops,intern,2026,2026-06-17
+Lucid Motors,corp_accounting,intern,2024,2024-11-25
 Lucid Motors,corp_accounting,intern,2025,2025-06-16
 Lucid Motors,corp_accounting,intern,2026,2026-06-17
 Lucid Motors,data_analytics,intern,2025,2025-10-11
@@ -519,22 +548,23 @@ Lucid Motors,data_analytics,intern,2026,2026-06-17
 Lucid Motors,data_science,intern,2025,2025-10-11
 Lucid Motors,eng_other,entry,2024,2024-06-21
 Lucid Motors,eng_other,entry,2025,2025-03-22
-Lucid Motors,eng_other,intern,2024,2024-12-17
-Lucid Motors,fpa,intern,2024,2024-12-17
+Lucid Motors,eng_other,intern,2024,2024-11-25
+Lucid Motors,fpa,intern,2024,2024-11-25
 Lucid Motors,fpa,intern,2025,2025-10-11
 Lucid Motors,hardware_eng,intern,2025,2025-10-11
 Lucid Motors,hardware_eng,intern,2026,2026-03-08
 Lucid Motors,internal_audit,intern,2025,2025-03-22
-Lucid Motors,manufacturing_eng,intern,2024,2024-12-17
+Lucid Motors,manufacturing_eng,intern,2024,2024-11-25
 Lucid Motors,mech_eng,entry,2024,2024-06-21
 Lucid Motors,ml_eng,intern,2025,2025-10-11
-Lucid Motors,ops_supply_chain,intern,2024,2024-12-17
+Lucid Motors,ops_supply_chain,intern,2024,2024-11-25
 Lucid Motors,ops_supply_chain,intern,2025,2025-10-11
 Lucid Motors,ops_supply_chain,intern,2026,2026-06-17
 Lucid Motors,ops_supply_chain,new_grad,2024,2024-06-21
 Lucid Motors,product_mgmt,intern,2025,2025-10-11
 Lucid Motors,program_mgmt,intern,2024,2024-12-17
 Lucid Motors,program_mgmt,intern,2025,2025-10-11
+Lucid Motors,software_eng,intern,2024,2024-11-25
 Lucid Motors,software_eng,intern,2026,2026-06-17
 Metropolis,(untagged),intern,2025,2025-05-14
 Metropolis,(untagged),new_grad,2023,2023-04-08
@@ -613,7 +643,9 @@ Palantir,solutions_eng,new_grad,2024,2024-04-16
 Palantir,solutions_eng,new_grad,2025,2025-01-01
 Palantir,solutions_eng,new_grad,2026,2026-02-06
 Pediatrics Plus,agriculture_food,new_grad,2025,2025-07-30
+Pediatrics Plus,agriculture_food,new_grad,2026,2026-12-04
 Pediatrics Plus,psych_social,new_grad,2025,2025-07-30
+Pediatrics Plus,psych_social,new_grad,2026,2026-12-04
 Perk,(untagged),new_grad,2026,2026-10-21
 Perk,customer_success,entry,2026,2026-10-21
 Perk,growth_marketing,entry,2026,2026-10-21
@@ -745,6 +777,7 @@ Renuity,account_exec,new_grad,2025,2025-03-19
 Renuity,account_exec,new_grad,2026,2026-01-13
 Renuity,sales_dev,entry,2025,2025-12-06
 Renuity,sales_dev,entry,2026,2026-01-13
+Renuity,sales_dev,new_grad,2026,2026-08-17
 Reolink,(untagged),new_grad,2026,2026-04-28
 Reolink,corp_accounting,new_grad,2026,2026-04-28
 Reolink,eng_other,new_grad,2026,2026-04-28
@@ -924,11 +957,16 @@ The New York Times,data_science,intern,2025,2025-09-04
 The New York Times,ops_supply_chain,intern,2025,2025-11-12
 The New York Times,pricing,intern,2025,2025-11-12
 The New York Times,writing_editorial,intern,2025,2025-09-04
+Veeam Software,(untagged),intern,2025,2025-09-13
+Veeam Software,account_exec,entry,2025,2025-04-15
 Veeam Software,account_exec,entry,2026,2026-07-20
+Veeam Software,business_analyst,intern,2025,2025-09-13
 Veeam Software,customer_success,intern,2024,2024-09-19
 Veeam Software,customer_success,intern,2025,2025-01-23
 Veeam Software,customer_success,intern,2026,2026-02-04
 Veeam Software,customer_success,new_grad,2024,2024-09-19
+Veeam Software,customer_success,new_grad,2025,2025-09-13
+Veeam Software,data_analytics,intern,2025,2025-09-13
 Veeam Software,eng_other,new_grad,2024,2024-09-19
 Veeam Software,eng_other,new_grad,2025,2025-01-23
 Veeam Software,ml_eng,intern,2026,2026-02-04

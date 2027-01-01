@@ -1,4 +1,6 @@
 company,ats,board,snapshot,title,level,paths
+3 Day Blinds (Sales),Greenhouse,3dayblindssales,2026-12-14,Inside Sales Representative,entry,"sales_dev, account_exec"
+3 Day Blinds (Sales),Greenhouse,3dayblindssales,2026-12-14,Sales Trainee,new_grad,account_exec
 ACLU - Internships,Greenhouse,acluinternships,2023-01-23,2023 Legal Fellowship Sponsored by Law School or Law Firm,new_grad,legal
 ACLU - Internships,Greenhouse,acluinternships,2023-01-23,2023 Summer Legal Intern,intern,legal
 ACLU - Internships,Greenhouse,acluinternships,2023-01-23,ACLU California Action Internship,intern,
@@ -584,6 +586,11 @@ Agoda,Greenhouse,agoda,2026-11-12,[Summer Internship 2027] CEG Data Analytics In
 Agoda,Greenhouse,agoda,2026-11-12,[Summer Internship 2027] CEG Project Management Intern - Commercial (Non-technical) (Bangkok Based),intern,
 Agoda,Greenhouse,agoda,2026-11-12,"[Summer Internship 2027] CEG Project Management Intern, Technical (Bangkok Based)",intern,
 Agoda,Greenhouse,agoda,2026-11-12,[Summer Internship 2027] Corporate Strategy Intern,intern,corp_strategy
+Agoda,Greenhouse,agoda,2026-12-20,[MBA Summer Internship 2027] CEG Project Management Intern (Bangkok Based),intern,
+Agoda,Greenhouse,agoda,2026-12-20,[Summer Internship 2027] CEG Data Analytics Intern (Bangkok Based),intern,data_analytics
+Agoda,Greenhouse,agoda,2026-12-20,[Summer Internship 2027] CEG Project Management Intern - Commercial (Non-technical) (Bangkok Based),intern,
+Agoda,Greenhouse,agoda,2026-12-20,"[Summer Internship 2027] CEG Project Management Intern, Technical (Bangkok Based)",intern,
+Agoda,Greenhouse,agoda,2026-12-20,[Summer Internship 2027] Corporate Strategy Intern,intern,corp_strategy
 Airapps,Ashby,airapps,2025-09-08,Junior Social Media Associate,entry,social_content
 Airapps,Ashby,airapps,2025-11-07,Junior Social Media Associate,entry,social_content
 Airapps,Ashby,airapps,2026-01-09,Junior Social Media Associate,entry,social_content
@@ -2795,6 +2802,31 @@ Clera,Ashby,clera,2026-11-16,Werkstudent Content & Brand (m/w/d),intern,
 Clera,Ashby,clera,2026-11-16,Werkstudent/in Recruiting,intern,people_hr
 Clera,Ashby,clera,2026-11-16,WerkstudentIn Business Development & Talent Operations,entry,bd_partnerships
 Clera,Ashby,clera,2026-11-16,"Working Student, GTM",intern,gtm_strategy
+Clera,Ashby,clera,2026-12-18,AI Engineering Intern,intern,"data_science, ml_eng"
+Clera,Ashby,clera,2026-12-18,B2C Marketing (part-time) Intern,intern,
+Clera,Ashby,clera,2026-12-18,Business Development Representative,entry,sales_dev
+Clera,Ashby,clera,2026-12-18,"Business Development Representative, Mid-Market (German-speaking)",entry,sales_dev
+Clera,Ashby,clera,2026-12-18,"Business Development Representative, SMB (German-speaking)",entry,sales_dev
+Clera,Ashby,clera,2026-12-18,Founder Associate Intern,intern,
+Clera,Ashby,clera,2026-12-18,Founders Associate Intern,intern,chief_of_staff
+Clera,Ashby,clera,2026-12-18,Founding BDR/SDR,entry,sales_dev
+Clera,Ashby,clera,2026-12-18,Founding Engineer Intern,intern,eng_other
+Clera,Ashby,clera,2026-12-18,Founding Sales Development Representative,entry,"sales_dev, account_exec"
+Clera,Ashby,clera,2026-12-18,Founding Sales Development Representative (SDR / BDR),entry,"sales_dev, account_exec"
+Clera,Ashby,clera,2026-12-18,Growth & Marketing Intern / New Grad,intern,brand_marketing
+Clera,Ashby,clera,2026-12-18,Inside Sales Representative,entry,"sales_dev, account_exec"
+Clera,Ashby,clera,2026-12-18,Marketing Intern,intern,brand_marketing
+Clera,Ashby,clera,2026-12-18,Operations Intern,intern,ops_supply_chain
+Clera,Ashby,clera,2026-12-18,Operations Working Student (US AI Recruiting Marketplace),intern,people_hr
+Clera,Ashby,clera,2026-12-18,"Robot Learning Engineer, Entry-Level",new_grad,eng_other
+Clera,Ashby,clera,2026-12-18,Sales Development Representative,entry,"sales_dev, account_exec"
+Clera,Ashby,clera,2026-12-18,Sales Development Representative (US AI startup),entry,"sales_dev, account_exec"
+Clera,Ashby,clera,2026-12-18,Special Projects (Business Development),entry,bd_partnerships
+Clera,Ashby,clera,2026-12-18,Strategic Operations Intern,intern,ops_supply_chain
+Clera,Ashby,clera,2026-12-18,Strategy & Operations Working Student,intern,bizops
+Clera,Ashby,clera,2026-12-18,Werkstudent/in Recruiting,intern,people_hr
+Clera,Ashby,clera,2026-12-18,WerkstudentIn Business Development & Talent Operations,entry,bd_partnerships
+Clera,Ashby,clera,2026-12-18,Working Student GTM,intern,gtm_strategy
 Commure,Ashby,commure,2026-04-22,Facilities Intern (Bangladesh),intern,
 Commure,Ashby,commure,2026-04-22,Marketing Intern (Bangladesh),intern,brand_marketing
 Commure,Ashby,commure,2026-04-22,"Sales Development Representative, Commure Agents",entry,sales_dev
@@ -3341,6 +3373,61 @@ FeverUp,Greenhouse,feverup,2024-12-01,Operations Intern,intern,ops_supply_chain
 FeverUp,Greenhouse,feverup,2024-12-01,Security Intern,intern,
 FeverUp,Greenhouse,feverup,2024-12-01,Strategic Business Development Associate,entry,"sales_dev, bd_partnerships"
 FeverUp,Greenhouse,feverup,2024-12-01,Talent Acquisition Intern,intern,people_hr
+FeverUp,Greenhouse,feverup,2025-01-12,Business Development Analyst (German speaker),entry,bd_partnerships
+FeverUp,Greenhouse,feverup,2025-01-12,Business Development Associate,entry,"sales_dev, bd_partnerships"
+FeverUp,Greenhouse,feverup,2025-01-12,Internship Event Project Manager - French speaker,intern,"program_mgmt, event_marketing"
+FeverUp,Greenhouse,feverup,2025-01-12,Junior Accounting Specialist - Italian Speaker,entry,corp_accounting
+FeverUp,Greenhouse,feverup,2025-01-12,Junior Business Developer (German speaker),entry,software_eng
+FeverUp,Greenhouse,feverup,2025-01-12,Junior Business Developer (Madrid),entry,software_eng
+FeverUp,Greenhouse,feverup,2025-01-12,Junior Business Development Representative,entry,sales_dev
+FeverUp,Greenhouse,feverup,2025-01-12,Junior Data Engineer,entry,data_eng
+FeverUp,Greenhouse,feverup,2025-01-12,Junior Event Producer,entry,event_marketing
+FeverUp,Greenhouse,feverup,2025-01-12,Junior Finance Specialist,entry,
+FeverUp,Greenhouse,feverup,2025-01-12,Junior IT Talent Acquisition Specialist,entry,"gov_contracting, people_hr"
+FeverUp,Greenhouse,feverup,2025-01-12,Junior Machine Learning Engineer,entry,"data_science, ml_eng"
+FeverUp,Greenhouse,feverup,2025-01-12,Junior Media Buying Specialist,entry,
+FeverUp,Greenhouse,feverup,2025-01-12,Junior Media Planner,entry,advertising
+FeverUp,Greenhouse,feverup,2025-01-12,Junior Sales & Business Developer (German speaker),entry,"software_eng, account_exec"
+FeverUp,Greenhouse,feverup,2025-01-12,Junior Software Engineer,entry,software_eng
+FeverUp,Greenhouse,feverup,2025-01-12,Summer Growth Graduate Program,new_grad,
+FeverUp,Greenhouse,feverup,2025-01-12,Talent Acquisition Intern,intern,people_hr
+FeverUp,Greenhouse,feverup,2025-02-06,Business Development Associate,entry,"sales_dev, bd_partnerships"
+FeverUp,Greenhouse,feverup,2025-02-06,Internship Event Producer,intern,event_marketing
+FeverUp,Greenhouse,feverup,2025-02-06,Internship Event Producer Nordic-Baltic Region,intern,event_marketing
+FeverUp,Greenhouse,feverup,2025-02-06,Internship Event Project Manager - French speaker,intern,"program_mgmt, event_marketing"
+FeverUp,Greenhouse,feverup,2025-02-06,Internship Event Project Manager - German speaker,intern,"program_mgmt, event_marketing"
+FeverUp,Greenhouse,feverup,2025-02-06,Junior Accounting Specialist,entry,corp_accounting
+FeverUp,Greenhouse,feverup,2025-02-06,Junior Accounting Specialist - Italian Speaker,entry,corp_accounting
+FeverUp,Greenhouse,feverup,2025-02-06,Junior Data Engineer,entry,data_eng
+FeverUp,Greenhouse,feverup,2025-02-06,Junior Event Producer,entry,event_marketing
+FeverUp,Greenhouse,feverup,2025-02-06,Junior Finance Specialist,entry,
+FeverUp,Greenhouse,feverup,2025-02-06,Junior IT Talent Acquisition Specialist,entry,"gov_contracting, people_hr"
+FeverUp,Greenhouse,feverup,2025-02-06,Junior Machine Learning Engineer,entry,"data_science, ml_eng"
+FeverUp,Greenhouse,feverup,2025-02-06,Junior Media Buying Specialist,entry,
+FeverUp,Greenhouse,feverup,2025-02-06,Junior Media Planner,entry,advertising
+FeverUp,Greenhouse,feverup,2025-02-06,Junior Operations Associate,entry,ops_supply_chain
+FeverUp,Greenhouse,feverup,2025-02-06,Junior Software Engineer,entry,software_eng
+FeverUp,Greenhouse,feverup,2025-02-06,Market Strategy Intern,intern,corp_strategy
+FeverUp,Greenhouse,feverup,2025-02-06,Summer Growth Graduate Program,new_grad,
+FeverUp,Greenhouse,feverup,2025-03-15,Business Development Associate,entry,"sales_dev, bd_partnerships"
+FeverUp,Greenhouse,feverup,2025-03-15,Crisis Management Junior,entry,
+FeverUp,Greenhouse,feverup,2025-03-15,Data Graduate Program,new_grad,
+FeverUp,Greenhouse,feverup,2025-03-15,Global Licensing Intern - Paris,intern,
+FeverUp,Greenhouse,feverup,2025-03-15,Internship Event Producer Nordic-Baltic Region,intern,event_marketing
+FeverUp,Greenhouse,feverup,2025-03-15,Internship Event Project Manager,intern,"program_mgmt, event_marketing"
+FeverUp,Greenhouse,feverup,2025-03-15,Jr. Accounts Payable,entry,corp_accounting
+FeverUp,Greenhouse,feverup,2025-03-15,Junior Accounting Specialist,entry,corp_accounting
+FeverUp,Greenhouse,feverup,2025-03-15,Junior Accounting Specialist - Italian Speaker,entry,corp_accounting
+FeverUp,Greenhouse,feverup,2025-03-15,Junior Brand Partnerships,entry,bd_partnerships
+FeverUp,Greenhouse,feverup,2025-03-15,Junior Event Producer,entry,event_marketing
+FeverUp,Greenhouse,feverup,2025-03-15,Junior FP&A Analyst,entry,fpa
+FeverUp,Greenhouse,feverup,2025-03-15,Junior Finance Administrative,entry,
+FeverUp,Greenhouse,feverup,2025-03-15,Junior IT Talent Acquisition Specialist,entry,"gov_contracting, people_hr"
+FeverUp,Greenhouse,feverup,2025-03-15,Junior Media Buying Specialist,entry,
+FeverUp,Greenhouse,feverup,2025-03-15,Junior Media Planner,entry,advertising
+FeverUp,Greenhouse,feverup,2025-03-15,Junior Operations Associate,entry,ops_supply_chain
+FeverUp,Greenhouse,feverup,2025-03-15,Junior Software Engineer,entry,software_eng
+FeverUp,Greenhouse,feverup,2025-03-15,Market Strategy Intern,intern,corp_strategy
 FeverUp,Greenhouse,feverup,2025-04-17,Junior Brand Partnerships Madrid,entry,bd_partnerships
 FeverUp,Greenhouse,feverup,2025-04-17,Junior Global Licensing Analyst,entry,
 FeverUp,Greenhouse,feverup,2025-05-01,Junior Business Analyst - Global Licensing,entry,"data_analytics, business_analyst"
@@ -3527,6 +3614,36 @@ Getwingapp,Lever,getwingapp,2026-05-18,Sales Development Representative - Part T
 Getwingapp,Lever,getwingapp,2026-05-18,Sales Development Representative Bilingual Spanish-English Remote LATAM,entry,sales_dev
 Getwingapp,Lever,getwingapp,2026-05-18,Sales Development Representative Sales Callers / Client´s Industry : Botox -Plastic Surgeries,entry,sales_dev
 Getwingapp,Lever,getwingapp,2026-05-18,Sales Development Representative with Construction Industry Background,entry,sales_dev
+Getwingapp,Lever,getwingapp,2026-12-02,"AI & Tech Internship Program (Software, Product, Ops, GTM)",intern,gtm_strategy
+Getwingapp,Lever,getwingapp,2026-12-02,Account Placement Specialist,intern,
+Getwingapp,Lever,getwingapp,2026-12-02,Business Development Executive Full Time,entry,"sales_dev, bd_partnerships"
+Getwingapp,Lever,getwingapp,2026-12-02,Enterprise Business Development Representative Full-time | 20833,entry,sales_dev
+Getwingapp,Lever,getwingapp,2026-12-02,French Bilingual Sales Development Representative (SDR) / Appointment Setter | 21134,entry,"sales_dev, account_exec"
+Getwingapp,Lever,getwingapp,2026-12-02,Outbound Sales Development Representative Full-time or Part-time | Always Pooling & Hiring,entry,"sales_dev, account_exec"
+Getwingapp,Lever,getwingapp,2026-12-02,Part-Time Sales Development Representative | 21010,entry,"sales_dev, account_exec"
+Getwingapp,Lever,getwingapp,2026-12-02,Placement Specialist,intern,
+Getwingapp,Lever,getwingapp,2026-12-02,Sales Development Representativ,entry,"sales_dev, account_exec"
+Getwingapp,Lever,getwingapp,2026-12-02,Sales Development Representative,entry,"sales_dev, account_exec"
+Getwingapp,Lever,getwingapp,2026-12-02,Sales Development Representative (Junior),entry,"sales_dev, account_exec"
+Getwingapp,Lever,getwingapp,2026-12-02,Sales Development Representative (Latin America),entry,"sales_dev, account_exec"
+Getwingapp,Lever,getwingapp,2026-12-02,Sales Development Representative (Mexico),entry,"sales_dev, account_exec"
+Getwingapp,Lever,getwingapp,2026-12-02,Sales Development Representative (SDR),entry,"sales_dev, account_exec"
+Getwingapp,Lever,getwingapp,2026-12-02,Sales Development Representative (US),entry,"sales_dev, account_exec"
+Getwingapp,Lever,getwingapp,2026-12-02,Sales Development Representative (US-based) | 20355,entry,"sales_dev, account_exec"
+Getwingapp,Lever,getwingapp,2026-12-02,Sales Development Representative + Lead Gen,entry,"sales_dev, account_exec"
+Getwingapp,Lever,getwingapp,2026-12-02,Sales Development Representative + Lead Gen (Mexico),entry,"sales_dev, account_exec"
+Getwingapp,Lever,getwingapp,2026-12-02,Sales Development Representative - Full Time or Part-time,entry,"sales_dev, account_exec"
+Getwingapp,Lever,getwingapp,2026-12-02,Sales Development Representative - Mexico,entry,"sales_dev, account_exec"
+Getwingapp,Lever,getwingapp,2026-12-02,Sales Development Representative - Part Time,entry,"sales_dev, account_exec"
+Getwingapp,Lever,getwingapp,2026-12-02,Sales Development Representative Bilingual Spanish-English Remote LATAM,entry,"sales_dev, account_exec"
+Getwingapp,Lever,getwingapp,2026-12-02,Sales Development Representative Full Time (Education),entry,"sales_dev, account_exec"
+Getwingapp,Lever,getwingapp,2026-12-02,Sales Development Representative Full Time (Healthcare/Pharmaceutical/Dental Industry),entry,"sales_dev, healthcare_clinical, account_exec"
+Getwingapp,Lever,getwingapp,2026-12-02,Sales Development Representative Full Time (with Lead Generation),entry,"sales_dev, account_exec"
+Getwingapp,Lever,getwingapp,2026-12-02,Sales Development Representative Part-Time,entry,"sales_dev, account_exec"
+Getwingapp,Lever,getwingapp,2026-12-02,Sales Development Representative Part-Time (Solar Industry -UK Market),entry,"sales_dev, account_exec"
+Getwingapp,Lever,getwingapp,2026-12-02,Sales Development Representative Sales Callers / Client´s Industry : Botox -Plastic Surgeries,entry,"sales_dev, account_exec"
+Getwingapp,Lever,getwingapp,2026-12-02,Sales Development Representative | Client´s Industry: Home Renovations - Constructions,entry,"sales_dev, account_exec"
+Getwingapp,Lever,getwingapp,2026-12-02,Sales Development Representative | Spanish & English| Roofing-Home Renovations,entry,"sales_dev, account_exec"
 GitLab,Greenhouse,gitlab,2024-07-25,Business Development Representative (AMER),entry,sales_dev
 GitLab,Greenhouse,gitlab,2024-07-25,Business Development Representative (EMEA - Dutch Speaking),entry,sales_dev
 GitLab,Greenhouse,gitlab,2024-07-25,Business Development Representative (EMEA - German Speaking),entry,sales_dev
@@ -3912,6 +4029,15 @@ Lucid Motors,Greenhouse,lucidmotors,2024-06-21,"Mechanical Engineer I, HV Batter
 Lucid Motors,Greenhouse,lucidmotors,2024-06-21,"Vehicle Development Engineer I, Vehicle Test",entry,eng_other
 Lucid Motors,Greenhouse,lucidmotors,2024-08-03,"Engineer I, Chassis Design & Release",entry,eng_other
 Lucid Motors,Greenhouse,lucidmotors,2024-08-03,"Junior Machinist, Vehicle Integration",entry,eng_other
+Lucid Motors,Greenhouse,lucidmotors,2024-11-25,"Intern, Android Infotainment Software Engineer, Summer 2025",intern,software_eng
+Lucid Motors,Greenhouse,lucidmotors,2024-11-25,"Intern, Audio Algorithm Sign Processing Engineer, Summer 2025",intern,eng_other
+Lucid Motors,Greenhouse,lucidmotors,2024-11-25,"Intern, Battery Algorithm Engineer, Summer 2025",intern,eng_other
+Lucid Motors,Greenhouse,lucidmotors,2024-11-25,"Intern, Corporate Accounting, Summer 2025",intern,corp_accounting
+Lucid Motors,Greenhouse,lucidmotors,2024-11-25,"Intern, ECU Manufacturing, Test Engineer, Summer 2025",intern,manufacturing_eng
+Lucid Motors,Greenhouse,lucidmotors,2024-11-25,"Intern, FP&A, Summer 2025",intern,fpa
+Lucid Motors,Greenhouse,lucidmotors,2024-11-25,"Intern, Lucid Garage UX/UI Engineer, Summer 2025",intern,eng_other
+Lucid Motors,Greenhouse,lucidmotors,2024-11-25,"Intern, Plant Modeling and Simulation Engineer, Summer 2025",intern,eng_other
+Lucid Motors,Greenhouse,lucidmotors,2024-11-25,"Intern, Transportation Finance, Summer 2025",intern,"fpa, ops_supply_chain"
 Lucid Motors,Greenhouse,lucidmotors,2024-12-17,"Intern, Audio Algorithm Sign Processing Engineer, Summer 2025",intern,eng_other
 Lucid Motors,Greenhouse,lucidmotors,2024-12-17,"Intern, CMF Design, Summer 2025",intern,"fpa, ops_supply_chain"
 Lucid Motors,Greenhouse,lucidmotors,2024-12-17,"Intern, ECU Manufacturing, Test Engineer, Summer 2025",intern,manufacturing_eng
@@ -3942,6 +4068,7 @@ Lucid Motors,Greenhouse,lucidmotors,2026-06-17,Financial Services Operations Int
 Lucid Motors,Greenhouse,lucidmotors,2026-06-17,Full Stack Engineer Intern,intern,software_eng
 Lucid Motors,Greenhouse,lucidmotors,2026-06-17,IT Asset Management Intern,intern,asset_mgmt
 Lucid Motors,Greenhouse,lucidmotors,2026-06-17,Logistics Intern,intern,ops_supply_chain
+Lucid Motors,Greenhouse,lucidmotors,2026-09-06,IT Asset Management Intern,intern,asset_mgmt
 Metropolis,Greenhouse,metropolis,2023-04-08,Assistant Manager - Entry Level - Self-Parking Operations,new_grad,
 Metropolis,Greenhouse,metropolis,2023-04-08,Assistant Manager - Entry Level - Valet Operations,new_grad,
 Metropolis,Greenhouse,metropolis,2023-04-08,Embedded Systems Intern,intern,hardware_eng
@@ -4588,6 +4715,22 @@ Pediatrics Plus,Greenhouse,indeedbtrbt,2025-07-30,Autism Specialist Trainee / Be
 Pediatrics Plus,Greenhouse,indeedbtrbt,2025-07-30,Autism Specialist Trainee / Behavior Technician - Sherwood,new_grad,psych_social
 Pediatrics Plus,Greenhouse,indeedbtrbt,2025-07-30,Autism Specialist Trainee / Behavior Technician - Van Buren,new_grad,psych_social
 Pediatrics Plus,Greenhouse,indeedbtrbt,2025-07-30,Part Time Autism Specialist Trainee / Behavior Technician - Frisco,new_grad,psych_social
+Pediatrics Plus,Greenhouse,indeedbtrbt,2026-12-04,Autism Specialist Trainee / Behavior Technician - Alma,new_grad,psych_social
+Pediatrics Plus,Greenhouse,indeedbtrbt,2026-12-04,Autism Specialist Trainee / Behavior Technician - Arkadelphia,new_grad,psych_social
+Pediatrics Plus,Greenhouse,indeedbtrbt,2026-12-04,Autism Specialist Trainee / Behavior Technician - Bryant Farm,new_grad,"psych_social, agriculture_food"
+Pediatrics Plus,Greenhouse,indeedbtrbt,2026-12-04,Autism Specialist Trainee / Behavior Technician - Cabot Farm,new_grad,"psych_social, agriculture_food"
+Pediatrics Plus,Greenhouse,indeedbtrbt,2026-12-04,Autism Specialist Trainee / Behavior Technician - Conway,new_grad,psych_social
+Pediatrics Plus,Greenhouse,indeedbtrbt,2026-12-04,Autism Specialist Trainee / Behavior Technician - Conway Farm,new_grad,"psych_social, agriculture_food"
+Pediatrics Plus,Greenhouse,indeedbtrbt,2026-12-04,Autism Specialist Trainee / Behavior Technician - Frisco North,new_grad,psych_social
+Pediatrics Plus,Greenhouse,indeedbtrbt,2026-12-04,Autism Specialist Trainee / Behavior Technician - Joplin,new_grad,psych_social
+Pediatrics Plus,Greenhouse,indeedbtrbt,2026-12-04,Autism Specialist Trainee / Behavior Technician - Little Rock,new_grad,psych_social
+Pediatrics Plus,Greenhouse,indeedbtrbt,2026-12-04,Autism Specialist Trainee / Behavior Technician - North Little Rock,new_grad,psych_social
+Pediatrics Plus,Greenhouse,indeedbtrbt,2026-12-04,Autism Specialist Trainee / Behavior Technician - North Little Rock / Maumelle,new_grad,psych_social
+Pediatrics Plus,Greenhouse,indeedbtrbt,2026-12-04,Autism Specialist Trainee / Behavior Technician - Rogers,new_grad,psych_social
+Pediatrics Plus,Greenhouse,indeedbtrbt,2026-12-04,Autism Specialist Trainee / Behavior Technician - Russellville,new_grad,psych_social
+Pediatrics Plus,Greenhouse,indeedbtrbt,2026-12-04,Autism Specialist Trainee / Behavior Technician - Searcy,new_grad,psych_social
+Pediatrics Plus,Greenhouse,indeedbtrbt,2026-12-04,Autism Specialist Trainee / Behavior Technician - Sherwood,new_grad,psych_social
+Pediatrics Plus,Greenhouse,indeedbtrbt,2026-12-04,Autism Specialist Trainee / Behavior Technician - Springdale,new_grad,psych_social
 Perk,Ashby,perk,2026-10-21,Junior Account Manager - Italian Speaking,entry,customer_success
 Perk,Ashby,perk,2026-10-21,Payments Specialist (New Graduate) – AmTrav,new_grad,
 Perk,Ashby,perk,2026-10-21,SDR - Spain,entry,sales_dev
@@ -5280,6 +5423,32 @@ Renuity,Ashby,renuity,2026-07-21,"Entry Level Sales Reperesentative - Nashua, NH
 Renuity,Ashby,renuity,2026-07-21,Entry Level Sales Representative,new_grad,account_exec
 Renuity,Ashby,renuity,2026-07-21,"Entry Level Sales Representative - Manchester, NH",new_grad,account_exec
 Renuity,Ashby,renuity,2026-07-21,Junior Sales Associate - Hiring Urgently,entry,account_exec
+Renuity,Ashby,renuity,2026-08-17,Call Center - Inside Sales Agent (On-Site),entry,"sales_dev, account_exec"
+Renuity,Ashby,renuity,2026-08-17,Entry -Level Retail Sales Representative (Full-Time or Part-Time),entry,account_exec
+Renuity,Ashby,renuity,2026-08-17,"Entry Level Sales Delvelopment Specialist - Pompano Beach, FL",new_grad,account_exec
+Renuity,Ashby,renuity,2026-08-17,"Entry Level Sales Development Specialist - Coral Springs, FL",new_grad,"sales_dev, account_exec"
+Renuity,Ashby,renuity,2026-08-17,"Entry Level Sales Development Specialist - Danvers, MA",new_grad,"sales_dev, account_exec"
+Renuity,Ashby,renuity,2026-08-17,"Entry Level Sales Development Specialist - Manchester, NH",new_grad,"sales_dev, account_exec"
+Renuity,Ashby,renuity,2026-08-17,"Entry Level Sales Development Specialist - Nashua, NH",new_grad,"sales_dev, account_exec"
+Renuity,Ashby,renuity,2026-08-17,"Entry Level Sales Development Specialist - Oaks, PA",new_grad,"sales_dev, account_exec"
+Renuity,Ashby,renuity,2026-08-17,"Entry Level Sales Development Specialist - Springfield, PA",new_grad,"sales_dev, account_exec"
+Renuity,Ashby,renuity,2026-08-17,"Entry Level Sales Development Specialist - Vineland, NJ",new_grad,"sales_dev, account_exec"
+Renuity,Ashby,renuity,2026-08-17,"Entry Level Sales Development Specialist - Warrington, PA",new_grad,"sales_dev, account_exec"
+Renuity,Ashby,renuity,2026-08-17,"Entry Level Sales Development Specialist -Dedham, MA",new_grad,"sales_dev, account_exec"
+Renuity,Ashby,renuity,2026-08-17,"Entry Level Sales Development Specialist- Downingtown, PA",new_grad,"sales_dev, account_exec"
+Renuity,Ashby,renuity,2026-08-17,"Entry Level Sales Development Specialist- Newark, DE",new_grad,"sales_dev, account_exec"
+Renuity,Ashby,renuity,2026-08-17,"Entry Level Sales Development Specialist-Burlington, MA",new_grad,"sales_dev, account_exec"
+Renuity,Ashby,renuity,2026-08-17,"Entry Level Sales Development specialist - Boca Raton, FL",new_grad,"sales_dev, account_exec"
+Renuity,Ashby,renuity,2026-08-17,Entry Level Sales Representative,new_grad,account_exec
+Renuity,Ashby,renuity,2026-08-17,"Entry Level Sales and Development Specialist- Lantana, FL",new_grad,account_exec
+Renuity,Ashby,renuity,2026-08-17,"Entry Level Sales and Development Specialist- Palm Beach Gardens, FL",new_grad,account_exec
+Renuity,Ashby,renuity,2026-08-17,"Entry Level Sales and Development Specialist- Royal Palm Beach, FL",new_grad,account_exec
+Renuity,Ashby,renuity,2026-08-17,Junior Sales Associate - Hiring Urgently,entry,account_exec
+Renuity,Ashby,renuity,2026-12-11,"Entry Level Sales Development Specialist - Springfield, PA",new_grad,"sales_dev, account_exec"
+Renuity,Ashby,renuity,2026-12-11,Entry Level Sales Representative,new_grad,account_exec
+Renuity,Ashby,renuity,2026-12-11,"Entry Level Sales Representative - Portsmouth, NH",new_grad,account_exec
+Renuity,Ashby,renuity,2026-12-11,"Entry Level Sales Representative- Newark, DE",new_grad,account_exec
+Renuity,Ashby,renuity,2026-12-11,"Entry Level Sales Representative- Warrington, PA",new_grad,account_exec
 Reolink,Greenhouse,reolink,2026-04-28,AI Algorithm Engineer (Entry-Level / Fresh Graduates),new_grad,eng_other
 Reolink,Greenhouse,reolink,2026-04-28,Associate Accountant (Entry-Level / Fresh Graduates),new_grad,corp_accounting
 Reolink,Greenhouse,reolink,2026-04-28,Backend Engineer (Entry-Level / Fresh Graduates),new_grad,software_eng
@@ -6215,6 +6384,14 @@ Veeam Software,Greenhouse,veeamsoftware,2025-02-07,Sales Development Representat
 Veeam Software,Greenhouse,veeamsoftware,2025-02-07,Virtualization Backup Engineer – Trainee (German speaker),new_grad,eng_other
 Veeam Software,Greenhouse,veeamsoftware,2025-03-17,Sales Development Representative - FRENCH & ENGLISH,entry,sales_dev
 Veeam Software,Greenhouse,veeamsoftware,2025-03-17,Sales Development Representative -ENGLISH BILINGUAL,entry,sales_dev
+Veeam Software,Greenhouse,veeamsoftware,2025-04-15,Inside Sales Representative,entry,"sales_dev, account_exec"
+Veeam Software,Greenhouse,veeamsoftware,2025-04-15,Inside Sales Representative - Federal,entry,"sales_dev, account_exec"
+Veeam Software,Greenhouse,veeamsoftware,2025-04-15,Sales Development Representative - FRENCH & ENGLISH,entry,"sales_dev, account_exec"
+Veeam Software,Greenhouse,veeamsoftware,2025-04-15,Sales Development Representative -ENGLISH BILINGUAL,entry,"sales_dev, account_exec"
+Veeam Software,Greenhouse,veeamsoftware,2025-09-13,Business Analyst Intern - Summer 2026,intern,"data_analytics, business_analyst"
+Veeam Software,Greenhouse,veeamsoftware,2025-09-13,Business Partner Intern - Summer 2026,intern,
+Veeam Software,Greenhouse,veeamsoftware,2025-09-13,Customer Success Intern - Summer 2026,intern,customer_success
+Veeam Software,Greenhouse,veeamsoftware,2025-09-13,Customer Success Representative - 2026 Early Career,new_grad,customer_success
 Veeam Software,Greenhouse,veeamsoftware,2026-02-04,"AI Intern, Veeam Data Cloud - Summer 2026",intern,ml_eng
 Veeam Software,Greenhouse,veeamsoftware,2026-02-04,Customer Success Intern - Summer 2026,intern,customer_success
 Veeam Software,Greenhouse,veeamsoftware,2026-07-20,"Associate Account Executive, Commercial Inside Sales with German",entry,"sales_dev, account_exec"
@@ -6364,3 +6541,8 @@ memoryBlue,Greenhouse,memoryblue,2025-01-27,High-Tech Sales Development Represen
 memoryBlue,Greenhouse,memoryblue,2025-01-27,High-Tech Sales Development Representative (2025 Graduates),entry,"sales_dev, account_exec"
 memoryBlue,Greenhouse,memoryblue,2025-01-27,High-Tech Sales Development Representative INTERNSHIP (Summer 2025),intern,"sales_dev, account_exec"
 memoryBlue,Greenhouse,memoryblue,2025-01-27,Sales Development Representative (Immediate Start),entry,"sales_dev, account_exec"
+memoryBlue,Greenhouse,memoryblue,2025-04-23,High-Tech Inside Sales Development Representative (2025 Grads),entry,"sales_dev, account_exec"
+memoryBlue,Greenhouse,memoryblue,2025-04-23,High-Tech Sales Development Representative (2025 Grads),entry,"sales_dev, account_exec"
+memoryBlue,Greenhouse,memoryblue,2025-04-23,High-Tech Sales Development Representative (2025 Graduates),entry,"sales_dev, account_exec"
+memoryBlue,Greenhouse,memoryblue,2025-04-23,High-Tech Sales Development Representative INTERNSHIP (Summer 2025),intern,"sales_dev, account_exec"
+memoryBlue,Greenhouse,memoryblue,2025-04-23,Sales Development Representative (Immediate Start),entry,"sales_dev, account_exec"
